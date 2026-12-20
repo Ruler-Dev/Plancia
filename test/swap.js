@@ -222,6 +222,20 @@ async function main() {
   assert.deepStrictEqual(log, []);
   ok('Qwengine waits for the GPU, starts once and expires abandoned requests');
 
+  reset(); use();
+  presets.find(p => p.id === 'b').engine = 'basalt';
+  up('b', 'starting');
+  locked = true;
+  guardOn = true;
+  const joining = call('B');
+  await until(() => current.status().waiting === 1, 'Basalt client queued during manual start');
+  guardOn = false;
+  locked = false;
+  up('b');
+  assert.equal((await joining).body.da, 'B');
+  assert.deepStrictEqual(log, []);
+  ok('Basalt requests arriving during startup join the existing load');
+
   // --- interni di Plancia
   reset(); use();
   for (const ua of ['Plancia Chat', 'Plancia Benchmark', 'Plancia Wiki']) assert.deepStrictEqual(type(await call('B', { ua })), [503, 'no_model']);

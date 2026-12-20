@@ -100,9 +100,9 @@ function createSwap(overrides = {}) {
     if (!deps.enabled()) throw new SwapError(503, 'swap_disabled', 'Plancia: automatic model switching has been disabled.');
     const preset = presetFor(modelId);
     if (deps.runner.state.status === 'external') throw externalError();
-    // Keep Qwengine clients connected while another job owns the GPU.
+    // Keep Qwengine and Basalt clients connected while another job owns the GPU.
     // The existing per-request timer bounds the wait. Never take over a lock.
-    const queued = allowWait && preset.engine === 'qwengine';
+    const queued = allowWait && ['qwengine', 'basalt'].includes(preset.engine);
     const busy = guard();
     if (queued && busy) return null;
     if (busy) throw new SwapError(503, 'busy', 'Plancia is busy (benchmark, conversion or manual start): the model cannot be switched now. Try again later.', 30);
