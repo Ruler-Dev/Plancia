@@ -120,6 +120,7 @@ async function start(presetId) {
   const unlock=releaseGpu;
   try {child = spawn(preset.exe, args, { cwd: preset.cwd || path.dirname(preset.exe), env, windowsHide: true });}
   catch(e){unlock?.();releaseGpu=null;logStream.end();logStream=null;throw e;}
+  unlock?.track?.(child.pid);
   const clean=()=>{unlock?.();if(unlock===releaseGpu)releaseGpu=null;};
   child.once('error',clean);
   child.once('exit',clean);

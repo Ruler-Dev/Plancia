@@ -9,6 +9,7 @@ const assert = require('assert');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'plancia-swap-'));
 process.env.PLANCIA_DATA = tmp;
+process.env.PLANCIA_INFERNIX_ROOT = tmp;
 process.on('exit', () => fs.rmSync(tmp, { recursive: true, force: true }));
 
 const cfg = require('../server/config');
@@ -239,6 +240,15 @@ async function main() {
   assert.deepStrictEqual(log, []);
   ok('Qwengine waits for the GPU, starts once and expires abandoned requests');
 
+  reset();
+  locked = true;
+  use({recoverOrphan: () => {locked=false;return true;}});
+  presets.find(p=>p.id==='b').engine='basalt';
+  assert.equal((await call('B')).status,200);
+  assert.deepStrictEqual(log,['start b']);
+  assert.equal(current.status().waiting,0);
+  ok('Basalt resumes after a stale reservation without a client retry');
+
   reset(); use();
   presets.find(p => p.id === 'b').engine = 'basalt';
   up('b', 'starting');
@@ -290,8 +300,29 @@ async function main() {
   ok('modello ignoto, guardia, gpu.lock, pagina web, corpo non valido, motore esterno: errore chiaro e nessun cambio');
 
   // --- gpu.lock vero, in una cartella temporanea
-  process.env.PLANCIA_INFERNIX_ROOT = tmp;
   const lockDir = path.join(tmp, 'gpu.lock'), owner = path.join(lockDir, 'owner.txt');
+  const gpu = require('../server/gpu');
+  const recover = (check = () => true) => gpu.recoverOrphan([{id:'nano',engine:'basalt'}], check);
+  const old = 'Plancia 2147483647 nano 2026-12-20T19:55:54.616Z';
+  fs.mkdirSync(lockDir);
+  for (const value of ['foreign',old.replace('nano','unknown'),old.replace('2147483647',process.pid),old+' engine='+process.pid]) {
+    fs.writeFileSync(owner,value);
+    assert.equal(recover(),false);
+    assert.equal(fs.readFileSync(owner,'utf8'),value);
+  }
+  fs.writeFileSync(owner,old);
+  assert.equal(recover(()=>false),false);
+  assert.equal(recover(()=>{throw Error('probe failed');}),false);
+  assert.equal(recover(()=>{fs.writeFileSync(owner,'another owner');return true;}),false);
+  assert.equal(fs.readFileSync(owner,'utf8'),'another owner');
+  for(const value of [old,old+' engine=2147483646']) {
+    fs.writeFileSync(owner,value);
+    assert.equal(recover(),true);
+    assert(!fs.existsSync(lockDir));
+    fs.mkdirSync(lockDir);
+  }
+  fs.rmdirSync(lockDir);
+  ok('GPU recovery checks app and engine PIDs, ownership, idle probe and legacy records');
   reset();
   current = swapModule.createSwap({ runner: fake, loadPresets: () => presets, portOpen: async () => false, activity: { add() {} }, times: { poll: 5 } });
   current.setInflight(swapModule.inflight);

@@ -356,6 +356,10 @@ function drawHero() {
   let h = `<div class="engine-title"><span class="power ${r.status}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v10M6.5 5.5a8.5 8.5 0 1 0 11 0"/></svg></span>
     <div><h2 class="model-title">${on?esc(name==='—'?STATE[r.status].word:name):'Engine off'}</h2>
     <p class="engine-info">${esc(copy[r.status])}</p></div></div>`;
+  const queued = S.swap?.queue?.[0];
+  if (queued && !queued.loading && !S.swap.busy) {
+    h += `<div class="warnline box">Waiting for the GPU or current job · ${esc(queued.modelId)} · ${int(S.swap.waiting)} queued</div>`;
+  }
   if (r.status === 'starting') h += loadingBlock(r);
   if (r.error) h += `<div class="badline box"><b>✕ What went wrong:</b> ${esc(r.error)}</div>`;
   if (on) {

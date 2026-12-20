@@ -14,10 +14,19 @@ function probe(){
   return used;
 }
 function acquire(label){
-  const owner='Plancia '+process.pid+' '+label+' '+new Date().toISOString();
+  let owner='Plancia '+process.pid+' '+label+' '+new Date().toISOString();
   try{fs.mkdirSync(lock);}catch(e){if(e.code==='EEXIST')throw Error('GPUs already reserved · '+lock);throw e;}
   const release=()=>{
     try{if(fs.readFileSync(file,'utf8')===owner){fs.unlinkSync(file);fs.rmdirSync(lock);}}catch(e){if(e.code!=='ENOENT')console.error(e.message);}
+  };
+  release.track = pid => {
+    if(!Number.isSafeInteger(pid) || pid<=0) return;
+    try {
+      if(fs.readFileSync(file,'utf8')!==owner) return;
+      const updated=owner+' engine='+pid;
+      fs.writeFileSync(file,updated);
+      owner=updated;
+    } catch(e) {console.error(e.message);}
   };
   try{fs.writeFileSync(file,owner,{flag:'wx'});probe();return release;}catch(e){release();throw e;}
 }
@@ -33,4 +42,44 @@ function managed(preset) {
   return preset.modelId==='mistral-5-flash' || (fs.existsSync(root) &&
     ['infernix','lightning-infer','basalt','strata','qwengine','llama.cpp'].includes(preset.engine));
 }
-module.exports={acquire,probe,foreignLock,managed};
+// Older Plancia owners lack an engine PID. Check the executable, children and
+// listener too, including servers intentionally kept alive across app restarts.
+function checkOrphanIdle(preset, pid) {
+  if(!preset.exe || !Number.isInteger(preset.port) || process.platform!=='win32') return false;
+  const script = `
+    $ErrorActionPreference='Stop'
+    $listeners=[Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
+    if($listeners.Port -contains [int]$env:PLANCIA_CHECK_PORT){exit 1}
+    $live=Get-CimInstance Win32_Process | Where-Object {
+      $_.Name -eq $env:PLANCIA_CHECK_EXE -or $_.ParentProcessId -eq [int]$env:PLANCIA_CHECK_PID -or
+      $_.Name -match '^(basalt|qwengine|llama-server|flash-server|infernix-serve)'
+    }
+    if($live){exit 1}
+    Write-Output 'idle'`;
+  const result=execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',script],{
+    windowsHide:true,encoding:'utf8',timeout:14000,env:{...process.env,
+      PLANCIA_CHECK_PORT:String(preset.port),PLANCIA_CHECK_EXE:path.basename(preset.exe),PLANCIA_CHECK_PID:String(pid)}
+  });
+  if(result.trim()!=='idle') return false;
+  probe();
+  return true;
+}
+function recoverOrphan(presets, checkIdle=checkOrphanIdle) {
+  try {
+    if(!fs.lstatSync(lock).isDirectory() || !fs.lstatSync(file).isFile()) return false;
+    const owner=fs.readFileSync(file,'utf8');
+    const m=/^Plancia ([1-9]\d*) ([\w.-]+) (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)(?: engine=([1-9]\d*))?$/.exec(owner);
+    if(!m || !Number.isFinite(Date.parse(m[3]))) return false;
+    const preset=presets.find(p=>p.id===m[2] && managed(p));
+    if(!preset) return false;
+    for(const pid of [m[1],m[4]].filter(Boolean).map(Number)) {
+      try {process.kill(pid,0);return false;} catch(e) {if(e.code!=='ESRCH') return false;}
+    }
+    if(!checkIdle(preset, m[4] || m[1])) return false;
+    if(fs.readdirSync(lock).length!==1 || fs.readFileSync(file,'utf8')!==owner) return false;
+    fs.unlinkSync(file);
+    fs.rmdirSync(lock);
+    return true;
+  } catch {return false;}
+}
+module.exports={recoverOrphan,acquire,probe,foreignLock,managed};

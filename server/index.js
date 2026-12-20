@@ -235,6 +235,9 @@ function handle(req, res) {
 async function startServer() {
   require('./bundled').seed(cfg);
   presets.ensureDefaults();
+  if(require('./gpu').recoverOrphan(cfg.loadPresets())) {
+    activity.add('motore','info','Released an expired Plancia GPU reservation after checking the previous app and engine processes.');
+  }
   sysinfo.start(drives);
   downloads.resume();
   history.start();

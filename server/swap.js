@@ -32,6 +32,7 @@ const DEFAULT_DEPS = {
   // runner.js prende gpu.lock per alcuni preset: quello del motore acceso qui non è un divieto,
   // si libera quando il motore si chiude. Qualunque altro lock, o uno illeggibile, sì.
   gpuLocked: require('./gpu').foreignLock,
+  recoverOrphan: require('./gpu').recoverOrphan,
   portOpen: (port) => new Promise((resolve) => {
     const s = require('net').connect({ host: '127.0.0.1', port });
     const end = (v) => { s.destroy(); resolve(v); };
@@ -52,6 +53,7 @@ function createSwap(overrides = {}) {
   let guard = () => false;
   let inflight = () => 0;
   let pumping = false;
+  let nextRecovery = 0;
   let changing = false;
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -111,6 +113,14 @@ function createSwap(overrides = {}) {
     if (queued && busy) return null;
     if (busy) throw new SwapError(503, 'busy', 'Plancia is busy (benchmark, conversion or manual start): the model cannot be switched now. Try again later.', 30);
     if (deps.gpuLocked(['starting', 'ready', 'stopping'].includes(deps.runner.state.status) ? deps.runner.state.presetId : null)) {
+      // A server kept alive after Plancia exited can finish while a request waits.
+      if (['stopped','failed'].includes(deps.runner.state.status) && Date.now() >= nextRecovery) {
+        nextRecovery = Date.now() + 30000;
+        if (deps.recoverOrphan(deps.loadPresets())) {
+          note('info', 'Released an expired Plancia GPU reservation.');
+          return check(modelId, allowWait);
+        }
+      }
       if (queued) return null;
       throw new SwapError(503, 'gpu_locked', 'Plancia: the GPU is reserved for another job. Try again when it finishes.', 60);
     }
