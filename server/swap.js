@@ -11,6 +11,7 @@
 const { autoEligible } = require('./config');
 const TIMES = {
   poll: 250,
+  vramRetry: 8000,
   wait: 30 * 60000,       // attesa massima in coda, fino all'inizio del cambio
   stop: 60000,            // chiusura del motore precedente
   port: 20000,            // liberazione della sua porta
@@ -199,7 +200,7 @@ function createSwap(overrides = {}) {
     for (let portsFree = false; ;) {
       if (!group.waiters.size) { queue.delete(group.modelId); return; }
       if (grantIfActive()) return;
-      if (!check(group.modelId, true)) {
+      if (!check(group.modelId, !group.loading)) {
         if (!group.reportedWait) {
           note('info', 'Waiting for GPU availability before starting ' + group.modelId + '.');
           group.reportedWait = true;
@@ -255,6 +256,15 @@ function createSwap(overrides = {}) {
       if (interrupted || (done && state.status === 'stopped' && !why)) throw new SwapError(503, 'load_stopped', `Plancia: loading “${group.modelId}” was interrupted.`);
       // Send a fixed diagnostic only. Engine logs can contain local paths.
       if (done && why?.startsWith('Insufficient VRAM for the expert cache.')) {
+        // WDDM may still be releasing the previous engine's allocations.
+        // Retry the same preset once, retaining the group and all admission checks.
+        if (preset.engine === 'basalt' && !group.retriedVRAM && group.waiters.size) {
+          group.retriedVRAM = true;
+          note('info', 'Waiting for GPU memory before retrying ' + group.modelId + ' once.');
+          await sleep(T.vramRetry);
+          if (!group.waiters.size) { settle(group, () => {}); return; }
+          if (state.status === 'failed' && check(group.modelId).id === preset.id) return serve(group);
+        }
         error = new SwapError(503, 'load_failed', 'Plancia: insufficient VRAM for the expert cache. Check the primary GPU in Models.');
       } else error = !done || /timed out/i.test(why || '')
         ? new SwapError(504, 'load_timeout', `Plancia: “${group.modelId}” did not load within the allowed time.`)

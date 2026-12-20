@@ -387,6 +387,17 @@ async function main() {
   ok('coda piena e attesa scaduta');
 
   // --- caricamenti falliti
+  for (const transient of [true,false]) {
+    reset(); use({times:{vramRetry:40}});
+    presets.find(p=>p.id==='b').engine='basalt';
+    failWith='Insufficient VRAM for the expert cache.';
+    const clients=[call('B'),call('B')];
+    await until(()=>notes.some(t=>t.includes('before retrying')), 'VRAM retry');
+    if(transient) failWith=null;
+    const replies=await Promise.all(clients);
+    assert(replies.every(x=>x.status===(transient?200:503)));
+    assert.deepStrictEqual(log,['start b','start b']);
+  }
   reset(); use(); failWith = 'Insufficient VRAM for the expert cache. private details';
   const oom = await call('B');
   assert.deepStrictEqual(type(oom), [503, 'load_failed']);
