@@ -34,6 +34,10 @@ Installed copies store their data under `%APPDATA%\Plancia\data`. Source checkou
 
 Treat the entire profile as private. Screenshots in this repository come from a separate demo profile. The release installer bundles only the application and its runtime dependencies.
 
+## GPU monitoring
+
+Overview shows temperature, GPU load and board power for each NVIDIA GPU. Use System monitor to compare the last 5, 15 or 30 minutes. Temperature and power graphs include observed minimum, average and maximum values. The driver also reports fan percentage, graphics clock, power limit and free VRAM where available. Memory busy is the percentage of time spent reading or writing device memory. VRAM occupancy is shown separately. A dash means the driver did not provide that sensor.
+
 ## Engines and models
 
 In **Settings**, inspect available model formats and installation status. Review the Hugging Face repository, revision, file size, license and destination before downloading. Large downloads use a queue and support resuming. Plancia verifies SHA-256 when the catalog provides a checksum. Model conversion requires the matching engine toolchain and free disk space. Converted outputs occupy additional space.

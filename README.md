@@ -16,7 +16,7 @@ Plancia gives Pi, OpenCode and other OpenAI-compatible clients one local endpoin
 
 ## Installation
 
-1. Download **[Plancia Setup for Windows x64](https://github.com/Ruler-Dev/Plancia/releases/download/v0.2.0/Plancia-Setup-0.2.0-x64.exe)**. Compare its SHA-256 with the checksum on the [release page](https://github.com/Ruler-Dev/Plancia/releases/tag/v0.2.0). This preview is unsigned.
+1. Download **[Plancia Setup for Windows x64](https://github.com/Ruler-Dev/Plancia/releases/download/v0.3.0/Plancia-Setup-0.3.0-x64.exe)**. Compare its SHA-256 with the checksum on the [release page](https://github.com/Ruler-Dev/Plancia/releases/tag/v0.3.0). This preview is unsigned.
 2. Run the installer and open **Settings**. Select your engines and clients. The desktop runtime is included. Engines, model weights, drivers and optional clients are separate downloads.
 3. In **Models**, check the executable, weights, memory and context for a preset. Start it, then use **Chat** or connect a client to `http://127.0.0.1:8895/v1`.
 

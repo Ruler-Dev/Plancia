@@ -113,6 +113,11 @@ body{font-family:var(--sans);font-variant-numeric:tabular-nums}
 .chartcard.gpu h3{gap:13px;flex-wrap:wrap;font-size:15px;letter-spacing:-.01em;margin:0 -18px 15px;padding:12px 18px;border-bottom:1px solid var(--line);background:#141415}
 .chartcard.gpu h3 span{font:500 13px var(--digits);color:var(--gpu);border-right:1px solid var(--line-2);padding-right:14px}
 .chartcard.gpu :is([id^=ro-],[data-chart]){--serie:var(--gpu)}
+.meters .gpu-vitals{margin:4px 0;font:12px var(--digits);color:var(--muted)}
+.meters .gpu-vitals span:first-child,.chartcard.gpu [id^=ro-temp] b{color:#ffa35f}
+.chartcard.gpu [id^=ch-temp] [data-chart]{--serie:#ffa35f}
+.chartcard.gpu [id^=ch-watts] [data-chart]{--serie:#b990ff}
+.chartcard.gpu [id^=ro-watts] b{color:#b990ff}
 .chartcard.gpu .readout{align-items:baseline;gap:4px 10px}
 .chartcard.gpu .readout .cap{flex-basis:auto;font-size:13px}
 .chartcard.gpu .readout .cap:before{display:none}

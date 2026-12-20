@@ -7,7 +7,7 @@ module.exports=async function demoWindow(tour=false){
   const snapshot = {
     settings:require('../server/config').settings,
     runner:{status:'stopped'}, downloads: [], events:[], presets:[], harnesses:[],
-    files:{}, sys:{gpus:[{name:'RTX PRO 4000 Blackwell',index:0,usedMiB:18250,totalMiB:24576,util:65,temp:64,powerW:122},
+    files:{}, sys:{gpus:[{name:'RTX PRO 4000 Blackwell',index:0,usedMiB:18250,totalMiB:24576,util:65,temp:64,powerW:122,limitW:145,fanPct:47,clockMHz:2100,memoryBusy:35,freeMiB:6240},
       {name:'RTX 5080',index:1,usedMiB:12340,totalMiB:16384,util:72,temp:61,powerW:186}],ram:{totalGB:128,usedGB:19},disks:[]},
     proxy:{requests:[], totals:{count:0,active:0,outputTokens:0,streamTokens:0}, tailscale:{}, url:'http://127.0.0.1:8895/v1'}
   };
@@ -20,7 +20,7 @@ module.exports=async function demoWindow(tour=false){
     engines:{engines:Object.entries(require('../server/engines').ENGINES).map(([id,e])=>({id,...e,versions:[],converter:null})),models:[],downloads:[],busy:false},
     history:{points:Array.from({length:450},(_,j)=>({
       t:Date.now()-(450-j)*2000,ram:18+Math.sin(j/70),act:2,dl:0,tok:18+Math.sin(j/20),
-      g:snapshot.sys.gpus.map((g,i)=>[g.usedMiB*(j<100?0.35:0.87)+350*Math.sin(j/23+i)+g.usedMiB*.04*Math.sin(j/15)+65*Math.cos(j*2.7),g.util+9*Math.sin(j/7)+15*Math.sin(j/31+i)])
+      g:snapshot.sys.gpus.map((g,i)=>[g.usedMiB*(j<100?0.35:0.87)+350*Math.sin(j/23+i)+g.usedMiB*.04*Math.sin(j/15)+65*Math.cos(j*2.7),g.util+9*Math.sin(j/7)+15*Math.sin(j/31+i),g.temp+4*Math.sin(j/15),g.powerW+10*Math.sin(j/7)])
     })),stepMs:2000}, logs:{lines:[]}, metrics:{requests:Array.from({length:60},(_,i)=>({
       t:Date.now()-(60-i)*4096, n:i, id:'req'+i, path:'/v1/chat/completions',client:['Plancia Chat','Plancia Benchmark','opencode'][i%3],
       model:'model-'+i%2,status:200,done:true,ms:9800,firstTokMs:650,stream:true,promptTokens:250,outputTokens:170,

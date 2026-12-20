@@ -38,6 +38,11 @@ async function test() {
       }
       if(tab==='panoramica'){
         assert.equal(await run('document.querySelectorAll("#pulse article").length'),4);
+        const sensors=await run('document.querySelector("#charts").innerText');
+        for(const label of ['Temperature','64 °C','Fan 47 %','2,100 MHz','Limit 145 W','Memory busy 35 %'])assert(sensors.includes(label),sensors);
+        assert(!sensors.includes('NaN'),sensors);
+        assert.equal(await run('document.querySelectorAll(".gpu [id^=ch-temp] svg, .gpu [id^=ch-watts] svg").length'),4);
+        assert.equal(await run('document.querySelectorAll(".gpu-vitals").length'),2);
         assert(await run('document.getElementById("connect").hidden'));
         await run('document.getElementById("proxy-toggle").click()');
         assert.equal(await run('document.getElementById("proxy-copy").dataset.text'),snapshot.proxy.url);

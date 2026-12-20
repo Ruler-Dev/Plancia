@@ -224,6 +224,7 @@ function chartCard(id, title, help) {
   return `<div class="card chartcard"><h3 title="${esc(help.replace(/<[^>]+>/g,''))}">${title}</h3><div class="readout" id="ro-${id}"></div><div id="ch-${id}"></div><div class="substat" id="st-${id}"></div></div>`;
 }
 
+const sensorText=(v,unit,digits=0)=>Number.isFinite(v)?num(v,digits)+' '+unit:'—';
 function drawCharts() {
   if (!$('#view-panoramica').classList.contains('on')) return;
   const gpus = S.sys.gpus;
@@ -232,7 +233,9 @@ function drawCharts() {
   gpus.forEach((g, i) => {
     sk += `<div class="card chartcard gpu"><h3><span>GPU ${String(g.index).padStart(2,'0')}</span> ${esc(g.name.replace(/^NVIDIA /i,''))}</h3>
       <div class="readout" id="ro-vram${i}"></div><div id="ch-vram${i}"></div><div class="substat" id="st-vram${i}"></div>
-      <div class="readout" id="ro-util${i}"></div><div id="ch-util${i}"></div><div class="substat" id="st-util${i}"></div></div>`;
+      <div class="readout" id="ro-util${i}"></div><div id="ch-util${i}"></div><div class="substat" id="st-util${i}"></div>
+      <div class="readout" id="ro-temp${i}"></div><div id="ch-temp${i}"></div><div class="substat" id="st-temp${i}"></div>
+      <div class="readout" id="ro-watts${i}"></div><div id="ch-watts${i}"></div><div class="substat" id="st-watts${i}"></div></div>`;
   });
   sk += chartCard('ram', 'System memory (RAM)', 'Your PC’s memory. Large models keep whatever does not fit on the graphics cards here; if it fills up, everything slows down.');
   sk += chartCard('tok', 'Model write speed', 'How many <b>tokens</b> (word fragments) per second the model is generating, across all active requests.');
@@ -244,16 +247,27 @@ function drawCharts() {
   }
   gpus.forEach((g, i) => {
     const tot = g.totalMiB / 1024, used = g.usedMiB / 1024;
-    const fGb = (v) => num(v, 1) + ' GB', fPct = (v) => Math.round(v) + '%';
+    const fGb = (v) => num(v, 1) + ' GiB', fPct = (v) => Math.round(v) + '%';
     const vp = H.map((p) => [p.t, p.g[i] ? p.g[i][0] / 1024 : null]);
     const up = H.map((p) => [p.t, p.g[i] ? p.g[i][1] : null]);
+    const free = Number.isFinite(g.freeMiB) ? g.freeMiB / 1024 : tot - used;
     const pct = (used / tot) * 100;
-    draw('#ro-vram' + i, `<span class="cap">VRAM</span><b>${num(used, 1)} <small>of ${num(tot, 0)} GB</small></b><span class="tag">${Math.round(pct)}% · ${num(tot - used, 1)} GB free${pct > 95 ? ' · ⚠ almost full' : ''}</span>`);
-    paint('vram' + i, { pts: vp, yMax: Math.ceil(tot), label: `Video memory used, card ${g.index}`, fmt: fGb, tick: (v) => num(v, 0) + ' GB' });
+    draw('#ro-vram' + i, `<span class="cap">VRAM</span><b>${num(used, 1)} <small>of ${num(tot, 1)} GiB</small></b><span class="tag">${Math.round(pct)}% · ${num(free, 2)} GiB free${free / tot < 0.05 ? ' · ⚠ almost full' : ''}</span>`);
+    paint('vram' + i, { pts: vp, yMax: Math.ceil(tot), label: `Video memory used, card ${g.index}`, fmt: fGb, tick: (v) => num(v, 0) + ' GiB' });
     draw('#st-vram' + i, stats(vp, fGb));
-    draw('#ro-util' + i, `<span class="cap">Usage</span><b>${g.util} <small>%</small></b><span class="tag">${Math.round(g.temp)} °C${g.powerW ? ' · ' + g.powerW + ' W' : ''}</span>`);
+    draw('#ro-util' + i, `<span class="cap">GPU load</span><b>${sensorText(g.util,'%')}</b><span class="tag" title="Graphics clock and share of time spent reading or writing device memory">${sensorText(g.clockMHz,'MHz')} · Memory busy ${sensorText(g.memoryBusy,'%')}</span>`);
     paint('util' + i, { pts: up, yMax: 100, h: 104, label: `Usage of card ${g.index}`, fmt: fPct, tick: (v) => v + '%' });
     draw('#st-util' + i, stats(up, fPct));
+    for (const [key,label,column,value,unit,detail] of [
+      ['temp','Temperature',2,g.temp,'°C','Fan '+sensorText(g.fanPct,'%')],
+      ['watts','Power',3,g.powerW,'W',g.limitW>0?'Limit '+sensorText(g.limitW,'W')+(g.powerW!=null?' · '+sensorText(100*g.powerW/g.limitW,'%'):''):'Limit —']
+    ]) {
+      const id=key+i, pts=H.map(p=>[p.t,p.g[i]?.[column] ?? null]);
+      const fmt=v=>sensorText(v,unit,1);
+      draw('#ro-'+id,`<span class="cap">${label}</span><b>${fmt(value)}</b><span class="tag">${detail}</span>`);
+      paint(id,{pts,h:94,floor:key==='temp'?100:g.limitW||1,label:label+' · '+g.name,fmt,tick:v=>sensorText(v,unit)});
+      draw('#st-'+id,stats(pts,fmt));
+    }
   });
   const r = S.sys.ram;
   const fGb = (v) => num(v, 1) + ' GB';
@@ -277,7 +291,7 @@ function drawCharts() {
   const ap = H.map((p) => [p.t, p.act]);
   draw('#ro-act', `<span class="cap">Now</span><b>${t.active} <small>active</small></b><span class="tag">${int(t.count)} received since Plancia opened${t.rejected ? ` · ${int(t.rejected)} rejected (no model running)` : ''}</span>`);
   paint('act', { pts: ap, step: true, floor: 2, label: 'Active requests', fmt: fAct, tick: (v) => num(v, 0) });
-  draw('#st-act', `Total: ${int(t.promptTokens)} tokens read · ${int(t.outputTokens)} tokens written (exact count reported by the engine).`);
+  draw('#st-act', `Total: ${int(t.promptTokens ?? 0)} tokens read · ${int(t.outputTokens)} tokens written (exact count reported by the engine).`);
   drawDlChart('dl');
 }
 
@@ -297,8 +311,9 @@ function drawMeters() {
   const m = [];
   for (const g of S.sys.gpus) {
     const pct = (g.usedMiB / g.totalMiB) * 100;
-    m.push(`<div class="meter" title="Graphics card ${g.index}: ${esc(g.name)} · video memory used ${Math.round(pct)}% · usage ${g.util}% · ${Math.round(g.temp)} °C${g.powerW ? ' · ' + g.powerW + ' W' : ''}">
-      <div class="lab"><span>${esc(g.name.replace(/Blackwell/, '').trim())}</span><b>${num(g.usedMiB / 1024, 1)} / ${num(g.totalMiB / 1024, 0)} GB</b></div>
+    m.push(`<div class="meter" title="Graphics card ${g.index}: ${esc(g.name)} · video memory used ${Math.round(pct)}% · usage ${sensorText(g.util,'%')} · ${sensorText(g.temp,'°C')} · ${sensorText(g.powerW,'W')}">
+      <div class="lab"><span>${esc(g.name.replace(/Blackwell/, '').trim())}</span><b>${num(g.usedMiB / 1024, 1)} / ${num(g.totalMiB / 1024, 0)} GiB</b></div>
+      <div class="lab gpu-vitals"><span>${sensorText(g.temp,'°C')}</span><span>${sensorText(g.powerW,'W')}</span><span>${sensorText(g.util,'%')} load</span></div>
       <div class="bar ${pct > 95 ? 'full' : pct > 80 ? 'hot' : ''}"><i style="width:${pct.toFixed(1)}%"></i></div></div>`);
   }
   const r = S.sys.ram;
@@ -773,7 +788,7 @@ function reqStatus(q) {
 
 function drawRequests() {
   const t = S.proxy.totals;
-  draw('#req-totals', `${int(t.count)} requests · ${t.active} active · ${int(t.promptTokens)} tokens read · ${int(t.outputTokens)} tokens written`);
+  draw('#req-totals', `${int(t.count)} requests · ${t.active} active · ${int(t.promptTokens ?? 0)} tokens read · ${int(t.outputTokens)} tokens written`);
   const rows = S.proxy.requests.map((q) => {
     const [ic, word, cls] = reqStatus(q);
     const wait = q.firstTokMs ?? q.ttfbMs;

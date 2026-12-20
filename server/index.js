@@ -245,7 +245,7 @@ async function startServer() {
   proxy.setTailscale(cfg.settings.tailscale);
   if (cfg.settings.tailDashboard === true) {
     const node = path.join(process.env.ProgramFiles || 'C:/Program Files', 'nodejs', 'node.exe');
-    const bridge = require('node:child_process').spawn(fs.existsSync(node) ? node : process.execPath,
+    const bridge = require('node:child_process').spawn(!__dirname.includes('app.asar') && fs.existsSync(node) ? node : process.execPath,
       [require.resolve('./tail-dashboard'), cfg.files.settings, String(process.pid)],
       {windowsHide:true, stdio:'ignore', env:{...process.env,ELECTRON_RUN_AS_NODE:'1'}});
     bridge.on('error', e => activity.add('dashboard','bad',e.message));
