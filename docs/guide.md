@@ -46,6 +46,12 @@ In **Models**, choose a preset and check its required files. An active model mus
 
 The [Windows fork of Qwengine](https://github.com/Ruler-Dev/Lightning-Infer/blob/master/engines/QWENGINE-WINDOWS.md) supports a target GPU and a separate device for the DFlash2 drafter and vision. The example uses devices 0 and 1 in PCI bus order. The server runs one generation at a time. `--max-pending 16` allows 16 additional requests in the queue. Client timeouts can still expire on long jobs.
 
+### Mistral 5 Nano on two GPUs
+
+If Basalt reports insufficient expert cache memory during startup in peer mode, Plancia tries the opposite GPU order. For the 1,048,576-token preset it can make a third attempt with 524,288 tokens and the original GPU order. The saved preset and slot count stay unchanged. Overview shows the active window and Activity records each retry. Explicit GPU shares disable this automatic reordering.
+
+When Nano runs at 524,288 tokens, the Plancia proxy checks OpenAI chat completions from local and Tailscale clients using Basalt's chat template and tokenizer. At 400,000 input tokens, Nano summarizes older conversation turns locally. Plancia keeps system instructions and the latest user task, checks the new prompt size and reserves room for output. Client history stays intact. A summary can omit details and the first pass can take several minutes. Recent summaries are cached in memory for reuse for up to an hour. If the latest task alone is too large, or the summary cannot be produced safely, the proxy returns HTTP 422 instead of silently cutting the task. This feature does not apply to direct engine calls.
+
 ### Mistral 5 Flash
 
 The 422B preset uses the dedicated Lightning Infer server, a converted artifact and its matching original GGUF. The optional `--placement` file prioritizes frequently routed experts. The example requests a 262,144-token context and two NVIDIA GPUs. Expect roughly 96–100 GiB of host memory for experts, plus application overhead. Capacity depends on free RAM and VRAM.

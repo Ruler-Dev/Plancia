@@ -63,7 +63,7 @@
   function requestInsights(s) {
     const runner=s.runner;
     if(!['ready','external'].includes(runner.status)) return '';
-    const ctx=s.presets.find(p=>p.id===runner.presetId)?.ctx;
+    const ctx=runner.activeCtx || s.presets.find(p=>p.id===runner.presetId)?.ctx;
     const requests=(s.proxy?.requests||[]).filter(r=>
       r.model===runner.modelId && (!runner.startedAt||r.t>=runner.startedAt) &&
       r.method==='POST' && /^\/(?:v1\/)?(?:chat\/completions|completions?|responses|messages|infill)\/?$/.test(r.path) &&

@@ -96,6 +96,10 @@ async function start(presetId) {
   const preset = cfg.loadPresets().find((p) => p.id === presetId);
   if (!preset) throw new Error(`Unknown preset: ${presetId}`);
   if (preset.disabled) throw new Error(preset.disabled);
+  return launch(preset);
+}
+
+async function launch(preset, fallback = null) {
   const miss = missingFiles(preset);
   if (miss.length) throw new Error('Missing files:\n' + miss.join('\n'));
   if (await portBusy(preset.port)) {
@@ -103,11 +107,21 @@ async function start(presetId) {
   }
 
   const args = (preset.args || []).map((a) => String(a).replace('{port}', preset.port));
+  const gpu = args.indexOf('--gpu') + 1;
+  const mode = args.indexOf('--gpu-mode') + 1;
+  const context = args.indexOf('--max-context') + 1;
+  const originalOrder = args[gpu];
+  const canReverse = preset.engine === 'basalt' && preset.modelId === 'mistral-5-nano'
+    && gpu && mode && args[mode] === 'peer' && /^\d+,\d+$/.test(args[gpu]) && !args.includes('--gpu-share');
+  const canReduce = canReverse && fallback?.attempt === 2 && context && Number(args[context]) === 1048576;
+  if (fallback) args[gpu] = fallback.order;
+  if (fallback?.attempt === 3) args[context] = '524288';
   const env = Object.assign({}, process.env, preset.env || {});
   const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 14);
-  const logFile = path.join(cfg.LOGS, `${preset.id}-${stamp}.log`);
+  const logFile = fallback?.logFile || path.join(cfg.LOGS, `${preset.id}-${stamp}.log`);
   logStream = fs.createWriteStream(logFile, { flags: 'a' });
 
+  if (fallback) log(fallback.reason,'app');
   log(`── starting ${preset.name} (${preset.engine}) on port ${preset.port}`, 'app');
   log(`${preset.exe} ${args.join(' ')}`, 'app');
   activity.add('motore', 'info', `Starting “${preset.name}” (engine ${preset.engine}, port ${preset.port}): loading.`);
@@ -150,12 +164,29 @@ async function start(presetId) {
     const wasStopping = state.status === 'stopping';
     log(`── process exited (code ${code})`, 'app');
     if (logStream) { logStream.end(); logStream = null; }
+    if (state.status === 'starting' && expertMemoryError && ((!fallback && canReverse) || canReduce)) {
+      const [primary, peer] = args[gpu].split(',');
+      const attempt = canReduce ? 3 : 2;
+      const order = canReduce ? originalOrder : peer+','+primary;
+      const reason = canReduce
+        ? `Attempt 3: insufficient VRAM in both GPU orders at 1M. Using 524,288 tokens with GPU order ${order}. Saved preset unchanged.`
+        : `Attempt 2: insufficient VRAM for the expert cache on GPU ${primary}. Using GPU ${peer} as primary and GPU ${primary} as peer. Saved preset unchanged.`;
+      activity.add('motore','warn',`“${label}” · ${reason}`);
+      setState({pid:null, progress:null, message:reason, gpuFallback:reason});
+      launch(preset,{order,attempt,reason,logFile}).catch(e=>{
+        setState({status:'failed',pid:null,error:e.message});
+        activity.add('motore','bad',`“${label}” · GPU retry failed: ${e.message}`);
+      });
+      return;
+    }
     if (wasStopping) {
       const why = state.error;
       setState({ status: 'stopped', presetId: null, pid: null, port: null, modelId: null, progress: null, message: null, error: null });
       activity.add('motore', why ? 'warn' : 'info', why ? `“${label}” stopped: ${why}` : `“${label}” stopped: memory released.`);
     } else {
-      const error = expertMemoryError && state.status === 'starting'
+      const error = fallback && expertMemoryError && state.status === 'starting'
+        ? 'Insufficient VRAM for the expert cache. All GPU fallback attempts failed.'
+        : expertMemoryError && state.status === 'starting'
         ? 'Insufficient VRAM for the expert cache. Free GPU memory or select the GPU with more free memory first.'
         : `The server exited with code ${code}. Check the log.`;
       setState({ status: 'failed', pid: null, progress: null, error });
@@ -165,18 +196,21 @@ async function start(presetId) {
 
   setState({
     status: 'starting', presetId: preset.id, pid: child.pid, port: preset.port, modelId: preset.modelId,
-    startedAt: Date.now(), loadSecs: null, progress: null, message: null, error: null, logFile,
+    startedAt: fallback ? state.startedAt : Date.now(), loadSecs: null, progress: null, message: null, error: null, logFile,
+    activeCtx: fallback?.attempt === 3 ? 524288 : preset.ctx,
+    gpuFallback: fallback?.reason || null, gpuOrder: gpu ? args[gpu] : null,
   });
   watchHealth(preset);
 }
 
 function watchHealth(preset) {
   stopHealth();
+  const watched = child;
   const deadline = Date.now() + (preset.loadTimeoutSec || 1800) * 1000;
   const tick = async () => {
     if (!child) return;
     const r = await httpGet(preset.port, preset.healthPath || '/health');
-    if (!child) return;
+    if (!child || watched !== child) return;
     if (r && r.status === 200) {
       let loaded = true;
       try { const j = JSON.parse(r.body); if (j && j.loaded === false) loaded = false; } catch { /* non JSON: 200 basta */ }
@@ -184,7 +218,7 @@ function watchHealth(preset) {
         const secs = Math.round((Date.now() - state.startedAt) / 1000);
         log(`── model ready in ${secs}s`, 'app');
         setState({ status: 'ready', loadSecs: secs, progress: 1, message: null });
-        activity.add('motore', 'ok', `“${preset.name}” is ready: loaded in ${secs} s.`);
+        activity.add('motore', 'ok', `“${preset.name}” is ready: loaded in ${secs} s.${state.gpuFallback ? ' Active GPU order: '+state.gpuOrder+'.' : ''}`);
       }
     } else if (r && state.status === 'starting') {
       try {
@@ -240,7 +274,7 @@ async function probeExternal() {
     const match = presets.find((p) => p.port === port && ids.includes(p.modelId));
     const modelId = match ? match.modelId : ids[0];
     if (state.status !== 'external' || state.port !== port || state.modelId !== modelId) {
-      setState({ status: 'external', presetId: match ? match.id : null, port, modelId, pid: null, error: null, progress: null, message: null, startedAt: null, loadSecs: null });
+      setState({ status: 'external', activeCtx:null, gpuFallback:null, gpuOrder:null, presetId: match ? match.id : null, port, modelId, pid: null, error: null, progress: null, message: null, startedAt: null, loadSecs: null });
       activity.add('motore', 'info', `Found a model running outside Plancia on port ${port} (${modelId || 'unknown ID'}): it will be used, not stopped.`);
     }
     return;
@@ -262,6 +296,7 @@ function activePreset() {
   const a = active();
   if (!a) return null;
   const p = cfg.loadPresets().find((x) => x.id === a.presetId);
+  if (p && state.status === 'ready' && state.activeCtx) return {...p,ctx:state.activeCtx};
   return p || { id: null, name: a.modelId, modelId: a.modelId, port: a.port, ctx: 131072, maxTokens: 32768, caps: {} };
 }
 

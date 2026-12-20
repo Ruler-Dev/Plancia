@@ -10,6 +10,7 @@ const cfg = require('./config');
 const runner = require('./runner');
 const metrics = require('./metrics');
 const swap = require('./swap');
+const nanoCompact = require('./nano-compact');
 
 const REQ_MAX = 200;
 const requests = [];
@@ -166,7 +167,23 @@ function relay(req, res, target, received = null, capture = null) {
     metrics.record(rec);
   };
 
-  const forward = (body) => {
+  const autoCompact = nanoCompact.enabled(runner.state,target.modelId,req.method,rec.path);
+  const controller = new AbortController();
+  const forward = async (body) => {
+    if (autoCompact && body && !finished) {
+      const note = (level,text)=>require('./activity').add('motore',level,text);
+      try {
+        const payload = JSON.parse(body);
+        const compacted = await nanoCompact.compact(payload,nanoCompact.local(target.port,controller.signal),note);
+        body = Buffer.from(JSON.stringify(compacted));
+      } catch {
+        if (finished) return;
+        const message = 'Nano 512K: unable to compact this request safely. Check the latest message and attachments. Original history preserved.';
+        note('warn',message);
+        finish(422);
+        return refuse(res,{status:422,type:'context_compaction_failed',message});
+      }
+    }
     if (finished) return;
     if (flashMtp && body) {
       try {
@@ -211,10 +228,10 @@ function relay(req, res, target, received = null, capture = null) {
     });
     if (body) up.end(body); else req.pipe(up);
   };
-  res.on('close', () => { finish(499); if (up && !upEnded) up.destroy(); });
+  res.on('close', () => { controller.abort(); finish(499); if (up && !upEnded) up.destroy(); });
 
   req.on('error', () => finish(499));   // il client ha chiuso mentre inviava
-  if (received || (!wantsRewrite && !flashMtp)) return forward(received);
+  if (received || (!wantsRewrite && !flashMtp && !autoCompact)) return forward(received);
   const chunks = [];
   req.on('data', (c) => chunks.push(c));
   req.on('end', () => {

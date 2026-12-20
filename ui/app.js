@@ -342,7 +342,8 @@ function drawHero() {
   $('#proxy-copy').dataset.text=S.proxy.url;
   if($('#proxy-address').textContent!==S.proxy.url)$('#proxy-address').textContent=S.proxy.url;
   const r = S.runner;
-  const p = S.presets.find((x) => x.id === r.presetId);
+  const saved = S.presets.find((x) => x.id === r.presetId);
+  const p = saved && r.activeCtx ? {...saved,ctx:r.activeCtx} : saved;
   const on = r.status !== 'stopped';
   const name = p ? p.name : (r.modelId || '—');
   const copy={
@@ -361,6 +362,9 @@ function drawHero() {
     h += `<div class="warnline box">Waiting for the GPU or current job · ${esc(queued.modelId)} · ${int(S.swap.waiting)} queued</div>`;
   }
   if (r.status === 'starting') h += loadingBlock(r);
+  if (r.gpuFallback && ['starting','ready','failed'].includes(r.status)) {
+    h += `<div class="warnline box">${r.status === 'ready' ? 'GPU fallback active · ' + esc(r.gpuOrder) + ' · ' : ''}${esc(r.gpuFallback)}</div>`;
+  }
   if (r.error) h += `<div class="badline box"><b>✕ What went wrong:</b> ${esc(r.error)}</div>`;
   if (on) {
     const facts = [];

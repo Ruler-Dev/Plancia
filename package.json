@@ -12,7 +12,7 @@
     "test:dashboard": "node test/glossaries.js --full && node test/atlas-index.js && node test/industry.js && node test/library.js && node test/skill-pack.js && node test/metrics.js && node test/duel.js && node test/plots.js && node test/benchmark.js && node test/dashboard.js",
     "test:desktop": "electron test/desktop.js && electron test/skill-guide.js",
     "test:glossaries": "node test/glossaries.js --full && node test/glossaries-en.js && node test/glossary-guide.js",
-    "test:integrations": "node test/setup.js && node test/swap.js && node test/engines.js && node test/wiki.js && node test/glimmer.js && node test/challenges.js",
+    "test:integrations": "node test/setup.js && node test/nano-fallback.js && node test/nano-compact.js && node test/tail-dashboard.js && node test/swap.js && node test/engines.js && node test/wiki.js && node test/glimmer.js && node test/challenges.js",
     "icons": "node scripts/icons.js",
     "dist:win": "npm run icons && electron-builder --win nsis --x64 --publish never"
   },

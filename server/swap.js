@@ -258,7 +258,7 @@ function createSwap(overrides = {}) {
       if (done && why?.startsWith('Insufficient VRAM for the expert cache.')) {
         // WDDM may still be releasing the previous engine's allocations.
         // Retry the same preset once, retaining the group and all admission checks.
-        if (preset.engine === 'basalt' && !group.retriedVRAM && group.waiters.size) {
+        if (preset.engine === 'basalt' && !state.gpuFallback && !group.retriedVRAM && group.waiters.size) {
           group.retriedVRAM = true;
           note('info', 'Waiting for GPU memory before retrying ' + group.modelId + ' once.');
           await sleep(T.vramRetry);
