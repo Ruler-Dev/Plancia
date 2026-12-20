@@ -53,7 +53,7 @@ const DEFS = {
 function modelList(active) {
   const byId = new Map();
   for (const p of cfg.loadPresets()) {
-    if (!p.modelId || p.disabled) continue;
+    if (!p.modelId || p.disabled || !cfg.autoEligible(p)) continue;
     const cur = byId.get(p.modelId);
     if (!cur || (p.ctx || 0) > cur.ctx) byId.set(p.modelId, { id: p.modelId, name: p.modelLabel || p.name, ctx: p.ctx || 131072, maxTokens: p.maxTokens || 262144, vision: !!(p.caps && p.caps.vision), efforts: p.efforts || null });
   }

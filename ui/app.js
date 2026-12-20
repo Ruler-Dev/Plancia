@@ -592,7 +592,7 @@ function presetRow(p) {
   const tags = CAPS.filter(([k]) => caps[k]).map(([, label, tip]) => `<span class="ms-tag" title="${esc(tip)}">${label}</span>`).join('');
   const cmd = commandLine(p);
   return `<li class="ms-row ${st.k}">
-    <div class="ms-name"><h4>${esc(configTitle(p))}</h4>${own}</div>
+    <div class="ms-name"><h4>${esc(configTitle(p))}${S.settings?.autoPresets?.[p.modelId] ? (S.settings.autoPresets[p.modelId] === p.id ? ' · Automatic' : ' · Manual only') : ''}</h4>${own}</div>
     <div class="ms-cell" title="The program that runs the model"><span class="ms-lab">Engine</span>${esc(p.engine)}</div>
     <div class="ms-cell" title="How much text the model keeps in mind at once: ${int(p.ctx || 0)} tokens"><span class="ms-lab">Context</span>${ctxLabel(p.ctx || 0)}</div>
     <div class="ms-state ${st.cls}"><i aria-hidden="true"></i>${esc(st.word)}</div>

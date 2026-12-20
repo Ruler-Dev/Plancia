@@ -63,6 +63,12 @@ The server accepts JSON and SSE chat completions. A single generator serves queu
 
 The proxy groups waiting requests by model and waits for active requests to finish before switching. Each engine controls how many requests generate simultaneously. A 10-agent launch can therefore queue requests even when every client connects immediately. Benchmarks, model conversions, document imports and manual starts can temporarily prevent a switch.
 
+### Pin an automatic preset
+
+When several configurations share a model ID, add an `autoPresets` entry to your local `settings.json` and restart Plancia. For example, with the Looped adapter installed and a matching preset in Models, use `"autoPresets": {"qwen3.8-flash-next": "infernix-looped"}`. Use the exact IDs from your local presets. This setting applies to automatic starts from API clients.
+
+A missing or disabled pinned preset makes the automatic start fail. You can still start another configuration manually in Models. Requests use that configuration while it is loaded. After you unload it, the next automatic start uses the pinned preset again. Remove the entry and restart to restore normal selection.
+
 ### Conversation handoff
 
 The safest way to continue work is to send the same message history to the next model. Optional handoff appends a short extract of prior turns to the next user message. This is an extractive summary. It can omit details and does not restore a tool session or model state.

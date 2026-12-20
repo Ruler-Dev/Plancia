@@ -128,6 +128,23 @@ async function main() {
     }
   }
   reset(); use();
+  // A manual override stays active until unloaded and cannot change the next automatic start.
+  cfg.settings.autoPresets = { A: 'a-corto' };
+  up('a-lungo');
+  assert.equal((await call('A')).status, 200);
+  assert.equal(state.presetId, 'a-lungo');
+  down();
+  assert.equal((await call('A')).status, 200);
+  assert.equal(state.presetId, 'a-corto');
+  down();
+  presets[0].missing = ['adapter'];
+  assert.deepStrictEqual(type(await call('A')), [503, 'model_unavailable']);
+  assert(!((await call(null, {method:'GET',path:'/v1/models'})).body.data.some(m=>m.id==='A')));
+  presets.shift();
+  assert.deepStrictEqual(type(await call('A')), [503, 'model_unavailable']);
+  delete cfg.settings.autoPresets;
+  ok('pinned model, manual override and no fallback when missing');
+  reset(); use();
   // --- legacy
   cfg.settings.autoSwap = false;
   assert.deepStrictEqual(type(await call('B')), [503, 'no_model']);

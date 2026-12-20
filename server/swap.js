@@ -8,6 +8,7 @@
 // Non richiede index.js né proxy.js (niente cicli): il primo chiama setGuard(), il secondo
 // setInflight(). runner.js si carica al primo uso perché appena caricato sonda le porte.
 
+const { autoEligible } = require('./config');
 const TIMES = {
   poll: 250,
   wait: 30 * 60000,       // attesa massima in coda, fino all'inizio del cambio
@@ -80,14 +81,17 @@ function createSwap(overrides = {}) {
       const ids = models().join(', ');
       throw new SwapError(404, 'model_not_found', `Plancia: model “${String(modelId).slice(0, 120)}” does not exist. Available: ${ids || 'none'}.`);
     }
-    const ready = all.filter(usable);
+    const ready = all.filter(p => autoEligible(p) && usable(p));
+    if (!ready.length && all.some(p => !autoEligible(p))) {
+      throw new SwapError(503, 'model_unavailable', 'Plancia: the pinned preset is missing or unavailable. Check the Models tab or start a different configuration manually.');
+    }
     if (!ready.length) throw new SwapError(503, 'model_unavailable', `Plancia: model “${modelId}” cannot be started (disabled or missing files). Check it in the Models tab.`);
     return ready.find((p) => p.id === lastPreset.get(modelId))
       || ready.reduce((best, p) => ((p.ctx || 0) > (best.ctx || 0) ? p : best));
   }
 
   function models() {
-    const ids = deps.loadPresets().filter((p) => p.modelId && usable(p)).map((p) => p.modelId);
+    const ids = deps.loadPresets().filter((p) => p.modelId && autoEligible(p) && usable(p)).map((p) => p.modelId);
     const a = active();
     if (a && a.modelId) ids.unshift(a.modelId);
     return [...new Set(ids)];

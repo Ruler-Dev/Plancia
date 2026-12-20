@@ -57,8 +57,13 @@ function saveSettings(patch) {
 }
 
 function loadPresets() { return readJson(files.presets, { presets: [] }).presets || []; }
+// A pin restricts automatic starts only. Explicit starts still use loadPresets().
+function autoEligible(p) {
+  const pins = settings.autoPresets;
+  return !pins || !Object.hasOwn(pins, p.modelId) || pins[p.modelId] === p.id;
+}
 function savePresets(presets) { writeJson(files.presets, { presets }); }
 function loadCatalog() { return readJson(files.catalog, { items: [] }).items || []; }
 function saveCatalog(items) { writeJson(files.catalog, { items }); }
 
-module.exports = { ROOT, DATA, LOGS, files, settings, saveSettings, loadPresets, savePresets, loadCatalog, saveCatalog, readJson, writeJson };
+module.exports = { ROOT, DATA, LOGS, files, settings, saveSettings, autoEligible, loadPresets, savePresets, loadCatalog, saveCatalog, readJson, writeJson };
