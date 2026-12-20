@@ -13,6 +13,9 @@ module.exports=async function demoWindow(tour=false){
   };
   const endpoints = {
     setup:{clients:[{id:'pi',name:'Pi',installed:true,pkg:'pi'},{id:'opencode',name:'OpenCode CLI',installed:true,pkg:'OpenCode'}]},
+    'wiki/spaces':{spaces:[{id:'personal',name:'Personal'}]},
+    'wiki/entries':{glossaries:[]},
+    'wiki/create':{id:'design',name:'Design notes'},
     wiki:{docs:[],warnings:[],folder:'C:/example/wiki',revision:'test',entries:0,disciplines:0},
     engines:{engines:Object.entries(require('../server/engines').ENGINES).map(([id,e])=>({id,...e,versions:[],converter:null})),models:[],downloads:[],busy:false},
     history:{points:Array.from({length:450},(_,j)=>({

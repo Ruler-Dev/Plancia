@@ -11,11 +11,14 @@ const cfg = require('./config');
 const runner = require('./runner');
 const inference = require('./inference');
 
-const DIR = path.join(cfg.DATA, 'wiki');
+let builtin = null;
+const spaces = new Map();
+function makeSpace(base) {
+const DIR = path.join(base, 'wiki');
 const ENTRIES = path.join(DIR, 'voci');
 const SOURCES = path.join(DIR, 'fonti');
-const TRASH = path.join(cfg.DATA, 'wiki-cestino');
-const STATE = path.join(cfg.DATA, 'wiki-docs.json');
+const TRASH = path.join(base, 'wiki-cestino');
+const STATE = path.join(base, 'wiki-docs.json');
 const MIB = 1024 * 1024;
 const L = { bytes: 25 * MIB, text: 2e6, part: 12000, docs: 500, uploads: 4, entries: 20, file: 256 * 1024 };
 const TYPES = { '.txt': 'testo', '.md': 'markdown', '.markdown': 'markdown', '.pdf': 'pdf' };
@@ -311,7 +314,6 @@ function place(parts, i) {
 }
 
 // Termini dei glossari e della Wiki: solo questi, o quelli della stessa risposta, possono diventare collegamenti.
-let builtin = null;
 function vocabulary(groups) {
   if (!builtin) {
     builtin = new Map();
@@ -425,7 +427,7 @@ let timer = null;
 function waiting() {
   if (!docs.some((d) => d.status === 'queued')) return null;
   if (require('./benchmark').busy()) return 'benchmark';
-  if (inference.busy()) return 'chat';
+  if (inference.busy() || [...spaces.values()].some(s => s.busy())) return 'chat';
   return runner.active() ? null : 'modello';
 }
 // Finché c'è qualcosa in coda si ricontrolla se il modello è acceso e libero.
@@ -529,4 +531,43 @@ const routes = {
 };
 
 if (docs.some((d) => d.status === 'queued')) arm();
-module.exports = { routes, read, busy: () => !!running, DIR };
+return { routes, read, busy: () => !!running, DIR, ensureFolder };
+}
+
+const registry = path.join(cfg.DATA, 'wiki-spaces.json');
+const projects = cfg.readJson(registry, []);
+const personal = makeSpace(cfg.DATA);
+spaces.set('personal', personal);
+function register(id) {
+  if (!/^[0-9a-f]{24}$/.test(id)) throw Error('Invalid Wiki ID.');
+  const space = makeSpace(path.join(cfg.DATA, 'wikis', id));
+  spaces.set(id, space);
+  return space;
+}
+for (const project of projects) register(project.id);
+
+function select(body, url) {
+  const id = url?.searchParams.get('space') ?? body?.space ?? 'personal';
+  const space = spaces.get(id);
+  if (!space) throw Error('Unknown Wiki.');
+  return space;
+}
+const routes = Object.fromEntries(Object.keys(personal.routes).map(route =>
+  [route, (body, url) => select(body, url).routes[route](body)]));
+routes['GET /api/wiki/spaces'] = () => ({ spaces: [{id:'personal', name:'Personal'}, ...projects] });
+routes['GET /api/wiki/entries'] = (body, url) => ({ glossaries: select(body, url).read() });
+routes['POST /api/wiki/create'] = body => {
+  const name = typeof body?.name === 'string' ? body.name.trim().replace(/\s+/g,' ') : '';
+  if (!name || name.length > 64 || /[\p{Cc}\p{Cf}]/u.test(name)) throw Error('Choose a Wiki name of 1–64 characters.');
+  if (['Personal','Glossary',...projects.map(p=>p.name)].some(n=>n.normalize('NFKC').toLowerCase()===name.normalize('NFKC').toLowerCase()))
+    throw Error('That Wiki name is already in use.');
+  const project = { id: crypto.randomBytes(12).toString('hex'), name };
+  const space = register(project.id);
+  try {
+    space.ensureFolder();
+    cfg.writeJson(registry, [...projects, project]);
+    projects.push(project);
+  } catch (error) { spaces.delete(project.id); throw error; }
+  return project;
+};
+module.exports = { routes, read: personal.read, DIR: personal.DIR, busy: () => [...spaces.values()].some(s => s.busy()) };

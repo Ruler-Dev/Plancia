@@ -1,0 +1,1159 @@
+[
+  {
+    "id": "motori-fisica",
+    "name": "Motori di gioco e fisica",
+    "description": "Fisica dei giochi e simulazione in tempo reale: 440 termini ordinati per sottoaree (passo fisico e integrazione, corpi e forze, collisioni, contatti e solver, giunti e ragdoll, query e controller, veicoli e materiali deformabili, motori e librerie, debug e prestazioni, algoritmi e gameplay).",
+    "entries": [
+      {
+        "term": "Passo fisico fisso",
+        "definition": "Intervallo costante, tipicamente 1/60 o 1/50 di secondo, con cui il motore avanza la simulazione indipendentemente dal framerate di rendering. Dà risultati ripetibili e stabili: un delta variabile cambia il comportamento di molle, attriti e salti.",
+        "example": "In Unity il valore predefinito di Fixed Timestep è 0,02 s (50 Hz): se un frame dura 0,05 s, il motore esegue due passi fisici consecutivi per recuperare."
+      },
+      {
+        "term": "Accumulatore di tempo",
+        "definition": "Variabile che somma il tempo reale trascorso e lo consuma a quote pari al passo fisico fisso, decidendo quanti passi eseguire in un frame. È il meccanismo che separa la frequenza della fisica da quella del rendering.",
+        "example": "Un frame da 40 ms con passo di 16 ms esegue due passi e lascia 8 ms nell'accumulatore per il frame successivo."
+      },
+      {
+        "term": "Spirale della morte della fisica",
+        "definition": "Retroazione negativa in cui un frame lento richiede più passi fisici, i passi extra rendono il frame ancora più lento e il carico cresce fino al blocco. Si evita limitando i passi massimi per frame e accettando un rallentamento della simulazione.",
+        "example": "Dopo un hitch di 2 secondi il motore tenterebbe 120 passi da 1/60: con un tetto di 8 passi per frame il gioco rallenta per un attimo ma non si blocca."
+      },
+      {
+        "term": "Tempo massimo consentito",
+        "definition": "Soglia che limita il delta time accettato da un frame prima di passarlo alla fisica; il tempo eccedente viene scartato. Protegge dalla spirale della morte dopo caricamenti o pause del debugger.",
+        "example": "Con Maximum Allowed Timestep a 0,1 s, un frame di 3 secondi dovuto a un breakpoint fa avanzare la fisica solo di 0,1 s."
+      },
+      {
+        "term": "Interpolazione del rigidbody",
+        "definition": "Opzione che disegna l'oggetto in una posizione intermedia tra gli ultimi due stati fisici, eliminando il tremolio visibile quando la fisica gira a frequenza diversa dal rendering. Introduce circa un passo di ritardo visivo.",
+        "example": "Attivare Interpolate sul rigidbody del personaggio seguito dalla camera elimina il jitter che compare con fisica a 50 Hz e schermo a 144 Hz."
+      },
+      {
+        "term": "Estrapolazione del rigidbody",
+        "definition": "Stima della posizione futura a partire dalla velocità corrente per disegnare l'oggetto senza ritardo visivo. È più reattiva dell'interpolazione ma sbaglia visibilmente quando il corpo cambia direzione o urta.",
+        "example": "Un proiettile che rimbalza contro un muro, estrapolato, appare per un attimo dentro la parete prima di essere corretto."
+      },
+      {
+        "term": "Integrazione di Eulero semi-implicita",
+        "definition": "Schema che aggiorna prima la velocità con l'accelerazione e poi la posizione con la velocità nuova. È il default di quasi tutti i motori perché conserva meglio l'energia delle orbite e delle molle rispetto a Eulero esplicito.",
+        "example": "v += g*dt; x += v*dt: una palla su una molla oscilla a lungo senza guadagnare energia, mentre con Eulero esplicito l'ampiezza cresce a ogni periodo."
+      },
+      {
+        "term": "Integrazione di Verlet",
+        "definition": "Metodo che ricava la nuova posizione da quella attuale e da quella precedente, senza memorizzare la velocità. Rende banali i vincoli di distanza e la simulazione di corde e tessuti a particelle, perché basta correggere le posizioni.",
+        "example": "Una corda a 20 particelle viene tenuta insieme da 19 vincoli di distanza che spostano direttamente i punti, senza gestire velocità separate."
+      },
+      {
+        "term": "Integrazione Runge-Kutta",
+        "definition": "Famiglia di integratori che campiona più volte le derivate in un passo (RK4: quattro valutazioni) per raggiungere maggiore precisione. Costa di più e raramente serve nei giochi, ma è utile per traiettorie balistiche o orbite.",
+        "example": "Un simulatore di satelliti usa RK4 con passo di 1 secondo, mentre un platform 2D resta con Eulero semi-implicito."
+      },
+      {
+        "term": "Errore di integrazione",
+        "definition": "Differenza accumulata tra la traiettoria simulata e quella esatta dovuta al passo discreto. Si manifesta come energia che cresce o decade, orbite che si allargano, pendoli che rallentano senza attrito.",
+        "example": "Un pendolo senza attrito simulato a 20 Hz perde ampiezza dopo pochi minuti; passando a 120 Hz il difetto sparisce quasi del tutto."
+      },
+      {
+        "term": "Sub-stepping",
+        "definition": "Suddivisione di un passo fisico in più sotto-passi più piccoli, ciascuno con rilevamento dei contatti e risoluzione dei vincoli. Aumenta stabilità e precisione di giunti e impilamenti a un costo quasi lineare in CPU.",
+        "example": "Box2D v3 e Unreal usano sotto-passi per stabilizzare pile di casse: con 4 sotto-passi un muro di 10 mattoni smette di vibrare."
+      },
+      {
+        "term": "Fisica asincrona",
+        "definition": "Esecuzione della simulazione su un thread o a una frequenza indipendente dal game thread, con risultati letti dal gioco come stato consolidato. Migliora il framerate ma impone una latenza di una frazione di frame sulle letture e sulle forze applicate.",
+        "example": "In Unreal l'Async Physics Tick fa girare Chaos a 60 Hz fissi mentre il game thread oscilla tra 30 e 144 fps."
+      },
+      {
+        "term": "Determinismo della simulazione",
+        "definition": "Proprietà per cui gli stessi input e lo stesso stato iniziale producono sempre lo stesso risultato, bit per bit. Richiede passo fisso, ordine di elaborazione stabile, niente thread non sincronizzati e operazioni in virgola mobile controllate.",
+        "example": "Un replay di 20 minuti si riproduce identico solo se il motore è deterministico; basta un solo ordine diverso dei contatti per far divergere la corsa."
+      },
+      {
+        "term": "Determinismo cross-platform",
+        "definition": "Garanzia che la simulazione dia risultati identici su CPU, compilatori e sistemi operativi diversi. È molto più difficile del determinismo sulla stessa macchina, perché FMA, istruzioni vettoriali e librerie matematiche differiscono.",
+        "example": "Jolt Physics documenta una modalità deterministica cross-platform che disattiva FMA e fissa l'ordine dei contatti, utile per il lockstep tra PC e console."
+      },
+      {
+        "term": "Aritmetica in virgola fissa",
+        "definition": "Uso di interi scalati al posto dei float per rappresentare posizioni e velocità. Garantisce risultati identici su ogni hardware, a prezzo di intervallo limitato, overflow da gestire e funzioni trigonometriche da implementare a mano.",
+        "example": "Un picchiaduro con rollback netcode calcola le collisioni delle hitbox in Q16.16 per evitare desincronizzazioni tra i due giocatori."
+      },
+      {
+        "term": "Precisione in virgola mobile e distanza dall'origine",
+        "definition": "Perdita di risoluzione dei float al crescere della distanza dall'origine: a 100.000 unità la granularità è dell'ordine di 0,01. Causa tremolio di fisica e rendering nei mondi grandi.",
+        "example": "Un'astronave a 200.000 m dall'origine vede i collider tremare di diversi millimetri: si risolve con il floating origin o con coordinate a doppia precisione."
+      },
+      {
+        "term": "Floating origin",
+        "definition": "Tecnica che sposta l'intero mondo, invece del giocatore, per tenere l'area attiva vicino a (0,0,0) e conservare precisione. Va applicata a tutti i rigidbody insieme e di norma a un frame preciso.",
+        "example": "Quando il giocatore supera i 5.000 m dall'origine, un componente sottrae la sua posizione a tutti gli oggetti radice e ricentra la scena."
+      },
+      {
+        "term": "Unità del mondo e scala",
+        "definition": "Convenzione sul significato di una unità di spazio, di solito un metro. Le fisiche sono tarate per oggetti tra 0,1 e 10 unità: personaggi da 100 unità o dadi da 0,01 producono contatti instabili e attriti anomali.",
+        "example": "Un'automobile modellata alta 200 unità, invece di 1,5, cade lentamente e sembra galleggiare finché si scala il modello a dimensioni reali."
+      },
+      {
+        "term": "Gravità personalizzata",
+        "definition": "Valore di accelerazione gravitazionale impostato per mondo o per corpo, spesso più forte di 9,81 m/s² per dare un salto più reattivo. Cambia anche il tempo di caduta, quindi va ritarata insieme alla velocità del salto.",
+        "example": "Un platform imposta gravità di -30 m/s² e velocità iniziale di salto di 12 m/s per avere un salto breve e deciso."
+      },
+      {
+        "term": "Gravità radiale",
+        "definition": "Forza di attrazione diretta verso il centro di un corpo, usata per pianeti sferici. Richiede di ruotare ogni corpo e il personaggio in modo che «giù» sia sempre verso il centro, ricalcolando la direzione a ogni passo.",
+        "example": "Su un pianetino, il controller applica forza verso il centro e allinea l'asse up del personaggio alla normale locale."
+      },
+      {
+        "term": "Scala temporale della simulazione",
+        "definition": "Moltiplicatore applicato al tempo di gioco per rallentare o accelerare la simulazione. Cambiarlo altera anche il passo fisico effettivo: a 0,5 il tempo per passo si dimezza e occorre adattare i parametri se si vuole stabilità.",
+        "example": "Un effetto bullet-time porta Time.timeScale a 0,2 e la fisica va a un quinto della velocità senza perdere stabilità perché il passo fisso resta fisso."
+      },
+      {
+        "term": "Pausa della simulazione",
+        "definition": "Arresto dell'avanzamento fisico senza distruggere lo stato dei corpi, ottenuto azzerando la scala temporale o disattivando la simulazione automatica. Permette menu, hit-stop e debug a passo singolo.",
+        "example": "In pausa, un pulsante «Passo» chiama la simulazione manuale una volta per frame per ispezionare un contatto instabile."
+      },
+      {
+        "term": "Simulazione manuale",
+        "definition": "Modalità in cui il codice del gioco decide quando avanzare la fisica, chiamando esplicitamente la funzione di step. Serve a netcode con rollback, replay, previsione client e test automatici riproducibili.",
+        "example": "In Unity si imposta Physics.simulationMode su Script e si chiama Physics.Simulate(0.02f) dentro il proprio loop di rollback."
+      },
+      {
+        "term": "Hit-stop",
+        "definition": "Congelamento di pochi frame (circa 50-120 ms) al momento di un impatto per enfatizzare il colpo. Si implementa rallentando o fermando la fisica e le animazioni dei soli corpi coinvolti, non l'intero mondo.",
+        "example": "Colpendo il nemico con la spada, attaccante e bersaglio restano fermi per 80 ms mentre particelle e camera continuano a muoversi."
+      },
+      {
+        "term": "Ordine di esecuzione fisica",
+        "definition": "Sequenza delle fasi in un frame: input, script, fisica, callback di contatto, animazione, rendering. Sapere dove cade la fisica evita letture di posizioni vecchie e forze applicate al momento sbagliato.",
+        "example": "In Unity le forze vanno applicate in FixedUpdate, perché Update può girare zero o più volte per ogni passo fisico."
+      },
+      {
+        "term": "Sincronizzazione dei trasform",
+        "definition": "Operazione con cui le modifiche manuali ai Transform vengono copiate nel mondo fisico prima del passo successivo. Se disattivata o ritardata, la fisica lavora su posizioni vecchie e i collider appaiono sfasati rispetto al disegno.",
+        "example": "Spostare una piattaforma via Transform e interrogare subito con Raycast restituisce la vecchia posizione finché non si chiama Physics.SyncTransforms()."
+      },
+      {
+        "term": "Autosimulazione e modalità di simulazione",
+        "definition": "Impostazione che sceglie se la fisica avanza da sola a ogni passo fisso, a ogni frame oppure solo da script. Cambiarla influenza determinismo, latenza degli input e carico sul main thread.",
+        "example": "Un gioco di corse a frame sincronizzati usa modalità Update per allineare la fisica ai frame, mentre un gioco di strategia sceglie Script per controllare i tick."
+      },
+      {
+        "term": "Mondo fisico",
+        "definition": "Contenitore della simulazione che possiede tutti i corpi, collider, vincoli e impostazioni globali come gravità e solver. Più mondi isolati permettono scene parallele, anteprime e server dedicati senza interferenze.",
+        "example": "Un editor di livelli crea una scena fisica separata per testare un prefab senza toccare il livello aperto."
+      },
+      {
+        "term": "Scena fisica",
+        "definition": "Istanza indipendente del mondo fisico associata a una scena caricata. Oggetti in scene fisiche diverse non collidono né si vedono nelle query, utile per ambienti sovrapposti o per simulare in anticipo senza effetti visibili.",
+        "example": "Un gioco di biliardo crea una scena fisica fantasma, simula il tiro e legge la posizione finale per mostrare la traiettoria prevista."
+      },
+      {
+        "term": "Simulazione predittiva",
+        "definition": "Esecuzione in anticipo della fisica su una copia dello stato per anticipare traiettorie, esiti di un tiro o punti di impatto. Costa un passo fisico per ogni campione e richiede determinismo con la simulazione reale.",
+        "example": "Il giocatore di un gioco di lancio vede una linea tratteggiata ottenuta simulando 60 passi di un proiettile fantasma."
+      },
+      {
+        "term": "Replay deterministico",
+        "definition": "Registrazione dei soli input e del seed per ricostruire una partita eseguendo di nuovo la fisica. Occupa pochissimo spazio ma si rompe a ogni cambio di versione del motore o di ordine di calcolo.",
+        "example": "Un gioco di corse salva 8 KB di input per un giro intero invece di megabyte di posizioni e riproduce la gara ricalcolandola."
+      },
+      {
+        "term": "Snapshot dello stato fisico",
+        "definition": "Copia completa di posizioni, velocità, rotazioni e stato dei contatti di tutti i corpi in un istante, da ripristinare in seguito. Fondamentale per rollback, undo e prove di scenari alternativi.",
+        "example": "Prima di un colpo di biliardo si salva uno snapshot di 16 palle; se il tiro è annullato, si ripristina in un solo passo."
+      },
+      {
+        "term": "Rollback della fisica",
+        "definition": "Ripristino di uno snapshot passato e risimulazione fino al presente quando arrivano input remoti in ritardo. Funziona se la simulazione è deterministica e abbastanza leggera da rieseguire più passi in un frame.",
+        "example": "Con 80 ms di latenza il client riavvolge 5 tick a 60 Hz, applica l'input remoto e risimula in meno di 4 ms."
+      },
+      {
+        "term": "Previsione lato client",
+        "definition": "Applicazione immediata dell'input locale con la propria copia della fisica, in attesa che il server confermi. Se il server diverge, il client corregge lo stato e riesegue gli input non ancora riconosciuti.",
+        "example": "Il giocatore sterza subito sul proprio client; il server conferma 100 ms dopo e il client regola l'auto di pochi centimetri."
+      },
+      {
+        "term": "Riconciliazione dello stato",
+        "definition": "Confronto tra stato previsto dal client e stato autorevole del server, seguito da correzione graduale o brusca. La correzione dolce nasconde i teletrasporti, ma ritarda la convergenza sui valori reali.",
+        "example": "Se l'errore di posizione supera 0,5 m si fa uno scatto; sotto quella soglia lo si smorza in 200 ms."
+      },
+      {
+        "term": "Autorità fisica",
+        "definition": "Decisione su quale peer (server o client) possiede la simulazione di un oggetto. Il proprietario scrive lo stato, gli altri lo ricevono e lo interpolano. Il trasferimento di autorità evita che due macchine simulino lo stesso corpo.",
+        "example": "Quando un giocatore afferra una cassa, il server trasferisce la sua autorità a quel client per ridurre la latenza percepita."
+      },
+      {
+        "term": "Interpolazione di entità remote",
+        "definition": "Rendering di oggetti remoti con ritardo fisso (per esempio 100 ms) interpolando tra due snapshot ricevuti. Rende il movimento fluido senza simulare localmente la fisica e senza estrapolazioni errate.",
+        "example": "Gli avversari di uno sparatutto sono mostrati 100 ms indietro e fluidi, mentre il giocatore locale è simulato in tempo reale."
+      },
+      {
+        "term": "Compensazione della latenza sulle hitbox",
+        "definition": "Tecnica in cui il server riavvolge brevemente le hitbox dei bersagli alla posizione vista dal tiratore al momento dello sparo prima di eseguire il raycast. Rende i colpi giusti sul client, a costo di uccisioni «dietro l'angolo».",
+        "example": "Il server mantiene 250 ms di storia delle hitbox e, per un colpo con ping 80 ms, valuta il raycast sullo stato di 80 ms prima."
+      },
+      {
+        "term": "Quantizzazione delle trasformazioni di rete",
+        "definition": "Riduzione dei bit usati per inviare posizioni e rotazioni, ad esempio 16 bit per asse entro un intervallo noto o quaternioni «smallest three». Abbatte la banda ma introduce un errore che deve restare entro la tolleranza di gioco.",
+        "example": "Ogni cassa invia posizione in 3×16 bit e rotazione in 29 bit: 77 bit invece di 224."
+      },
+      {
+        "term": "Soglia di riposo per la rete",
+        "definition": "Valore sotto il quale un corpo fermo smette di essere replicato finché non cambia. Riduce il traffico per pile di oggetti sdraiati, ma va allineato con la soglia di sleeping per evitare corpi che «si addormentano» solo su un lato.",
+        "example": "Un barile con velocità inferiore a 0,01 m/s per 0,5 s non invia più aggiornamenti ai client fino al prossimo urto."
+      },
+      {
+        "term": "Rigidbody dinamico",
+        "definition": "Corpo rigido mosso dalla simulazione: reagisce a forze, gravità e contatti. Va mosso con forze, impulsi o velocità, non teletrasportando il Transform, altrimenti i contatti diventano instabili e gli oggetti si compenetrano.",
+        "example": "Una cassa dinamica con massa 20 kg cade, urta il pavimento e viene spinta dal giocatore con AddForce."
+      },
+      {
+        "term": "Corpo statico",
+        "definition": "Collider senza simulazione che non si muove mai e costa pochissimo: il motore lo inserisce in strutture spaziali ottimizzate. Spostarlo a runtime forza una ricostruzione costosa e non genera velocità di contatto corrette.",
+        "example": "Muri, pavimenti e rocce del livello sono corpi statici; una porta che si apre va resa cinematica, non statica."
+      },
+      {
+        "term": "Corpo cinematico",
+        "definition": "Corpo mosso dal codice o da un'animazione che spinge i corpi dinamici ma non è influenzato da loro. Il motore ne deduce la velocità dal movimento tra due passi, così le piattaforme trasportano correttamente ciò che ci sta sopra.",
+        "example": "Un ascensore cinematico che sale a 2 m/s porta con sé il personaggio in piedi sulla pedana senza farlo scivolare."
+      },
+      {
+        "term": "Massa",
+        "definition": "Misura dell'inerzia traslazionale di un corpo, in chilogrammi. Conta solo il rapporto tra masse nei contatti: rapporti superiori a 10:1 tra oggetti impilati o collegati rendono il solver meno stabile.",
+        "example": "Un pallone da 0,4 kg che urta un macigno da 2.000 kg rimbalza indietro quasi alla stessa velocità, e il macigno quasi non si muove."
+      },
+      {
+        "term": "Densità del collider",
+        "definition": "Massa per unità di volume usata per calcolare automaticamente massa e inerzia dal volume delle forme. Comoda perché una sfera grande risulta più pesante di una piccola senza ricalcolare nulla a mano.",
+        "example": "Con densità 1.000 kg/m³ una sfera di raggio 0,5 m pesa circa 524 kg."
+      },
+      {
+        "term": "Massa infinita",
+        "definition": "Convenzione per cui un corpo statico o cinematico ha massa inversa zero e nessuna forza lo accelera. I solver lavorano con la massa inversa, quindi lo zero si gestisce senza divisioni problematiche.",
+        "example": "Nell'impulso di contatto tra cassa e pavimento, la massa inversa del pavimento è 0 e solo la cassa riceve correzione."
+      },
+      {
+        "term": "Centro di massa",
+        "definition": "Punto in cui si considera concentrata la massa del corpo; le forze applicate qui producono solo traslazione. Spostarlo cambia stabilità e sbandamento: un centro basso rende un veicolo difficile da ribaltare.",
+        "example": "Abbassare il centro di massa di un SUV di 0,3 m riduce nettamente i ribaltamenti in curva."
+      },
+      {
+        "term": "Tensore d'inerzia",
+        "definition": "Matrice 3×3 che descrive quanto è difficile far ruotare un corpo attorno a ciascun asse, in funzione della distribuzione della massa. Con forme composte il motore lo calcola dai collider, ma può essere sovrascritto per ottenere rotazioni più docili.",
+        "example": "Un'asta lunga è facile da far ruotare attorno al proprio asse e molto più dura attorno a un asse trasversale."
+      },
+      {
+        "term": "Rotazione del tensore d'inerzia",
+        "definition": "Orientamento degli assi principali nello spazio locale del corpo a cui è riferito il tensore d'inerzia. Se è disallineato rispetto alla forma, il corpo mostra rotazioni asimmetriche e precessioni inattese.",
+        "example": "Un tensore con rotazione identità su una trave inclinata di 45° fa vibrare il corpo quando lo si spinge lateralmente."
+      },
+      {
+        "term": "Smorzamento lineare",
+        "definition": "Coefficiente che sottrae a ogni passo una frazione della velocità lineare, simulando resistenza dell'aria o dell'acqua. Non è un attrito fisico ma uno stratagemma di stabilità: valori alti fanno cadere gli oggetti come se fossero immersi nel miele.",
+        "example": "Con linear damping 0,05 una scatola lanciata rallenta dolcemente; con 5 sembra cadere in una piscina di sciroppo."
+      },
+      {
+        "term": "Smorzamento angolare",
+        "definition": "Coefficiente che riduce la velocità di rotazione a ogni passo. Serve a evitare ruote o barili che girano all'infinito e a stabilizzare corpi appesi; in Unity il default del rigidbody è 0,05.",
+        "example": "Un tronco che rotola su un pendio smette di girare più in fretta con angular damping 0,5 invece di 0,05."
+      },
+      {
+        "term": "Velocità angolare massima",
+        "definition": "Limite imposto alla rotazione per evitare che corpi sottili o oggetti colpiti da forze enormi ruotino a velocità tali da attraversare i collider. In Unity il valore predefinito è 7 rad/s, spesso troppo basso per ruote e eliche.",
+        "example": "Un'elica con velocità angolare massima lasciata a 7 rad/s non supera mai un giro ogni 0,9 s: va alzata a 100 o più."
+      },
+      {
+        "term": "Velocità massima di depenetrazione",
+        "definition": "Limite alla velocità con cui il solver spinge fuori due corpi compenetrati. Un valore basso rende dolce il recupero ma lascia i corpi incastrati più a lungo; uno alto può lanciare gli oggetti.",
+        "example": "Un personaggio spawnato dentro un muro viene espulso piano a 1 m/s invece di schizzare via a 20 m/s."
+      },
+      {
+        "term": "Sleeping",
+        "definition": "Stato in cui un corpo fermo smette di essere simulato finché una forza o un contatto non lo risveglia. Risparmia gran parte del tempo di CPU nelle scene piene di oggetti a riposo.",
+        "example": "Dopo che una pila di 200 casse si assesta, tutte vanno in sleeping e il costo fisico scende a quasi zero."
+      },
+      {
+        "term": "Soglia di sleeping",
+        "definition": "Energia cinetica per massa sotto la quale un corpo diventa candidato al sonno. Troppo alta fa addormentare oggetti ancora in lenta caduta, troppo bassa li lascia attivi e costosi; il default Unity è 0,005.",
+        "example": "Una palla in cima a una curva dolce rimane ferma e si addormenta, poi non scende più perché la soglia era troppo alta."
+      },
+      {
+        "term": "Risveglio di un corpo",
+        "definition": "Operazione che riporta nella simulazione un corpo addormentato. Avviene automaticamente per contatti e forze, ma va forzata dopo aver cambiato proprietà via codice o spostato un collider statico vicino.",
+        "example": "Rimuovere il pavimento sotto una pila addormentata non la fa cadere finché non si chiama WakeUp sui corpi o sull'isola."
+      },
+      {
+        "term": "Isola di simulazione",
+        "definition": "Gruppo di corpi collegati da contatti o vincoli che si risolve indipendentemente dagli altri. Le isole abilitano parallelismo e sleeping a gruppi: un'unica pila addormentata non rallenta le altre isole.",
+        "example": "Due torri di casse separate sono due isole; se un proiettile le collega, diventano una sola isola più cara da risolvere."
+      },
+      {
+        "term": "Forza continua",
+        "definition": "Forza applicata a ogni passo fisico per un certo tempo, come un motore o il vento. Il suo effetto dipende dal passo fisso: va chiamata in ciclo fisico, non nell'update del rendering, altrimenti varia con il framerate.",
+        "example": "Spinta di un razzo: AddForce(up * 500) in FixedUpdate, con la forza che si traduce in accelerazione a = F/m."
+      },
+      {
+        "term": "Impulso",
+        "definition": "Variazione istantanea della quantità di moto, in newton-secondi, applicata una sola volta. Ideale per salti, spari ed esplosioni; la velocità risultante è l'impulso diviso la massa e non dipende dal passo.",
+        "example": "Un salto da 5 m/s su un corpo di 80 kg richiede un impulso verticale di 400 N·s."
+      },
+      {
+        "term": "Modalità di forza",
+        "definition": "Interpretazione del vettore applicato: Force (newton per un passo), Acceleration (ignora la massa), Impulse (variazione di momento) o VelocityChange (variazione di velocità ignorando la massa). Scegliere quella giusta evita calibrazioni diverse per ogni oggetto.",
+        "example": "Un salto con VelocityChange di 6 m/s ha lo stesso effetto su un barile da 10 kg e su un camion da 5.000 kg."
+      },
+      {
+        "term": "Forza in un punto",
+        "definition": "Forza applicata fuori dal centro di massa: produce sia traslazione sia coppia. Serve a spingere oggetti facendoli ruotare, a simulare motori laterali o a far capovolgere un barile colpito in alto.",
+        "example": "Un colpo di mazza al bordo superiore di un cubo lo fa ruotare, mentre al centro lo spingerebbe solo in linea retta."
+      },
+      {
+        "term": "Coppia",
+        "definition": "Forza rotazionale applicata a un corpo, in newton-metri. L'accelerazione angolare risultante dipende dal tensore d'inerzia, per cui lo stesso valore fa girare velocemente un disco leggero e quasi nulla un volano.",
+        "example": "Una porta riceve coppia di 30 N·m attorno all'asse verticale e si apre con accelerazione angolare costante."
+      },
+      {
+        "term": "Forza radiale esplosiva",
+        "definition": "Spinta applicata ai corpi entro un raggio attorno a un punto, con intensità che decade con la distanza. È il modo standard per esplosioni in gioco; spesso si aggiunge un offset verso l'alto per far volare i detriti.",
+        "example": "Un barile esplosivo spinge tutto entro 8 m con forza 1.500, decrescente linearmente fino a zero ai bordi."
+      },
+      {
+        "term": "Campo di forze",
+        "definition": "Regione di spazio che applica una forza ai corpi al suo interno, come vento, correnti o gravità locale. Si realizza con volumi trigger che accumulano forze o con sistemi dedicati nel motore.",
+        "example": "Un tunnel del vento è un trigger che applica 40 N verso +X a ogni corpo dinamico con massa inferiore a 50 kg."
+      },
+      {
+        "term": "Resistenza aerodinamica quadratica",
+        "definition": "Forza opposta alla velocità proporzionale al suo quadrato (F = ½ρCdAv²), più realistica dello smorzamento lineare ad alta velocità. Fa sì che auto e proiettili abbiano una velocità limite naturale.",
+        "example": "Un'auto con Cd 0,3 e area 2 m² a 40 m/s subisce una resistenza di circa 1.440 N."
+      },
+      {
+        "term": "Galleggiamento",
+        "definition": "Forza verso l'alto proporzionale al volume immerso, pari al peso del liquido spostato. Nei giochi si campionano alcuni punti dello scafo e si applica spinta a quelli sotto la superficie, più resistenza e smorzamento per stabilizzare.",
+        "example": "Una barca con quattro punti di galleggiamento ondeggia in modo credibile quando l'onda solleva solo due di essi."
+      },
+      {
+        "term": "Velocità limite",
+        "definition": "Velocità massima raggiunta da un corpo in caduta quando la resistenza dell'aria eguaglia il peso. Impostarla evita proiettili superveloci che superano i collider e dà una caduta più leggibile.",
+        "example": "Il personaggio non supera mai 50 m/s in caduta libera, così il tunneling attraverso i pavimenti sottili non si verifica."
+      },
+      {
+        "term": "Blocco degli assi",
+        "definition": "Opzione che impedisce traslazione o rotazione lungo certi assi, senza usare giunti. Permette di trasformare un corpo 3D in uno 2.5D o di impedire che un oggetto si ribalti, a basso costo.",
+        "example": "Un runner laterale blocca la posizione su Z e le rotazioni su X e Y: il personaggio non esce mai dal piano di gioco."
+      },
+      {
+        "term": "Vincoli di congelamento del rigidbody",
+        "definition": "Flag che congelano singoli assi di posizione o rotazione del corpo. A differenza di un giunto, non esercitano forze di reazione sugli altri corpi: il corpo semplicemente ignora il movimento su quell'asse.",
+        "example": "Congelare la rotazione su X e Z fa restare in piedi un personaggio capsula che ruota solo su Y."
+      },
+      {
+        "term": "Spinta contro vincoli rigidi",
+        "definition": "Situazione in cui una forza costante preme un corpo contro un collider statico o un giunto rigido e il solver deve annullarla ogni passo. Una forza troppo grande accumula energia e fa «esplodere» il corpo quando il vincolo cede.",
+        "example": "Una spinta di 10.000 N contro un muro sottile finisce per far passare il corpo dall'altra parte dopo pochi passi sbagliati."
+      },
+      {
+        "term": "Velocità di contatto relativa",
+        "definition": "Differenza di velocità tra due corpi nel punto di contatto, proiettata sulla normale. Governa restituzione, suoni d'impatto e danno da caduta: sotto una soglia (circa 1-2 m/s) il rimbalzo si disattiva per evitare tremolii.",
+        "example": "Un colpo con velocità relativa di 9 m/s lungo la normale scatena un suono forte, mentre uno di 0,3 m/s non produce alcun effetto."
+      },
+      {
+        "term": "Soglia di rimbalzo",
+        "definition": "Velocità di impatto minima sotto cui la restituzione viene ignorata. Evita il micro-rimbalzo infinito di oggetti che si stanno adagiando, un difetto classico degli impilamenti.",
+        "example": "Con bounce threshold 2 m/s, una palla che si ferma smette di saltellare quando la velocità scende sotto quel valore."
+      },
+      {
+        "term": "Velocità angolare di contatto massima",
+        "definition": "Limite sulla rotazione che il solver può imprimere in un passo per correggere un contatto. Evita che pile instabili si trasformino in lanci di rotazione violenti e protegge giunti e ruote da esplosioni numeriche.",
+        "example": "Dopo un urto, una ruota con velocità angolare limitata a 50 rad/s non può schizzare a valori irreali."
+      },
+      {
+        "term": "Proprietà del corpo derivate dalla forma",
+        "definition": "Calcolo automatico di massa, centro di massa e tensore d'inerzia a partire dalle forme collegate. Funziona bene per forme convesse primitive; per mesh o collider asimmetrici conviene controllare e correggere i valori.",
+        "example": "Un corpo con una sfera e una scatola ottiene il centro di massa spostato verso la parte più pesante senza interventi manuali."
+      },
+      {
+        "term": "Movimento con MovePosition",
+        "definition": "Spostamento di un corpo cinematico con MovePosition invece di scrivere il Transform. Il motore calcola la velocità tra due passi e i corpi sopra la piattaforma ricevono il movimento corretto invece di essere attraversati.",
+        "example": "Una piattaforma mobile con MovePosition in FixedUpdate trasporta una cassa senza farla slittare né vibrare."
+      },
+      {
+        "term": "Corpo cinematico che spinge",
+        "definition": "Comportamento per cui un corpo cinematico muove i dinamici ma non viene rallentato da loro. Può schiacciare corpi contro muri statici: se ciò non è desiderato, serve rilevare lo schiacciamento e fermare o invertire il movimento.",
+        "example": "Una pressa idraulica cinematica schiaccia un barile fino a 0 cm perché nulla la fa fermare, a meno di un controllo apposito."
+      },
+      {
+        "term": "Ancoraggio al terreno",
+        "definition": "Forza o vincolo morbido che mantiene un personaggio o veicolo a contatto con il suolo scendendo rampe e dossi. Evita i «saltelli» in discesa che altrimenti interrompono il contatto e disattivano frenata e controllo.",
+        "example": "Un personaggio che scende una rampa a 6 m/s viene attratto verso il basso di quanto serve a restare a terra."
+      },
+      {
+        "term": "Centro di massa dinamico",
+        "definition": "Spostamento a runtime del centro di massa per simulare carico, benzina che si consuma o oggetti che si staccano. Va aggiornato con il tensore d'inerzia, altrimenti la rotazione risulta incoerente con la distribuzione reale.",
+        "example": "Un camion con rimorchio carico alza il centro di massa di 0,5 m e diventa più incline al ribaltamento in curva."
+      },
+      {
+        "term": "Carico su una pila di corpi",
+        "definition": "Peso accumulato sui corpi inferiori di una pila, che il solver deve sostenere ad ogni passo. Pile alte con masse sproporzionate richiedono più iterazioni o sotto-passi per non scivolare né sprofondare.",
+        "example": "Una colonna di 20 casse da 10 kg produce 1.900 N sul contatto più basso, il che spesso porta a tremolio con solo 4 iterazioni."
+      },
+      {
+        "term": "Collider primitivo",
+        "definition": "Forma di collisione elementare (sfera, capsula, scatola) con test di intersezione economici e comportamento stabile. È la scelta predefinita: approssimare un personaggio con una capsula costa molto meno e si comporta meglio di una mesh.",
+        "example": "Un barile usa un collider capsula alta 1 m; una mesh di 3.000 triangoli darebbe contatti rumorosi e costo molto superiore."
+      },
+      {
+        "term": "Collider a capsula",
+        "definition": "Forma formata da un cilindro con due semisfere alle estremità. Scivola bene su spigoli e scalini, è l'approssimazione standard per personaggi e riduce l'impuntamento sugli angoli rispetto a una scatola.",
+        "example": "Il personaggio con capsula di raggio 0,3 m sale un gradino di 0,25 m senza incastrarsi."
+      },
+      {
+        "term": "Collider convesso",
+        "definition": "Forma senza rientranze in cui ogni segmento tra due punti interni resta interno. Consente algoritmi veloci come GJK e SAT; è il tipo più complesso ammesso per i corpi dinamici nella maggior parte dei motori.",
+        "example": "Un sasso irregolare si approssima con un collider convesso di 32 vertici, più economico della sua mesh grafica da 8.000 triangoli."
+      },
+      {
+        "term": "Collider concavo",
+        "definition": "Forma con cavità o buchi, descritta da una mesh di triangoli. È ammesso quasi solo per corpi statici, perché il test contro triangoli è costoso e i contatti sono meno stabili.",
+        "example": "L'edificio con stanze interne usa una mesh collider statica, mentre le sedie al suo interno usano collider convessi."
+      },
+      {
+        "term": "Scomposizione convessa",
+        "definition": "Divisione di una forma concava in parti convesse tramite algoritmi come V-HACD o CoACD. Permette corpi dinamici di forma complessa: più parti significano più precisione ma anche più test per ogni contatto.",
+        "example": "Una poltrona a L viene scomposta in 3 collider convessi invece di un'unica mesh concava."
+      },
+      {
+        "term": "V-HACD",
+        "definition": "Algoritmo di decomposizione convessa approssimata che voxelizza il modello e produce un insieme di casse convesse. Si regolano numero massimo di parti e di vertici per bilanciare precisione e costo.",
+        "example": "Si imposta un massimo di 16 parti da 64 vertici ciascuna per ottenere un collider dinamico di una sedia complessa."
+      },
+      {
+        "term": "Involucro convesso",
+        "definition": "Il più piccolo poliedro convesso che contiene tutti i punti della mesh. Utile come collider rapido per oggetti piccoli e dinamici, ma riempie le concavità e fa collidere con parti che nel modello non ci sono.",
+        "example": "Una tazza con involucro convesso diventa un cilindro pieno: il liquido non può entrarci."
+      },
+      {
+        "term": "Collider composto",
+        "definition": "Insieme di più forme figlie sotto un unico corpo rigido, in modo da modellare oggetti complessi con primitivi semplici. Il motore calcola massa e inerzia sommando i contributi delle parti.",
+        "example": "Una sedia è un corpo con una scatola per il sedile, quattro capsule per le gambe e una scatola per lo schienale."
+      },
+      {
+        "term": "Collider a mesh",
+        "definition": "Collisione basata sui triangoli di una mesh. Offre precisione massima ma è costosa e senza volume interno: un corpo piccolo e veloce può attraversarla. Spesso si usa una versione semplificata della mesh visiva.",
+        "example": "Il terreno usa un mesh collider semplificato a 5.000 triangoli, contro i 400.000 della mesh visiva."
+      },
+      {
+        "term": "Collider per terreno heightfield",
+        "definition": "Forma che rappresenta un terreno come griglia di altezze, molto più compatta di una mesh triangolare. Permette query rapide e modifiche locali, ma non può avere grotte o strapiombi.",
+        "example": "Un terreno 513×513 con altezze a 16 bit occupa circa 0,5 MB e si interroga con raycast economici."
+      },
+      {
+        "term": "Collider voxel",
+        "definition": "Rappresentazione della collisione come griglia di celle piene o vuote. Si presta a mondi modificabili come quelli a blocchi: ogni modifica aggiorna una zona piccola, e si fondono le facce adiacenti per ridurre i poligoni.",
+        "example": "Un chunk 16×16×16 genera un collider fondendo le facce vicine in poche decine di quadrati invece di 24.000 triangoli."
+      },
+      {
+        "term": "Margine di collisione",
+        "definition": "Distanza di sicurezza attorno a una forma convessa usata per stabilizzare gli algoritmi di contatto. Un margine troppo grande rende gli oggetti visibilmente più grandi, uno troppo piccolo li rende più fragili in caso di profondità di penetrazione.",
+        "example": "Bullet usa un margine predefinito di 0,04 unità: una scatola da 0,1 viene gonfiata di quasi la metà."
+      },
+      {
+        "term": "Offset di contatto",
+        "definition": "Distanza oltre la superficie a cui il motore comincia a generare contatti prima ancora che ci sia penetrazione. Anticipa gli urti e dà stabilità ai riposi, a costo di più contatti da gestire.",
+        "example": "Con contact offset 0,01 m una scatola ferma sul pavimento resta in contatto sempre attivo e non vibra."
+      },
+      {
+        "term": "Profondità di penetrazione",
+        "definition": "Quantità di sovrapposizione tra due forme lungo la normale di contatto. È il valore che il solver cerca di annullare; se troppo grande per via di velocità elevata, il corpo può essere espulso nel verso sbagliato.",
+        "example": "Una scatola compenetra il pavimento di 3 mm: la correzione la spinge verso l'alto di quella distanza in alcuni passi."
+      },
+      {
+        "term": "Normale di contatto",
+        "definition": "Vettore unitario perpendicolare al punto di contatto, diretto da un corpo all'altro. Definisce la direzione dell'impulso di collisione; normali sbagliate producono rimbalzi laterali e attriti incoerenti.",
+        "example": "Su una rampa a 30° la normale è inclinata di 30° rispetto alla verticale e la reazione non è puramente verso l'alto."
+      },
+      {
+        "term": "Punto di contatto",
+        "definition": "Posizione nello spazio in cui due corpi si toccano. Più punti formano una superficie di appoggio; la loro disposizione determina i momenti di reazione e quindi la stabilità di un corpo appoggiato.",
+        "example": "Una scatola appoggiata ha quattro punti di contatto agli angoli, che tengono in equilibrio il corpo."
+      },
+      {
+        "term": "Manifold di contatto",
+        "definition": "Insieme dei punti di contatto tra due corpi, con normale e profondità, aggiornato a ogni passo. Mantenerlo tra frame consente warm starting e riposo stabile; di solito contiene al massimo 4 punti per coppia.",
+        "example": "Due scatole appoggiate hanno un manifold di 4 punti; Bullet lo conserva tra i passi per riutilizzare gli impulsi."
+      },
+      {
+        "term": "Rilevamento delle collisioni",
+        "definition": "Fase che determina quali coppie di corpi si toccano e con quali contatti. Si divide in broad phase (candidati rapidi) e narrow phase (calcolo preciso dei punti), per limitare i test esaustivi tra tutte le coppie.",
+        "example": "In una scena con 5.000 corpi, il broad phase riduce da 12 milioni di coppie a poche migliaia da esaminare con precisione."
+      },
+      {
+        "term": "Broad phase",
+        "definition": "Prima fase del rilevamento: scarta rapidamente le coppie lontane usando volumi semplici come AABB e strutture spaziali, producendo solo candidati potenziali. Dal suo costo dipende la scalabilità con il numero di corpi.",
+        "example": "Una griglia uniforme con celle da 4 m assegna ogni corpo a poche celle e testa solo i vicini."
+      },
+      {
+        "term": "Narrow phase",
+        "definition": "Seconda fase del rilevamento: per ogni coppia candidata calcola con precisione se c'è contatto, i punti, la normale e la penetrazione. Usa algoritmi specifici per coppia di forme, come GJK/EPA o SAT.",
+        "example": "Per una coppia scatola-sfera la narrow phase restituisce un punto, normale e profondità di 2 mm."
+      },
+      {
+        "term": "AABB",
+        "definition": "Axis-Aligned Bounding Box, parallelepipedo allineato agli assi che racchiude un oggetto. Ha test di sovrapposizione molto economici e si ricalcola a ogni rotazione; è la base della broad phase.",
+        "example": "Una barra lunga 4 m ruotata di 45° ha un AABB molto più grande della barra stessa, generando falsi candidati."
+      },
+      {
+        "term": "OBB",
+        "definition": "Oriented Bounding Box, scatola ruotata insieme all'oggetto che lo racchiude più strettamente di un AABB. Il test di intersezione richiede SAT con 15 assi, per cui costa di più ma produce meno falsi positivi.",
+        "example": "Un oggetto allungato in diagonale è racchiuso da un OBB aderente invece di un AABB quasi doppio."
+      },
+      {
+        "term": "Sfera di delimitazione",
+        "definition": "Volume sferico che racchiude un oggetto, invariante alla rotazione e con test di intersezione banale (confronto di distanze). Rozza ma utile come rifiuto veloce prima di test più precisi.",
+        "example": "Un'astronave lunga 20 m ha una sfera di raggio 10 m: se due sfere non si toccano, si esclude ogni altro controllo."
+      },
+      {
+        "term": "Sweep and prune",
+        "definition": "Algoritmo di broad phase che ordina gli estremi degli AABB lungo uno o più assi e rileva le coppie sovrapposte scorrendo la lista. Sfrutta la coerenza temporale: tra frame l'ordine cambia poco e l'aggiornamento costa quasi nulla.",
+        "example": "Con 10.000 corpi in gran parte fermi, l'insieme ordinato si aggiorna in tempo lineare e le coppie nuove sono poche."
+      },
+      {
+        "term": "Griglia spaziale uniforme",
+        "definition": "Struttura che divide lo spazio in celle di dimensione fissa e associa i corpi alle celle toccate. Perfetta per oggetti di taglia simile e distribuiti in modo omogeneo; degenera con oggetti molto diversi o mondi enormi.",
+        "example": "In un gioco di strategia con 2.000 unità da 1 m, celle da 4 m mantengono pochi oggetti per cella."
+      },
+      {
+        "term": "Hash spaziale",
+        "definition": "Variante della griglia in cui le celle sono indicizzate da una tabella hash, evitando di allocare tutto lo spazio. Ideale per mondi grandi e radi o per particelle e fluidi che richiedono ricerche di vicini.",
+        "example": "Un sistema di fluidi con 50.000 particelle trova i vicini entro 0,1 m usando una hash con celle da 0,1 m."
+      },
+      {
+        "term": "Quadtree e octree",
+        "definition": "Alberi che suddividono ricorsivamente lo spazio in 4 (2D) o 8 (3D) parti finché ogni nodo contiene pochi oggetti. Si adattano a densità variabili, ma gli oggetti che attraversano i confini vanno gestiti con cura.",
+        "example": "Una mappa 2D con zone dense e deserto usa un quadtree di profondità massima 8 invece di una griglia sprecata."
+      },
+      {
+        "term": "BVH dinamico",
+        "definition": "Bounding Volume Hierarchy aggiornata a runtime: un albero di AABB in cui i nodi interni racchiudono i figli. È la struttura più usata nelle broad phase (Bullet, Box2D, Jolt) perché supporta inserimenti, rimozioni e query rapide.",
+        "example": "Box2D usa un albero AABB dinamico con margini «fat» per non riaggiornare l'albero a ogni piccolo movimento."
+      },
+      {
+        "term": "AABB espanso",
+        "definition": "AABB ingrandito di un margine per assorbire piccoli movimenti senza riaggiornare l'albero a ogni passo. Riduce il costo di manutenzione della broad phase a scapito di qualche falso candidato in più.",
+        "example": "Con margine 0,1 m un corpo che si sposta di 2 cm per passo aggiorna l'albero solo ogni 5 passi circa."
+      },
+      {
+        "term": "Coerenza temporale",
+        "definition": "Principio per cui lo stato di un frame è molto simile a quello del precedente. I motori lo sfruttano conservando contatti, ordinamenti e impulsi, per ridurre drasticamente il lavoro del frame successivo.",
+        "example": "Il warm starting riusa gli impulsi del passo precedente come primo tentativo perché i contatti cambiano poco in 16 ms."
+      },
+      {
+        "term": "Filtro di collisione",
+        "definition": "Regola che decide se due corpi possono interagire, basata su categorie e maschere o su layer. Scartare le coppie nella broad phase è il modo più economico di ridurre i costi e di evitare urti indesiderati.",
+        "example": "I proiettili del giocatore non collidono con il giocatore ma colpiscono i nemici, grazie alla matrice dei layer."
+      },
+      {
+        "term": "Categoria e maschera di collisione",
+        "definition": "Coppia di bitfield in cui la categoria dice chi sei e la maschera chi vuoi incontrare. Due corpi collidono se ciascuna maschera include la categoria dell'altro. Box2D e Jolt usano proprio questo schema.",
+        "example": "Un nemico ha categoria ENEMY e maschera PLAYER|WORLD: non si scontra con altri nemici."
+      },
+      {
+        "term": "Matrice dei layer",
+        "definition": "Tabella N×N che indica quali coppie di layer possono collidere. Ha il vantaggio di essere leggibile ma può crescere male con tanti layer; Unity ne offre 32 e Godot 32 per layer e maschera.",
+        "example": "Si disattiva l'incrocio Proiettili-Proiettili per ignorare 200 contatti inutili a ogni passo."
+      },
+      {
+        "term": "Canali di collisione",
+        "definition": "Sistema di Unreal in cui ogni oggetto dichiara come risponde (Block, Overlap, Ignore) a ciascun canale. Si distinguono Object Type, per chi è l'oggetto, e Trace Channel, per cosa lo interroga, con preset riutilizzabili.",
+        "example": "Il canale «Weapon» è ignorato dalle pareti di vetro in modo che i proiettili le attraversino ma i personaggi no."
+      },
+      {
+        "term": "Preset di collisione",
+        "definition": "Profilo riutilizzabile che definisce tipo di oggetto e risposte a ogni canale (per esempio BlockAll, OverlapAll, Pawn, Trigger). Evita configurare a mano decine di valori su ogni componente.",
+        "example": "Tutte le pareti usano il preset BlockAll, mentre le zone di attivazione usano un preset personalizzato Trigger con Overlap solo per Pawn."
+      },
+      {
+        "term": "Layer di broad phase",
+        "definition": "Livello di raggruppamento a basso livello in cui i corpi sono divisi (statici, mobili, trigger) in alberi separati. In Jolt, l'interfaccia BroadPhaseLayer permette di saltare interi alberi quando una query o un corpo non li riguarda.",
+        "example": "Un raycast che interessa solo gli oggetti mobili salta del tutto il BVH dei corpi statici."
+      },
+      {
+        "term": "Algoritmo GJK",
+        "definition": "Algoritmo di Gilbert-Johnson-Keerthi che stabilisce se due forme convesse si intersecano, costruendo iterativamente un simplesso sulla differenza di Minkowski. Lavora con una sola funzione di supporto per forma, per cui si applica a qualunque convesso.",
+        "example": "Per due convessi da 64 vertici GJK converge in 4-8 iterazioni e restituisce il punto più vicino quando non si toccano."
+      },
+      {
+        "term": "Algoritmo EPA",
+        "definition": "Expanding Polytope Algorithm: parte dal simplesso finale di GJK quando le forme si sovrappongono e lo espande fino al bordo della differenza di Minkowski, trovando normale e profondità di penetrazione minime.",
+        "example": "Dopo che GJK rileva sovrapposizione, EPA calcola che per separare le forme basta spostarle di 1,5 mm lungo la normale."
+      },
+      {
+        "term": "Funzione di supporto",
+        "definition": "Funzione che, data una direzione, restituisce il punto della forma più lontano in quella direzione. Basta questa per usare GJK, e permette di definire forme come sfere, capsule o convessi senza elencare facce.",
+        "example": "Per una sfera il punto di supporto lungo d è centro + raggio·normalizzato(d), una sola riga di codice."
+      },
+      {
+        "term": "Differenza di Minkowski",
+        "definition": "Insieme di tutte le differenze tra punti di due forme. Due forme si intersecano se e solo se la loro differenza di Minkowski contiene l'origine: questa proprietà è alla base di GJK, EPA e delle collisioni continue.",
+        "example": "Tra due quadrati di lato 2, la differenza di Minkowski è un quadrato di lato 4: si sovrappongono se il centro relativo sta in quel quadrato."
+      },
+      {
+        "term": "Teorema dell'asse di separazione",
+        "definition": "Per due convessi, se esiste un asse su cui le proiezioni non si sovrappongono, non c'è collisione. Il test SAT controlla assi dalle normali delle facce e dagli spigoli, ed è esatto e rapido per poliedri piccoli.",
+        "example": "Per due scatole orientate si provano 15 assi: 3+3 normali e 9 prodotti vettoriali tra spigoli."
+      },
+      {
+        "term": "Clipping dei poligoni di contatto",
+        "definition": "Tecnica per generare il manifold di contatto: si ritagliano la faccia incidente contro i piani di quella di riferimento, ottenendo fino a 4 punti stabili. Garantisce appoggi senza oscillazioni.",
+        "example": "Due scatole che si appoggiano per faccia producono 4 punti di clipping invece di un solo punto instabile."
+      },
+      {
+        "term": "Collisione continua",
+        "definition": "Famiglia di tecniche che cercano il primo istante di impatto lungo il movimento invece di testare solo le posizioni a fine passo. Evita il tunneling di oggetti piccoli e veloci, ma costa di più e si attiva solo su corpi selezionati.",
+        "example": "Un proiettile a 300 m/s si sposta di 5 m per passo: con CCD si ferma sul muro sottile invece di apparire dall'altra parte."
+      },
+      {
+        "term": "Tunneling",
+        "definition": "Difetto per cui un corpo veloce attraversa un ostacolo sottile perché tra due passi consecutivi non risulta mai sovrapposto. Si cura con collisione continua, passi più piccoli, collider più spessi o limiti di velocità.",
+        "example": "Una pallina a 60 m/s con passo 1/60 s si sposta di 1 m per passo e attraversa un muro spesso 0,2 m."
+      },
+      {
+        "term": "Collisione continua speculativa",
+        "definition": "Variante economica in cui il motore genera contatti «speculativi» anche tra corpi non ancora toccanti, vincolando la velocità affinché non penetrino al passo successivo. Non perde urti ma può produrre «collisioni fantasma» ai bordi.",
+        "example": "Unity offre Continuous Speculative per rigidbody dinamici e cinematici; costa meno del CCD basato su sweep."
+      },
+      {
+        "term": "Tempo di impatto",
+        "definition": "Valore tra 0 e 1 che indica a quale frazione del passo avviene il primo contatto. Con TOI, il corpo si ferma o si assesta al punto di impatto e i residui del passo si risolvono dopo; è il cuore del CCD a sweep.",
+        "example": "Un proiettile con TOI 0,3 percorre il 30% del suo movimento prima di toccare la parete e il resto viene scartato."
+      },
+      {
+        "term": "Avanzamento conservativo",
+        "definition": "Metodo CCD che sposta i corpi di una piccola quantità sicura (basata sulla distanza e sulla velocità relativa massima) finché non si trova l'impatto. Funziona con movimenti non lineari ma richiede più iterazioni.",
+        "example": "Bullet usa il conservative advancement per cercare il TOI di una scatola che ruota e si muove allo stesso tempo."
+      },
+      {
+        "term": "Sweep test",
+        "definition": "Query che trascina una forma lungo un percorso e restituisce il primo ostacolo colpito. È la base dei controller di personaggio e del CCD: più robusto di un raycast, perché considera lo spessore dell'oggetto.",
+        "example": "Il controller lancia uno sweep della capsula per 0,2 m in avanti per sapere se può avanzare senza compenetrare."
+      },
+      {
+        "term": "Impulso di contatto",
+        "definition": "Variazione di quantità di moto che il solver applica a due corpi per impedire la penetrazione e simulare rimbalzo e attrito. Si calcola lungo normale e tangenti, non può essere negativo lungo la normale e viene accumulato.",
+        "example": "Un impulso normale di 12 N·s è applicato a una palla da 1 kg che cade a 12 m/s su un pavimento rigido."
+      },
+      {
+        "term": "Restituzione",
+        "definition": "Coefficiente tra 0 e 1 che stabilisce quanta velocità normale viene recuperata dopo l'urto: 0 è un urto anelastico (nessun rimbalzo), 1 un urto elastico. Il motore lo combina tra i due materiali con media, massimo o prodotto.",
+        "example": "Una palla con restituzione 0,8 caduta da 1 m risale a circa 0,64 m, perché l'altezza scala con il quadrato del coefficiente."
+      },
+      {
+        "term": "Attrito di Coulomb",
+        "definition": "Modello per cui la forza di attrito è al massimo μ volte la forza normale, orientata in senso opposto allo scivolamento. È l'approssimazione standard nei motori, con un coefficiente statico e uno dinamico spesso unificati in uno solo.",
+        "example": "Su una rampa si inizia a scivolare quando la tangente dell'angolo supera μ: con μ=0,5 succede oltre circa 26,6°."
+      },
+      {
+        "term": "Cono di attrito",
+        "definition": "Regione di forze di contatto ammissibili: la componente tangenziale non può superare μ per la normale. Si approssima con una piramide per avere solo vincoli lineari; con più facce l'attrito diventa più isotropo.",
+        "example": "PhysX offre una piramide di attrito a 4 facce, che ha un coefficiente leggermente più alto in diagonale rispetto agli assi."
+      },
+      {
+        "term": "Combinazione dei materiali",
+        "definition": "Regola con cui il motore ricava attrito e restituzione di una coppia di collider dai valori dei due materiali: media, minimo, massimo o moltiplicazione. Cambia in modo percepibile il comportamento di ghiaccio, gomma e pavimenti.",
+        "example": "Con Friction Combine = Minimum, un oggetto di ghiaccio (0,02) scivola anche su un pavimento ruvido (0,9)."
+      },
+      {
+        "term": "Materiale fisico a ghiaccio",
+        "definition": "Combinazione di attrito molto basso (0,02-0,05) e restituzione quasi nulla, usata per superfici scivolose. Conviene associarla a smorzamenti ridotti e a una guida diversa del personaggio, che non si arresta immediatamente.",
+        "example": "Sul lago ghiacciato il personaggio mantiene la velocità per 2 secondi dopo il rilascio dell'input."
+      },
+      {
+        "term": "Attrito anisotropo",
+        "definition": "Attrito con coefficienti diversi in due direzioni, come una slitta che scorre in avanti ma non di lato. Si implementa con direzioni di attrito personalizzate o modificando la velocità laterale ad ogni passo.",
+        "example": "Le ruote di un carrello hanno attrito laterale 1,5 e rotolamento 0,02, quindi il carrello va dritto ma non slitta di lato."
+      },
+      {
+        "term": "Attrito di rotolamento",
+        "definition": "Resistenza che rallenta un corpo che rotola, dovuta alla deformazione dei materiali. Nei motori è un coefficiente separato che frena la rotazione; senza di esso una palla o un barile non si fermano mai su un piano.",
+        "example": "Una palla da bowling su una pista con rolling friction 0,01 si ferma lentamente invece di rotolare all'infinito."
+      },
+      {
+        "term": "Attrito di torsione",
+        "definition": "Resistenza alla rotazione attorno alla normale di contatto, come quando si fa girare un oggetto appoggiato. Evita che un disco o una moneta ruotino senza fine sul punto in cui toccano il suolo.",
+        "example": "Una moneta che gira su un tavolo con torsional friction rallenta e si ferma più realisticamente."
+      },
+      {
+        "term": "Soglia di attrito statico",
+        "definition": "Velocità tangenziale sotto la quale l'attrito statico impedisce il movimento. Dal punto di vista del solver evita il micro-scivolamento di corpi in riposo, soprattutto su rampe e piattaforme mobili.",
+        "example": "Una cassa su una rampa a 10° resta ferma finché la spinta orizzontale non supera μs per la normale."
+      },
+      {
+        "term": "Solver a impulsi sequenziali",
+        "definition": "Metodo iterativo (Gauss-Seidel proiettato) che risolve un vincolo alla volta, aggiornando subito le velocità e ripetendo per N iterazioni. È il più usato nei giochi: veloce, semplice e stabile ma con convergenza lenta su pile alte.",
+        "example": "Box2D, Bullet e PhysX con PGS usano questo schema; 8 iterazioni di velocità bastano per una pila di 5 casse ma non per 20."
+      },
+      {
+        "term": "Gauss-Seidel proiettato",
+        "definition": "Variante del metodo iterativo che, dopo ogni aggiornamento, proietta gli impulsi sull'intervallo ammesso (per esempio non negativo per i contatti). Garantisce che le forze di contatto non attraggano mai i corpi.",
+        "example": "L'impulso normale accumulato viene tagliato a zero se l'aggiornamento lo renderebbe negativo."
+      },
+      {
+        "term": "Solver TGS",
+        "definition": "Temporal Gauss-Seidel, schema di PhysX che usa molti sotto-passi con poche iterazioni ciascuno invece di molte iterazioni su un unico passo. Offre pile e giunti più stabili e corretti a parità di costo.",
+        "example": "Passare a TGS fa smettere di oscillare un ponte sospeso di 30 giunti senza alzare le iterazioni."
+      },
+      {
+        "term": "Soft step solver",
+        "definition": "Solver di Box2D v3 che unisce sotto-passi, vincoli «morbidi» e rilassamento per ottenere stabilità elevata con costi contenuti. Separa risoluzione, integrazione e rilassamento per ogni sotto-passo.",
+        "example": "Con 4 sotto-passi, il motore stabilizza pile di 20 scatole senza bisogno di molte iterazioni."
+      },
+      {
+        "term": "Warm starting",
+        "definition": "Inizializzazione degli impulsi con il risultato del passo precedente per lo stesso contatto. Riduce drasticamente le iterazioni necessarie e rende stabili i riposi, a patto di riconoscere i contatti persistenti tra i frame.",
+        "example": "Una scatola ferma riusa l'impulso di sostegno del passo prima e converge già alla prima iterazione."
+      },
+      {
+        "term": "Iterazioni di velocità e posizione",
+        "definition": "Numeri di passaggi del solver sulle velocità (per applicare impulsi) e sulle posizioni (per correggere penetrazione). Aumentarli migliora la stabilità, ma il costo è lineare; Unity predefinisce 6 di posizione e 1 di velocità.",
+        "example": "Un ponte di funi sospeso richiede 20 iterazioni di posizione invece delle 6 predefinite per non cedere."
+      },
+      {
+        "term": "Stabilizzazione di Baumgarte",
+        "definition": "Correzione che trasforma l'errore di posizione di un vincolo in una velocità correttiva proporzionale (β·errore/dt). Sistema l'incompenetrazione ma aggiunge energia: un β troppo alto fa rimbalzare i corpi.",
+        "example": "Con β=0,2 una scatola che penetra di 5 mm viene spinta fuori in pochi passi senza lanci evidenti."
+      },
+      {
+        "term": "Slop di penetrazione",
+        "definition": "Piccola tolleranza di compenetrazione che il solver non corregge, tipicamente 0,005 m. Evita il tremolio dovuto a contatti che si accendono e spengono continuamente e dà più stabilità ai corpi in appoggio.",
+        "example": "Un cubo sul pavimento può restare 3 mm dentro senza essere corretto, e smette di vibrare."
+      },
+      {
+        "term": "Contatti morbidi",
+        "definition": "Vincoli con rigidità e smorzamento finiti, descritti da frequenza e rapporto di smorzamento, anziché imposti con rigidità infinita. Danno stabilità e un comportamento più naturale all'impatto, e permettono di regolare la «durezza» del materiale.",
+        "example": "Con una frequenza di contatto di 30 Hz e smorzamento 10, una palla affonda leggermente prima di rimbalzare."
+      },
+      {
+        "term": "Rilassamento del solver",
+        "definition": "Passaggio finale che applica impulsi senza polarizzazione di posizione, per rimuovere la velocità aggiunta dalla correzione di penetrazione. Riduce il rimbalzo indotto dal solver e restituisce energia più realistica.",
+        "example": "Dopo ogni sotto-passo, un'iterazione di rilassamento azzera l'energia spuria generata da Baumgarte."
+      },
+      {
+        "term": "Ordine di risoluzione dei contatti",
+        "definition": "Sequenza con cui il solver sequenziale visita i vincoli. Nelle pile conviene partire dal basso verso l'alto, o randomizzare per evitare bias; un ordine instabile tra frame produce tremolio e rompe il determinismo.",
+        "example": "Ordinare i contatti per altezza del punto di impatto stabilizza una torre di 12 casse e la rende riproducibile."
+      },
+      {
+        "term": "Rapporto di massa e stabilità",
+        "definition": "Differenza tra masse collegate o impilate: oltre circa 10:1 la convergenza del solver iterativo peggiora, perché l'oggetto leggero «scuote» il pesante. Si migliora aumentando le iterazioni, ammorbidendo i vincoli o limitando i rapporti.",
+        "example": "Una pallina da 0,1 kg collegata a un carro da 1.000 kg con un giunto fa vibrare l'intero convoglio."
+      },
+      {
+        "term": "Soglia di impulso minima",
+        "definition": "Soglia sotto la quale gli impulsi sono ignorati per ridurre il rumore numerico. Evita attivazioni di sleeping mancate e reazioni inutili a contatti quasi nulli, riducendo il lavoro quando la scena è quasi ferma.",
+        "example": "Un impulso di 1e-6 N·s su una palla ferma non la risveglia dal sonno."
+      },
+      {
+        "term": "Gradi di libertà",
+        "definition": "Numero di movimenti indipendenti ammessi a un corpo: 6 nello spazio (3 traslazioni e 3 rotazioni), 3 nel piano. Un giunto toglie gradi di libertà; contarli aiuta a scegliere il vincolo giusto e a evitare sovra-vincolamenti.",
+        "example": "Una cerniera lascia 1 solo grado di libertà (la rotazione sull'asse) e ne toglie 5."
+      },
+      {
+        "term": "Giunto a cerniera",
+        "definition": "Giunto che permette la sola rotazione attorno a un asse, con limiti angolari, motore e molla opzionali. Perfetto per porte, ruote non sterzanti, ginocchia e gomiti.",
+        "example": "Una porta ha una cerniera con limiti da 0° a 110° e un attrito che la rallenta se lasciata andare."
+      },
+      {
+        "term": "Giunto sferico",
+        "definition": "Giunto che collega due corpi in un punto lasciando liberi tutti i gradi di rotazione. Si usa per spalle, anche e catene; con cono di limite angolare diventa il giunto di ragdoll più comune.",
+        "example": "Un pendolo appeso a un soffitto con un giunto sferico oscilla in qualsiasi direzione attorno al punto di ancoraggio."
+      },
+      {
+        "term": "Giunto prismatico",
+        "definition": "Giunto che consente solo scorrimento lungo un asse e blocca le rotazioni. Con limiti e un motore permette ascensori, pistoni, cassetti e ammortizzatori.",
+        "example": "Un cassetto scorre per 30 cm con giunto prismatico e un freno viscoso lo rallenta alla fine."
+      },
+      {
+        "term": "Giunto fisso",
+        "definition": "Giunto che incolla due corpi mantenendo posizione e orientamento relativi. Si può impostare una forza di rottura oltre la quale si spezza, per effetti di distruzione e parti staccabili.",
+        "example": "Le assi di un ponte sono unite da giunti fissi con soglia di rottura di 2.000 N: oltre, la tavola cade."
+      },
+      {
+        "term": "Giunto a molla",
+        "definition": "Giunto che applica una forza proporzionale all'allungamento tra due punti (F = -k·x) più uno smorzamento. Serve a cavi elastici, sospensioni, oggetti trascinati e camere che seguono un bersaglio con ritardo.",
+        "example": "Una molla con k=200 N/m e smorzamento 5 mantiene un peso da 2 kg a un'altezza di 10 cm sopra il suolo, con oscillazioni brevi."
+      },
+      {
+        "term": "Giunto di distanza",
+        "definition": "Giunto che mantiene due punti entro una distanza minima e massima. Con valori uguali è un'asta rigida; con un massimo è una corda; con una molla diventa un elastico.",
+        "example": "Un'ancora è collegata alla barca con un giunto di distanza massima di 15 m: la barca può muoversi ma non oltre."
+      },
+      {
+        "term": "Giunto configurabile",
+        "definition": "Giunto generico a 6 gradi di libertà in cui ogni asse di traslazione e rotazione può essere libero, limitato o bloccato, con azionamenti a molla e motore. In Unity è ConfigurableJoint, in Godot Generic6DOFJoint3D.",
+        "example": "Un braccio meccanico usa un ConfigurableJoint con rotazione libera su Y, limitata a ±45° su X e bloccata su Z."
+      },
+      {
+        "term": "Ancora del giunto",
+        "definition": "Punto, definito nello spazio locale di ciascun corpo, dove il giunto tiene uniti i due corpi. Se i due ancoraggi non coincidono all'avvio il solver spinge per riunirli, producendo un salto brusco.",
+        "example": "Un'ancora 0,2 m fuori posto fa schizzare la porta appena parte la simulazione, finché il giunto non si ricompone."
+      },
+      {
+        "term": "Limite angolare del giunto",
+        "definition": "Intervallo di rotazione consentito da un giunto (per esempio da -30° a +120°), con comportamento morbido o rigido al confine. Limiti realistici evitano articolazioni iperestese nei ragdoll.",
+        "example": "Il ginocchio ha un limite tra 0° e 140°: non può piegarsi in avanti."
+      },
+      {
+        "term": "Limite a cono e torsione",
+        "definition": "Coppia di limiti tipica del giunto di ragdoll: un cono che restringe l'oscillazione e un intervallo di torsione attorno all'asse. Permette di modellare spalle e colonna con pochi parametri.",
+        "example": "La spalla ha un cono di 80° e una torsione di ±30°: il braccio non può girarsi come in un film horror."
+      },
+      {
+        "term": "Motore del giunto",
+        "definition": "Azionamento che applica coppia o forza per raggiungere una velocità o una posizione target, con un limite di forza massima. Rende possibili porte automatiche, ruote motrici, braccia robotiche e animazioni guidate dalla fisica.",
+        "example": "Un motore con velocità target 90°/s e coppia massima 50 N·m fa aprire una saracinesca in un secondo."
+      },
+      {
+        "term": "Azionamento a molla e smorzatore",
+        "definition": "Modalità di controllo di un giunto che spinge verso una posa target con rigidità e smorzamento (comportamento PD). È la base delle animazioni fisiche in cui un corpo segue un'animazione ma reagisce agli urti.",
+        "example": "Un personaggio con driver a molla k=3.000 e smorzamento 100 segue la posa animata ma barcolla quando viene colpito."
+      },
+      {
+        "term": "Rottura del giunto",
+        "definition": "Soglia di forza o coppia oltre la quale il giunto si elimina. Si usa per porte sfondate, ponti che cedono e parti dei veicoli che si staccano; l'evento di rottura permette di innescare suoni ed effetti.",
+        "example": "Una catena con break force di 5.000 N si spezza quando il camion tira il carico a 8 m/s."
+      },
+      {
+        "term": "Collisione tra corpi collegati",
+        "definition": "Opzione che stabilisce se due corpi uniti da un giunto possono urtarsi. Va quasi sempre disattivata per evitare che le parti adiacenti di una catena o di un ragdoll si spingano e facciano vibrare l'insieme.",
+        "example": "Con enable collision disattivato, le due metà di un braccio snodato non si respingono nei punti di piega."
+      },
+      {
+        "term": "Ragdoll",
+        "definition": "Personaggio fisico composto da corpi rigidi (ossa) collegati da giunti con limiti, che sostituisce l'animazione quando muore o perde equilibrio. Richiede masse realistiche per segmento e un trattamento dei collider per evitare esplosioni.",
+        "example": "Alla morte del nemico, lo scheletro passa da animato a ragdoll di 15 corpi e cade con la velocità acquisita."
+      },
+      {
+        "term": "Ragdoll parziale",
+        "definition": "Ragdoll attivato solo su alcune parti del corpo, come un braccio colpito o la testa, mentre il resto continua a seguire l'animazione. Aumenta il realismo delle reazioni con un costo minore di un ragdoll completo.",
+        "example": "Un colpo alla spalla attiva fisica sul braccio per 0,4 secondi, poi si torna all'animazione con un blend."
+      },
+      {
+        "term": "Transizione da animazione a ragdoll",
+        "definition": "Passaggio in cui le ossa ricevono la velocità dall'animazione corrente prima di diventare fisiche. Senza questa conservazione dell'inerzia il corpo si blocca per un frame e cade con un effetto innaturale.",
+        "example": "Il nemico in corsa a 5 m/s trasmette la velocità a ogni osso e scivola in avanti anziché fermarsi di colpo."
+      },
+      {
+        "term": "Rialzarsi dal ragdoll",
+        "definition": "Blend dalla posa fisica all'animazione di alzata. Si cattura la posa del ragdoll, si sceglie l'animazione (supina o prona) in base all'orientamento e si interpola in circa 0,5 secondi, spostando il personaggio all'ultima posizione dell'anca.",
+        "example": "Un nemico atterrato a pancia in giù esegue l'animazione «rialzati da prono» partendo dalla posa catturata."
+      },
+      {
+        "term": "Fisica attiva (active ragdoll)",
+        "definition": "Personaggio con giunti motorizzati che inseguono una posa animata applicando coppie, cosicché mantiene equilibrio e interagisce fisicamente con l'ambiente. È costoso da tarare ma produce movimenti reattivi.",
+        "example": "Un personaggio che inciampa su un ostacolo cade in modo credibile, perché le gambe seguono l'animazione solo finché la forza lo permette."
+      },
+      {
+        "term": "Corpo articolato",
+        "definition": "Struttura in coordinate ridotte che rappresenta una catena di corpi con giunti (come un robot) e li risolve in modo esatto, senza i giochi tipici dei giunti separati. In Unity è ArticulationBody, in PhysX l'Articulation.",
+        "example": "Un braccio robotico a 6 assi con ArticulationBody si muove senza elasticità e con coppie più precise rispetto a sei HingeJoint."
+      },
+      {
+        "term": "Coordinate ridotte",
+        "definition": "Formulazione della dinamica in cui i gradi di libertà sono solo quelli consentiti dai giunti, invece di 6 per ogni corpo più vincoli. Dà stabilità e precisione per catene lunghe, ma gestisce male cicli chiusi.",
+        "example": "Una catena di 30 anelli in coordinate ridotte è stabile con una sola iterazione, mentre con vincoli separati ne servirebbero 20."
+      },
+      {
+        "term": "Ciclo cinematico chiuso",
+        "definition": "Catena di corpi in cui l'ultimo si ricollega al primo, come un quadrilatero articolato o un ingranaggio di un motore. Con giunti separati il solver lo risolve in modo iterativo; nelle articolazioni va rotto con un giunto extra.",
+        "example": "Il quadrilatero di una sospensione a doppio braccio è un ciclo chiuso e va risolto con vincoli di distanza."
+      },
+      {
+        "term": "Vincolo di posizione",
+        "definition": "Vincolo che impone a un punto di un corpo di coincidere con un punto di un altro corpo o con un bersaglio nello spazio. È il mattone con cui si costruiscono giunti sferici e cerniere, e il modo per trascinare oggetti con il mouse.",
+        "example": "Un vincolo di posizione tra il puntatore e una cassa permette di trascinarla senza che attraversi i muri."
+      },
+      {
+        "term": "Mouse joint",
+        "definition": "Vincolo morbido che trascina un punto di un corpo verso la posizione del cursore con forza massima limitata. Permette di afferrare e lanciare oggetti senza teletrasporti, rispettando collisioni e masse.",
+        "example": "In un prototipo 2D, il giocatore afferra un blocco con il mouse e lo trascina contro un muro, dove si ferma."
+      },
+      {
+        "term": "Presa fisica degli oggetti",
+        "definition": "Meccanismo per portare un oggetto davanti al giocatore tramite un giunto o velocità calcolata verso un bersaglio, evitando di renderlo figlio della camera. Permette di non compenetrare i muri e di far reagire l'oggetto a urti.",
+        "example": "Con il Physics Handle di Unreal, il giocatore solleva un barile e lo vede oscillare quando urta uno spigolo."
+      },
+      {
+        "term": "Corda fisica",
+        "definition": "Catena di segmenti collegati da giunti o vincoli di distanza che simula funi e catene. Poche decine di elementi bastano; per stabilità conviene limitare il rapporto di massa e aumentare le iterazioni rispetto al resto della scena.",
+        "example": "Una fune da 5 m è modellata con 25 segmenti da 20 cm e un giunto sferico fra ciascuna coppia."
+      },
+      {
+        "term": "Catena stabile",
+        "definition": "Catena di giunti in cui ogni anello è leggermente più massiccio del precedente o i giunti sono ammorbiditi, per far convergere il solver iterativo. Il tremolio tipico nasce da masse molto diverse o passo troppo grande.",
+        "example": "Una catena con anelli da 1 kg e un'ancora da 100 kg vibra; assegnando masse crescenti (1, 2, 4 kg) diventa ferma."
+      },
+      {
+        "term": "Ruote con giunto",
+        "definition": "Ruota collegata al telaio con un giunto a cerniera e motore. Più intuitiva di un veicolo con raycast ma meno stabile e costosa: ideale per carretti, trattori giocattolo e puzzle fisici, meno per auto rapide.",
+        "example": "Un carretto a due ruote con cerniere motorizzate sale una rampa del 15% ma non regge i 100 km/h."
+      },
+      {
+        "term": "Reazione del giunto",
+        "definition": "Forza e coppia che il giunto applica per mantenere il vincolo, leggibili dopo il passo. Permette di rilevare sovraccarichi, far rompere i giunti o sentire il peso di un carico per effetti di danno e audio.",
+        "example": "Si legge la forza di reazione su una gru: oltre 20.000 N si attiva l'allarme di sovraccarico."
+      },
+      {
+        "term": "Giunti sovra-vincolati",
+        "definition": "Insieme di vincoli che si contraddicono o sono ridondanti, per esempio due cerniere non allineate sullo stesso asse. Il solver non può soddisfarli tutti e produce vibrazioni o instabilità; si risolve eliminando vincoli o ammorbidendoli.",
+        "example": "Una porta con tre cerniere non perfettamente allineate scatta e trema; con una cerniera molle sul terzo punto si stabilizza."
+      },
+      {
+        "term": "Parametri di rigidità del vincolo",
+        "definition": "Valori che controllano quanto un vincolo è duro (frequenza, rapporto di smorzamento o ERP/CFM). Un vincolo morbido assorbe errori e rumore; uno rigido è più preciso ma meno stabile con masse sproporzionate.",
+        "example": "Un ammortizzatore con frequenza 4 Hz e smorzamento 0,7 assorbe i dossi di una strada senza rimbalzare."
+      },
+      {
+        "term": "ERP e CFM",
+        "definition": "Parametri di ODE e Bullet: ERP (Error Reduction Parameter) indica la frazione di errore corretta per passo, CFM (Constraint Force Mixing) rende il vincolo morbido. Combinati danno comportamenti da rigido a elastico.",
+        "example": "Con ERP 0,2 e CFM 1e-5 un giunto corregge il 20% dell'errore ogni passo e conserva una piccola elasticità."
+      },
+      {
+        "term": "Vincolo su rotaia",
+        "definition": "Vincolo che costringe un corpo a muoversi lungo una curva, retta o spline. Più semplice di molti giunti, permette montagne russe, binari e telecamere su rotaia, ma richiede di gestire manualmente la velocità sulla curva.",
+        "example": "Un carrello di una miniera scorre su una spline e la gravità incide solo sulla componente tangente."
+      },
+      {
+        "term": "Puntamento con controllo PD",
+        "definition": "Oggetto che ruota per puntare verso un bersaglio applicando coppia (controllo PD) anziché assegnare la rotazione. Rende fluido il movimento, rispetta l'inerzia e produce torrette o missili guidati dall'aspetto credibile.",
+        "example": "Una torretta con coppia massima di 400 N·m insegue il bersaglio con un lieve ritardo e sorpassi controllati."
+      },
+      {
+        "term": "Raycast con filtro di layer",
+        "definition": "Raggio lanciato solo contro i layer indicati da una maschera. Evita colpi su trigger, giocatore o oggetti invisibili e riduce il costo, perché la broad phase scarta intere categorie di corpi.",
+        "example": "Il raggio di visione dell'IA usa la maschera Muri|Giocatore e ignora decorazioni, proiettili e pickup."
+      },
+      {
+        "term": "Raycast multiplo",
+        "definition": "Query che restituisce tutti gli oggetti attraversati dal raggio, ordinati o no per distanza. È necessario per proiettili perforanti, laser, raggi di visibilità attraverso vetri e per verificare cosa c'è dietro un ostacolo.",
+        "example": "Un fucile penetrante colpisce fino a 3 nemici allineati usando un raycast multiplo ordinato per distanza."
+      },
+      {
+        "term": "Raycast senza allocazioni",
+        "definition": "Variante che scrive i risultati in un array preallocato invece di creare un nuovo array a ogni chiamata. Evita il lavoro del garbage collector in C# e di allocazioni in C++ in gioco: fondamentale con centinaia di query per frame.",
+        "example": "Physics.RaycastNonAlloc con un buffer da 16 risultati riusato ogni frame azzera le allocazioni dell'IA di 200 agenti."
+      },
+      {
+        "term": "Raycast batch",
+        "definition": "Esecuzione di molti raycast in un'unica chiamata, spesso in parallelo con job system. Riduce il costo di dispatch per query e sfrutta più core: utile per sensori LIDAR, IA di massa e proiettili in grande numero.",
+        "example": "In Unity, RaycastCommand.ScheduleBatch esegue 1.000 raggi in un job parallelo e legge i risultati nel frame successivo."
+      },
+      {
+        "term": "Raggio che parte dentro un collider",
+        "definition": "Comportamento per cui un raycast che parte dall'interno di un collider convesso non lo rileva (nessun hit sulle facce posteriori). Spiega perché un raggio non colpisce l'oggetto in cui nasce o perché il laser parte da dentro una parete.",
+        "example": "Un laser lanciato dal centro di una stanza rileva i muri, ma lanciato da dentro un muro non lo vede."
+      },
+      {
+        "term": "Spherecast",
+        "definition": "Sweep di una sfera lungo un raggio, che restituisce il primo ostacolo toccato. Più affidabile di un raycast per colpire bersagli piccoli o per camere e personaggi con spessore, perché non passa tra due ostacoli vicini.",
+        "example": "Il controllo della camera in terza persona usa uno spherecast di raggio 0,2 m per non passare attraverso le fessure tra muri."
+      },
+      {
+        "term": "Boxcast",
+        "definition": "Sweep di una scatola orientata lungo un percorso, utile per verificare se uno spazio rettangolare è libero (per esempio un oggetto da piazzare, una porta, una macchina). Considera la rotazione, per cui il risultato dipende dall'orientamento.",
+        "example": "Prima di piazzare un tavolo 1,8×0,9 m si fa un boxcast verso il basso di 0,1 m per controllare il piano."
+      },
+      {
+        "term": "Capsulecast",
+        "definition": "Sweep di una capsula, forma standard del personaggio. Permette di provare un movimento prima di eseguirlo: se colpisce, si usa la distanza e la normale per sfiorare lo spigolo o fermare il passo.",
+        "example": "Il controller lancia una capsulecast a 0,3 m in avanti per vedere se c'è spazio per l'accovacciamento."
+      },
+      {
+        "term": "Query di sovrapposizione",
+        "definition": "Domanda istantanea su quali collider occupano un volume (sfera, scatola, capsula) senza muovere nulla. Usata per aree d'effetto, zone di danno, verifica di spazio libero e selezione di bersagli.",
+        "example": "Una granata chiama OverlapSphere con raggio 6 m per trovare i nemici da colpire."
+      },
+      {
+        "term": "Test di compenetrazione",
+        "definition": "Verifica puntuale se due collider si intersecano e di quanto, restituendo direzione e distanza di separazione. È il pezzo base per sistemi di depenetrazione manuali in controller personalizzati.",
+        "example": "Dopo aver spostato il personaggio, Physics.ComputePenetration indica 2 cm di sovrapposizione sulla normale (1,0,0)."
+      },
+      {
+        "term": "Distanza minima tra collider",
+        "definition": "Calcolo del punto più vicino tra due forme e della distanza che le separa. Serve a sensori di prossimità, IA di evitamento, snapping e effetti come ombre di contatto o riscaldamento a distanza.",
+        "example": "Una torretta scatta quando la distanza minima dal giocatore scende sotto 5 m."
+      },
+      {
+        "term": "Punto più vicino su collider",
+        "definition": "Query che restituisce il punto di una forma più vicino a una posizione data. Permette di ancorare oggetti alle superfici, di stimare la distanza di ostacoli e di allineare effetti all'ambiente circostante.",
+        "example": "ClosestPoint su un collider a scatola dà la posizione di appoggio per una mano che si avvicina a un tavolo."
+      },
+      {
+        "term": "Trigger",
+        "definition": "Collider che rileva la presenza di altri corpi senza bloccarli, generando eventi di ingresso, permanenza e uscita. Si usa per zone di attivazione, raccoglibili, aree di danno e cutscene; non produce impulsi.",
+        "example": "Un trigger cubico davanti a una porta apre la porta quando il giocatore ci entra, e la richiude quando esce."
+      },
+      {
+        "term": "Evento di ingresso nel trigger",
+        "definition": "Callback chiamata al primo contatto tra un corpo e un trigger. Poiché può essere ripetuta o saltata a seconda di spawn e teletrasporti, conviene gestirla con una lista di occupanti più che con flag semplici.",
+        "example": "OnTriggerEnter aggiunge il giocatore a una lista e OnTriggerExit lo rimuove: la porta resta aperta finché la lista non è vuota."
+      },
+      {
+        "term": "Eventi di collisione",
+        "definition": "Callback che il motore invia quando due corpi iniziano, continuano o finiscono di toccarsi, con punti di contatto e impulso. Servono per danni, suoni e effetti, ma richiedono filtro per non generare centinaia di eventi inutili.",
+        "example": "OnCollisionEnter con impulso relativo superiore a 5 N·s riproduce il suono d'impatto, sotto resta silenzio."
+      },
+      {
+        "term": "Modifica dei contatti",
+        "definition": "Hook che permette al codice di cambiare un contatto prima della risoluzione: ignorarlo, modificarne normale, attrito o restituzione. Abilita piattaforme a senso unico, nastri trasportatori e superfici speciali.",
+        "example": "Una piattaforma unidirezionale disattiva il contatto quando il personaggio proviene da sotto."
+      },
+      {
+        "term": "Piattaforma a senso unico",
+        "definition": "Piattaforma che si attraversa dal basso o dai lati e si calpesta dall'alto. Si ottiene ignorando i contatti con normale verso il basso o usando un effettore; richiede attenzione agli scivolamenti sul bordo.",
+        "example": "In un platform 2D, saltando da sotto si sale sulla piattaforma, e premendo giù si scende attraverso di essa."
+      },
+      {
+        "term": "Nastro trasportatore fisico",
+        "definition": "Superficie che impone una velocità tangenziale ai corpi in contatto senza spostarsi. Si ottiene con una velocità di superficie nel contatto o con forze applicate: i corpi sopra avanzano senza che la mesh si muova.",
+        "example": "Una pedana con velocità di superficie 2 m/s sposta le casse lungo la linea di assemblaggio."
+      },
+      {
+        "term": "Controller di personaggio cinematico",
+        "definition": "Sistema che muove una capsula con sweep e depenetrazione, senza simulazione dinamica. Dà controllo preciso di salti, scalini e pendenze, ma non reagisce spontaneamente a spinte o masse e va programmato per interagire con i corpi.",
+        "example": "Il CharacterController di Unity sale gradini fino a 0,3 m e scivola sulle pareti senza usare forze."
+      },
+      {
+        "term": "Controller di personaggio dinamico",
+        "definition": "Personaggio basato su rigidbody che si muove con forze o velocità. Interagisce naturalmente con piattaforme, spinte e masse, ma richiede ammortizzare scivolamenti, rimbalzi e instabilità su pendii e scalini.",
+        "example": "Un platform con inerzia e scivolamento usa un rigidbody con attrito azzerato sulle pareti per evitare di restare appeso."
+      },
+      {
+        "term": "Collide and slide",
+        "definition": "Algoritmo del controller cinematico: si tenta il movimento con uno sweep, in caso di impatto si proietta la parte residua sul piano della superficie colpita e si ripete fino a 3-5 volte. Permette di scivolare lungo muri e spigoli.",
+        "example": "Il personaggio che corre in diagonale contro un muro prosegue lungo la parete anziché fermarsi."
+      },
+      {
+        "term": "Angolo di pendenza massimo",
+        "definition": "Inclinazione oltre cui una superficie è considerata un muro e non più camminabile. Si decide sulla base dell'angolo tra la normale e la verticale, e può variare per personaggio o terreno.",
+        "example": "Con pendenza massima 45° la rampa a 50° fa scivolare il personaggio indietro."
+      },
+      {
+        "term": "Altezza di gradino",
+        "definition": "Dislivello massimo che il controller supera automaticamente sollevando il personaggio. Se è troppo alto il personaggio sale scalini che dovrebbero essere ostacoli; troppo basso lo blocca su piccole irregolarità.",
+        "example": "Un gradino di 0,25 m è superato con step height 0,3 m ma blocca il personaggio con 0,2 m."
+      },
+      {
+        "term": "Skin width",
+        "definition": "Piccolo margine attorno alla capsula del controller che mantiene i contatti stabili e impedisce di incastrarsi nelle superfici. Un valore troppo basso causa tremolii; troppo alto lascia fessure visibili tra personaggio e pareti.",
+        "example": "Con skin width 0,08 m il personaggio fluttua appena sopra il pavimento senza vibrare."
+      },
+      {
+        "term": "Coyote time",
+        "definition": "Breve finestra (circa 80-150 ms) dopo aver lasciato una piattaforma in cui il salto è ancora consentito. Non è fisica ma è un modo di compensare le imprecisioni del rilevamento del terreno e dare un controllo più permissivo.",
+        "example": "Il giocatore corre oltre il bordo e preme salto 100 ms dopo: il salto è ancora valido."
+      },
+      {
+        "term": "Buffer di salto",
+        "definition": "Memorizzazione dell'input di salto premuto poco prima di atterrare (circa 100 ms) per eseguirlo appena si tocca terra. Rende il controllo meno punitivo e compensa il ritardo del rilevamento del terreno.",
+        "example": "Se si preme salto 80 ms prima di toccare il pavimento, il personaggio salta subito all'atterraggio."
+      },
+      {
+        "term": "Salto a altezza variabile",
+        "definition": "Tecnica in cui rilasciare il pulsante durante la salita riduce la velocità verticale, producendo salti brevi o lunghi secondo la durata della pressione. Si implementa con gravità maggiorata in risalita o taglio della velocità.",
+        "example": "Premendo per 0,1 s il salto raggiunge 1 m, tenendo per 0,3 s sale fino a 2,5 m."
+      },
+      {
+        "term": "Rilevamento del terreno",
+        "definition": "Verifica che il personaggio sia in appoggio, tramite sweep o raycast verso il basso, normale e pendenza. Va tarato con tolleranze piccole: un controllo solo via contatti può dare falsi negativi su rampe e spigoli.",
+        "example": "Un raycast sferico di 0,1 m sotto i piedi con lunghezza 0,15 m segnala «a terra» anche sulle pendenze."
+      },
+      {
+        "term": "Spinta di oggetti da un controller",
+        "definition": "Applicazione di impulsi ai corpi dinamici toccati dal controller cinematico, proporzionali alla velocità del personaggio e alla loro massa. Senza questa gestione il personaggio sembra un muro invincibile per le casse.",
+        "example": "Alla collisione con una cassa da 20 kg si applica un impulso tale da spostarla a 1,2 m/s."
+      },
+      {
+        "term": "Passeggeri su piattaforme mobili",
+        "definition": "Gestione per cui un personaggio sopra una piattaforma cinematica eredita il suo movimento. Si ottiene sommando la velocità del punto di contatto della piattaforma o attaccando il personaggio come figlio, con cautela sulla rotazione.",
+        "example": "Una piattaforma rotante a 30°/s trascina il personaggio lungo l'arco anziché lasciarlo fermo mentre il pavimento scorre."
+      },
+      {
+        "term": "Fisica della camera",
+        "definition": "Controllo della camera con sweep e molle per evitare che attraversi muri e per dare un movimento fluido. Un cast sferico dal bersaglio alla posizione desiderata riduce la distanza fino al primo ostacolo.",
+        "example": "La camera in terza persona avvicina il fuoco di 0,5 m quando c'è un muro dietro al personaggio."
+      },
+      {
+        "term": "Volume fisico",
+        "definition": "Volumi che modificano il comportamento fisico dei corpi al loro interno, come acqua, fango o vento. Spesso sono trigger che cambiano gravità, smorzamento e attrito in base alla profondità o alla posizione.",
+        "example": "Dentro un volume d'acqua la gravità effettiva scende al 30% e lo smorzamento lineare sale a 2."
+      },
+      {
+        "term": "Validazione dello spazio di spawn",
+        "definition": "Oggetto creato a runtime che deve essere verificato rispetto a collisioni per evitare compenetrazioni all'inizio. Si usa un overlap test sul punto di spawn e, se occupato, si cerca una posizione vicina libera.",
+        "example": "Prima di far nascere un nemico si controlla con OverlapCapsule; se è occupato si prova un altro punto del cerchio di spawn."
+      },
+      {
+        "term": "Veicolo a raycast",
+        "definition": "Modello in cui ogni ruota è un raggio verso il basso che calcola compressione della sospensione e forze di attrito, senza un corpo ruota fisico. È stabile, economico e ha il controllo fine richiesto dai giochi di guida.",
+        "example": "Un'auto con quattro raycast di 0,6 m calcola la forza delle molle in base alla compressione e applica la trazione nel punto di contatto."
+      },
+      {
+        "term": "Sospensione a molla e ammortizzatore",
+        "definition": "Modello che applica a ogni ruota una forza F = k·compressione - c·velocità. La rigidità k determina l'altezza di assetto, lo smorzamento c la rapidità con cui si spegne l'oscillazione.",
+        "example": "Una berlina con k=35.000 N/m e c=3.000 N·s/m assorbe un dosso senza saltellare."
+      },
+      {
+        "term": "Frequenza naturale della sospensione",
+        "definition": "Frequenza a cui la sospensione oscilla senza smorzamento, f = 1/(2π)·√(k/m). Valori attorno a 1-2 Hz danno comfort, oltre 3 Hz un assetto da corsa. Aiuta a scegliere k partendo dalla massa sospesa.",
+        "example": "Con massa per ruota 400 kg e k=40.000 N/m la frequenza è circa 1,6 Hz, tipica di un'auto stradale."
+      },
+      {
+        "term": "Curva di attrito dello pneumatico",
+        "definition": "Funzione che lega la forza laterale o longitudinale allo scivolamento, con un picco e un calo oltre il limite di aderenza. Una curva leggibile dà il «feeling» di sbandata e controsterzo; è quella che definisce il carattere dell'auto.",
+        "example": "Un pneumatico arcade ha un picco largo e una caduta lieve, quindi perdona la derapata; un simulatore ha un picco stretto."
+      },
+      {
+        "term": "Modello Pacejka",
+        "definition": "Formula empirica («magic formula») che descrive le forze dello pneumatico in funzione di slittamento e carico con quattro coefficienti principali. È lo standard nei simulatori seri, a fronte di una taratura più complessa.",
+        "example": "Il modello Pacejka restituisce una forza laterale massima intorno a 8° di angolo di deriva, poi cala."
+      },
+      {
+        "term": "Angolo di deriva",
+        "definition": "Differenza tra la direzione in cui punta la ruota e quella in cui si muove effettivamente. Genera la forza laterale che fa curvare l'auto; ruote con troppo angolo perdono aderenza e portano a sottosterzo o sovrasterzo.",
+        "example": "Una ruota anteriore sterzata di 10° mentre l'auto si muove diritta ha angolo di deriva 10° e produce forza laterale."
+      },
+      {
+        "term": "Rapporto di scivolamento",
+        "definition": "Misura dello slittamento longitudinale di una ruota: (velocità della ruota - velocità del suolo) / velocità del suolo. Governa frenata e trazione, e viene usato dall'ABS e dal controllo di trazione.",
+        "example": "Un rapporto di scivolamento di 0,15 durante la frenata è vicino all'ottimale per molti pneumatici."
+      },
+      {
+        "term": "Ellisse di attrito",
+        "definition": "Limite combinato di forza laterale e longitudinale: usando tutta l'aderenza per frenare, non resta nulla per curvare. Rappresentato come ellisse (o cerchio di Kamm), serve a gestire frenate in curva credibili.",
+        "example": "Frenando a fondo in curva l'ellisse si esaurisce: l'auto sbanda verso l'esterno."
+      },
+      {
+        "term": "Trasferimento di carico",
+        "definition": "Spostamento del peso tra le ruote durante frenata, accelerazione e curva. Aumenta l'aderenza delle ruote più cariche e diminuisce quella delle altre, ed è la ragione per cui un'auto «si siede» sotto accelerazione e «si tuffa» in frenata.",
+        "example": "Frenando forte, il 70% del peso grava sull'avantreno e le ruote posteriori perdono aderenza."
+      },
+      {
+        "term": "Differenziale",
+        "definition": "Meccanismo che distribuisce la coppia tra le ruote di un asse permettendo velocità diverse in curva. In un gioco si simula con coppie ripartite o con regole di blocco, e determina il comportamento in uscita di curva.",
+        "example": "Un differenziale a slittamento limitato trasferisce coppia alla ruota con più aderenza, evitando di pattinare con una sola ruota."
+      },
+      {
+        "term": "Curva di coppia del motore",
+        "definition": "Tabella o funzione che dà la coppia erogata in base ai giri al minuto. Combinata con rapporti del cambio e inerzia della trasmissione produce accelerazione credibile, con picchi e cali a regimi diversi.",
+        "example": "Un motore con picco di 350 N·m a 4.500 giri/min rende l'auto più brillante in quella fascia."
+      },
+      {
+        "term": "Cambio e rapporti di trasmissione",
+        "definition": "Insieme di rapporti che moltiplicano la coppia del motore e riducono la velocità alle ruote. Il cambio automatico decide quando passare in base ai giri; un simulatore modella anche frizione e perdite.",
+        "example": "In prima il rapporto 3,5:1 moltiplica la coppia di 3,5 volte, in sesta 0,8:1 la riduce."
+      }
+    ]
+  }
+]

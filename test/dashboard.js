@@ -293,7 +293,7 @@ test('accesso: senza token, con token errato o da un\'altra origine si riceve 40
 test('atlante e riferimenti tra skill', async () => {
   const {glossaries,dependencies,warnings}=await get('/api/glossaries');
   assert.deepStrictEqual(warnings,[]);
-  assert.equal(glossaries.length,27);
+  assert.equal(glossaries.length,30);
   assert(glossaries.every(g=>g.entries.length>=200));
   assert.deepStrictEqual(dependencies['grill-with-docs'],['grilling','domain-modeling']);
 });

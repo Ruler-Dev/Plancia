@@ -170,8 +170,27 @@ function pdf(text) {
   cp.execFile = real;
   assert.deepEqual(opened, [['explorer.exe', [wiki.DIR]]]);
 
+  ready = false;
+  {
+  const before = state().docs.length;
+  const create = name => call('POST /api/wiki/create', { name }).id;
+  const a = create('Studio'), b = create('Engine');
+  await bad(() => create(' studio '), /already/);
+  await bad(() => call('GET /api/wiki', {space:'../'}), /Unknown/);
+  const bytes = Buffer.from('Independent project notes. '.repeat(12));
+  const { upload } = await call('POST /api/wiki/upload', { space:a, name:'notes.md', size:bytes.length });
+  const part = { upload, offset:0, data:bytes.toString('base64') };
+  await bad(() => call('POST /api/wiki/upload', { ...part, space:b }), /expired/);
+  await call('POST /api/wiki/upload', { ...part, space:a });
+  assert.equal(call('GET /api/wiki', { space:b }).docs.length, 0);
+  assert.equal(state().docs.length, before);
+  assert.equal(call('GET /api/wiki/spaces').spaces.length, 3);
+  }
+
   // Riavvio: lo stato si rilegge; un file illeggibile viene messo da parte.
   const reload = () => { delete require.cache[require.resolve('../server/wiki')]; return require('../server/wiki'); };
+  const studio = reload().routes['GET /api/wiki/spaces']().spaces.find(s=>s.name==='Studio');
+  assert.equal(reload().routes['GET /api/wiki'](null, new URL('http://localhost/?space='+studio.id)).docs.length, 1);
   assert.equal(reload().routes['GET /api/wiki']().docs.length, state().docs.length);
   fs.writeFileSync(path.join(tmp, 'wiki-docs.json'), '{ rotto');
   const fresh = reload();

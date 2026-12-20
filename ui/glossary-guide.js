@@ -4,6 +4,81 @@
    Esempi, confronti e percorsi arrivano invece dalle voci stesse. Nessun modello e nessuna rete. */
 (() => {
   const SOURCE=String.raw`
+@linguaggi-programmazione
+borrow|ownership|rust|lifetime|puntator|pointer|reference
+Durata dei dati|Data lifetime
+Un riferimento deve restare valido fino all’ultimo uso.|A reference must stay valid through its last use.
+Disegna il proprietario del dato e segna chi può modificarlo.|Draw the data owner and mark who can mutate it.
+Una vista può sopravvivere al buffer che la ospita.|A view can outlive its backing buffer.
+Prova a riallocare il contenitore prima di leggere la vista.|Check what happens if the container reallocates before the view is read.
+type|tipo|generic|trait|interface|protocol|template
+Contratti di tipo|Type contracts
+I vincoli definiscono quali operazioni sono disponibili.|Constraints determine which operations are available.
+Scrivi una funzione generica con il vincolo più piccolo utile.|Write a generic function with the smallest useful constraint.
+Un cast può rinviare un errore al runtime.|A cast can defer a failure to runtime.
+Prova un tipo valido e uno privo di un metodo richiesto.|Try a valid type and one missing a required method.
+await|async|thread|goroutine|mutex|channel|task
+Concorrenza|Concurrency
+Le sospensioni permettono ad altre attività di cambiare lo stato.|Suspension lets other tasks change state.
+Segna i punti di attesa e chi possiede ogni risorsa.|Mark suspension points and the owner of each resource.
+Un blocco mantenuto durante una sospensione può impedire il progresso.|Holding a lock across suspension can prevent progress.
+Cancella un’attività in attesa e controlla che liberi le risorse.|Cancel a waiting task and check resource cleanup.
+lambda|closure|function|funzione|map|iterator|yield|generator
+Funzioni e iterazione|Functions and iteration
+La valutazione può avvenire quando si consuma il risultato.|Evaluation may occur when the result is consumed.
+Traccia le chiamate su una sequenza di tre elementi.|Trace calls over a three-element sequence.
+Ripetere l’iterazione può ripetere anche gli effetti collaterali.|Repeated iteration can repeat side effects.
+Interrompi al primo elemento e conta le chiamate effettive.|Stop at the first item and count actual calls.
+@motori-fisica
+contatt|collision|broad|narrow|sweep|interse
+Rilevamento dei contatti|Contact detection
+Il filtro spaziale decide quali coppie arrivano al test geometrico.|The spatial filter decides which pairs reach the geometry test.
+Mostra i volumi di ingombro e i punti di contatto.|Display bounding volumes and contact points.
+Un oggetto veloce può attraversare una parete tra due passi.|A fast object can cross a wall between steps.
+Confronta il risultato dimezzando il passo di simulazione.|Compare results after halving the simulation step.
+solver|impuls|vincolo|constraint|joint|cerniera
+Risoluzione dei vincoli|Constraint solving
+Ogni correzione può influire sugli altri vincoli del sistema.|Each correction can affect other constraints in the system.
+Misura la distanza tra gli ancoraggi dopo ogni iterazione.|Measure anchor separation after each iteration.
+Rapporti di massa estremi possono rallentare la convergenza.|Extreme mass ratios can slow convergence.
+Aumenta le iterazioni a passo costante e confronta l’errore.|Increase iterations at a fixed step and compare error.
+friction|attrito|restitution|rimbalzo|material
+Materiali fisici|Physical materials
+Entrambe le superfici contribuiscono alla risposta.|Both surfaces contribute to the response.
+Varia una proprietà alla volta su un piano inclinato.|Vary one property at a time on an inclined plane.
+La regola di combinazione dei materiali cambia il coefficiente finale.|Material mixing rules change the final coefficient.
+Misura l’angolo a cui il corpo inizia a scivolare.|Measure the angle at which the body starts sliding.
+integra|veloc|time|passo|step|damping|forza
+Evoluzione temporale|Time integration
+La stabilità dipende dal passo scelto per aggiornare il moto.|Stability depends on the step used to update motion.
+Separa il passo fisico dal ritmo di rendering.|Separate physics steps from rendering cadence.
+Applicare la stessa spinta a ogni frame lega il moto agli fps.|Applying the same impulse each frame makes motion depend on frame rate.
+Ripeti la traiettoria a 30 e 120 fps con lo stesso passo fisico.|Replay at 30 and 120 fps with the same physics step.
+@disegno-illustrazione
+prospett|perspect|fuga|orizzont|scorcio
+Spazio prospettico|Perspective space
+La posizione dell’osservatore determina le direzioni di fuga.|The viewpoint determines vanishing directions.
+Traccia l’orizzonte e costruisci una scatola di riferimento.|Draw the horizon and construct a reference box.
+Oggetti ruotati possono avere punti di fuga diversi.|Rotated objects can have different vanishing points.
+Prolunga gli spigoli paralleli della stessa scatola.|Extend parallel edges of the same box.
+luce|ombr|light|shadow|valore|chiaroscuro
+Luce e volume|Light and volume
+Le masse di valore rendono leggibile il volume da lontano.|Value masses make volume readable at a distance.
+Riduci la scena a tre grigi prima di sfumare.|Reduce the scene to three grays before blending.
+Un riflesso troppo chiaro può spezzare la massa in ombra.|Overly bright reflected light can break up a shadow mass.
+Guarda la miniatura in scala di grigi e cerca la fonte di luce.|Inspect a grayscale thumbnail and locate the light source.
+colore|color|pigment|satur|tinta|palette
+Relazioni cromatiche|Color relationships
+I colori adiacenti cambiano la percezione di una tinta.|Neighboring colors change how a hue appears.
+Prova lo stesso campione su due fondi diversi.|Try the same swatch on two backgrounds.
+Due tinte distinte possono avere lo stesso valore tonale.|Distinct hues can share a tonal value.
+Controlla se figura e sfondo restano separati in monocromia.|Check whether subject and background stay distinct in monochrome.
+line|segno|penn|brush|matita|tratto|inchiostro
+Controllo del segno|Stroke control
+Lo spessore del segno guida lo sguardo tra i piani.|Line weight guides the eye between planes.
+Disegna il contorno variando pressione e velocità separatamente.|Draw the contour varying pressure and speed separately.
+Ripassare ogni bordo con lo stesso peso appiattisce la forma.|Tracing every edge with equal weight flattens the form.
+Riduci il disegno al formato finale e verifica i bordi più sottili.|Reduce the drawing to final size and check its thinnest edges.
 @sviluppo-videogiochi
 render|shader|gpu|frame|texture|mesh|luce|ombr|draw|lod|pixel|risoluzion
 Dal frame allo schermo|From frame to screen

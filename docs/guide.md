@@ -27,7 +27,9 @@ Installed copies store their data under `%APPDATA%\Plancia\data`. Source checkou
 | `catalog.json` | Download destinations, pinned revisions and checksums |
 | `library.json` | Local prompts and skills |
 | `benchmark.json` | Results, including prompts and answers |
-| `wiki/` | Your Markdown knowledge base |
+| `wiki/` | Your original Personal Wiki |
+| `wikis/<id>/wiki/` | Markdown pages belonging to one project |
+| `wiki-spaces.json` | Project names and local identifiers |
 | `logs/` | Engine diagnostics, potentially including local paths |
 
 Treat the entire profile as private. Screenshots in this repository come from a separate demo profile. The release installer bundles only the application and its runtime dependencies.
@@ -88,3 +90,19 @@ Use **Library** to import Markdown skills and save reusable prompts. The workflo
 The **LLM Wiki** maps terms, disciplines and skills. Drag to rotate, use Shift and drag to pan, scroll to zoom, or pause animation with Space. A focused entry shows its immediate links. The overview samples a subset of nodes to keep the graph legible. Links derived from text can include homonyms.
 
 Under **Documents**, add UTF-8 text, Markdown or text-based PDF files up to 25 MiB. PDF reading requires Python 3.11 and `py -3.11 -m pip install pypdf`. Start a local model for extraction. Review generated entries and sources before sharing the Wiki folder with an agent. The open-folder and copy-path controls point to your personal Markdown files.
+## Project Wikis
+
+Open **LLM Wiki** and choose **New Wiki**. Name the project and upload a PDF,
+Markdown or text file. The active local model extracts entries when available.
+Use **My documents** to check progress and open that project's folder. Select
+**Personal** for documents saved before project Wikis were added. The
+**Glossary** map stays separate from all uploaded files.
+
+## Parallel local agents
+
+Select a preset with a separate model ID for parallel work. For a compatible
+Windows Qwengine fork use `--max-running 10 --ctx 32768 --prefill-chunk 64
+--spec none --snapshots 1 --no-vision --max-pending 16` without draft, vision
+device or disk-cache flags. For Basalt 0.10.0 use `--max-running 10` on a
+supported model. Capacity depends on the loaded weights and available KV memory.
+A long single-session context setting does not allocate ten independent windows.

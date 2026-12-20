@@ -5,7 +5,7 @@
 <p align="center"><strong>Run local models, route agents and compare their answers on Windows.</strong></p>
 <p align="center">
   <a href="https://github.com/Ruler-Dev/Plancia/releases/latest"><img alt="Download for Windows x64" src="https://img.shields.io/badge/Download-Windows_x64-ff843f?style=for-the-badge"></a>
-  <a href="https://github.com/Ruler-Dev/Plancia/releases/download/v0.1.0/Plancia-tour.mp4"><img alt="Watch the 25-second tour" src="https://img.shields.io/badge/Watch_tour-25_seconds-ae90ff?style=for-the-badge"></a>
+  <a href="https://github.com/Ruler-Dev/Plancia/releases/download/v0.2.0/Plancia-tour.mp4"><img alt="Watch the 25-second tour" src="https://img.shields.io/badge/Watch_tour-25_seconds-ae90ff?style=for-the-badge"></a>
 </p>
 
 ![Plancia overview with live request metrics and two GPU memory charts](docs/media/dashboard.png)
@@ -16,7 +16,7 @@ Plancia gives Pi, OpenCode and other OpenAI-compatible clients one local endpoin
 
 ## Installation
 
-1. Download **[Plancia Setup for Windows x64](https://github.com/Ruler-Dev/Plancia/releases/download/v0.1.0/Plancia-Setup-0.1.0-x64.exe)**. Compare its SHA-256 with the checksum on the [release page](https://github.com/Ruler-Dev/Plancia/releases/tag/v0.1.0). This preview is unsigned.
+1. Download **[Plancia Setup for Windows x64](https://github.com/Ruler-Dev/Plancia/releases/download/v0.2.0/Plancia-Setup-0.2.0-x64.exe)**. Compare its SHA-256 with the checksum on the [release page](https://github.com/Ruler-Dev/Plancia/releases/tag/v0.2.0). This preview is unsigned.
 2. Run the installer and open **Settings**. Select your engines and clients. The desktop runtime is included. Engines, model weights, drivers and optional clients are separate downloads.
 3. In **Models**, check the executable, weights, memory and context for a preset. Start it, then use **Chat** or connect a client to `http://127.0.0.1:8895/v1`.
 
@@ -34,7 +34,7 @@ Choose tasks, order the models, then select the number of repetitions. Compare t
 
 ## Knowledge graph
 
-Explore **27,058 entries across 27 English and Italian glossaries**. Search by term, definition or example. Follow links from a concept to related entries and skills, or import your own documents and let an active local model build Markdown pages.
+Explore **28,585 entries across 30 English and Italian glossaries**. Search by term, definition or example. Follow links from a concept to related entries and skills, or choose **New Wiki** to give a project its own documents, queue and Markdown folder. The built-in glossary stays separate. Drawing and illustration, physics engines and programming languages are preview collections with 611, 440 and 476 entries respectively.
 
 ![LLM Wiki showing connections among disciplines, skills and terms](docs/media/wiki.png)
 
@@ -42,7 +42,7 @@ Explore **27,058 entries across 27 English and Italian glossaries**. Search by t
 | --- | --- |
 | [![A focused view of prefill and its connections](docs/media/term.png)](docs/media/term.png) | [![Searching for a graphics issue in plain language](docs/media/search.png)](docs/media/search.png) |
 
-Screenshots and the [video tour](https://github.com/Ruler-Dev/Plancia/releases/download/v0.1.0/Plancia-tour.mp4) use synthetic requests and simulated hardware activity. They illustrate the controls. For reproducible measurements, run a suite on your own hardware.
+Screenshots and the [video tour](https://github.com/Ruler-Dev/Plancia/releases/download/v0.2.0/Plancia-tour.mp4) use synthetic requests and simulated hardware activity. They illustrate the controls. For reproducible measurements, run a suite on your own hardware.
 
 ## Engines and agents
 

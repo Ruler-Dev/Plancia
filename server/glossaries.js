@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const dir = path.join(__dirname, 'glossaries');
-const names = ['games', 'web', 'systems', 'inference', 'arts', 'ux', 'backend', 'worlds', 'agents'];
+const names = ['games', 'web', 'systems', 'inference', 'arts', 'ux', 'backend', 'worlds', 'agents', 'disegno', 'motori-fisica', 'linguaggi-programmazione'];
 const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[\s_–-]+/g, ' ').trim();
 
 function read() {

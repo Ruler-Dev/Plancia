@@ -128,6 +128,19 @@ async function test() {
         await run('document.querySelector(".atlas-node").click();document.querySelector("[data-at=back]").click()');
         assert.equal(await run('document.querySelector(".atlas-node").dataset.node'),first);
         await run('document.querySelector("[data-at=home]").click()');
+        if(width===1366){
+          await run(`document.querySelector('[data-new-wiki]').click();
+            document.querySelector('.wiki-create input').value='Design notes';
+            document.querySelector('.wiki-create form').requestSubmit()`);
+          for(let i=0;i<60&&!await run('!!document.querySelector("[data-at=documents]")');i++)await wait(100);
+          assert.equal(await run('document.querySelector(".atlas-side h3")?.textContent'),'Design notes');
+          assert.equal(await run('document.querySelectorAll(".atlas-node").length'),0);
+          await run(`document.querySelector('dialog.wiki-docs[open]').close();
+            const spaceSelector=document.querySelector('.wiki-space');
+            spaceSelector.value='';spaceSelector.dispatchEvent(new Event('change'))`);
+          for(let i=0;i<80&&!await run('!!document.querySelector(".atlas-node")');i++)await wait(100);
+          assert(await run('document.querySelectorAll(".atlas-node").length>=30'));
+        }
       }
       if(tab==='benchmark'){
         const pane=async name=>{await run(`document.querySelector('[data-bench="pane"][data-v="${name}"]').click()`);await wait(100);

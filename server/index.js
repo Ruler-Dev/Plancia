@@ -121,7 +121,7 @@ const routes = {
   'POST /api/setup/models':exclusive(b=>({results:setup.configure(b.clients,b.preset)})),
   'POST /api/setup/skills':b=>setup.installSkills(b.id,b.target),
   ...library.routes,
-  'GET /api/glossaries': () => {const result=require('./glossaries').read();result.glossaries.push(...wiki.read());return {...result,dependencies:require('./skill-pack').DEPENDENCIES};},
+  'GET /api/glossaries': () => {const result=require('./glossaries').read();return {...result,dependencies:require('./skill-pack').DEPENDENCIES};},
   ...benchmark.routes,
   ...metrics.routes,
   // Un avvio accettato ma non ancora visibile nello stato del motore non va scavalcato.

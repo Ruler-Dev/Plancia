@@ -5,12 +5,14 @@
   const {norm,index}=window.PlanciaIndex;
   let root,side,input,back,graph,active=false,loading=false,dirty=true;
   let focus=null,targets=[],history=[],page=0,queued,view,docs;
+  let space='', selector, epoch=0;
+  const scoped=(route,id=space)=>route+'?space='+encodeURIComponent(id);
   const step=36;
   const q=s=>root.querySelector(s);
   function mount(el) {
     root=el;
-    el.innerHTML='<header class="atlas-head"><h2>LLM Wiki</h2>'+
-      '<input type="search" aria-label="Search for a node" placeholder="Search terms, disciplines and skills"><button type="button" class="btn wiki-docs-open">Documents</button></header>'+
+    el.innerHTML='<header class="atlas-head"><h2>LLM Wiki</h2><select aria-label="Wiki space" class="wiki-space"><option value="">Glossary</option><option value="personal">Personal</option></select><button class="btn" data-new-wiki>+ New Wiki</button>'+
+      '<input type="search" aria-label="Search for a node" placeholder="Search terms, disciplines and skills"><button type="button" class="btn wiki-docs-open">My documents</button></header>'+
       '<div class="atlas-body"><div class="atlas-field"><canvas tabindex="0" aria-label="Drag to rotate, Shift-drag to pan. Use the arrow keys to rotate, Space to pause, + and − to zoom. Every node is also available in the list."></canvas>'+
       '<div class="atlas-tools"><button data-at="back" class="btn sm" aria-label="Back">←</button><button data-at="home" class="btn sm">Full network</button>'+
       '<button data-at="minus" class="btn sm" aria-label="Zoom out">−</button><button data-at="plus" class="btn sm" aria-label="Zoom in">+</button>'+
@@ -19,8 +21,31 @@
       '<div class="wiki-tip" hidden><b></b><small></small></div>'+
       '<div class="atlas-legend">'+names.map((n,i)=>'<span><i style="--dot:'+tones[i]+'"></i>'+n+'</span>').join('')+'<span class="wiki-count"></span></div></div>'+
       '<section class="atlas-side" aria-label="Details and links">Indexing…</section></div>';
+    selector=q('.wiki-space');
+    const create=document.createElement('dialog');
+    create.className='wiki-docs wiki-create';
+    create.innerHTML='<form><h3>New document Wiki</h3><p class="hint">A separate map, upload queue and Markdown folder. Only documents you add here will appear on this map.</p><label>Wiki name<input required maxlength="64" placeholder="Game design notes" autocomplete="off"></label><p role="alert"></p><footer><button type="button" class="btn">Cancel</button><button class="btn primary">Create Wiki</button></footer></form>';
+    el.append(create);
+    q('[data-new-wiki]').onclick=()=>{create.querySelector('form').reset();create.querySelector('[role=alert]').textContent='';create.showModal();};
+    create.querySelector('button').onclick=()=>create.close();
+    create.querySelector('form').onsubmit=async e=>{
+      e.preventDefault();
+      const submit=create.querySelector('.primary');
+      if(submit.disabled)return;
+      submit.disabled=true;
+      try{
+        const entry=await api('/api/wiki/create',{name:create.querySelector('input').value});
+        selector.add(new Option(entry.name,entry.id));
+        create.close();switchSpace(entry.id);q('.wiki-docs-open').click();
+      }catch(err){create.querySelector('[role=alert]').textContent=err.message;}
+      finally{submit.disabled=false;}
+    };
+    selector.onchange=()=>switchSpace(selector.value);
+    api('/api/wiki/spaces').then(({spaces=[]})=>{
+      for(const item of spaces)if(![...selector.options].some(o=>o.value===item.id))selector.add(new Option(item.name,item.id));
+    }).catch(err=>toast(err.message,true));
     docs=documents(el);
-    side=q('.atlas-side'); input=q('input');back=q('[data-at=back]');
+    side=q('.atlas-side'); input=q('.atlas-head input');back=q('[data-at=back]');
     input.oninput=()=>{page=0;show();};
     input.onkeydown=e=>{if(e.key==='Enter'&&targets[0]&&norm(input.value))go(targets[0]);};
     view=window.PlanciaCortex(el,node=>{
@@ -39,6 +64,7 @@
       if(!b||b.disabled||!graph)return;
       if(b.dataset.node!==undefined){go(graph.nodes[Number(b.dataset.node)]);return;}
       switch(b.dataset.at){
+        case 'documents':q('.wiki-docs-open').click();break;
         case 'home':go(null);break;
         case 'back':{
           const previous=history.pop();
@@ -66,17 +92,28 @@
     window.addEventListener('plancia:library',e=>{if(!e.detail?.selectionOnly)invalidate();});
     window.addEventListener('plancia:glossaries',invalidate);
   }
+  function switchSpace(id){
+    if(id===space)return;
+    ++epoch;space=id;selector.value=id;
+    focus=graph=queued=null;targets=[];history=[];page=0;input.value='';
+    input.placeholder=id?'Search this Wiki':'Search terms, disciplines and skills';
+    side.textContent='Indexing…';docs.reset();
+    q('.atlas-field').style.visibility='hidden';
+    dirty=true;
+    if(active)load();
+  }
   async function load(){
     if(loading)return;
     loading=true;dirty=false;
     let failed=false;
     try{
-      const refresh=!graph&&await docs.first();
-      const [a,b]=await Promise.all([window.PlanciaGlossaries.catalog(refresh),api('/api/library')]);
+      const [a,b]=space?[await api(scoped('/api/wiki/entries')),{skills:[]}]:
+        await Promise.all([window.PlanciaGlossaries.catalog(),api('/api/library')]);
       const next=await index(a.glossaries,b.skills,a.dependencies||{},()=>dirty||!active);
       if(!next||dirty||!active){dirty=true;return;}
       const camera=graph&&view.camera();
       graph=next;history=[];
+      q('.atlas-field').style.visibility='';
       focus=next.nodes.find(n=>n.kind===focus?.kind&&n.id===focus.id)||null;
       if(queued)resolveOpen();else show(camera);
     }catch{
@@ -88,6 +125,7 @@
     }
   }
   function open(id,text='',term=''){
+    switchSpace('');
     queued={id,text,term};window.planciaGo('atlante');
     if(graph&&!loading&&!dirty)resolveOpen();
   }
@@ -120,6 +158,10 @@
       title='Full index';
       detail='<div class="wiki-stats">'+[[terms.length,'terms'],[groups.length,'disciplines'],[abilities.length,'skills']].map(([n,label])=>'<div><strong>'+int(n)+'</strong>'+label+'</div>').join('')+'</div>'+
         '<p class="hint">Open a discipline to see all its terms. The initial map shows up to 48 per discipline.</p>';
+      if(space){
+        title=selector.selectedOptions[0].textContent;
+        detail='<p class="hint">'+int(terms.length)+' entries · '+int(groups.length)+' disciplines</p><p>'+(terms.length?'Select a discipline or search this Wiki.':'Add a document and start a local model to build this map.')+'</p><button class="btn primary" data-at="documents">Manage documents</button>';
+      }
       items=[...groups,...abilities];
     }else{
       title=focus.label;
@@ -181,7 +223,9 @@
       }
     }
     async function read(){
-      const next=await api('/api/wiki');
+      const ticket=epoch;
+      const next=await api(scoped('/api/wiki'));
+      if(ticket!==epoch)return null;
       last=Date.now();state=next;render();
       return next;
     }
@@ -190,10 +234,9 @@
       polling=(async()=>{
         const before=state?.running,next=await read();
         // La rete si reindicizza a documento concluso, non a ogni parte.
-        if(next.revision&&(seen===undefined?next.entries>0:next.revision!==seen)&&(!next.running||(before&&next.running!==before))){
-          await window.PlanciaGlossaries.catalog(true);
+        if(next?.revision&&(seen===undefined?next.entries>0:next.revision!==seen)&&(!next.running||(before&&next.running!==before))){
           seen=next.revision;
-          window.dispatchEvent(new CustomEvent('plancia:glossaries'));
+          dirty=true;if(active)load();
         }
       })().finally(()=>{polling=null;});
       return polling;
@@ -205,15 +248,18 @@
     });
     async function send(files){
       if(sending||!files.length)return;
-      const step=900000;
+      const step=900000, destination=space;
+      if(!destination)return;
+      selector.disabled=q('[data-new-wiki]').disabled=true;
       for(const [i,f] of files.entries()){
         try{
           sending='Uploading '+f.name+(files.length>1?' ('+(i+1)+' of '+files.length+')':'')+'…';render();
-          const {upload}=await api('/api/wiki/upload',{name:f.name,size:f.size});
+          const {upload}=await api(scoped('/api/wiki/upload',destination),{name:f.name,size:f.size});
           for(let offset=0;offset<f.size;offset+=step)
-            await api('/api/wiki/upload',{upload,offset,data:await base64(f.slice(offset,offset+step))});
+            await api(scoped('/api/wiki/upload',destination),{upload,offset,data:await base64(f.slice(offset,offset+step))});
         }catch(e){toast(f.name+' · '+e.message,true);}
       }
+      selector.disabled=q('[data-new-wiki]').disabled=false;
       sending='';
       await sync().catch(()=>{});render();
     }
@@ -223,7 +269,7 @@
       const copied=document.execCommand('copy')?Promise.resolve():navigator.clipboard.writeText(folder.value);
       return copied.then(()=>toast('Path copied'),()=>toast('Copy failed. The path is selected: press Ctrl+C.',true));
     }
-    opener.onclick=()=>{armed='';dialog.showModal();sync().catch(e=>toast(e.message,true));};
+    opener.onclick=()=>{if(!space)switchSpace('personal');armed='';dialog.querySelector('h3').textContent=selector.selectedOptions[0].textContent+' · Documents';dialog.showModal();sync().catch(e=>toast(e.message,true));};
     dialog.onclick=async e=>{
       if(e.target===dialog){dialog.close();return;}
       const b=e.target.closest('[data-wd]');
@@ -235,8 +281,8 @@
       if(action==='remove'&&armed!==id){armed=id;render();return;}
       armed='';
       try{
-        if(action==='retry')await api('/api/wiki/resume',{id});
-        else await api('/api/wiki/'+action,id?{id}:{});
+        if(action==='retry')await api(scoped('/api/wiki/resume'),{id});
+        else await api(scoped('/api/wiki/'+action),id?{id}:{});
         if(action!=='open')await read();
         sync().catch(()=>{});
       }catch(err){toast(err.message,true);}
@@ -250,15 +296,18 @@
       if(!hasFiles(e))return;
       e.preventDefault();drop.classList.remove('over');
       const files=[...e.dataTransfer.files];
-      if(!dialog.open)dialog.showModal();
+      if(!dialog.open)opener.click();
       send(files);
     });
     return {
-      // Alla prima apertura il catalogo può essere già in memoria da un'altra scheda.
-      async first(){
-        try{const next=await read();seen=next.revision;return next.entries>0;}catch{return false;}
+      reset(){
+        state=null;seen=undefined;polling=null;last=0;armed=drawn='';
+        list.replaceChildren();folder.value='';status.textContent='';
+        opener.textContent=space?'Documents':'My documents';
+        if(dialog.open)dialog.close();
       },
       update(visible){
+        if(!space)return;
         const open=state?.docs?.some(d=>d.status==='queued'||d.status==='processing');
         if((visible&&graph||open)&&!document.hidden&&Date.now()-last>(open||dialog.open?2000:6000)){last=Date.now();sync().catch(()=>{});}
       }

@@ -252,6 +252,11 @@ async function main() {
   assert.deepStrictEqual(type(await call('B')), [503, 'gpu_locked']);
   assert.deepStrictEqual(log, []);
   fs.writeFileSync(owner, `Plancia ${process.pid} a-lungo 2026`);
+  up('a-lungo', 'starting');
+  const warming = call('A');
+  await until(() => current.status().waiting === 1, 'own GPU during startup');
+  up('a-lungo');
+  assert.equal((await warming).body.da, 'A');
   const own = call('B');
   await until(() => state.status === 'stopping', 'arresto'); fs.rmSync(lockDir, { recursive: true });
   assert.strictEqual((await own).body.da, 'B');

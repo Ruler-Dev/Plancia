@@ -101,7 +101,7 @@ function createSwap(overrides = {}) {
     const preset = presetFor(modelId);
     if (deps.runner.state.status === 'external') throw externalError();
     if (guard()) throw new SwapError(503, 'busy', 'Plancia is busy (benchmark, conversion or manual start): the model cannot be switched now. Try again later.', 30);
-    if (deps.gpuLocked(deps.runner.state.status === 'ready' ? deps.runner.state.presetId : null)) throw new SwapError(503, 'gpu_locked', 'Plancia: the GPU is reserved for another job. Try again when it finishes.', 60);
+    if (deps.gpuLocked(['starting', 'ready', 'stopping'].includes(deps.runner.state.status) ? deps.runner.state.presetId : null)) throw new SwapError(503, 'gpu_locked', 'Plancia: the GPU is reserved for another job. Try again when it finishes.', 60);
     const f = failures.get(modelId);
     if (f && Date.now() < f.until) throw f.error;
     return preset;

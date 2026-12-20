@@ -1,0 +1,1052 @@
+[
+ {
+  "term": "Barra antirollio",
+  "definition": "Elemento che collega le ruote opposte di un asse e riduce l'inclinazione in curva, trasferendo carico alla ruota interna. Nei giochi è una forza proporzionale alla differenza di compressione tra le due ruote.",
+  "example": "Una barra con rigidezza 8.000 N/m riduce la rollata dell'auto in curva da 5° a 3°."
+ },
+ {
+  "term": "Deportanza",
+  "definition": "Forza aerodinamica verso il basso proporzionale al quadrato della velocità, che aumenta l'aderenza senza aumentare la massa. Si applica come forza sul baricentro o sugli assi in funzione della velocità.",
+  "example": "A 250 km/h una monoposto genera deportanza pari a oltre il doppio del suo peso."
+ },
+ {
+  "term": "Assistenza alla guida arcade",
+  "definition": "Insieme di aiuti applicati sopra la fisica, come controsterzo automatico, ritorno alla traiettoria, riduzione dell'angolo di deriva e gravità maggiorata. Fa percepire l'auto prevedibile anche con una fisica semplificata.",
+  "example": "Un gioco arcade riduce la velocità laterale del 20% a ogni passo per far «incollare» l'auto alla strada."
+ },
+ {
+  "term": "Chaos Vehicles",
+  "definition": "Sistema di veicoli di Unreal basato su Chaos con componenti per ruote, motore, trasmissione e sospensioni. Offre raycast per le ruote, curve di coppia e differenziale configurabili, e sostituisce PhysX Vehicles.",
+  "example": "Una jeep Chaos con quattro ruote, curva di coppia e rapporti di cambio personalizzati si guida su terreni diversi."
+ },
+ {
+  "term": "Soft body",
+  "definition": "Corpo deformabile simulato con particelle, molle o elementi finiti, che mantiene la forma tramite vincoli di volume e rigidezza. Costa molto più di un corpo rigido e si usa per gelatine, carne, gomma e oggetti elastici.",
+  "example": "Una palla di gelatina con 200 particelle e vincoli di volume si schiaccia al contatto e ritorna rotonda."
+ },
+ {
+  "term": "Simulazione massa-molla",
+  "definition": "Modello in cui la massa è concentrata in nodi collegati da molle con rigidezza e smorzamento. Semplice e facile da parallelizzare, ma poco realistico per grandi deformazioni e dipendente dalla topologia della rete.",
+  "example": "Un cuscino è una griglia 10×10 di nodi con molle strutturali, di taglio e di flessione."
+ },
+ {
+  "term": "Position-based dynamics",
+  "definition": "Metodo che corregge direttamente le posizioni per soddisfare i vincoli, senza passare per forze. È incondizionatamente stabile e controllabile, per cui è usato per tessuti, corde, corpi molli e fluidi nei giochi.",
+  "example": "Un vincolo di distanza tra due particelle sposta ciascuna di metà dell'errore, ripetuto 8 volte per passo."
+ },
+ {
+  "term": "Extended position-based dynamics",
+  "definition": "Evoluzione del PBD che introduce rigidezza fisicamente significativa e indipendente dalle iterazioni, usando una formulazione con compliance. Permette materiali con comportamento prevedibile anche cambiando il numero di iterazioni.",
+  "example": "Con XPBD una compliance di 1e-6 produce la stessa rigidità sia con 4 sia con 16 iterazioni."
+ },
+ {
+  "term": "Cloth con vincoli di distanza e flessione",
+  "definition": "Rete di particelle in cui vincoli di distanza mantengono le dimensioni e vincoli di flessione controllano le pieghe. Aggiungendo vincoli di taglio si impedisce al tessuto di deformarsi come un graticcio.",
+  "example": "Una bandiera 40×25 particelle usa vincoli strutturali, di taglio e di flessione con rigidezza decrescente."
+ },
+ {
+  "term": "Vincolo di massima distanza del tessuto",
+  "definition": "Limite che impedisce alle particelle del tessuto di allontanarsi troppo dalla posa animata, per evitare che la stoffa voli via o attraversi il corpo. Si dipinge per vertice sulla mesh: zero vicino al corpo, valori alti ai lembi.",
+  "example": "Il bordo di un mantello ha massima distanza 0,4 m, mentre le spalle sono vincolate a 0 m."
+ },
+ {
+  "term": "Collisione del tessuto con capsule",
+  "definition": "Approssimazione del corpo con poche capsule e sfere per far collidere la stoffa a basso costo. Più economico di una mesh e più stabile; la qualità dipende dalla vicinanza delle capsule ai volumi reali.",
+  "example": "Un cavaliere ha 14 capsule per il corpo: la gonna le evita e non si infila nelle gambe."
+ },
+ {
+  "term": "Autocollisione del tessuto",
+  "definition": "Rilevamento di contatti tra parti dello stesso tessuto, per evitare che pieghe e cuciture si attraversino. Costa molto: spesso si limita a una distanza minima tra particelle o si attiva solo su zone critiche.",
+  "example": "Una cappa con pieghe usa un raggio di autocollisione di 0,01 m e si evita il compenetrarsi delle falde."
+ },
+ {
+  "term": "Vento sul tessuto",
+  "definition": "Forza applicata alle particelle in base alla normale del triangolo e alla velocità relativa del vento. Aggiungere variazioni casuali (turbolenza) rende l'animazione di bandiere e vele più naturale.",
+  "example": "Una bandiera con vento base di 5 m/s e raffiche del 40% oscilla in modo irregolare e credibile."
+ },
+ {
+  "term": "Capelli fisici",
+  "definition": "Simulazione di ciocche come catene di particelle vincolate alla testa, con collisione con testa e spalle. Si usa pochi fili guida interpolati per riempire la capigliatura: il costo scala con le catene simulate, non con i capelli visibili.",
+  "example": "Una pettinatura da 80.000 fili visibili è guidata da 400 catene da 8 nodi."
+ },
+ {
+  "term": "Ossa secondarie a molla",
+  "definition": "Catena di ossa che segue il movimento dell'animazione con inerzia e ritardo, creata con un modello a molla smorzata. Si usa per code, orecchie, accessori, gonne e ciuffi, a costo ridotto rispetto alla fisica completa.",
+  "example": "Le orecchie di un coniglio oscillano con una molla di frequenza 6 Hz e smorzamento 0,5 quando il personaggio si ferma."
+ },
+ {
+  "term": "Fluido a particelle SPH",
+  "definition": "Smoothed Particle Hydrodynamics: ogni particella porta le proprietà del fluido e interagisce con i vicini entro un raggio, calcolando densità, pressione e viscosità. È flessibile ma costoso, con migliaia di particelle per effetti d'acqua.",
+  "example": "Una cascata simulata con 40.000 particelle SPH sul GPU mantiene 60 fps con raggio di interazione 0,05 m."
+ },
+ {
+  "term": "Fluidi su griglia",
+  "definition": "Simulazione che discretizza il fluido su griglia e risolve le equazioni di Navier-Stokes semplificate, spesso con advezione semi-lagrangiana e proiezione di pressione. È ideale per fumo e fuoco; ad acqua richiede traccia della superficie.",
+  "example": "Una nube di fumo 128×128×128 esegue la proiezione di pressione con 20 iterazioni di Jacobi."
+ },
+ {
+  "term": "Superficie d'acqua con onde di altezza",
+  "definition": "Approssimazione che rappresenta la superficie come campo di altezze animato da equazioni d'onda o somme di onde (Gerstner). Poco costosa e adatta a oceani e laghi, ma non simula acqua che si rompe o schizza.",
+  "example": "Un oceano di 256×256 punti con 4 onde di Gerstner fa muovere le barche, campionando l'altezza nei punti di galleggiamento."
+ },
+ {
+  "term": "Sistema di particelle con collisione",
+  "definition": "Particelle (scintille, detriti, gocce) che rimbalzano su un mondo semplificato, spesso sul GPU con profondità o campi di distanza. Raramente interagiscono con corpi rigidi: ciò le rende economiche e perfette per effetti visivi.",
+  "example": "Le scintille di una saldatura rimbalzano sul pavimento usando il depth buffer e svaniscono dopo 1,5 secondi."
+ },
+ {
+  "term": "Campo di distanza con segno",
+  "definition": "Griglia o funzione che restituisce la distanza dal punto più vicino a una superficie, negativa all'interno. Permette collisioni rapide per particelle, IA e personaggi, senza triangoli: basta leggere la distanza e il gradiente.",
+  "example": "Una particella legge il campo SDF: se la distanza è negativa viene spinta lungo il gradiente di quanto serve per uscire."
+ },
+ {
+  "term": "Distruzione con frammenti pre-calcolati",
+  "definition": "Oggetto rotto in pezzi (Voronoi o taglio manuale) preparati in editor e sostituiti al momento dell'impatto. Dà controllo artistico e basso costo runtime; richiede molti collider e pulizia dopo pochi secondi.",
+  "example": "Un muro in 40 frammenti pre-tagliati si sfascia sotto un colpo da 3.000 N e i pezzi spariscono dopo 10 s."
+ },
+ {
+  "term": "Geometry Collection",
+  "definition": "Asset di Unreal che raggruppa frammenti di una geometria in una gerarchia di pezzi connessi da giunti, usato dal sistema di distruzione Chaos. Si può frammentare in editor e usare campi di forza per rompere solo certe zone.",
+  "example": "Un edificio è una Geometry Collection con tre livelli di frammenti; l'esplosione rompe solo i primi due."
+ },
+ {
+  "term": "Soglia di danno per frammentazione",
+  "definition": "Valore di impulso o danno oltre il quale un pezzo si stacca dal gruppo. Tarare soglie per livello di gerarchia produce rotture credibili: prima crepe, poi pezzi grossi, poi macerie.",
+  "example": "Per rompere il blocco di cemento servono 8.000 N·s al livello 1, ma solo 2.000 per i frammenti del livello 2."
+ },
+ {
+  "term": "Pezzi dormienti nella distruzione",
+  "definition": "Frammenti non ancora staccati mantenuti come statici o cinematici finché non vengono colpiti. Evitano di simulare centinaia di pezzi fermi e attivano la fisica solo dove serve, risparmiando CPU.",
+  "example": "Dopo un'esplosione sul lato est, solo 60 dei 400 frammenti del muro diventano dinamici."
+ },
+ {
+  "term": "Detriti con vita limitata",
+  "definition": "Pezzi creati dalla distruzione che si dissolvono o vengono rimossi dopo un tempo o quando escono dalla vista. Riducono il numero di corpi attivi; la dissolvenza (scala o alfa) nasconde la scomparsa.",
+  "example": "I frammenti si riducono di scala in 1 secondo dopo 8 secondi di vita, tornando al pool."
+ },
+ {
+  "term": "FixedUpdate",
+  "definition": "Callback di Unity eseguita a ogni passo fisico fisso, zero o più volte per frame. È il posto giusto per applicare forze, leggere velocità e muovere rigidbody; per input e logica di frame resta Update.",
+  "example": "AddForce(Vector3.up * 20) dentro FixedUpdate produce sempre la stessa spinta, qualunque sia il framerate."
+ },
+ {
+  "term": "Modalità di collisione continua in Unity",
+  "definition": "Impostazione del rigidbody con quattro opzioni: Discrete (rapida, può avere tunneling), Continuous (contro statici), Continuous Dynamic (contro tutti) e Continuous Speculative. Aumenta il costo per i corpi che la attivano.",
+  "example": "Il proiettile usa Continuous Dynamic mentre le casse restano su Discrete per non pesare sul frame."
+ },
+ {
+  "term": "Physics.Simulate",
+  "definition": "Funzione di Unity che avanza la simulazione di un tempo dato quando la modalità di simulazione è su Script. Serve per replay, rollback, test e predizioni, con la contropartita che il motore non avanza più da solo.",
+  "example": "Un test automatico chiama Physics.Simulate(0.02f) 50 volte e verifica che la palla sia atterrata dopo un secondo."
+ },
+ {
+  "term": "Physics Debugger di Unity",
+  "definition": "Finestra che visualizza collider, contatti e query con colori per tipo (statico, cinematico, dinamico, trigger) e permette di isolare layer. È il primo strumento da aprire quando un oggetto sembra «non collidere» o collide con qualcosa di invisibile.",
+  "example": "Aprendo il Physics Debugger si scopre un trigger invisibile grande 20 m che bloccava i raycast del giocatore."
+ },
+ {
+  "term": "Physic Material di Unity",
+  "definition": "Asset con attrito dinamico, attrito statico, rimbalzo e modalità di combinazione assegnato a un collider. Nelle versioni recenti si chiama Physics Material; più asset per superfici diverse evitano di toccare i parametri sui singoli oggetti.",
+  "example": "Il materiale «Ghiaccio» con attrito 0,05 è assegnato al lago, mentre il «Gomma» con rimbalzo 0,9 alla palla."
+ },
+ {
+  "term": "Physics.IgnoreCollision",
+  "definition": "Chiamata che disattiva le collisioni tra due collider specifici, anziché tra layer interi. Utile per proiettili che nascono dentro il tiratore o per attraversare un oggetto portato in mano, tenendo gli altri contatti attivi.",
+  "example": "Alla creazione, il proiettile ignora il collider del tiratore per 0,2 s per non esplodergli addosso."
+ },
+ {
+  "term": "WheelCollider",
+  "definition": "Componente Unity per ruote con sospensione, attrito dello pneumatico a curve e motore o freno. Funziona con raycast e non è un corpo fisico: serve a veicoli credibili senza costruire giunti, ma richiede tarare distanza e curve.",
+  "example": "Un WheelCollider con sospensione da 0,3 m, spring 35.000 e damper 4.500 regge un pickup da 1.500 kg."
+ },
+ {
+  "term": "Unity Physics e Havok Physics per DOTS",
+  "definition": "Backend fisici basati su ECS: Unity Physics è senza stato e deterministico sulla stessa piattaforma; Havok Physics è l'alternativa con stato, più robusta su grandi simulazioni. Consentono migliaia di corpi grazie a job system e Burst.",
+  "example": "Un gioco RTS con 8.000 unità usa Unity Physics su ECS ed esegue collisioni in parallelo su tutti i core."
+ },
+ {
+  "term": "Rigidbody2D",
+  "definition": "Corpo fisico 2D di Unity basato su Box2D, con tipi Dynamic, Kinematic e Static, simulazione e collider separati dal 3D. Non interagisce con i collider 3D, quindi un gioco 2.5D deve scegliere un solo sistema.",
+  "example": "Un platform 2D usa Rigidbody2D con gravity scale 3 per saltare in modo scattante."
+ },
+ {
+  "term": "Effector 2D",
+  "definition": "Componente di Unity che modifica i contatti di un collider 2D: piattaforma a senso unico, area di spinta, superficie con velocità o galleggiamento. Evita di scrivere callback personalizzate per comportamenti comuni.",
+  "example": "Un PlatformEffector2D con arco di 180° rende la piattaforma calpestabile solo dall'alto."
+ },
+ {
+  "term": "Chaos Physics",
+  "definition": "Motore fisico predefinito di Unreal Engine 5, sviluppato da Epic. Offre corpi rigidi, distruzione, tessuti, veicoli e campi, con solver sincrono o asincrono e debug integrato; ha sostituito PhysX negli ambienti nuovi.",
+  "example": "Un progetto UE5 usa Chaos per frammentare una torre con Geometry Collection e simulare il crollo."
+ },
+ {
+  "term": "Physics Asset di Unreal",
+  "definition": "Asset che associa a uno scheletro corpi fisici e vincoli, usato per ragdoll, collisioni precise dei personaggi e simulazioni di parti. Si modifica nel Physics Asset Editor, con profili di vincolo e controllo per osso.",
+  "example": "Il Physics Asset di un orco ha 18 corpi con capsule e vincoli a cono e torsione."
+ },
+ {
+  "term": "Tipo di oggetto e canale di traccia",
+  "definition": "Nel sistema di collisioni di Unreal, il tipo di oggetto dice che cosa è un collider (WorldStatic, Pawn, PhysicsBody), il canale di traccia definisce cosa stai chiedendo con una query (Visibility, Camera). Le risposte combinano i due.",
+  "example": "Il raggio su canale Visibility colpisce i muri ma non i volumi trigger configurati su Ignore per quel canale."
+ },
+ {
+  "term": "Line Trace by Channel",
+  "definition": "Nodo e funzione di Unreal per lanciare un raggio su un canale e ottenere un Hit Result. Esistono varianti Multi, By Object Type e Sphere Trace; l'ingresso Trace Complex attiva la collisione per triangolo.",
+  "example": "Un fucile lancia un Line Trace by Channel di 5.000 cm dalla bocca dell'arma e legge l'attore colpito."
+ },
+ {
+  "term": "Hit Result",
+  "definition": "Struttura di Unreal che raccoglie i dati di un urto o di una query: punto d'impatto, normale, distanza, attore, componente, materiale fisico e osso. È l'oggetto base per effetti, danno e decal.",
+  "example": "Dal Hit Result si legge il Physical Material per scegliere il suono di passo e la decal giusta."
+ },
+ {
+  "term": "Simulate Physics di Unreal",
+  "definition": "Opzione di un componente primitive che lo fa muovere dalla fisica. Richiede la collisione abilitata per la fisica e, in una gerarchia, di norma il componente radice. Dimenticare di attivarla è la causa più comune di oggetti che restano fermi nel livello.",
+  "example": "Spuntare Simulate Physics su una cassa con Collision Enabled su Query Only non fa cadere nulla."
+ },
+ {
+  "term": "Collisione semplice e complessa",
+  "definition": "In Unreal, la collisione semplice usa forme primitive e convesse, ed è quella della fisica; la complessa usa i triangoli della mesh, e serve a query precise. Si può usare la complessa come semplice per corpi statici, mai per quelli dinamici.",
+  "example": "Un'architettura statica usa «Use Complex Collision As Simple» per essere calpestabile al triangolo."
+ },
+ {
+  "term": "Prefisso UCX per collisione",
+  "definition": "Convenzione di importazione in Unreal: mesh extra con nome UCX_NomeOggetto_01 vengono importate come collisione convessa dell'oggetto. Permette di disegnare in DCC la collisione ottimizzata, con prefissi UBX, USP e UCP per box, sfere e capsule.",
+  "example": "Il modello Sedia_Mesh porta con sé UCX_Sedia_Mesh_01 e UCX_Sedia_Mesh_02 per schienale e seduta."
+ },
+ {
+  "term": "Physical Material di Unreal",
+  "definition": "Asset con attrito, restituzione, densità e superficie di tipo (Surface Type) assegnabile ai collider. Il tipo di superficie colpito permette di scegliere suoni, particelle e decal diversi per ogni materiale.",
+  "example": "Il materiale «Metallo» ha surface type Metal e fa partire scintille e il suono di colpo metallico."
+ },
+ {
+  "term": "Substepping in Unreal",
+  "definition": "Impostazione di progetto che divide un passo fisico in sotto-passi a durata massima fissa, con un tetto al numero di sotto-passi per frame. Aumenta la stabilità con framerate bassi a costo di più CPU; predefiniti 6 sotto-passi e 1/60 s.",
+  "example": "Con Max Substep Delta Time 0,008 e 6 sotto-passi, un'auto resta stabile anche a 30 fps."
+ },
+ {
+  "term": "Physics Constraint Component",
+  "definition": "Componente Unreal che unisce due componenti con un vincolo configurabile per ciascun asse (libero, limitato, bloccato) e motori. È l'equivalente del giunto configurabile e si usa per cerniere, cavi, ponti e sportelli.",
+  "example": "Un cancello ha un constraint con rotazione libera su Z limitata a 100° e bloccata sugli altri assi."
+ },
+ {
+  "term": "Physics Handle di Unreal",
+  "definition": "Componente per afferrare e trascinare un componente fisico verso una posizione con un vincolo morbido. Con stiffness e damping regolabili permette di sollevare casse senza trapassare i muri.",
+  "example": "Il giocatore tiene un oggetto davanti con Physics Handle: stiffness 5.000, damping 200, e lo lancia rilasciandolo."
+ },
+ {
+  "term": "Field System di Chaos",
+  "definition": "Sistema di Unreal per applicare campi (forza, velocità, rottura, stato dinamico) a regioni dello spazio, con operatori che combinano sfere, scatole e rumore. Serve a innescare e modulare la distruzione.",
+  "example": "Un campo radiale di raggio 500 cm con falloff lineare rompe solo i frammenti vicini al punto d'esplosione."
+ },
+ {
+  "term": "Chaos Visual Debugger",
+  "definition": "Strumento di Unreal che registra e riproduce la simulazione Chaos frame per frame, mostrando corpi, contatti, forze e vincoli. Permette di inspezionare una singola istanza instabile anche dopo che il gioco è terminato.",
+  "example": "Con il CVD si scorre al passo esatto dove una pila di 12 casse inizia a oscillare e si ispezionano i contatti."
+ },
+ {
+  "term": "Mover e movimento di personaggio in Unreal",
+  "definition": "Il CharacterMovementComponent muove il personaggio con sweep e logica cinematica, non con rigidbody. Il sistema Mover, più recente, introduce movimenti modulari e simulazione deterministica per rete e rollback.",
+  "example": "Un personaggio che scivola su una rampa usa i parametri Walkable Floor Angle e Max Step Height del CharacterMovementComponent."
+ },
+ {
+  "term": "RigidBody3D di Godot",
+  "definition": "Nodo di Godot per corpi mossi dalla fisica. Si controlla con forze e impulsi o sovrascrivendo l'integrazione in _integrate_forces; muovere direttamente la posizione rompe la simulazione.",
+  "example": "Una palla RigidBody3D con massa 0,5 e physics material rimbalzante cade e rimbalza sul pavimento."
+ },
+ {
+  "term": "CharacterBody3D e move_and_slide",
+  "definition": "Nodo di Godot per personaggi controllati dal codice: si imposta velocity e si chiama move_and_slide(), che muove il corpo, scivola su muri e pendenze e popola is_on_floor(). Non reagisce da solo alle forze.",
+  "example": "Il codice imposta velocity.y -= gravity * delta e chiama move_and_slide(): il personaggio cade e atterra."
+ },
+ {
+  "term": "move_and_collide",
+  "definition": "Funzione di Godot che muove un corpo di un vettore e si ferma al primo ostacolo, restituendo informazioni sulla collisione. Offre più controllo di move_and_slide, perché permette di rimbalzare o gestire a mano il residuo.",
+  "example": "Un proiettile usa move_and_collide: se restituisce una collisione, calcola il rimbalzo con la normale."
+ },
+ {
+  "term": "Layer e maschere di fisica in Godot",
+  "definition": "Ogni oggetto ha un layer (dove esiste) e una maschera (cosa rileva), come bitfield da 32 bit con nomi assegnabili in Impostazioni. Un oggetto A rileva B se la maschera di A include il layer di B.",
+  "example": "I proiettili sono sul layer 4 e rilevano maschera 1 (mondo) e 3 (nemici): ignorano il giocatore sul layer 2."
+ },
+ {
+  "term": "Area3D di Godot",
+  "definition": "Nodo che rileva sovrapposizioni con corpi e altre aree tramite segnali (body_entered, area_exited) e può sovrascrivere gravità e smorzamento nella propria regione. Corrisponde a trigger e volumi fisici di altri motori.",
+  "example": "Un'Area3D di acqua riduce la gravità a 3 e aumenta lo smorzamento lineare per i corpi dentro."
+ },
+ {
+  "term": "PhysicsServer di Godot",
+  "definition": "API a basso livello che gestisce la fisica senza nodi, usando risorse identificate da RID. Permette di creare migliaia di corpi con poco overhead rispetto ai nodi, rinunciando alla comodità dell'editor.",
+  "example": "Un gioco bullet hell crea 3.000 proiettili con PhysicsServer2D e li gestisce con un array di RID."
+ },
+ {
+  "term": "Query dello spazio fisico in Godot",
+  "definition": "Interfaccia PhysicsDirectSpaceState per lanciare raggi, forme e controlli di sovrapposizione durante il passo fisico (_physics_process). Le interrogazioni fuori da quel contesto possono dare risultati incoerenti.",
+  "example": "Dentro _physics_process si crea PhysicsRayQueryParameters3D e si chiama intersect_ray per ottenere punto e normale."
+ },
+ {
+  "term": "Jolt in Godot",
+  "definition": "Motore fisico 3D integrato come alternativa a Godot Physics dalla versione 4.4. Offre migliore stabilità, prestazioni e supporto a giunti e soft body; si seleziona in Impostazioni di progetto e alcuni comportamenti differiscono.",
+  "example": "Passando a Jolt, una pila di 30 casse smette di vibrare e i ragdoll mantengono i limiti dei giunti."
+ },
+ {
+  "term": "Ticks fisici per secondo in Godot",
+  "definition": "Impostazione di progetto che definisce la frequenza di _physics_process, di default 60. Cambiarla influisce su tutti i corpi e sul delta passato agli script; il tetto massimo di passi per frame evita la spirale della morte.",
+  "example": "Un gioco in 3D con molti corpi riduce i tick fisici a 30 e attiva l'interpolazione per mantenere fluido l'aspetto."
+ },
+ {
+  "term": "Interpolazione fisica di Godot",
+  "definition": "Opzione che interpola il disegno dei nodi tra gli ultimi due tick fisici, eliminando lo scatto quando la fisica gira a una frequenza diversa dal rendering. Il codice che sposta nodi deve farlo in _physics_process.",
+  "example": "Con tick fisici a 30 e schermo a 144 Hz, l'interpolazione rende fluido l'oggetto che cade."
+ },
+ {
+  "term": "PhysicalBone3D",
+  "definition": "Nodo di Godot che collega un osso di uno scheletro a un corpo fisico con giunti, usato per ragdoll. Si crea da Skeleton3D e si attiva con una simulazione fisica che sostituisce temporaneamente l'animazione.",
+  "example": "Alla morte si chiama physical_bones_start_simulation(): lo scheletro cade come ragdoll."
+ },
+ {
+  "term": "Impostazione di congelamento in Godot",
+  "definition": "Proprietà freeze di RigidBody che lo trasforma in corpo statico o cinematico senza cambiare nodo. Si usa per bloccare un oggetto fino a un evento e poi liberarlo senza ricreare collider.",
+  "example": "Una roccia è congelata in modo cinematico finché il giocatore non tira una leva, quindi viene scongelata."
+ },
+ {
+  "term": "Contact monitor in Godot",
+  "definition": "Impostazione di RigidBody che abilita il segnale body_entered e la lettura dei contatti. Per risparmiare, va attivata solo dove serve e con max_contacts_reported basso, perché memorizza informazioni per ogni contatto.",
+  "example": "Un barile esplosivo abilita contact_monitor con 1 contatto massimo e scatta quando viene colpito."
+ },
+ {
+  "term": "Box2D",
+  "definition": "Motore fisico 2D open source di Erin Catto, alla base di molti giochi e di Unity 2D. Ottimizzato per oggetti da 0,1 a 10 metri, usa impulsi sequenziali, contatti persistenti e CCD per i corpi marcati come bullet.",
+  "example": "Un gioco di puzzle con 500 blocchi usa Box2D e disegna a 1 pixel = 1/32 m per rimanere nell'intervallo ottimale."
+ },
+ {
+  "term": "Flag bullet di Box2D",
+  "definition": "Flag di un corpo Box2D che attiva CCD contro i corpi dinamici, adatto a proiettili veloci. Per impostazione predefinita Box2D esegue il CCD solo contro i corpi statici, per cui senza il flag due corpi dinamici veloci possono attraversarsi.",
+  "example": "Un proiettile da 80 m/s con bullet=true non attraversa la cassa dinamica, mentre senza flag la oltrepassa."
+ },
+ {
+  "term": "Sensore in Box2D",
+  "definition": "Forma che rileva sovrapposizioni senza produrre contatti fisici. In Box2D v3 gli eventi di sensore si leggono dopo il passo, e i sensori non rilevano altri sensori; per questo è il modo più economico di fare trigger.",
+  "example": "Un sensore attorno a una moneta genera un evento quando il giocatore la tocca, senza fermare il personaggio."
+ },
+ {
+  "term": "PhysX",
+  "definition": "Motore fisico di NVIDIA usato in Unity, versioni precedenti di Unreal e in molti giochi. Offre corpi rigidi, articolazioni, veicoli e soft body, con solver PGS o TGS, CCD, scene query e visualizzatore di debug (PVD).",
+  "example": "In Unity il rigidbody 3D è basato su PhysX: i parametri come solver iterations rimandano a quel motore."
+ },
+ {
+  "term": "Scene query di PhysX",
+  "definition": "Interrogazioni della scena (raycast, sweep, overlap) con filtri a più livelli, valutate su una struttura di potatura separata dalla simulazione. Si può abilitare o disabilitare per forma, e usare callback per decidere hit, touch o ignore.",
+  "example": "Un filtro di query ignora le forme con flag trigger e conta solo il primo colpo bloccante."
+ },
+ {
+  "term": "Bullet Physics",
+  "definition": "Libreria fisica open source di Erwin Coumans usata in giochi, film e robotica (PyBullet). Offre corpi rigidi, soft body, veicoli e controller; si distingue per mondi discreti e a corpi multipli, con margini di collisione.",
+  "example": "Un esperimento di robotica con PyBullet simula un braccio a 7 gradi di libertà a 240 Hz."
+ },
+ {
+  "term": "Jolt Physics",
+  "definition": "Motore fisico open source in C++ nato per Horizon Forbidden West. Si distingue per multithreading con job system, determinismo cross-platform opzionale, character controller virtuale e strati di broad phase espliciti per ridurre il costo delle query.",
+  "example": "Un gioco scrive PhysicsSystem::Update(dt, 1) in un job per simulare 10.000 corpi su 8 thread."
+ },
+ {
+  "term": "Qualità di movimento in Jolt",
+  "definition": "Impostazione di un corpo con valori Discrete e LinearCast. LinearCast esegue il CCD contro i corpi statici e gli altri, costa di più ed è pensata per proiettili o oggetti veloci e sottili.",
+  "example": "Una freccia usa LinearCast, mentre le casse restano su Discrete per non appesantire la simulazione."
+ },
+ {
+  "term": "Rapier",
+  "definition": "Motore fisico 2D/3D open source in Rust di Dimforge, usato con Bevy e in WebAssembly. Offre una modalità deterministica cross-platform, esecuzione in browser e API per query e giunti con costruttori (builder).",
+  "example": "Un gioco web con Rapier in WASM simula 2.000 corpi e produce risultati identici su Chrome e Firefox in modalità deterministica."
+ },
+ {
+  "term": "Havok Physics",
+  "definition": "Middleware commerciale di fisica molto diffuso nei giochi tripla A, noto per stabilità, CCD e caratteri fisici. Integrato in Unity (come pacchetto per DOTS) e in molti motori proprietari, richiede licenza.",
+  "example": "Un titolo di ruolo usa Havok per ragdoll, oggetti dinamici e piattaforme mobili in mondi molto densi."
+ },
+ {
+  "term": "Newton Dynamics",
+  "definition": "Motore fisico gratuito pensato per simulazioni deterministiche e ben condizionate, con solver diretto per giunti e veicoli. Meno diffuso dei grandi nomi, ma apprezzato per stabilità di meccanismi articolati.",
+  "example": "Un simulatore di gru in Newton Dynamics tiene un carico oscillante senza esplosioni numeriche."
+ },
+ {
+  "term": "Matter.js",
+  "definition": "Libreria JavaScript di fisica 2D per il browser, con corpi rigidi, vincoli, composti e rendering opzionale. Ideale per prototipi e giochi web semplici; meno prestazionale di soluzioni in WASM per scene con migliaia di corpi.",
+  "example": "Un prototipo di Angry Birds con Matter.js usa Bodies.rectangle e Constraint.create per la fionda."
+ },
+ {
+  "term": "Cannon.js e Ammo.js",
+  "definition": "Librerie di fisica 3D per il web: Cannon.js in JavaScript puro, Ammo.js è Bullet compilato in WebAssembly. Si integrano con Three.js e Babylon.js, ma richiedono di sincronizzare a mano mesh e corpi a ogni frame.",
+  "example": "Un configuratore 3D usa Ammo.js e copia posizione e quaternione di ogni corpo sulla mesh a ogni frame."
+ },
+ {
+  "term": "Jitter di contatto",
+  "definition": "Tremolio visibile di un corpo che dovrebbe stare fermo, causato da contatti che si accendono e spengono, solver con poche iterazioni, scale sbagliate o animazioni che spostano i transform. Si diagnostica con il debugger dei contatti.",
+  "example": "Una cassa appoggiata vibra di 1 mm: la causa è una penetrazione di 0,001 m sotto lo slop che entra ed esce dal contatto."
+ },
+ {
+  "term": "Esplosione della simulazione",
+  "definition": "Aumento improvviso e incontrollato di velocità o energia, spesso da compenetrazioni profonde, masse sproporzionate, vincoli in conflitto o NaN. Si previene limitando velocità, depenetrazione e rapporti di massa.",
+  "example": "Un ragdoll spawnato dentro un muro viene lanciato a 80 m/s perché la depenetrazione non è limitata."
+ },
+ {
+  "term": "NaN nella fisica",
+  "definition": "Valore non numerico che si propaga in posizioni e velocità dopo una divisione per zero o una normalizzazione di un vettore nullo. Un solo NaN può corrompere l'intera isola: bisogna validare gli input e controllare normali e masse.",
+  "example": "Un oggetto con scala (0,0,0) genera un tensore d'inerzia nullo e, normalizzato, produce NaN che fa sparire tutta la pila."
+ },
+ {
+  "term": "Collisioni fantasma",
+  "definition": "Contatti inesistenti con normali sbagliate che compaiono sugli spigoli interni di mesh adiacenti: un corpo che scivola su un pavimento di più triangoli «inciampa» sul bordo. Si evita con collider a mesh con spigoli corretti o primitive grandi.",
+  "example": "Una scatola che scivola su un pavimento a triangoli si ferma di colpo sulla giunzione tra due tile per una normale errata."
+ },
+ {
+  "term": "Spigoli interni",
+  "definition": "Bordi in comune tra triangoli adiacenti di una mesh di collisione, dove un contatto può generare normali non corrette. Alcuni motori offrono correzione automatica; in altri si uniscono i tile in forme più grandi.",
+  "example": "Box2D ha una funzione chain shape con vertici fantasma per ignorare gli spigoli interni di un terreno."
+ },
+ {
+  "term": "Vertici fantasma",
+  "definition": "Vertici extra associati a un segmento di collisione (catena o terreno) che informano il solver sulla geometria vicina, in modo che un corpo non rimbalzi sugli spigoli interni. Si impostano su forme chain di Box2D.",
+  "example": "Il terreno di un platform 2D è una catena di 300 segmenti con vertici fantasma: il personaggio scivola senza inciampi."
+ },
+ {
+  "term": "Oggetti sottili",
+  "definition": "Collider più sottili della distanza percorsa in un passo, come fogli o piani, che il tunneling attraversa con facilità. Si ingrossano, si rendono volumi chiusi o si usa CCD per evitare passaggi.",
+  "example": "Una porta spessa 2 cm è attraversata da un proiettile; con un collider da 20 cm non succede più."
+ },
+ {
+  "term": "Pile instabili",
+  "definition": "Impilamenti di corpi che oscillano, scivolano o crollano senza motivo, a causa di poche iterazioni, attrito basso, masse diverse o passo troppo grande. Si correggono con sotto-passi, warm starting, margini e geometrie con facce piane.",
+  "example": "Una piramide di 5 livelli di casse crolla a 30 Hz e regge a 120 Hz."
+ },
+ {
+  "term": "Tempo di stabilizzazione",
+  "definition": "Tempo necessario perché un oggetto appena creato smetta di muoversi e vada in sleeping. Pile spawnate in aria o con penetrazioni lasciano ore di CPU; si crea la scena già assestata o si salva lo stato in uno snapshot.",
+  "example": "Una scena con 300 casse spawnate impiega 4 secondi per assestarsi: si precompila in editor e si salva la posa finale."
+ },
+ {
+  "term": "Profilo di costo della fisica",
+  "definition": "Misura di dove va il tempo di simulazione: broad phase, narrow phase, solver, integrazione, query e callback. Prima di cambiare parametri si guarda il profilo: un solver pesante richiede interventi diversi da una narrow phase pesante.",
+  "example": "Il profiler mostra 60% del tempo nei callback di collisione in C#, non nel solver: si riducono gli eventi invece di toccare le iterazioni."
+ },
+ {
+  "term": "Budget fisico per frame",
+  "definition": "Quota di millisecondi assegnata alla fisica in un frame (per esempio 2-3 ms su 16,6). Si usa per decidere il numero di corpi attivi, la qualità delle query e la frequenza di simulazione prima di arrivare a un frame lento.",
+  "example": "Con 3 ms di budget fisico a 60 fps, il team limita il gioco a 400 corpi attivi e 200 raycast IA per frame."
+ },
+ {
+  "term": "Corpi attivi",
+  "definition": "Numero di corpi non in sleeping nel mondo: è il vero fattore di costo, più dei corpi totali. Misurarlo in scena e nei picchi (esplosioni, folle) permette di capire quando la CPU supera il budget.",
+  "example": "Un livello ha 8.000 corpi, ma solo 120 sono attivi; durante una frana salgono a 1.500 e la fisica va a 11 ms."
+ },
+ {
+  "term": "Numero di contatti",
+  "definition": "Conteggio dei contatti prodotti a ogni passo: determina il lavoro del solver. Meshes molto dettagliate o pile di piccoli oggetti ne producono decine di migliaia; semplificare le forme o filtrare gli strati li riduce.",
+  "example": "Un cumulo di 3.000 monete produce 25.000 contatti: si trasforma in un solo collider statico dopo 2 secondi."
+ },
+ {
+  "term": "LOD fisico",
+  "definition": "Riduzione della complessità della simulazione con la distanza dal giocatore: collider più semplici, frequenza di aggiornamento minore, sleeping più aggressivo o passaggio da dinamico a animato. Non si vede, ma libera CPU.",
+  "example": "I nemici oltre 40 m usano una capsula e nessun ragdoll, e quelli oltre 80 m sono solo posizioni."
+ },
+ {
+  "term": "Attivazione per distanza",
+  "definition": "Strategia che abilita la fisica solo per oggetti entro un raggio dal giocatore o dalla camera, rendendo gli altri statici o disattivati. Riduce i corpi attivi, ma richiede di salvare lo stato per riattivare gli oggetti in modo coerente.",
+  "example": "Le casse oltre i 60 m vengono congelate e si riattivano quando il giocatore si avvicina a 50 m."
+ },
+ {
+  "term": "Pool di corpi fisici",
+  "definition": "Riutilizzo di corpi già creati invece di istanziare e distruggere a ogni uso. Evita picchi di allocazione e ricostruzione di collider; l'oggetto riciclato va ripulito da velocità, forze e stato di sleeping.",
+  "example": "Un pool di 200 proiettili azzera velocità e angolare e li riattiva a ogni sparo."
+ },
+ {
+  "term": "Cooking delle mesh di collisione",
+  "definition": "Pre-elaborazione di una mesh in una struttura ottimizzata per le query (BVH, hull). Il costo è alto: va fatto in importazione o durante il caricamento, non a runtime, e conviene attivare opzioni per saldare vertici e rimuovere triangoli degeneri.",
+  "example": "Un mesh collider generato a runtime con 50.000 triangoli blocca il gioco per 120 ms; pre-cotto in editor non costa nulla."
+ },
+ {
+  "term": "Collider dinamico sulle mesh",
+  "definition": "Aggiornamento di un collider a mesh durante il gioco (deformazioni, terreno modificabile). È molto costoso, perché richiede ricostruire la struttura; si evita con forme primitive o si aggiorna a chunk e a bassa frequenza.",
+  "example": "Il terreno distruttibile ricostruisce il collider di un chunk 16×16 solo ogni 0,2 secondi dopo una modifica."
+ },
+ {
+  "term": "Scalatura non uniforme dei collider",
+  "definition": "Scala diversa su assi diversi applicata a un oggetto con collider rotante o gerarchico: spesso produce forme distorte, errori di inerzia e comportamenti incoerenti. Meglio scalare la mesh e ricalcolare il collider.",
+  "example": "Una sfera scalata (2,1,1) in un genitore ruotato non è più una sfera e il motore usa forme approssimate."
+ },
+ {
+  "term": "Gerarchie di corpi rigidi",
+  "definition": "Un rigidbody figlio di un altro oggetto con rigidbody viene governato in modo ambiguo: il genitore sposta il figlio mentre la fisica lo simula. Si evita muovere i padri, usando giunti, o si separa fisica e visuale in nodi distinti.",
+  "example": "Un'auto con fisica propria non deve avere come figlio un rigidbody indipendente: si usa un giunto fisso."
+ },
+ {
+  "term": "Separazione tra visuale e fisica",
+  "definition": "Pattern che tiene il corpo fisico e il modello grafico come due oggetti distinti, sincronizzati dal codice con interpolazione. Permette di fare smoothing, animazioni e correzioni di rete senza toccare la simulazione.",
+  "example": "Il personaggio è un rigidbody nascosto e la mesh lo segue con un ritardo di 30 ms per nascondere i micro-spostamenti."
+ },
+ {
+  "term": "Collider di trigger troppo grande",
+  "definition": "Errore comune in cui un volume di attivazione supera la zona voluta e genera eventi inattesi, o in cui trigger sovrapposti si bloccano a vicenda. Si diagnostica con la visualizzazione dei collider e con i layer.",
+  "example": "Il trigger della porta aveva raggio 3 m invece di 1,5 e si apriva attraverso il muro accanto."
+ },
+ {
+  "term": "Eventi di trigger non ricevuti",
+  "definition": "Situazione in cui un trigger non scatta, per mancanza di rigidbody su almeno uno dei due oggetti, per layer disattivati nella matrice, per oggetti troppo veloci o perché la forma è disabilitata. È tra i bug fisici più frequenti.",
+  "example": "Il pickup non scatta perché né il giocatore né la moneta hanno un rigidbody: ne basta uno cinematico."
+ },
+ {
+  "term": "Teletrasporto fisico",
+  "definition": "Spostamento istantaneo di un corpo ad altra posizione senza simulare il percorso. Va fatto sul rigidbody (non sul transform in alcuni motori), azzerando velocità e rendendo coerenti stato di sleeping e interpolazione.",
+  "example": "Un portale sposta il personaggio di 40 m: si azzera la velocità angolare e si disattiva l'interpolazione per un frame."
+ },
+ {
+  "term": "Velocità angolare e quaternioni",
+  "definition": "La rotazione si integra come quaternione aggiornato con il vettore di velocità angolare (q += ½·ω·q·dt) e poi si rinormalizza. Evitare gli angoli di Eulero nella simulazione impedisce il gimbal lock e gli errori di somma.",
+  "example": "Dopo ogni passo si normalizza il quaternione: senza normalizzazione, dopo 10.000 passi l'errore deforma la scala."
+ },
+ {
+  "term": "Spazio locale e spazio mondo",
+  "definition": "Ogni forza, punto o direzione va espresso nello stesso sistema: confonderli è il bug più frequente nelle forze applicate. Le funzioni AddForceAtPosition prendono coordinate mondo, AddRelativeForce quelle locali.",
+  "example": "AddRelativeForce(Vector3.forward) spinge nella direzione in cui punta l'oggetto, AddForce(Vector3.forward) sempre lungo +Z del mondo."
+ },
+ {
+  "term": "Mano sinistra e destra",
+  "definition": "Convenzione degli assi: Unity usa un sistema mancino con Y verso l'alto, Unreal mancino con Z in alto, Godot destrorso con Y in alto. Importare modelli o scambiare dati tra motori richiede conversione di assi e senso delle rotazioni.",
+  "example": "Importando un modello da Blender (Z up, destrorso) in Unity (Y up, mancino) occorre convertire assi e verso delle rotazioni, di solito delegando il lavoro all'esportatore."
+ },
+ {
+  "term": "Matrice di trasformazione",
+  "definition": "Matrice 4×4 che combina traslazione, rotazione e scala di un oggetto rispetto al suo genitore o al mondo. Moltiplicarle in ordine corretto porta punti tra spazi locali e globali; un ordine invertito sposta tutto altrove.",
+  "example": "Per portare il punto di appoggio di una ruota nello spazio mondo si moltiplica la matrice locale per quella del telaio."
+ },
+ {
+  "term": "Gimbal lock",
+  "definition": "Perdita di un grado di libertà nella rotazione con angoli di Eulero quando due assi si allineano (tipicamente con beccheggio a ±90°). Si evita rappresentando le rotazioni con quaternioni e limitando gli angoli solo all'interfaccia.",
+  "example": "Una navicella che guarda verso l'alto di 90° non riesce più a imbardare in modo indipendente se usa angoli di Eulero."
+ },
+ {
+  "term": "Impulso lungo la normale e tangenziale",
+  "definition": "Scomposizione di un impulso di contatto in una componente normale (rimbalzo, sostegno) e due tangenziali (attrito). Gestirle separatamente permette di modellare materiali diversi e rotolamento credibile.",
+  "example": "Un impulso normale di 8 N·s e uno tangenziale limitato a μ·8 = 4 N·s per μ=0,5 fanno scivolare e poi rotolare la palla."
+ },
+ {
+  "term": "Conservazione della quantità di moto",
+  "definition": "Principio per cui la somma delle quantità di moto di un sistema isolato resta costante nell'urto. I motori lo rispettano con gli impulsi: se un corpo di 1 kg a 10 m/s urta uno fermo di pari massa in modo anelastico, proseguono a 5 m/s.",
+  "example": "Due carrelli da 1 kg, uno a 10 m/s e l'altro fermo, urtano e si agganciano: la velocità finale è 5 m/s."
+ },
+ {
+  "term": "Energia cinetica e rotazionale",
+  "definition": "Energia legata al movimento di un corpo: ½mv² per la traslazione e ½ω·Iω per la rotazione. Monitorarla dà un indicatore di stabilità: se la somma cresce senza fonti, la simulazione sta introducendo energia dall'errore.",
+  "example": "Un pendolo che parte da fermo e oscilla con energia totale crescente indica un integratore instabile."
+ },
+ {
+  "term": "Momento angolare",
+  "definition": "Quantità conservata in assenza di coppie esterne: L = Iω. Spiega perché un pattinatore che chiude le braccia ruota più veloce e perché un oggetto lanciato con spin mantiene l'asse (effetto giroscopico).",
+  "example": "Un frisbee lanciato a 10 giri al secondo mantiene l'inclinazione per tutto il volo grazie al momento angolare."
+ },
+ {
+  "term": "Effetto giroscopico",
+  "definition": "Tendenza di un corpo rotante a conservare l'asse di rotazione e a precedere se spinto lateralmente. Nei motori si manifesta con termini giroscopici nell'integrazione; abilitarli può far oscillare corpi lunghi e veloci, e molti motori li limitano.",
+  "example": "Un'elica che gira a 3.000 giri/min resiste ai cambi di direzione e inclina l'aeroplano nel verso della precessione."
+ },
+ {
+  "term": "Rotolamento senza strisciamento",
+  "definition": "Condizione per cui la velocità del punto di contatto della ruota con il suolo è nulla: v = ω·r. Quando non è rispettata, la ruota striscia; i simulatori di veicoli confrontano le due grandezze per stimare lo slittamento.",
+  "example": "Una ruota di raggio 0,3 m che gira a 20 rad/s su un terreno a 6 m/s non striscia, perché 20×0,3 = 6."
+ },
+ {
+  "term": "Traiettoria balistica",
+  "definition": "Percorso di un proiettile sotto gravità costante, una parabola descritta da x = v₀cosθ·t e y = v₀sinθ·t - ½gt². Si usa per prevedere il punto di impatto, calcolare l'angolo di tiro e disegnare la mira nei giochi di lancio.",
+  "example": "Un proiettile a 20 m/s con angolo 45° atterra a circa 40,8 m con g = 9,81 m/s²."
+ },
+ {
+  "term": "Angolo di tiro per colpire un bersaglio",
+  "definition": "Soluzione analitica per l'angolo con cui lanciare un proiettile a velocità nota verso una posizione data: due soluzioni (tiro teso e tiro a campana) o nessuna se il bersaglio è fuori portata. Si risolve con la formula quadratica.",
+  "example": "Un'IA di artiglieria sceglie il tiro a campana a 68° quando c'è un muro davanti al bersaglio."
+ },
+ {
+  "term": "Predizione con anticipo",
+  "definition": "Calcolo del punto verso cui mirare per colpire un bersaglio mobile, risolvendo il tempo di intercettazione tra velocità del proiettile e del bersaglio. Evita di colpire dove il bersaglio «era» e rende i nemici più credibili.",
+  "example": "Una torretta spara a un drone a 12 m/s sfruttando 0,6 s di volo del proiettile e mirando 7,2 m avanti."
+ },
+ {
+  "term": "Proiettile hitscan e proiettile fisico",
+  "definition": "Hitscan: il colpo avviene istantaneamente con un raycast. Fisico: un oggetto si muove nello spazio con velocità e gravità. L'hitscan è economico e preciso, il fisico dà tempo di volo, caduta e reazioni, a costo di CCD e rete.",
+  "example": "Il fucile da cecchino usa un proiettile fisico con 0,3 s di volo a 400 m, mentre la pistola è hitscan."
+ },
+ {
+  "term": "Penetrazione e rimbalzo dei proiettili",
+  "definition": "Regole con cui un proiettile attraversa materiali sottili perdendo energia, o rimbalza se l'angolo è radente. Si implementa con raycast multipli, proprietà del materiale e un budget di energia che si consuma a ogni strato.",
+  "example": "Un proiettile da 100 unità di energia attraversa due assi di legno (-30 ciascuna) e si ferma nel muro (-80)."
+ },
+ {
+  "term": "Impulso di rinculo",
+  "definition": "Impulso applicato all'arma o al tiratore in senso opposto a quello del proiettile, pari alla quantità di moto ceduta. Dà peso ai colpi e si combina con animazioni e movimento della camera.",
+  "example": "Un fucile che spara una massa di 0,02 kg a 800 m/s imprime un impulso di 16 N·s al tiratore."
+ },
+ {
+  "term": "Knockback",
+  "definition": "Spinta imposta a un personaggio colpito, applicata come impulso o come velocità sovrascritta per un breve intervallo. Va ricostruita con attenzione, perché un controller cinematico non reagisce alle forze se non gliele si fanno leggere.",
+  "example": "Un colpo spinge il nemico di 4 m in 0,3 s: la velocità iniziale decade con un attrito artificiale."
+ },
+ {
+  "term": "Rampino fisico",
+  "definition": "Meccanica in cui un cavo lega il giocatore a un punto con un vincolo di distanza o molla. Serve controllo sulla lunghezza (accorciare o allungare), sull'energia (evitare accelerazioni infinite) e sulle collisioni del cavo con l'ambiente.",
+  "example": "Il rampino aggancia un soffitto a 12 m e il giocatore oscilla accorciando il cavo di 3 m/s."
+ },
+ {
+  "term": "Arma fisica con presa",
+  "definition": "Strumento tenuto in mano con un vincolo morbido anziché fissato alla mano, così pesa, urta e viene bloccato dagli ostacoli. Tipico di giochi VR e di combattimento fisico, dove la mano reale resta libera e l'oggetto la segue.",
+  "example": "Una spada in VR segue la mano con un giunto a molla e si ferma contro il muro mentre il controller prosegue."
+ },
+ {
+  "term": "Mani fisiche in VR",
+  "definition": "Mani virtuali simulate come corpi fisici che inseguono la posa del controller con giunti motorizzati. Permettono di spingere oggetti e di non attraversare i muri, ma richiedono gestione del divario tra mano reale e mano virtuale.",
+  "example": "Quando la mano virtuale è bloccata da un tavolo, la mano si scosta dal controller di 8 cm e torna al rilascio."
+ },
+ {
+  "term": "Afferrare oggetti con più punti di contatto",
+  "definition": "Algoritmo di presa che stabilisce quando un oggetto è tenuto, in base a contatti con almeno due dita e a un attrito sufficiente, anziché a un semplice pulsante. Crea interazioni più credibili ma richiede tuning di forza e attrito.",
+  "example": "Una tazza è sollevata solo se pollice e due dita la toccano con una forza di 6 N, altrimenti scivola."
+ },
+ {
+  "term": "Collisione di tilemap 2D",
+  "definition": "Collisione di un gioco a tessere dove la griglia viene convertita in poligoni o rettangoli fusi. Si fondono le celle adiacenti per ridurre collider, e si usano bordi fantasma per evitare l'inciampo sugli spigoli interni.",
+  "example": "Un livello da 100×60 tessere è unito in 30 poligoni invece di 6.000 quadrati."
+ },
+ {
+  "term": "Composite Collider 2D",
+  "definition": "Componente Unity che unisce i collider 2D figli in un'unica forma (poligoni o contorni) rimuovendo gli spigoli interni. Evita l'inciampo sul pavimento fatto di molti collider e riduce il numero di forme.",
+  "example": "Tutti i blocchi di pavimento si fondono in un solo contorno e il personaggio scivola senza fermarsi alle giunzioni."
+ },
+ {
+  "term": "Scalini e pendenze in 2D",
+  "definition": "Gestione di rampe e gradini in giochi 2D con fisica: si usano collider inclinati con attrito e normale corretta, o bordi smussati. Un personaggio con collider a capsula o a bordi arrotondati sale gradini piccoli senza impuntarsi.",
+  "example": "Una capsula 2D con raggio 0,2 m sale un gradino di 0,1 m, mentre una scatola si ferma."
+ },
+ {
+  "term": "Gravità variabile in salto",
+  "definition": "Uso di valori di gravità diversi in salita e in discesa per dare un salto più scattante: spesso 1,5-2 volte più forte quando si cade. Non è fisico ma dà il feeling dei platform moderni.",
+  "example": "Gravità di -20 in salita e -35 in discesa produce un arco asimmetrico e preciso."
+ },
+ {
+  "term": "Salto parabolico con parametri di design",
+  "definition": "Derivazione di gravità e velocità iniziale dai parametri di design (altezza massima H, tempo al vertice T): g = 2H/T², v₀ = 2H/T. Permette di tarare il salto con numeri leggibili invece di tentativi.",
+  "example": "Per H=2,5 m e T=0,4 s, g = 31,25 m/s² e v₀ = 12,5 m/s."
+ },
+ {
+  "term": "Rilevamento dei bordi per l'aggancio",
+  "definition": "Logica che consente di afferrare i bordi con sweep e raycast orizzontali e verticali che verificano la superficie libera e l'altezza. Si combina con IK e animazioni per posizionare le mani sul punto esatto.",
+  "example": "Il personaggio rileva un bordo a 1,8 m con tre raycast, e aggancia la mano dove il raggio verticale trova il piano."
+ },
+ {
+  "term": "Arrampicata su superfici",
+  "definition": "Spostamento sulla parete con controllo della normale e velocità tangenziale, senza dipendere dalla gravità. Richiede ancoraggio alla superficie con raycast e transizione fluida tra pavimento, parete e soffitto.",
+  "example": "Un personaggio che sale su una parete a 3 m/s ruota la camera mantenendo l'orientamento «su» lungo la normale."
+ },
+ {
+  "term": "Superfici con scivolamento controllato",
+  "definition": "Zone con attrito basso e controllo specifico del personaggio: la velocità non si annulla all'istante, c'è inerzia e un angolo di sterzata limitato. Il gioco spesso cambia parametri di accelerazione e frenata sul materiale calpestato.",
+  "example": "Sul ghiaccio il personaggio accelera a 4 m/s² invece di 20 e frena in 3 secondi."
+ },
+ {
+  "term": "Spinta di un blocco da parte del giocatore",
+  "definition": "Meccanica per cui il giocatore sposta oggetti pesanti solo se supera una soglia di forza o massa. Si limita la velocità massima dell'oggetto e si blocca il movimento sugli assi indesiderati, per evitare di spingere casse nei muri.",
+  "example": "Una cassa da 80 kg si sposta a 0,5 m/s solo se il giocatore spinge per un secondo intero."
+ },
+ {
+  "term": "Pesi e bilance fisiche",
+  "definition": "Puzzle in cui la massa degli oggetti su una pedana determina il movimento: si sommano le masse in contatto, sfruttando il trigger o le forze di reazione del giunto. Richiede tolleranze, perché la somma oscilla durante gli urti.",
+  "example": "Una bilancia si abbassa quando la somma delle masse sul piatto supera 50 kg per più di 0,3 s."
+ },
+ {
+  "term": "Pendio fisico e scivolamento",
+  "definition": "Comportamento di un corpo su un piano inclinato: la componente della gravità lungo il piano è g·sinθ, la normale g·cosθ. Il corpo parte a scivolare quando tanθ supera il coefficiente di attrito statico.",
+  "example": "Con μ=0,6 una cassa inizia a scivolare su una rampa oltre 31°, perché arctan(0,6) ≈ 31°."
+ },
+ {
+  "term": "Pendolo semplice",
+  "definition": "Massa appesa a un'asta o fune di lunghezza L: per piccole oscillazioni il periodo è T = 2π√(L/g), indipendente dalla massa. Si usa per testare la correttezza degli integratori e dei giunti confrontando il periodo misurato.",
+  "example": "Un pendolo da 1 m ha periodo ≈ 2 s; se la simulazione dà 2,3 s, qualcosa non va."
+ },
+ {
+  "term": "Test di regressione fisica",
+  "definition": "Scenari automatici (una palla che cade, una pila, un pendolo) con risultati attesi e tolleranze, eseguiti a ogni build. Catturano cambi di comportamento causati da aggiornamenti del motore, modifiche di scala e nuove impostazioni.",
+  "example": "Il test «pila da 10 casse» fallisce se dopo 5 secondi il vertice si è spostato di più di 2 cm."
+ },
+ {
+  "term": "Scena di test fisico",
+  "definition": "Livello dedicato con casi standard (rampe a pendenze diverse, pile, ponti, trigger) per provare modifiche a materiali, parametri e controller. Permette di confrontare versioni e di riprodurre un bug in pochi secondi.",
+  "example": "Una scena «banco di prova» ha rampe a 10°, 30° e 45° con una scatola per ciascuna, per tarare l'attrito."
+ },
+ {
+  "term": "Gizmo di debug dei contatti",
+  "definition": "Visualizzazione in scena di punti, normali e impulsi di contatto con frecce e colori. Mostra subito normali invertite, contatti fantasma e punti di appoggio instabili, riducendo il debug alla lettura visiva.",
+  "example": "Le normali rosse sul bordo di una rampa rivelano che la mesh ha facce invertite."
+ },
+ {
+  "term": "Registrazione e riproduzione della fisica",
+  "definition": "Salvataggio frame per frame di posizioni, contatti e forze per riesaminare un bug o una sequenza. Si apre in un visualizzatore separato dove si scorre il tempo, utile per bug rari che compaiono dopo ore di gioco.",
+  "example": "Il QA registra 3 minuti di partita e l'ingegnere scorre fino al secondo in cui una cassa è stata teletrasportata."
+ },
+ {
+  "term": "Variabili di console della fisica",
+  "definition": "Comandi di runtime per cambiare parametri (passo, iterazioni, debug) senza ricompilare. In Unreal e in molti motori si trovano variabili che attivano visualizzazioni e statistiche, utili per prove rapide e per gli artisti.",
+  "example": "In Unreal il comando «p.Chaos.DebugDraw.Enabled 1» mostra le forme di collisione senza modificare il progetto."
+ },
+ {
+  "term": "Suoni guidati da impatti",
+  "definition": "Scelta e volume dei suoni d'urto in base a velocità relativa, massa e materiali coinvolti. Un campione per coppia di materiali e un limite ai suoni simultanei evitano la cacofonia con tanti contatti.",
+  "example": "Un barile urtato a 6 m/s riproduce il suono «metallo su cemento» a volume 0,8; sotto 1 m/s il suono è muto."
+ },
+ {
+  "term": "Rumore di contatto di scivolamento",
+  "definition": "Suono continuo associato a uno scivolamento o rotolamento, con tono e volume legati alla velocità tangenziale. Si ottiene leggendo gli eventi di contatto persistente, e distingue una pietra trascinata da un'auto che frena.",
+  "example": "Una cassa trascinata a 2 m/s fa un grattare con volume proporzionale alla velocità e tono crescente."
+ },
+ {
+  "term": "Effetti particellari legati agli impatti",
+  "definition": "Generazione di polvere, scintille o schegge al contatto, scelta dal materiale colpito e dall'impulso. Si usa un pool di effetti e un limite al numero per secondo, per non saturare il budget di rendering.",
+  "example": "Un colpo su roccia con impulso sopra 20 N·s emette 12 schegge, uno sotto 5 N·s non emette nulla."
+ },
+ {
+  "term": "Decal di impatto",
+  "definition": "Segno applicato sulla superficie colpita nel punto e con orientamento della normale, spesso scelto dal materiale. Va limitato con un buffer circolare e dissolto nel tempo, per non superare il budget di draw call e overdraw.",
+  "example": "Dopo 64 proiettili i decal più vecchi vengono rimossi in ordine, così se ne mostrano sempre al più 64."
+ },
+ {
+  "term": "Danno da caduta",
+  "definition": "Calcolo del danno in base alla velocità verticale all'impatto o all'impulso di contatto, con soglie: sotto una velocità di sicurezza non c'è danno, oltre cresce in proporzione. Va letto dal contatto, non dalla distanza di caduta.",
+  "example": "Una caduta a 12 m/s sopra la soglia di 9 m/s infligge danno pari a (12-9)×10 = 30 punti."
+ },
+ {
+  "term": "Rilevamento di schiacciamento",
+  "definition": "Verifica che un corpo sia compresso tra due superfici con normali opposte, tipica di porte, presse e piattaforme. Se la distanza di penetrazione residua supera una soglia, si ferma o inverte il movimento o si infligge danno.",
+  "example": "Un ascensore che scende su un personaggio lo rileva con due contatti opposti e risale a metà strada."
+ },
+ {
+  "term": "Test dello slab raggio-AABB",
+  "definition": "Metodo per intersecare un raggio con una scatola allineata agli assi: per ogni asse si calcola l'intervallo di ingresso e uscita tra due piani paralleli e si interseca con gli altri assi. È veloce, senza ramificazioni pesanti, e base di BVH e query.",
+  "example": "Con origine (0,0,0) e direzione (1,0,0), una scatola da x=2 a x=4 ha t di ingresso 2 e di uscita 4."
+ },
+ {
+  "term": "Algoritmo di Möller-Trumbore",
+  "definition": "Intersezione raggio-triangolo senza precalcolare il piano, usando coordinate baricentriche e prodotti vettoriali. È lo standard per raycast contro mesh perché è veloce e fornisce subito i parametri u e v del punto colpito.",
+  "example": "Un raycast contro una mesh di 5.000 triangoli applica Möller-Trumbore solo ai triangoli selezionati dal BVH."
+ },
+ {
+  "term": "Coordinate baricentriche",
+  "definition": "Pesi che descrivono un punto interno a un triangolo come combinazione dei suoi vertici (somma uguale a 1). Servono a interpolare normali, UV e materiali nel punto d'impatto e a sapere se un punto cade nel triangolo.",
+  "example": "Un raycast che colpisce il triangolo con pesi (0,2; 0,3; 0,5) legge il materiale interpolando i tre vertici."
+ },
+ {
+  "term": "Punto più vicino su un triangolo",
+  "definition": "Calcolo del punto di un triangolo a distanza minima da una posizione, che può cadere sulla faccia, su uno spigolo o su un vertice. È il mattone di collisioni sfera-mesh e capsula-mesh, e delle query di distanza sulle mesh.",
+  "example": "Una sfera di raggio 0,5 a 0,3 dal triangolo ha penetrazione di 0,2 lungo il vettore al punto più vicino."
+ },
+ {
+  "term": "Portale di Minkowski",
+  "definition": "Algoritmo (MPR, Minkowski Portal Refinement) che trova penetrazione e normale tra due convessi con un approccio più semplice e robusto di EPA, anche se meno preciso. Usato in alcuni motori come alternativa a GJK+EPA.",
+  "example": "Per una coppia di convessi con 100 vertici, MPR trova una normale utilizzabile in 6 iterazioni."
+ },
+ {
+  "term": "Cache dei contatti",
+  "definition": "Struttura che conserva i contatti tra coppie di corpi tra un passo e il successivo, abbinando punti nuovi e vecchi per riusare impulsi (warm starting). Una buona chiave di coppia e il riconoscimento dei punti persistenti evitano tremolii.",
+  "example": "Il manifold di due scatole mantiene 4 punti con il loro impulso accumulato tra un frame e l'altro finché i punti si spostano meno di 2 cm."
+ },
+ {
+  "term": "Grafo dei vincoli",
+  "definition": "Rete in cui i nodi sono corpi e gli archi contatti o giunti. Serve a formare le isole di simulazione e a determinare come dividere il lavoro in parallelo; un corpo statico non unisce due isole.",
+  "example": "Una scena con due pile separate dà due componenti connesse nel grafo e due isole indipendenti."
+ },
+ {
+  "term": "Colorazione del grafo dei vincoli",
+  "definition": "Tecnica per risolvere in parallelo: si assegna un colore a ogni vincolo in modo che due vincoli dello stesso colore non condividano un corpo, e si risolvono tutti i vincoli di un colore contemporaneamente. Box2D v3 la usa per il solver multithread.",
+  "example": "Con 12 colori un solver su 8 thread risolve i vincoli di ogni colore in parallelo e poi passa al successivo."
+ },
+ {
+  "term": "Parallelizzazione per isole",
+  "definition": "Esecuzione di isole di simulazione indipendenti su thread diversi. Scala bene se ci sono molte isole piccole, male con una grande pila che richiede il solver sequenziale; per questo si raccomanda di non collegare tutto con giunti.",
+  "example": "Un ponte di 400 corpi in un'unica isola non scala su 8 core, mentre 80 pile da 5 casse sì."
+ },
+ {
+  "term": "Layout SoA (structure of arrays)",
+  "definition": "Memorizzazione dei dati dei corpi in array separati (posizioni, velocità, masse) invece di strutture con tutti i campi. Migliora la località di cache e permette SIMD: è alla base dei motori ad alte prestazioni.",
+  "example": "Le velocità di 10.000 corpi in un array contiguo sono aggiornate a 8 corpi per istruzione AVX."
+ },
+ {
+  "term": "Job system per la fisica",
+  "definition": "Scheduler che suddivide il lavoro fisico in piccoli compiti (job) distribuiti sui core, con dipendenze esplicite. Jolt, PhysX e Unity DOTS lo usano per broad phase, narrow phase e solver, e permettono di integrare il motore in un job system esistente.",
+  "example": "Un gioco passa a Jolt il proprio job system e ottiene 7 core usati sul solver invece di 1."
+ },
+ {
+  "term": "Parallelismo sui dati con SIMD nella fisica",
+  "definition": "Uso di istruzioni vettoriali per elaborare più contatti o corpi in una sola operazione. Richiede dati allineati e senza ramificazioni; un solver SIMD risolve 4 o 8 vincoli simili alla volta con un solo passaggio.",
+  "example": "Un solver AVX2 risolve 8 contatti sferici per istruzione, riducendo il tempo del solver del 60%."
+ },
+ {
+  "term": "Simulazione su GPU",
+  "definition": "Esecuzione di fisica su processori grafici, vantaggiosa per migliaia di particelle, fluidi e tessuti, e per grandi quantità di corpi rigidi in PhysX. Riduce il carico sulla CPU, ma richiede la lettura dei risultati e può rubare tempo al rendering.",
+  "example": "Un effetto con 200.000 particelle collidenti viene simulato in un compute shader con 0,8 ms di costo."
+ },
+ {
+  "term": "Precisione singola e doppia",
+  "definition": "Scelta tra float a 32 bit e double a 64 bit per i calcoli fisici. Il double riduce gli errori nei mondi grandi ma raddoppia la memoria e rallenta il SIMD; molti motori offrono una build a doppia precisione.",
+  "example": "Un simulatore di volo da 400 km di mondo compila Jolt con JPH_DOUBLE_PRECISION per evitare tremolii lontano dall'origine."
+ },
+ {
+  "term": "Sistema di coordinate relativo alla camera",
+  "definition": "Rendering o simulazione espressi rispetto alla posizione della camera, invece che all'origine del mondo. Mantiene piccoli i numeri nelle operazioni sensibili alla precisione, usato in mondi planetari e in molti motori di rendering.",
+  "example": "Il motore sottrae la posizione della camera a ogni oggetto prima di inviarlo alla GPU, riducendo i tremolii a grande distanza."
+ },
+ {
+  "term": "Quantizzazione delle posizioni",
+  "definition": "Riduzione di precisione delle coordinate a un numero fisso di bit per risparmiare memoria o rete. Se la griglia è abbastanza fine l'errore non si vede; se è grossolana crea scatti visibili, soprattutto con velocità basse.",
+  "example": "Una posizione in un'area di 1 km salvata in 20 bit per asse ha risoluzione di circa 1 mm."
+ },
+ {
+  "term": "Proxy cinematico di un osso",
+  "definition": "Corpo cinematico che segue un osso dell'animazione e spinge i corpi dinamici: usato per colpi di arma, braccia che aprono porte e personaggi che interagiscono con oggetti. Il suo movimento si calcola dalla differenza tra due frame di animazione.",
+  "example": "La mano del personaggio ha un proxy cinematico che apre la porta senza compenetrarla."
+ },
+ {
+  "term": "Controllo PD di un giunto",
+  "definition": "Controllo proporzionale-derivativo che calcola la coppia come kp·(errore di posa) + kd·(errore di velocità). È la base dell'animazione fisica: con kp alto la posa è seguita fedelmente, con kp basso il corpo è molle e reagisce agli urti.",
+  "example": "Un ginocchio con kp=500 e kd=30 segue l'animazione ma cede quando il personaggio viene urtato."
+ },
+ {
+  "term": "Smorzamento critico",
+  "definition": "Valore di smorzamento che riporta un sistema molla-massa all'equilibrio nel minor tempo senza oscillare: c = 2√(k·m). Sottosmorzare dà oscillazioni, sovrasmorzare rende il sistema lento; è il punto di partenza per tarare molle e PD.",
+  "example": "Con k=400 N/m e m=1 kg il valore critico è c = 40 N·s/m: la molla si assesta senza rimbalzi."
+ },
+ {
+  "term": "Molla smorzata criticamente",
+  "definition": "Funzione di smorzamento (SmoothDamp, spring damper) che porta una grandezza verso un bersaglio senza oscillare, indipendente dal framerate. Si usa per camere, interfacce e oggetti che seguono il giocatore con un ritardo naturale.",
+  "example": "La camera segue il personaggio con tempo di smorzamento 0,2 s e raggiunge il bersaglio senza sorpassarlo."
+ },
+ {
+  "term": "Controllo PID",
+  "definition": "Controllore che combina errore, integrale e derivata per portare una grandezza al valore desiderato. Si usa per stabilizzare droni, torrette e veicoli; l'integrale elimina l'errore a regime ma può causare «windup» senza limitazione.",
+  "example": "Un drone mantiene quota 10 m con PID: kp=2, ki=0,5, kd=1 e integrale limitato a ±5."
+ },
+ {
+  "term": "Cinematica inversa fisica",
+  "definition": "Uso di giunti e vincoli per posizionare arti e raggiungere un bersaglio, al posto di un solver IK esclusivamente geometrico. Permette reazioni a urti e peso, ma è più instabile; spesso si combina con IK classica per le pose fisiche.",
+  "example": "Un braccio con 3 giunti motorizzati raggiunge un pulsante e viene deviato da un ostacolo lungo il percorso."
+ },
+ {
+  "term": "Equilibrio del personaggio fisico",
+  "definition": "Controllo che mantiene un personaggio simulato in piedi spostando il centro di massa sopra i piedi, con coppie correttive e passi di recupero. Misura il margine rispetto al poligono di appoggio e reagisce prima che il punto di pressione esca.",
+  "example": "Un colpo spinge il personaggio di 15 cm: un controllore fa un passo per riportare il baricentro sopra il poligono di appoggio."
+ },
+ {
+  "term": "Poligono di appoggio",
+  "definition": "Inviluppo convesso dei punti di contatto dei piedi con il suolo. Un corpo è in equilibrio statico se la proiezione del centro di massa cade dentro tale poligono; è un criterio base per la stabilità di personaggi e robot.",
+  "example": "Con i piedi larghi 30 cm il poligono è più ampio e il personaggio resiste meglio a una spinta laterale."
+ },
+ {
+  "term": "Punto di momento zero",
+  "definition": "Punto del suolo in cui la coppia di reazione è nulla in una camminata dinamica. Se esce dal poligono di appoggio il piede ruota e cade: ZMP è un criterio classico per camminata di robot e personaggi fisici.",
+  "example": "Un robot bipede mantiene lo ZMP dentro il piede a ogni passo spostando il bacino di 4 cm."
+ },
+ {
+  "term": "Animazione procedurale con fisica",
+  "definition": "Movimento generato in tempo reale da regole e simulazione anziché da clip, per esempio gambe di ragni o creature con molle e IK. Si adatta al terreno e agli urti, ma richiede più taratura che animazioni autoriali.",
+  "example": "Un ragno robot con 8 gambe posiziona i piedi con raycast e le muove con un controllo a molla."
+ },
+ {
+  "term": "Fisica di oggetti trasportati",
+  "definition": "Gestione di oggetti portati dal personaggio o da veicoli: si possono collegare con un giunto, renderli figli o simularli separatamente. Cambiare modalità richiede conservare la velocità per evitare salti visibili.",
+  "example": "Una cassa su un camion è dinamica con attrito alto; se cade la si rilascia con la velocità del veicolo."
+ },
+ {
+  "term": "Fisica a più scale",
+  "definition": "Approccio in cui oggetti molto piccoli e molto grandi coesistono con parametri diversi: passo, margini e solver separati o regole speciali per scale estreme. Evita che le cose minuscole tremino accanto a quelle enormi.",
+  "example": "Un gioco con navi da 200 m e sassolini da 5 cm usa due mondi fisici con scale diverse."
+ },
+ {
+  "term": "Fisica di spazio e orbite",
+  "definition": "Simulazione di corpi in assenza di attrito, con gravità tra masse e integratori che conservano l'energia (Verlet, simplettico). Richiede alta precisione e spesso un sistema di riferimento che cambia con la sfera d'influenza dominante.",
+  "example": "Una navicella passa dall'orbita terrestre a quella lunare con cambio di riferimento a 66.000 km dalla Luna."
+ },
+ {
+  "term": "Integratore simplettico",
+  "definition": "Metodo di integrazione che conserva la struttura geometrica delle equazioni di Hamilton, per cui l'energia oscilla senza derivare nel tempo. Eulero semi-implicito e Verlet ne sono esempi, perfetti per orbite e molle.",
+  "example": "Un'orbita simulata con Eulero semi-implicito resta chiusa per ore, mentre con Eulero esplicito diventa una spirale."
+ },
+ {
+  "term": "Rigidità numerica",
+  "definition": "Caratteristica di sistemi con scale temporali molto diverse (molle molto rigide con masse leggere), che richiedono passi piccolissimi o integratori impliciti. È la ragione per cui molle rigide esplodono con integratori espliciti.",
+  "example": "Una molla con k=1e6 N/m e massa 0,01 kg richiede passi sotto 0,2 ms con Eulero esplicito."
+ },
+ {
+  "term": "Integrazione implicita",
+  "definition": "Schema in cui lo stato futuro dipende da se stesso e si risolve un sistema lineare a ogni passo. È stabile con molle rigide e passi grandi, ma costoso e dissipativo; si usa per tessuti e corpi molli dove la stabilità vale più della precisione.",
+  "example": "Un tessuto con 10.000 particelle usa Euler implicito con gradiente coniugato per mantenere stabilità a 60 Hz."
+ },
+ {
+  "term": "Metodo degli elementi finiti nei giochi",
+  "definition": "Simulazione di corpi deformabili dividendo il volume in tetraedri e risolvendo le equazioni dell'elasticità. Dà risposte realistiche per carne e gomma, ma costa molto; si usano versioni corotazionali o riduzioni modali.",
+  "example": "Un personaggio gelatinoso con 600 tetraedri si deforma in modo volumetrico quando cade sul pavimento."
+ },
+ {
+  "term": "Shape matching",
+  "definition": "Tecnica di soft body che mantiene la forma facendo tornare le particelle alla posizione ottenuta ruotando e traslando la forma originale. È semplice, stabile e controllabile, perfetta per oggetti gelatinosi e per animazioni elastiche.",
+  "example": "Un cubo di gelatina deformato torna alla forma originale con rigidità 0,3 per passo."
+ },
+ {
+  "term": "Corpi rigidi con deformazione visiva",
+  "definition": "Trucco in cui il corpo fisico resta rigido ma la mesh si deforma con shader o blend shape al momento dell'impatto, per dare un effetto di ammaccatura o morbidezza senza il costo del soft body.",
+  "example": "Una carrozzeria ammaccata usa 4 blend shape attivate dall'impulso e dalla direzione dell'urto."
+ },
+ {
+  "term": "Simulazione di sabbia e granulari",
+  "definition": "Materiali composti da molti grani che si comportano come solidi o fluidi in base alla densità. Si simulano con particelle e attrito (DEM) o con metodi continui (MPM); costosa, quindi nei giochi si usano griglie o regole cellulari.",
+  "example": "Una clessidra con 5.000 particelle tarate con attrito 0,5 produce un cumulo con angolo di riposo credibile."
+ },
+ {
+  "term": "Automa cellulare per materiali",
+  "definition": "Simulazione su griglia di pixel o voxel con regole locali (la sabbia cade, l'acqua scorre) invece di fisica continua. Economica e perfetta per giochi di sabbia 2D; scala con l'area attiva, non con il numero di corpi.",
+  "example": "In un gioco di sabbia a 320×180 celle, ogni cella applica una regola di caduta e scivolamento ogni frame."
+ },
+ {
+  "term": "Auto Sync Transforms",
+  "definition": "Impostazione di Unity che sincronizza i Transform con il mondo fisico prima di ogni query o simulazione. È comoda ma costosa se molti oggetti si muovono; spesso si disattiva e si chiama Physics.SyncTransforms() solo quando serve.",
+  "example": "In una scena con 2.000 oggetti mobili, disattivare la sincronizzazione automatica fa recuperare 1,5 ms a frame."
+ },
+ {
+  "term": "Reuse Collision Callbacks",
+  "definition": "Opzione di Unity che riusa lo stesso oggetto Collision per i callback invece di allocarne uno nuovo a ogni evento. Elimina allocazioni nel garbage collector ma obbliga a non conservare il riferimento oltre la callback.",
+  "example": "Con Reuse Collision Callbacks attivo, un OnCollisionStay con 50 contatti non produce garbage a ogni frame."
+ },
+ {
+  "term": "Queries Hit Triggers",
+  "definition": "Impostazione di Unity che decide se raycast e altre query colpiscono anche i trigger. Attiva di default; spegnerla evita falsi colpi su zone d'attivazione, ma si può anche scegliere per chiamata con QueryTriggerInteraction.",
+  "example": "Un raycast di visione ignora i trigger con QueryTriggerInteraction.Ignore e non si ferma sulle zone di suono."
+ },
+ {
+  "term": "Mesh Collider convesso in Unity",
+  "definition": "Opzione che trasforma un mesh collider in un involucro convesso (massimo 255 triangoli), obbligatoria per corpi dinamici e per rilevare trigger. Se la mesh è troppo complessa, la semplificazione cambia forma e può diventare più grande.",
+  "example": "Un sasso con 2.000 triangoli viene ridotto a 255 e diventa un convesso adatto a un rigidbody dinamico."
+ },
+ {
+  "term": "Opzioni di cooking in Unity",
+  "definition": "Impostazioni del mesh collider che controllano la pulizia dei vertici, il saldare i duplicati, la correzione dei triangoli e il calcolo in parallelo. Attivarle migliora robustezza e velocità delle query, ma aumenta il tempo di importazione.",
+  "example": "Con Enable Mesh Cleaning e Weld Colocated Vertices un modello con vertici duplicati produce meno contatti fantasma."
+ },
+ {
+  "term": "ArticulationBody di Unity",
+  "definition": "Componente che implementa un corpo articolato in coordinate ridotte, con giunti (fisso, cerniera, prismatico, sferico) e azionamenti. Più preciso dei giunti normali per catene lunghe e robotica, ma con una gerarchia rigida.",
+  "example": "Un braccio robotico con 6 ArticulationBody raggiunge il bersaglio con precisione di 1 mm senza oscillare."
+ },
+ {
+  "term": "Cloth di Unity",
+  "definition": "Componente per tessuti sulle mesh skinned con collisione a capsule e sfere, vincoli di massima distanza e dipinti per vertice. Facile da usare, adatto a mantelli e bandiere, ma limitato nelle interazioni e poco adatto a tessuti molto elaborati.",
+  "example": "Un mantello usa un componente Cloth con 12 capsule di collisione e vincoli dipinti a zero vicino al collo."
+ },
+ {
+  "term": "Terrain Collider",
+  "definition": "Collider di Unity generato dall'heightmap del terreno, preciso e compatto. Si modifica a runtime con la scultura del terreno, ma ricostruirlo ha un costo; non supporta grotte né ponti, che vanno aggiunti con altri collider.",
+  "example": "Un'ondata di terra che alza il terreno aggiorna l'heightmap e il Terrain Collider di una sola zona."
+ },
+ {
+  "term": "Radial Force Component",
+  "definition": "Componente di Unreal che applica una spinta o un impulso radiale ai corpi vicini, con raggio, falloff e opzioni per distruggere. Rende semplice creare esplosioni, onde d'urto e campi repulsivi senza scrivere codice.",
+  "example": "Un Radial Force Component con raggio 600 cm e impulso 150.000 scaraventa le casse vicine al barile esplosivo."
+ },
+ {
+  "term": "Projectile Movement Component",
+  "definition": "Componente di Unreal che muove un attore come proiettile con velocità, gravità, rimbalzo e inseguimento, senza simulare un rigidbody. Costa poco, ma il rimbalzo e la collisione sono risolti con sweep invece che con il solver.",
+  "example": "Una granata usa Projectile Movement con rimbalzo attivo, coefficiente 0,4 e attrito 0,2, e scoppia dopo 3 secondi."
+ },
+ {
+  "term": "Physical Animation Component",
+  "definition": "Componente di Unreal che fa seguire a un Physics Asset l'animazione con motori e vincoli, per un personaggio che reagisce ai colpi con rigidità regolabile. Si applica per osso con profili che definiscono forza e smorzamento.",
+  "example": "Un guerriero con Physical Animation barcolla quando viene colpito alla spalla e poi recupera la posa in mezzo secondo."
+ },
+ {
+  "term": "Replica fisica in Unreal",
+  "definition": "Sistema di rete che replica lo stato dei corpi simulati dal server ai client, con interpolazione, previsione e correzione. Supporta modalità predittiva e di risimulazione; la scelta incide su latenza percepita e costo di CPU.",
+  "example": "Un camion spinto da più giocatori è simulato sul server e mostrato in modo fluido ai client con la replica fisica."
+ },
+ {
+  "term": "Solver di Chaos e scene",
+  "definition": "Istanza della simulazione di Chaos che possiede un insieme di corpi. Si possono avere solver separati per livelli o effetti (per esempio la distruzione), con frequenza e iterazioni indipendenti, isolando carichi diversi.",
+  "example": "La distruzione dell'edificio gira su un solver dedicato con 8 iterazioni, mentre il resto del mondo ne usa 4."
+ },
+ {
+  "term": "Geometry Collection Cache",
+  "definition": "Registrazione della simulazione di distruzione per poterla riprodurre senza ricalcolarla. Si usa per sequenze cinematiche ripetibili e per ridurre il costo a runtime di crolli che sarebbero sempre uguali.",
+  "example": "La cutscene dell'esplosione riproduce una cache precalcolata a 30 fps, così la scena è identica a ogni esecuzione."
+ },
+ {
+  "term": "RayCast3D e ShapeCast3D",
+  "definition": "Nodi di Godot che eseguono un raggio o un cast di forma ogni passo fisico lungo una direzione, esponendo is_colliding e punto d'impatto. Utili per sensori, rilevamento di terreno e linee di tiro, senza scrivere query a mano.",
+  "example": "Un RayCast3D puntato verso il basso di 1,2 m segnala il terreno sotto i piedi del personaggio."
+ },
+ {
+  "term": "VehicleBody3D",
+  "definition": "Nodo di Godot per veicoli a raycast con VehicleWheel3D figli. Offre sospensione, trazione, freno e sterzo con pochi parametri, ma è semplice: per auto sofisticate si implementa un modello personalizzato su un rigidbody.",
+  "example": "Un buggy con quattro VehicleWheel3D e forza motrice 400 sale rampe e derapa sulla sabbia."
+ },
+ {
+  "term": "SoftBody3D",
+  "definition": "Nodo di Godot per corpi deformabili basati su una mesh, con parametri di rigidezza, pressione e smorzamento. Adatto a bandiere, cuscini e palloni, ma il costo cresce rapidamente con il numero di vertici simulati.",
+  "example": "Un cuscino SoftBody3D con 400 vertici si schiaccia quando il personaggio ci si siede."
+ },
+ {
+  "term": "AnimatableBody3D",
+  "definition": "Corpo di Godot pensato per essere mosso dal codice o da animazioni mantenendo contatti corretti: i corpi sopra ne ereditano il movimento. Con sync_to_physics l'animazione si applica nel passo fisico, evitando discrepanze.",
+  "example": "Un ascensore AnimatableBody3D animato con AnimationPlayer trasporta il personaggio senza farlo scivolare."
+ },
+ {
+  "term": "Velocità costante di un corpo statico",
+  "definition": "Proprietà di Godot per cui un StaticBody può imporre una velocità lineare o angolare ai corpi in contatto, senza muoversi. Permette tapis roulant e piattaforme rotanti senza ricorrere a corpi cinematici.",
+  "example": "Un nastro con constant_linear_velocity di 2 m/s sposta le casse lungo la linea."
+ },
+ {
+  "term": "Fisica e pooling di nodi in Godot",
+  "definition": "Creare e liberare molti nodi fisici è costoso: il pooling riutilizza nodi disattivati, disattivando collisione e processo e spostandoli quando servono. Per grandi quantità si preferisce l'API di basso livello del server fisico.",
+  "example": "Un pool di 100 nodi proiettile riduce un picco di 4 ms a ogni raffica di fuoco."
+ },
+ {
+  "term": "Fattore di restituzione combinato",
+  "definition": "Valore effettivo di rimbalzo tra due materiali dopo la combinazione. Spesso si usa il massimo o la media; se un materiale non rimbalza e l'altro sì, il risultato dipende dalla regola e può sorprendere.",
+  "example": "Un pavimento con rimbalzo 0 e una palla con 0,9 rimbalzano in modo diverso con media (0,45) e massimo (0,9)."
+ },
+ {
+  "term": "Risposta di collisione",
+  "definition": "Fase in cui, dati i contatti, si calcolano gli impulsi che separano i corpi e ne cambiano le velocità. Dipende da massa, restituzione, attrito e dal tipo di corpo; è distinta dal rilevamento, che decide solo se e dove i corpi si toccano.",
+  "example": "Due auto che si urtano di fronte a 10 m/s ciascuna: la risposta calcola gli impulsi che le fanno rimbalzare in direzioni opposte."
+ },
+ {
+  "term": "Contatto di quiete",
+  "definition": "Contatto persistente in cui un corpo è appoggiato senza rimbalzare, con velocità normale quasi nulla. Il solver lo tratta come vincolo stabile, per cui warm starting e soglie di rimbalzo sono essenziali per non vederlo vibrare.",
+  "example": "Una scatola ferma sul pavimento ha quattro contatti di quiete, ciascuno con impulso pari a un quarto del suo peso."
+ },
+ {
+  "term": "Contatto di rotolamento",
+  "definition": "Contatto di un corpo rotondo che rotola sul suolo: il punto di contatto ha velocità quasi nulla e l'attrito statico impedisce lo strisciamento. Richiede coefficienti di attrito adeguati e una soglia che evita il rotolamento infinito.",
+  "example": "Una sfera che rotola su un piano a 3 m/s ha velocità angolare di 6 rad/s se il raggio è 0,5 m."
+ },
+ {
+  "term": "Contatto di impatto",
+  "definition": "Contatto che nasce da un urto con alta velocità relativa normale. Il solver applica un impulso che inverte o annulla la velocità, a seconda della restituzione, e può generare eventi di suono, danno ed effetti.",
+  "example": "Un martello che colpisce un chiodo a 8 m/s genera un contatto di impatto e un suono ad alta intensità."
+ },
+ {
+  "term": "Contatto di scivolamento",
+  "definition": "Contatto in cui la velocità tangenziale non è nulla e l'attrito dinamico decelera il corpo. La forza di attrito vale μ·N, in direzione opposta allo scivolamento, e dissipa energia in calore.",
+  "example": "Una cassa da 20 kg che scivola con μ=0,4 subisce una frenata di 3,9 m/s² (a = μ·g)."
+ },
+ {
+  "term": "Contatto persistente",
+  "definition": "Contatto che dura più passi consecutivi e che il motore identifica con una chiave stabile (coppia di forme e indice del punto). È il presupposto di warm starting, eventi di stay e riposo stabile; contatti che cambiano id a ogni frame sono instabili.",
+  "example": "Un contatto persistente tra scatola e pavimento mantiene il suo impulso accumulato per 300 frame."
+ },
+ {
+  "term": "Callback di inizio, permanenza e fine del contatto",
+  "definition": "Tre eventi distinti per ciascuna coppia di collider: begin (primo passo), stay (passi successivi) e end (perdita del contatto). Stay è costoso con molti contatti: spesso si sostituisce con un controllo periodico.",
+  "example": "Un'area di danno usa Enter e Exit per attivare e disattivare un effetto, evitando il costoso Stay ogni passo."
+ }
+]

@@ -1,0 +1,2389 @@
+[
+  {
+    "id": "linguaggi-programmazione",
+    "name": "Linguaggi di programmazione",
+    "description": "Meccanismi, idiomi e trappole specifici di Rust, C++, Python, TypeScript, Go, C#, Swift, Kotlin, Java, C e altri linguaggi.",
+    "entries": [
+      {
+        "term": "Ownership in Rust",
+        "definition": "Regola per cui ogni valore ha un solo proprietario e viene liberato quando questo esce dallo scope; sostituisce garbage collector e free manuali.",
+        "example": "let a = String::from(\"ok\"); let b = a; — Dopo questa riga usare a è un errore di compilazione: il proprietario è b."
+      },
+      {
+        "term": "Semantica di spostamento in Rust",
+        "definition": "Assegnare o passare un valore non Copy ne trasferisce la proprietà con una copia superficiale dei byte e invalida la variabile di partenza.",
+        "example": "let v = vec![1, 2]; drop(v); — Per usare ancora v dopo la chiamata passa un riferimento oppure v.clone()."
+      },
+      {
+        "term": "Tratto Copy",
+        "definition": "Marcatore Rust per tipi duplicabili copiando i bit, come interi e riferimenti condivisi; è incompatibile con un'implementazione di Drop.",
+        "example": "#[derive(Clone, Copy)] struct Punto { x: f32, y: f32 } — Aggiungere un campo String a Punto farebbe fallire la derivazione."
+      },
+      {
+        "term": "Tratto Clone",
+        "definition": "Duplicazione esplicita tramite il metodo clone, potenzialmente costosa; in revisione ogni clone inserito solo per zittire il borrow checker merita una domanda.",
+        "example": "let copia = elenco.clone(); — Su un Vec alloca un nuovo buffer e clona ogni elemento, su un Rc incrementa solo un contatore."
+      },
+      {
+        "term": "Borrow checker",
+        "definition": "Analisi del compilatore Rust che verifica che i riferimenti non sopravvivano ai dati e che un prestito mutabile sia sempre esclusivo.",
+        "example": "let primo = v[0]; v.push(4); println!(\"{primo}\"); — Copiare il valore invece di tenere &v[0] evita l'errore E0502 sul push."
+      },
+      {
+        "term": "Prestito mutabile esclusivo",
+        "definition": "Un riferimento &mut garantisce che nessun altro accesso al dato sia attivo, escludendo data race e invalidazione degli iteratori in fase di compilazione.",
+        "example": "let (a, b) = v.split_at_mut(2); — Servono due parti modificabili insieme: split_at_mut dimostra che non si sovrappongono."
+      },
+      {
+        "term": "Non-lexical lifetimes",
+        "definition": "Estensione del borrow checker per cui un prestito termina all'ultimo uso effettivo e non alla fine del blocco che lo contiene.",
+        "example": "let r = &v; println!(\"{}\", r.len()); v.push(1); — Compila perché r non viene più usato dopo la stampa."
+      },
+      {
+        "term": "Annotazione di lifetime",
+        "definition": "Parametro come 'a che descrive relazioni tra le durate dei riferimenti; non allunga la vita di nessun valore, la rende solo verificabile.",
+        "example": "fn lungo<'a>(x: &'a str, y: &'a str) -> &'a str { if x.len() > y.len() { x } else { y } } — Il risultato è valido finché lo sono entrambi gli argomenti."
+      },
+      {
+        "term": "Elisione dei lifetime",
+        "definition": "Regole che permettono di omettere le annotazioni nelle firme comuni: con un solo riferimento in ingresso, o con &self, l'uscita ne eredita la durata.",
+        "example": "fn prima(s: &str) -> &str { &s[..1] } — Equivale a scrivere <'a> su ingresso e uscita; con due parametri &str andrebbe esplicitato."
+      },
+      {
+        "term": "Lifetime 'static",
+        "definition": "Durata che copre l'intero programma; come vincolo T: 'static significa che il tipo non contiene riferimenti temporanei, non che il valore viva per sempre.",
+        "example": "std::thread::spawn(move || println!(\"{}\", nome)); — Una String spostata nella closure soddisfa il vincolo, un &str locale no."
+      },
+      {
+        "term": "Higher-ranked trait bound",
+        "definition": "Vincolo scritto for<'a> che chiede a un tipo di valere per qualunque lifetime, tipico delle closure che ricevono riferimenti scelti dal chiamato.",
+        "example": "fn applica<F>(f: F) where F: for<'a> Fn(&'a str) -> &'a str { println!(\"{}\", f(\"ciao\")); } — Serve quando la stringa passata a f nasce dentro applica."
+      },
+      {
+        "term": "Reborrow",
+        "definition": "Nuovo prestito ricavato da un riferimento mutabile esistente senza consumarlo; l'originale torna usabile quando il secondo finisce.",
+        "example": "let r = &mut v; aggiungi(&mut *r); r.push(1); — Nelle chiamate con tipo noto il compilatore inserisce &mut *r da solo."
+      },
+      {
+        "term": "Mutabilità interna",
+        "definition": "Tecnica per modificare dati dietro un riferimento condiviso, spostando il controllo di esclusività a runtime o nelle operazioni atomiche.",
+        "example": "let letture = std::cell::Cell::new(0); letture.set(letture.get() + 1); — Utile per contatori o cache interne a un metodo che deve restare &self."
+      },
+      {
+        "term": "RefCell",
+        "definition": "Contenitore Rust a thread singolo che verifica a runtime le regole di prestito e va in panic se vengono violate.",
+        "example": "let c = std::cell::RefCell::new(vec![1]); c.borrow_mut().push(2); — Tenere un borrow() vivo durante borrow_mut() causa il panic: usa try_borrow_mut quando la contesa è possibile."
+      },
+      {
+        "term": "Rc e Weak",
+        "definition": "Conteggio dei riferimenti non atomico per condividere dati in un solo thread; Weak non tiene vivo il valore e spezza i cicli.",
+        "example": "let genitore = std::rc::Rc::new(5); let debole = std::rc::Rc::downgrade(&genitore); — In un albero i figli usano Rc verso il basso e Weak verso il genitore; debole.upgrade() restituisce Option."
+      },
+      {
+        "term": "Arc",
+        "definition": "Versione di Rc con contatore atomico, condivisibile tra thread; da sola offre accesso in lettura, per scrivere si combina con Mutex o RwLock.",
+        "example": "let stato = std::sync::Arc::new(std::sync::Mutex::new(0)); let altro = std::sync::Arc::clone(&stato); — Ogni thread riceve il proprio Arc clonato, tutti puntano allo stesso Mutex."
+      },
+      {
+        "term": "Tratto Send",
+        "definition": "Marcatore automatico dei tipi trasferibili a un altro thread; basta un campo non Send, come Rc, per escludere l'intera struttura.",
+        "example": "fn richiede_send<T: Send>(_: T) {} — Chiamarla con il proprio tipo in un test blocca regressioni involontarie."
+      },
+      {
+        "term": "Tratto Sync",
+        "definition": "Marcatore dei tipi il cui riferimento condiviso può essere usato da più thread: T è Sync se e solo se &T è Send.",
+        "example": "static CONTATORE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0); — Una static richiede Sync: con Cell<u32> la stessa riga non compila."
+      },
+      {
+        "term": "Avvelenamento del Mutex",
+        "definition": "Stato in cui finisce un std::sync::Mutex se un thread va in panic tenendo il lock; lock() restituisce Err per segnalare dati forse incoerenti.",
+        "example": "let dati = m.lock().unwrap_or_else(|e| e.into_inner()); — Recupera il contenuto quando l'invariante è ripristinabile, invece di propagare il panic."
+      },
+      {
+        "term": "Thread con scope",
+        "definition": "Thread Rust garantiti terminati alla fine del blocco std::thread::scope, quindi liberi di prendere in prestito variabili locali senza Arc.",
+        "example": "std::thread::scope(|s| { s.spawn(|| println!(\"{}\", v.len())); }); — v resta disponibile dopo il blocco perché nessun thread può sopravvivergli."
+      },
+      {
+        "term": "Option combinatori",
+        "definition": "Metodi come map, and_then, filter e unwrap_or_else che trasformano un valore opzionale senza scrivere un match a ogni passaggio.",
+        "example": "let porta = args.get(1).and_then(|s| s.parse::<u16>().ok()).unwrap_or(8080); — Argomento assente o non numerico producono entrambi la porta predefinita."
+      },
+      {
+        "term": "Option::take",
+        "definition": "Estrae il valore da un Option dietro &mut lasciando None, aggirando il divieto di spostare fuori da un campo preso in prestito.",
+        "example": "if let Some(h) = self.handle.take() { h.join().unwrap(); } — Schema tipico nel Drop di un worker che deve consumare il JoinHandle."
+      },
+      {
+        "term": "Operatore ? in Rust",
+        "definition": "Estrae il valore Ok o Some, altrimenti ritorna subito dal chiamante convertendo l'errore tramite From.",
+        "example": "let testo = std::fs::read_to_string(\"app.toml\")?; — La funzione deve restituire Result (o Option): in main basta Result<(), Box<dyn std::error::Error>>."
+      },
+      {
+        "term": "Errori con thiserror",
+        "definition": "Derive che genera Display, Error e From per enum di errori; adatto alle librerie, dove il chiamante deve distinguere i casi.",
+        "example": "#[derive(Debug, thiserror::Error)] enum Errore { #[error(\"riga {0} non valida\")] Riga(usize) } — Chi usa la libreria può fare match su Errore::Riga(n)."
+      },
+      {
+        "term": "Contesto con anyhow",
+        "definition": "Uso di anyhow::Result e .context() nelle applicazioni per accumulare una catena leggibile di cause senza definire tipi di errore propri.",
+        "example": "let f = std::fs::File::open(p).with_context(|| format!(\"apro {p}\"))?; — Il messaggio finale mostra sia il file sia l'errore del sistema operativo."
+      },
+      {
+        "term": "Transposizione di Option e Result",
+        "definition": "Scambio tra Option<Result<T, E>> e Result<Option<T>, E>, utile per applicare ? a un valore facoltativo.",
+        "example": "let n: Option<i32> = testo.map(|s| s.parse()).transpose()?; — Testo assente dà None, testo errato propaga l'errore."
+      },
+      {
+        "term": "let-else",
+        "definition": "Costrutto Rust che destruttura un pattern refutabile e obbliga il ramo else a uscire, mantenendo piatto il percorso principale.",
+        "example": "let Some(utente) = trova(id) else { return; }; — utente è disponibile nel resto della funzione senza un livello di rientro in più."
+      },
+      {
+        "term": "Match esaustivo in Rust",
+        "definition": "Il compilatore pretende che ogni variante sia gestita; evitare il ramo _ sui propri enum fa emergere i punti da aggiornare quando ne aggiungi una.",
+        "example": "match stato { Stato::Attivo => 1, Stato::Sospeso => 0 }; — Introdurre Stato::Chiuso trasforma questa riga in un errore guidato."
+      },
+      {
+        "term": "Attributo non_exhaustive",
+        "definition": "Segnala che un enum o una struct pubblica potrà crescere: i crate esterni devono prevedere un ramo jolly e non possono costruirla campo per campo.",
+        "example": "#[non_exhaustive] pub enum Errore { Rete, Timeout } — Aggiungere una variante resta compatibile in una versione minore."
+      },
+      {
+        "term": "Binding con @",
+        "definition": "Lega un nome al valore intero mentre ne verifica la forma con un sotto-pattern.",
+        "example": "match eta { n @ 13..=19 => println!(\"{n}: adolescente\"), _ => {} } — Evita di scrivere una guardia if n >= 13 && n <= 19."
+      },
+      {
+        "term": "Macro matches!",
+        "definition": "Restituisce un booleano se un'espressione corrisponde a un pattern, con guardia facoltativa; sostituisce un match che produce solo true e false.",
+        "example": "let vocale = matches!(c, 'a' | 'e' | 'i' | 'o' | 'u'); — Comodo dentro filter per contare le vocali di un testo."
+      },
+      {
+        "term": "Oggetto trait",
+        "definition": "Valore dyn Trait manipolato con un puntatore grasso a dati e vtable; abilita collezioni eterogenee al costo di una chiamata indiretta.",
+        "example": "let forme: Vec<Box<dyn Forma>> = vec![Box::new(Cerchio(1.0)), Box::new(Quadrato(2.0))]; — Preferisci i generici quando il tipo concreto è noto a compilazione."
+      },
+      {
+        "term": "Compatibilità dyn",
+        "definition": "Requisiti, un tempo detti object safety, che un trait deve rispettare per diventare dyn: niente metodi generici o che restituiscono Self senza where Self: Sized.",
+        "example": "trait Nodo { fn nome(&self) -> String; fn copia(&self) -> Self where Self: Sized; } — La clausola esclude copia dalla vtable e salva l'uso di dyn Nodo."
+      },
+      {
+        "term": "impl Trait in posizione di argomento",
+        "definition": "Zucchero per un parametro generico anonimo: breve, ma il chiamante non può indicarne il tipo con il turbofish.",
+        "example": "fn stampa(x: impl std::fmt::Display) { println!(\"{x}\"); } — Accetta interi, stringhe e qualunque tipo che implementi Display."
+      },
+      {
+        "term": "impl Trait in posizione di ritorno",
+        "definition": "Nasconde il tipo concreto restituito mantenendo il dispatch statico; tutti i rami devono produrre lo stesso tipo.",
+        "example": "fn pari(n: u32) -> impl Iterator<Item = u32> { (0..n).filter(|x| x % 2 == 0) } — Se due rami restituiscono iteratori diversi serve Box<dyn Iterator>."
+      },
+      {
+        "term": "Tipo associato",
+        "definition": "Tipo fissato da chi implementa il trait, usato quando per ogni implementazione ha senso una sola scelta, a differenza di un parametro generico.",
+        "example": "impl Iterator for Conta { type Item = u32; fn next(&mut self) -> Option<u32> { None } } — Chi consuma Conta sa che Item è u32 senza annotarlo."
+      },
+      {
+        "term": "Tipo associato generico",
+        "definition": "Tipo associato con propri parametri, spesso un lifetime, che permette di restituire dati presi in prestito da self a ogni chiamata.",
+        "example": "trait Prestatore { type Voce<'a> where Self: 'a; fn prossima<'a>(&'a mut self) -> Option<Self::Voce<'a>>; } — È la base dei lending iterator, impossibili con il trait Iterator standard."
+      },
+      {
+        "term": "Regola dell'orfano",
+        "definition": "Si può implementare un trait per un tipo solo se almeno uno dei due appartiene al proprio crate, così due dipendenze non entrano in conflitto.",
+        "example": "struct Elenco(Vec<String>); impl std::fmt::Display for Elenco { fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result { write!(f, \"[{}]\", self.0.join(\", \")) } } — Display direttamente su Vec<String> sarebbe rifiutato."
+      },
+      {
+        "term": "Pattern newtype",
+        "definition": "Struct a un campo che crea un tipo distinto a costo zero, per evitare scambi tra valori con la stessa rappresentazione.",
+        "example": "struct Metri(f64); struct Piedi(f64); — Una funzione che chiede Metri rifiuta Piedi già a compilazione."
+      },
+      {
+        "term": "Pattern typestate",
+        "definition": "Codifica gli stati di un oggetto come tipi diversi, così le operazioni fuori sequenza non esistono invece di fallire a runtime.",
+        "example": "struct Chiusa; struct Aperta; impl Chiusa { fn apri(self) -> Aperta { Aperta } } impl Aperta { fn invia(&self) {} } — Chiusa.invia() non compila: il metodo esiste solo dopo apri()."
+      },
+      {
+        "term": "PhantomData",
+        "definition": "Campo a dimensione zero che dichiara al compilatore una relazione con un tipo o lifetime non presente nei dati, influenzando varianza e controlli.",
+        "example": "struct Id<T> { n: u64, _tipo: std::marker::PhantomData<fn() -> T> } — Id<Utente> e Id<Ordine> restano incompatibili pur contenendo lo stesso u64."
+      },
+      {
+        "term": "Implementazione blanket",
+        "definition": "Implementazione di un trait per tutti i tipi che rispettano un vincolo, come ToString per ogni T: Display.",
+        "example": "impl<T: std::fmt::Debug> Registrabile for T {} — Aggiungerla in una libreria pubblica può confliggere con implementazioni altrui: è una modifica incompatibile."
+      },
+      {
+        "term": "Tratto di estensione",
+        "definition": "Trait definito nel proprio crate e implementato su un tipo esterno per aggiungergli metodi, disponibili solo dove viene importato.",
+        "example": "trait Urla { fn urla(&self) -> String; } impl Urla for str { fn urla(&self) -> String { self.to_uppercase() } } — Con use crate::Urla funziona \"ciao\".urla()."
+      },
+      {
+        "term": "From e Into",
+        "definition": "Conversioni infallibili: si implementa From e si ottiene Into in omaggio; i parametri impl Into<T> rendono le API più comode.",
+        "example": "fn nuovo(nome: impl Into<String>) -> String { nome.into() } — Accetta sia &str sia String, senza riallocare nel secondo caso."
+      },
+      {
+        "term": "TryFrom",
+        "definition": "Conversione che può fallire e restituisce Result; preferibile al cast as, che tronca in silenzio.",
+        "example": "let b = u8::try_from(300i32); — Produce Err, mentre 300i32 as u8 darebbe 44."
+      },
+      {
+        "term": "Coercizione Deref",
+        "definition": "Conversione automatica di &String in &str o &Vec<T> in &[T] seguendo Deref; perciò conviene accettare il tipo preso in prestito più generale.",
+        "example": "fn lunghezza(s: &str) -> usize { s.len() } — lunghezza(&String::from(\"ciao\")) compila senza conversioni esplicite."
+      },
+      {
+        "term": "Cow",
+        "definition": "Enum clone-on-write che contiene dati presi in prestito o posseduti e alloca solo se serve modificare.",
+        "example": "fn pulisci(s: &str) -> std::borrow::Cow<str> { if s.contains('\\t') { s.replace('\\t', \" \").into() } else { s.into() } } — La maggior parte degli input senza tabulazioni passa senza allocazioni."
+      },
+      {
+        "term": "Tratto Drop",
+        "definition": "Codice eseguito quando un valore esce dallo scope; le variabili locali vengono rilasciate in ordine inverso di dichiarazione, i campi nell'ordine in cui sono scritti.",
+        "example": "impl Drop for Temp { fn drop(&mut self) { let _ = std::fs::remove_file(&self.percorso); } } — Il file temporaneo sparisce anche se la funzione esce con ?."
+      },
+      {
+        "term": "Guardia RAII in Rust",
+        "definition": "Valore la cui distruzione chiude una risorsa, come MutexGuard; legarlo a _ lo distrugge subito, legarlo a _g lo conserva.",
+        "example": "let _g = m.lock().unwrap(); — Con let _ = m.lock() la sezione critica sarebbe già finita a fine riga."
+      },
+      {
+        "term": "Box",
+        "definition": "Puntatore proprietario a un valore sullo heap; serve per tipi ricorsivi, valori grandi da spostare e trait object.",
+        "example": "enum Lista { Nodo(i32, Box<Lista>), Fine } — Senza Box la dimensione di Lista sarebbe infinita e il compilatore la rifiuterebbe."
+      },
+      {
+        "term": "Pin",
+        "definition": "Involucro che impedisce di spostare un valore non Unpin, necessario per i futures che contengono riferimenti a sé stessi.",
+        "example": "let mut f = Box::pin(async { 42 }); — Box::pin produce un future ispezionabile più volte, per esempio in un ciclo select!."
+      },
+      {
+        "term": "Future pigro in Rust",
+        "definition": "Un blocco async non esegue nulla finché un executor non lo interroga con poll tramite .await o spawn.",
+        "example": "let f = async { println!(\"parto\"); }; — Finché non scrivi f.await non stampa nulla; se chiami una funzione async senza attenderla il compilatore avvisa che il Future è inutilizzato."
+      },
+      {
+        "term": "Cancellazione per drop",
+        "definition": "In Rust asincrono un future si annulla distruggendolo: l'esecuzione si ferma all'ultimo .await raggiunto, quindi lo stato parziale va protetto.",
+        "example": "tokio::select! { r = leggi(&mut s) => usa(r), _ = tokio::time::sleep(d) => {} } — Allo scadere di d la lettura viene abbandonata: i byte già consumati devono stare fuori dal future."
+      },
+      {
+        "term": "Blocco unsafe",
+        "definition": "Porzione in cui il programmatore garantisce invarianti non verificabili dal compilatore; abilita cinque operazioni extra ma non spegne il borrow checker.",
+        "example": "let x = unsafe { *v.get_unchecked(i) }; — Precedi il blocco con un commento SAFETY che spieghi perché i < v.len()."
+      },
+      {
+        "term": "Miri",
+        "definition": "Interprete del codice intermedio di Rust che individua comportamento indefinito nei test, come accessi fuori limite e violazioni di aliasing.",
+        "example": "cargo +nightly miri test — Eseguilo sui moduli con unsafe: copre solo i percorsi realmente esercitati."
+      },
+      {
+        "term": "Attributo repr(C)",
+        "definition": "Fissa l'ordine e l'allineamento dei campi secondo le regole del C, indispensabile per struct condivise tramite FFI.",
+        "example": "#[repr(C)] struct Testa { tipo: u8, lunghezza: u32 } — Occupa 8 byte con 3 di riempimento, come la struct C equivalente."
+      },
+      {
+        "term": "Ottimizzazione di nicchia",
+        "definition": "Il compilatore usa valori impossibili di un tipo per codificare le varianti di un enum, eliminando il discriminante.",
+        "example": "assert_eq!(std::mem::size_of::<Option<Box<i32>>>(), std::mem::size_of::<Box<i32>>()); — None è rappresentato dal puntatore nullo, che Box non può assumere."
+      },
+      {
+        "term": "Parametro const generico",
+        "definition": "Parametro di tipo che è un valore costante, usato per funzioni e strutture valide su array di qualunque lunghezza.",
+        "example": "fn somma<const N: usize>(a: [i32; N]) -> i32 { a.iter().sum() } — somma([1, 2, 3]) istanzia N = 3 senza passare la lunghezza."
+      },
+      {
+        "term": "Macro dichiarativa",
+        "definition": "Macro definita con macro_rules! che riscrive token tramite pattern e ripetizioni; adatta a eliminare codice ripetitivo non esprimibile con generici.",
+        "example": "macro_rules! massimo { ($x:expr) => { $x }; ($x:expr, $($r:expr),+) => { $x.max(massimo!($($r),+)) }; } — massimo!(3, 9, 4) si espande in chiamate annidate a max."
+      },
+      {
+        "term": "Macro procedurale",
+        "definition": "Funzione Rust compilata in un crate separato che riceve e produce token; realizza derive, attributi e macro simili a funzioni.",
+        "example": "#[derive(serde::Serialize)] struct Voce { id: u32 } — Con cargo expand si ispeziona il codice generato quando un errore è oscuro."
+      },
+      {
+        "term": "Turbofish",
+        "definition": "Sintassi ::<T> per indicare esplicitamente un parametro generico quando l'inferenza non basta.",
+        "example": "let n = \"42\".parse::<u64>().unwrap(); — In alternativa si annota la variabile: let n: u64 = ...."
+      },
+      {
+        "term": "Adattatore di iteratore",
+        "definition": "Metodo pigro come map, filter o take che restituisce un nuovo iteratore; nulla accade finché un consumatore non chiede elementi.",
+        "example": "let primi: Vec<u32> = (1..).filter(|n| n % 7 == 0).take(3).collect(); — Una sequenza infinita produce 7, 14 e 21 senza bloccarsi."
+      },
+      {
+        "term": "Collect in Result",
+        "definition": "Raccolta di un iteratore di Result in un Result<Vec<T>, E>, che si ferma al primo errore.",
+        "example": "let numeri: Result<Vec<i32>, _> = \"1,2,x\".split(',').map(str::parse::<i32>).collect(); — Restituisce Err per x senza ciclo né variabili di appoggio."
+      },
+      {
+        "term": "API entry",
+        "definition": "Accesso a una chiave di HashMap che gestisce presenza e assenza con una sola ricerca.",
+        "example": "*conteggi.entry(parola).or_insert(0) += 1; — Evita la coppia contains_key e insert nel conteggio delle parole."
+      },
+      {
+        "term": "Closure Fn, FnMut e FnOnce",
+        "definition": "Gerarchia che descrive se una closure legge, modifica o consuma ciò che cattura; nelle API chiedi il vincolo meno severo, FnOnce se la chiami una volta.",
+        "example": "fn una_volta<T>(f: impl FnOnce() -> T) -> T { f() } — Accetta anche closure che spostano fuori una String catturata."
+      },
+      {
+        "term": "Closure move",
+        "definition": "Forza la cattura per valore, necessaria quando la closure sopravvive allo scope corrente, come in un thread.",
+        "example": "let somma = { let k = 10; move |x: i32| x + k }; — Senza move la closure conterrebbe un riferimento a k già distrutta."
+      },
+      {
+        "term": "Aritmetica controllata in Rust",
+        "definition": "Famiglie checked_, wrapping_, saturating_ e overflowing_ che rendono esplicito l'overflow, altrimenti panic in debug e avvolgimento in release.",
+        "example": "let tot = 250u8.saturating_add(10); — Resta a 255, mentre checked_add restituirebbe None."
+      },
+      {
+        "term": "Feature di Cargo",
+        "definition": "Opzioni di compilazione dichiarate in Cargo.toml che attivano codice e dipendenze; vengono unite nel grafo, quindi devono solo aggiungere funzioni.",
+        "example": "#[cfg(feature = \"json\")] pub mod json {} — Una feature che rimuove funzioni può rompere un altro crate che non l'ha chiesta."
+      },
+      {
+        "term": "Workspace di Cargo",
+        "definition": "Insieme di crate che condividono Cargo.lock e cartella target, con dipendenze centralizzate in workspace.dependencies.",
+        "example": "cargo test -p motore --all-features — Esegue i test del solo crate motore riusando gli artefatti già compilati."
+      },
+      {
+        "term": "Edizione di Rust",
+        "definition": "Insieme opzionale di cambiamenti sintattici scelto per crate; crate di edizioni diverse si collegano tra loro senza problemi.",
+        "example": "cargo fix --edition — Applica le migrazioni automatiche prima di aggiornare il campo edition in Cargo.toml."
+      },
+      {
+        "term": "Doctest",
+        "definition": "Esempi nei commenti /// compilati ed eseguiti da cargo test, così la documentazione non invecchia in silenzio.",
+        "example": "/// assert_eq!(doppio(2), 4);\npub fn doppio(n: i32) -> i32 { n * 2 }\nNel commento reale la riga sta in un blocco delimitato da tre apici inversi."
+      },
+      {
+        "term": "Clippy",
+        "definition": "Linter ufficiale con centinaia di regole su correttezza, prestazioni e stile idiomatico di Rust.",
+        "example": "cargo clippy --all-targets -- -D warnings — In CI trasforma ogni avviso in errore; le eccezioni si motivano con #[allow(clippy::nome)]."
+      },
+      {
+        "term": "Tipo mai",
+        "definition": "Tipo ! delle espressioni che non ritornano, come panic!, return e loop infiniti; si adatta a qualunque tipo atteso.",
+        "example": "fn esci(msg: &str) -> ! { eprintln!(\"{msg}\"); std::process::exit(1) } — Un ramo di match può chiamare esci accanto a rami che danno un i32."
+      },
+      {
+        "term": "Crate no_std",
+        "definition": "Crate che rinuncia alla libreria standard e usa solo core, ed eventualmente alloc, per firmware e kernel.",
+        "example": "#![no_std]\npub fn crc(b: &[u8]) -> u8 { b.iter().fold(0, |a, x| a ^ x) }\nVerificalo in CI compilando per un target senza sistema operativo come thumbv7em-none-eabi."
+      },
+      {
+        "term": "RAII",
+        "definition": "Idioma C++ che lega una risorsa alla vita di un oggetto: il costruttore acquisisce, il distruttore rilascia anche in caso di eccezione.",
+        "example": "{ std::lock_guard g(m); conta++; } — Il mutex si sblocca alla graffa, senza unlock espliciti nei percorsi di errore."
+      },
+      {
+        "term": "Regola dello zero",
+        "definition": "Progettare le classi in modo che i membri gestiscano le proprie risorse, senza scrivere distruttore, copie o spostamenti.",
+        "example": "struct Foto { std::string nome; std::vector<std::byte> dati; }; — Copia e spostamento generati dal compilatore sono già corretti."
+      },
+      {
+        "term": "Regola dei cinque",
+        "definition": "Se una classe definisce distruttore, copia o spostamento, va deciso esplicitamente il destino di tutte e cinque le funzioni speciali.",
+        "example": "struct Fd { ~Fd(); Fd(Fd&&) noexcept; Fd& operator=(Fd&&) noexcept; Fd(const Fd&) = delete; Fd& operator=(const Fd&) = delete; }; — Vietare la copia evita di chiudere due volte lo stesso descrittore."
+      },
+      {
+        "term": "std::move",
+        "definition": "Cast a riferimento rvalue che autorizza a saccheggiare l'oggetto; da solo non sposta nulla e su un const degrada a una copia.",
+        "example": "std::string b = std::move(a); — Dopo, a è valido ma non specificato: riassegnalo o svuotalo prima di leggerlo."
+      },
+      {
+        "term": "Categorie di valore",
+        "definition": "Classificazione delle espressioni C++ in lvalue, xvalue e prvalue, che determina quale overload e quale costruttore viene scelto.",
+        "example": "static_assert(std::is_lvalue_reference_v<decltype((x))>); — Le doppie parentesi contano: decltype(x) dà il tipo dichiarato, decltype((x)) un riferimento."
+      },
+      {
+        "term": "Riferimento di inoltro",
+        "definition": "Parametro T&& con T dedotto, capace di legarsi sia a lvalue sia a rvalue conservandone la natura.",
+        "example": "template<class T> void invia(T&& x) { coda(std::forward<T>(x)); } — Con std::move al posto di forward si svuoterebbero le variabili del chiamante."
+      },
+      {
+        "term": "Collasso dei riferimenti",
+        "definition": "Regola che riduce riferimenti a riferimenti: il risultato è && solo se entrambi lo sono, altrimenti &.",
+        "example": "using L = int&; static_assert(std::is_same_v<L&&, int&>); — Spiega perché T&& con un lvalue diventa T&."
+      },
+      {
+        "term": "Copy elision garantita",
+        "definition": "Dal C++17 un prvalue inizializza direttamente la destinazione, senza copia né spostamento, anche per tipi non spostabili.",
+        "example": "std::mutex crea() { return std::mutex{}; } — Compila benché std::mutex non sia né copiabile né spostabile."
+      },
+      {
+        "term": "NRVO",
+        "definition": "Named return value optimization: costruzione della variabile locale restituita direttamente nello spazio del chiamante; è permessa ma non obbligatoria.",
+        "example": "std::vector<int> fai() { std::vector<int> v(9); return v; } — Scrivere return std::move(v) la impedisce: lascia il nome semplice."
+      },
+      {
+        "term": "Idioma copy-and-swap",
+        "definition": "Operatore di assegnazione che riceve l'argomento per valore e lo scambia con *this, ottenendo garanzia forte e sicurezza nell'autoassegnazione.",
+        "example": "Buf& operator=(Buf o) noexcept { swap(*this, o); return *this; } — Paga sempre una costruzione: nei percorsi caldi misura prima di adottarlo."
+      },
+      {
+        "term": "std::unique_ptr",
+        "definition": "Puntatore intelligente a proprietà esclusiva, spostabile ma non copiabile, con costo nullo rispetto al puntatore grezzo nel caso comune.",
+        "example": "auto p = std::make_unique<Motore>(); avvia(std::move(p)); — La firma void avvia(std::unique_ptr<Motore>) documenta che la proprietà passa alla funzione."
+      },
+      {
+        "term": "Deleter personalizzato",
+        "definition": "Funzione o oggetto con cui un puntatore intelligente rilascia risorse non create con new, come handle di librerie C.",
+        "example": "std::unique_ptr<FILE, int(*)(FILE*)> f(std::fopen(\"a.txt\", \"r\"), &std::fclose); — Un deleter senza stato definito come struct non aumenta la dimensione del puntatore."
+      },
+      {
+        "term": "std::shared_ptr",
+        "definition": "Proprietà condivisa con blocco di controllo e contatore atomico; il contatore è thread-safe, l'oggetto puntato no.",
+        "example": "auto p = std::make_shared<Config>(); — make_shared unisce oggetto e contatori in una sola allocazione."
+      },
+      {
+        "term": "std::weak_ptr",
+        "definition": "Osservatore che non mantiene in vita l'oggetto e va promosso con lock prima dell'uso; spezza i cicli tra shared_ptr.",
+        "example": "if (auto p = osservato.lock()) { p->aggiorna(); } — Il test e l'uso avvengono sulla stessa copia, evitando la corsa di expired()."
+      },
+      {
+        "term": "enable_shared_from_this",
+        "definition": "Classe base che consente a un oggetto già gestito da shared_ptr di ottenerne un altro che condivide lo stesso blocco di controllo.",
+        "example": "auto io = shared_from_this(); timer.avvia([io] { io->scatta(); }); — Creare shared_ptr(this) a mano provocherebbe una doppia distruzione."
+      },
+      {
+        "term": "CRTP",
+        "definition": "Curiously recurring template pattern: la classe derivata si passa come parametro alla base, ottenendo polimorfismo statico.",
+        "example": "template<class D> struct Forma { double area() { return static_cast<D*>(this)->calcola(); } }; — In C++23 il parametro oggetto esplicito copre molti di questi casi con meno cerimonie."
+      },
+      {
+        "term": "Idioma pimpl",
+        "definition": "Sposta i membri privati in una struct definita nel .cpp, riducendo ricompilazioni e stabilizzando l'ABI.",
+        "example": "class Lettore { struct Impl; std::unique_ptr<Impl> p; public: ~Lettore(); }; — Il distruttore va definito nel .cpp, dove Impl è un tipo completo."
+      },
+      {
+        "term": "SFINAE",
+        "definition": "Substitution failure is not an error: una sostituzione fallita nella firma scarta il template dagli overload invece di bloccare la compilazione.",
+        "example": "template<class T> auto dim(const T& c) -> decltype(c.size()) { return c.size(); } — Nel codice nuovo un concept esprime lo stesso vincolo con diagnostica migliore."
+      },
+      {
+        "term": "Concept in C++",
+        "definition": "Predicato a compilazione che vincola i parametri template e migliora selezione degli overload e messaggi d'errore.",
+        "example": "template<class T> concept Sommabile = requires(T a, T b) { { a + b } -> std::same_as<T>; }; — void f(Sommabile auto x) rifiuta i tipi senza operator+ già alla chiamata."
+      },
+      {
+        "term": "if constexpr",
+        "definition": "Ramo scelto a compilazione: dentro un template il ramo scartato non viene istanziato.",
+        "example": "template<class T> auto val(T t) { if constexpr (std::is_pointer_v<T>) return *t; else return t; } — Con un if ordinario *t fallirebbe per gli interi."
+      },
+      {
+        "term": "constexpr e consteval",
+        "definition": "constexpr permette la valutazione a compilazione, consteval la impone; solo la seconda garantisce che non resti lavoro a runtime.",
+        "example": "consteval int quad(int x) { return x * x; } static_assert(quad(9) == 81); — quad(n) con n noto solo a runtime è un errore."
+      },
+      {
+        "term": "constinit",
+        "definition": "Garantisce che una variabile statica sia inizializzata a compilazione, senza renderla costante.",
+        "example": "constinit int livello = 3; — Previene il disordine di inizializzazione tra file; livello resta modificabile."
+      },
+      {
+        "term": "Static initialization order fiasco",
+        "definition": "Dipendenza tra variabili globali di unità di traduzione diverse, la cui inizializzazione dinamica non ha un ordine garantito.",
+        "example": "Registro& registro() { static Registro r; return r; } — La statica locale si costruisce al primo uso, in modo thread-safe dal C++11."
+      },
+      {
+        "term": "Parameter pack",
+        "definition": "Sequenza di zero o più parametri template, espansa con i puntini di sospensione in chiamate, basi o inizializzatori.",
+        "example": "template<class... Ts> constexpr auto quanti(Ts...) { return sizeof...(Ts); } — quanti(1, \"a\", 2.0) vale 3."
+      },
+      {
+        "term": "Fold expression",
+        "definition": "Riduzione di un parameter pack con un operatore binario, senza ricorsione né casi base.",
+        "example": "template<class... T> auto somma(T... x) { return (x + ... + 0); } — Lo 0 finale rende valida anche la chiamata senza argomenti."
+      },
+      {
+        "term": "Deduzione degli argomenti di template di classe",
+        "definition": "Inferenza dei parametri di una classe template dagli argomenti del costruttore, eventualmente guidata da deduction guide.",
+        "example": "std::pair p{1, 2.5}; std::vector v{1, 2, 3}; — Attenzione: std::vector w{v} copia v, non crea un vettore di vettori."
+      },
+      {
+        "term": "Structured binding",
+        "definition": "Dichiarazione che scompone coppie, tuple, array e aggregate in nomi distinti.",
+        "example": "for (const auto& [chiave, valore] : mappa) { stampa(chiave, valore); } — Senza & ogni coppia verrebbe copiata a ogni giro."
+      },
+      {
+        "term": "Argument-dependent lookup",
+        "definition": "Ricerca di una funzione non qualificata anche nei namespace dei tipi degli argomenti, su cui si basano operatori e swap personalizzati.",
+        "example": "using std::swap; swap(a, b); — Trova prima la versione del tipo, se esiste, e altrimenti quella standard."
+      },
+      {
+        "term": "Nome dipendente",
+        "definition": "Nome in un template il cui significato dipende dal parametro; va preceduto da typename o template dove il compilatore non può sapere che è un tipo.",
+        "example": "template<class C> void scorri(const C& c) { typename C::const_iterator it = c.begin(); } — Dal C++20 typename è facoltativo in vari contesti, ma non in questa dichiarazione locale."
+      },
+      {
+        "term": "One definition rule",
+        "definition": "Ogni entità deve avere una sola definizione nel programma; funzioni e variabili inline possono ripetersi se identiche in ogni unità.",
+        "example": "inline constexpr int versione = 4; — inline permette di definirla in un header incluso ovunque senza errori del linker."
+      },
+      {
+        "term": "Comportamento indefinito",
+        "definition": "Operazione per cui lo standard non impone nulla: l'ottimizzatore può presumere che non accada ed eliminare controlli che sembravano ovvi.",
+        "example": "bool trabocca(int x) { return x + 1 < x; } — Può diventare sempre false; confronta invece x con std::numeric_limits<int>::max()."
+      },
+      {
+        "term": "Strict aliasing",
+        "definition": "Regola per cui un oggetto non può essere letto tramite un tipo incompatibile, salvo char, unsigned char e std::byte.",
+        "example": "auto bit = std::bit_cast<std::uint32_t>(1.0f); — Sostituisce il reinterpret_cast di float* in uint32_t*, che è indefinito."
+      },
+      {
+        "term": "Riferimento penzolante in C++",
+        "definition": "Riferimento, vista o puntatore che sopravvive all'oggetto originale, spesso un temporaneo distrutto a fine espressione.",
+        "example": "std::string_view v = std::string(\"ab\") + \"cd\"; — La stringa temporanea muore al punto e virgola: conserva una std::string."
+      },
+      {
+        "term": "std::string_view",
+        "definition": "Coppia non proprietaria di puntatore e lunghezza; ottima come parametro, rischiosa come membro e non terminata necessariamente da zero.",
+        "example": "bool https(std::string_view u) { return u.starts_with(\"https://\"); } — Accetta letterali e std::string senza allocare; non passare u.data() a funzioni C."
+      },
+      {
+        "term": "std::span",
+        "definition": "Vista non proprietaria su elementi contigui che sostituisce la coppia puntatore e lunghezza nelle interfacce.",
+        "example": "int totale(std::span<const int> s) { int t = 0; for (int x : s) t += x; return t; } — Funziona con array C, std::array e std::vector."
+      },
+      {
+        "term": "std::optional",
+        "definition": "Valore che può mancare, memorizzato senza heap; l'accesso con * a un optional vuoto è indefinito, value() lancia.",
+        "example": "std::optional<int> trova(int k); int n = trova(7).value_or(-1); — In C++23 and_then e transform evitano le cascate di if."
+      },
+      {
+        "term": "std::variant",
+        "definition": "Unione discriminata e tipizzata che contiene uno tra più tipi; si interroga con std::visit o std::get_if.",
+        "example": "std::variant<int, std::string> v = \"ciao\"; std::visit([](const auto& x) { std::cout << x; }, v); — Aggiungere un tipo fa fallire i visitatori che non lo gestiscono."
+      },
+      {
+        "term": "Idioma overloaded",
+        "definition": "Struct che eredita più lambda e ne unisce gli operator(), usata come visitatore compatto per std::variant.",
+        "example": "template<class... F> struct overloaded : F... { using F::operator()...; }; — std::visit(overloaded{[](int) {}, [](std::string&) {}}, v) simula un match."
+      },
+      {
+        "term": "std::expected",
+        "definition": "Tipo C++23 che contiene un valore oppure un errore, per fallimenti attesi senza eccezioni.",
+        "example": "std::expected<int, std::string> leggi() { return std::unexpected(\"vuoto\"); } — Il chiamante concatena con and_then o ispeziona error()."
+      },
+      {
+        "term": "Garanzie di sicurezza delle eccezioni",
+        "definition": "Scala dei contratti: nessuna, di base (niente perdite e invarianti integri), forte (tutto o niente) e nothrow.",
+        "example": "auto nuovo = stato; nuovo.applica(m); std::swap(stato, nuovo); — Se applica lancia, stato non è cambiato: garanzia forte."
+      },
+      {
+        "term": "noexcept",
+        "definition": "Dichiara che una funzione non lancia; se accade viene chiamato std::terminate. Sui costruttori di spostamento sblocca le ottimizzazioni di std::vector.",
+        "example": "struct Riga { Riga(Riga&&) noexcept = default; }; — Senza noexcept la riallocazione del vettore copia gli elementi copiabili."
+      },
+      {
+        "term": "Costruttore explicit",
+        "definition": "Vieta le conversioni implicite da un argomento, prevenendo chiamate che compilano per sbaglio.",
+        "example": "struct Buffer { explicit Buffer(std::size_t n); }; — Una funzione f(Buffer) non accetta più f(42)."
+      },
+      {
+        "term": "Most vexing parse",
+        "definition": "Ambiguità per cui quella che sembra la definizione di una variabile viene letta come dichiarazione di funzione.",
+        "example": "Timer t(Orologio()); — Dichiara una funzione t: scrivi Timer t{Orologio{}}; per creare l'oggetto."
+      },
+      {
+        "term": "Inizializzazione con graffe",
+        "definition": "Sintassi uniforme che vieta le conversioni restrittive ma preferisce i costruttori con std::initializer_list.",
+        "example": "std::vector<int> a(3, 1), b{3, 1}; — a contiene tre volte 1, b contiene i due elementi 3 e 1."
+      },
+      {
+        "term": "Inizializzatori designati",
+        "definition": "Inizializzazione C++20 di un aggregato per nome di campo, nell'ordine di dichiarazione.",
+        "example": "struct Opz { int porta = 80; bool tls = false; }; Opz o{.tls = true}; — Simula argomenti con nome; a differenza del C l'ordine non è libero."
+      },
+      {
+        "term": "Distruttore virtuale",
+        "definition": "Necessario quando un oggetto derivato viene distrutto tramite puntatore alla base; senza, il comportamento è indefinito.",
+        "example": "struct Base { virtual ~Base() = default; }; — In alternativa rendi il distruttore protetto e non virtuale per impedire quella delete."
+      },
+      {
+        "term": "Object slicing",
+        "definition": "Perdita della parte derivata quando un oggetto viene copiato per valore in una variabile del tipo base.",
+        "example": "void salva(const Documento& d); — Con salva(Documento d) un Contratto passato come argomento perderebbe campi e override."
+      },
+      {
+        "term": "override e final",
+        "definition": "Specificatori che verificano una ridefinizione reale e ne vietano altre; override intercetta firme diverse per un const dimenticato.",
+        "example": "struct Gatto final : Animale { void verso() const override; }; — final può anche consentire al compilatore di devirtualizzare la chiamata."
+      },
+      {
+        "term": "Interfaccia non virtuale",
+        "definition": "Idioma in cui i metodi pubblici sono non virtuali e delegano a virtuali privati, centralizzando controlli e log.",
+        "example": "class Esporta { public: void scrivi() { prepara(); fai(); } private: void prepara(); virtual void fai() = 0; }; — Nessuna classe derivata può saltare prepara()."
+      },
+      {
+        "term": "Type erasure",
+        "definition": "Nasconde tipi concreti diversi dietro un unico tipo valore, senza una gerarchia imposta agli utenti; std::function ne è un esempio.",
+        "example": "std::function<int(int)> f = [k = 3](int x) { return x * k; }; — Costa una chiamata indiretta e talvolta un'allocazione: per i callback interni valuta un template."
+      },
+      {
+        "term": "Lambda con cattura inizializzata",
+        "definition": "Cattura che crea un nuovo membro nella closure, utile per spostarvi oggetti non copiabili.",
+        "example": "auto lavoro = [p = std::move(dati)] { return p->size(); }; — La closure diventa essa stessa solo spostabile: std::function la rifiuta, std::move_only_function no."
+      },
+      {
+        "term": "Lambda generica",
+        "definition": "Lambda con parametri auto, cioè con operator() template; dal C++20 accetta anche parametri template espliciti.",
+        "example": "auto primo = []<class T>(const std::vector<T>& v) { return v.front(); }; — Nominare T permette di vincolare l'argomento ai soli vettori."
+      },
+      {
+        "term": "Deducing this",
+        "definition": "Parametro oggetto esplicito del C++23 che unifica overload const e non const e abilita lambda ricorsive.",
+        "example": "auto fatt = [](this auto self, int n) -> int { return n < 2 ? 1 : n * self(n - 1); }; — Prima serviva std::function o passare la lambda a sé stessa."
+      },
+      {
+        "term": "Operatore astronave",
+        "definition": "L'operatore <=> confronta in un colpo solo e, se dichiarato default, genera tutti gli operatori relazionali e di uguaglianza.",
+        "example": "struct Ver { int mag, min; auto operator<=>(const Ver&) const = default; }; — Ver{1, 4} < Ver{2, 0} confronta i campi in ordine di dichiarazione."
+      },
+      {
+        "term": "Ranges e viste",
+        "definition": "Libreria C++20 che compone algoritmi pigri con l'operatore | direttamente sui contenitori, senza coppie di iteratori.",
+        "example": "auto r = v | std::views::filter([](int x) { return x > 0; }) | std::views::take(5); — r non possiede dati: non restituirla da una funzione se v è locale."
+      },
+      {
+        "term": "Proiezione nei ranges",
+        "definition": "Argomento facoltativo degli algoritmi ranges applicato a ogni elemento prima del confronto.",
+        "example": "std::ranges::sort(utenti, {}, &Utente::eta); — Ordina per età senza scrivere un comparatore."
+      },
+      {
+        "term": "Idioma erase-remove",
+        "definition": "Rimozione classica da un vector: std::remove compatta gli elementi da tenere, erase elimina la coda.",
+        "example": "v.erase(std::remove(v.begin(), v.end(), 0), v.end()); — Dal C++20 basta std::erase(v, 0)."
+      },
+      {
+        "term": "Invalidazione degli iteratori",
+        "definition": "Perdita di validità di iteratori, puntatori e riferimenti dopo certe modifiche; le regole cambiano per contenitore.",
+        "example": "for (auto it = m.begin(); it != m.end();) it = scaduto(*it) ? m.erase(it) : std::next(it); — Usare il valore di ritorno di erase evita di incrementare un iteratore morto."
+      },
+      {
+        "term": "emplace_back",
+        "definition": "Costruisce l'elemento direttamente nel vector dagli argomenti; può anche attivare costruttori explicit, quindi push_back resta più sicuro con oggetti già pronti.",
+        "example": "coppie.emplace_back(3, \"tre\"); — Evita il temporaneo std::pair che servirebbe a push_back."
+      },
+      {
+        "term": "Small string optimization",
+        "definition": "Conservazione delle stringhe corte dentro l'oggetto std::string, senza allocazioni; la soglia dipende dall'implementazione.",
+        "example": "std::string s = \"breve\"; — Di conseguenza spostare una stringa corta copia i byte e non è più veloce della copia."
+      },
+      {
+        "term": "std::jthread",
+        "definition": "Thread C++20 che nel distruttore chiede l'arresto e attende la fine, a differenza di std::thread che termina il programma.",
+        "example": "std::jthread t([](std::stop_token s) { while (!s.stop_requested()) lavora(); }); — Il ciclo deve controllare il token: l'arresto è cooperativo."
+      },
+      {
+        "term": "std::scoped_lock",
+        "definition": "Guardia che acquisisce più mutex con un algoritmo che evita il deadlock, qualunque sia l'ordine indicato.",
+        "example": "std::scoped_lock g(a.m, b.m); — Due trasferimenti incrociati tra conti non si bloccano a vicenda."
+      },
+      {
+        "term": "Coroutine C++20",
+        "definition": "Funzione che contiene co_await, co_yield o co_return; lo standard definisce il meccanismo, mentre il tipo restituito decide come gestirlo.",
+        "example": "std::generator<int> conta(int n) { for (int i = 0; i < n; ++i) co_yield i; } — I parametri per riferimento possono penzolare dopo la prima sospensione: passali per valore."
+      },
+      {
+        "term": "Moduli C++20",
+        "definition": "Unità importate con import che non propagano macro e vengono analizzate una sola volta, alternativa agli header.",
+        "example": "export module geo; export double area(double r) { return 3.14 * r * r; } — Serve un sistema di build che calcoli le dipendenze, come CMake con Ninja."
+      },
+      {
+        "term": "Include guard",
+        "definition": "Protezione che impedisce a un header di essere elaborato due volte nella stessa unità, con macro o #pragma once.",
+        "example": "#ifndef GEO_HPP\n#define GEO_HPP\nstruct Punto { int x; };\n#endif\nNomi di macro duplicati in header diversi nascondono dichiarazioni: rendili unici."
+      },
+      {
+        "term": "Tag dispatch",
+        "definition": "Scelta dell'implementazione tramite overload su tipi vuoti che rappresentano una categoria.",
+        "example": "void salta(auto& it, int n, std::random_access_iterator_tag) { it += n; } — Nel codice moderno if constexpr o i concept sono spesso più leggibili."
+      },
+      {
+        "term": "Expression template",
+        "definition": "Tecnica in cui gli operatori restituiscono un albero di tipi valutato solo all'assegnazione, fondendo i cicli ed evitando temporanei.",
+        "example": "Vettore r = a + b * c; — In librerie come Eigen non usare auto r: conserveresti l'espressione e i suoi riferimenti."
+      },
+      {
+        "term": "Empty base optimization",
+        "definition": "Una classe base vuota non occupa spazio nell'oggetto derivato; [[no_unique_address]] estende il beneficio ai membri.",
+        "example": "struct Vuoto {}; struct Nodo : Vuoto { int v; }; static_assert(sizeof(Nodo) == sizeof(int)); — È il motivo per cui un allocatore senza stato non ingrandisce i contenitori."
+      },
+      {
+        "term": "Placement new",
+        "definition": "Costruzione di un oggetto in memoria già disponibile; il distruttore va chiamato a mano e l'allineamento va garantito.",
+        "example": "alignas(Nodo) std::byte b[sizeof(Nodo)]; auto* n = new (b) Nodo{}; std::destroy_at(n); — È alla base di pool, arene e contenitori come std::vector."
+      },
+      {
+        "term": "Attributo nodiscard",
+        "definition": "Genera un avviso se il valore restituito viene ignorato, adatto a codici di errore e funzioni pure.",
+        "example": "[[nodiscard]] bool salva(const std::string& p); — Chiamare salva(\"x\"); senza controllare l'esito viene segnalato."
+      },
+      {
+        "term": "Sanitizer dei compilatori",
+        "definition": "Strumentazione di GCC e Clang che rileva a runtime errori di memoria, comportamento indefinito e corse critiche.",
+        "example": "g++ -g -fsanitize=address,undefined test.cpp — Il sanitizer dei thread va usato in una build separata, perché non convive con quello degli indirizzi."
+      },
+      {
+        "term": "Duck typing in Python",
+        "definition": "Si usa un oggetto per ciò che sa fare e non per la classe a cui appartiene; gli errori emergono alla chiamata del metodo mancante.",
+        "example": "def conta(f): return sum(1 for _ in f) — Accetta file, liste e generatori senza controllare isinstance."
+      },
+      {
+        "term": "EAFP",
+        "definition": "Easier to ask forgiveness than permission: tentare l'operazione e gestire l'eccezione, evitando corse tra controllo e uso.",
+        "example": "try: valore = cache[k]\nexcept KeyError: valore = cache[k] = calcola(k)\nTieni nel try solo la riga che può fallire, per non nascondere altri KeyError."
+      },
+      {
+        "term": "LBYL",
+        "definition": "Look before you leap: verificare le precondizioni prima di agire; conviene quando il fallimento è frequente o l'azione non è annullabile.",
+        "example": "if saldo >= importo: saldo -= importo — Con i file preferisci open in un try: il percorso può sparire dopo exists()."
+      },
+      {
+        "term": "Comprensione di lista",
+        "definition": "Espressione che costruisce una lista da un iterabile con filtro facoltativo; oltre due cicli conviene tornare a for espliciti.",
+        "example": "quadrati = [n * n for n in range(10) if n % 2] — Produce [1, 9, 25, 49, 81]; non usarla solo per effetti collaterali."
+      },
+      {
+        "term": "Espressione generatore",
+        "definition": "Versione pigra della comprensione, racchiusa tra parentesi tonde, che produce un elemento alla volta senza creare la lista.",
+        "example": "totale = sum(len(r) for r in righe) — Si può percorrere una sola volta: un secondo giro non produce nulla."
+      },
+      {
+        "term": "Funzione generatore",
+        "definition": "Funzione con yield che sospende e riprende il proprio stato; ideale per flussi più grandi della memoria.",
+        "example": "def blocchi(f, n=4096):\n    while b := f.read(n): yield b\nIl file resta aperto finché il generatore viene consumato: gestisci la chiusura nel chiamante."
+      },
+      {
+        "term": "yield from",
+        "definition": "Delega a un altro generatore inoltrando valori, eccezioni e valore di ritorno.",
+        "example": "def foglie(n):\n    if not isinstance(n, list): yield n\n    else:\n        for f in n: yield from foglie(f)\nAppiattisce liste annidate a qualunque profondità entro il limite di ricorsione."
+      },
+      {
+        "term": "Protocollo iteratore di Python",
+        "definition": "Contratto formato da __iter__ e __next__, con StopIteration come segnale di fine; un iterabile crea iteratori nuovi, un iteratore si esaurisce.",
+        "example": "it = iter([1, 2]); next(it); next(it); fine = next(it, None) — Il secondo argomento di next evita l'eccezione."
+      },
+      {
+        "term": "Context manager",
+        "definition": "Oggetto con __enter__ e __exit__ usato da with per garantire il rilascio; restituire un valore vero da __exit__ sopprime l'eccezione.",
+        "example": "with open(\"a.txt\", encoding=\"utf-8\") as f: testo = f.read() — Il file si chiude anche se read solleva UnicodeDecodeError."
+      },
+      {
+        "term": "contextlib.contextmanager",
+        "definition": "Decoratore che trasforma un generatore con un solo yield in un context manager; la pulizia va in finally.",
+        "example": "@contextmanager\ndef cronometro():\n    t = perf_counter()\n    try: yield\n    finally: print(perf_counter() - t)\nSenza finally un'eccezione nel blocco salterebbe la stampa."
+      },
+      {
+        "term": "Decoratore Python",
+        "definition": "Funzione che riceve una funzione o classe e ne restituisce una sostitutiva; @d sopra f equivale a f = d(f).",
+        "example": "def registra(f):\n    @functools.wraps(f)\n    def w(*a, **k): print(f.__name__); return f(*a, **k)\n    return w\nwraps conserva nome, docstring e firma per help e strumenti di debug."
+      },
+      {
+        "term": "Decoratore con parametri",
+        "definition": "Funzione che restituisce un decoratore, quindi tre livelli di funzioni annidate; le parentesi sono obbligatorie anche senza argomenti.",
+        "example": "def ripeti(n):\n    def deco(f):\n        def w(*a):\n            for _ in range(n): f(*a)\n        return w\n    return deco\nSi applica con @ripeti(3) sopra la definizione."
+      },
+      {
+        "term": "Argomento predefinito mutabile",
+        "definition": "Trappola Python: il valore predefinito è creato una volta alla definizione e condiviso tra tutte le chiamate.",
+        "example": "def aggiungi(x, lista=None):\n    lista = [] if lista is None else lista\n    lista.append(x); return lista\nCon lista=[] la seconda chiamata vedrebbe ancora gli elementi della prima."
+      },
+      {
+        "term": "Late binding nelle closure",
+        "definition": "Le closure Python leggono la variabile al momento della chiamata, quindi le lambda create in un ciclo vedono tutte l'ultimo valore.",
+        "example": "azioni = [lambda i=i: i * 10 for i in range(3)] — L'argomento predefinito i=i congela il valore: i risultati sono 0, 10 e 20."
+      },
+      {
+        "term": "Regola LEGB",
+        "definition": "Ordine di ricerca dei nomi in Python: locale, funzioni racchiudenti, globale, built-in.",
+        "example": "x = 1\ndef f():\n    print(x)\n    x = 2\nf() solleva UnboundLocalError: l'assegnazione rende x locale in tutta la funzione."
+      },
+      {
+        "term": "nonlocal",
+        "definition": "Dichiara che un'assegnazione modifica la variabile della funzione racchiudente invece di crearne una locale.",
+        "example": "def contatore():\n    n = 0\n    def piu():\n        nonlocal n; n += 1; return n\n    return piu\nOgni chiamata a contatore() crea uno stato indipendente."
+      },
+      {
+        "term": "Operatore tricheco",
+        "definition": "L'espressione := assegna un valore e lo restituisce, evitando di calcolarlo due volte in condizioni e comprensioni.",
+        "example": "if (m := re.search(r\"\\d+\", testo)): print(m.group()) — Il nome resta visibile dopo l'if: usalo quando accorcia davvero il codice."
+      },
+      {
+        "term": "Argomenti solo per nome",
+        "definition": "Parametri dopo * che il chiamante deve indicare per nome, utili per opzioni booleane altrimenti illeggibili.",
+        "example": "def esporta(dati, *, compresso=False): return dati — esporta(d, True) solleva TypeError, esporta(d, compresso=True) è chiaro."
+      },
+      {
+        "term": "Argomenti solo posizionali",
+        "definition": "Parametri prima di / non accettati per nome, così l'autore può rinominarli senza rompere i chiamanti.",
+        "example": "def potenza(base, esp, /): return base ** esp — potenza(base=2, esp=3) è un TypeError."
+      },
+      {
+        "term": "Spacchettamento esteso",
+        "definition": "Assegnazione multipla in cui *nome raccoglie in una lista gli elementi rimanenti.",
+        "example": "primo, *medi, ultimo = [1, 2, 3, 4] — medi vale [2, 3]; con due soli elementi sarebbe la lista vuota."
+      },
+      {
+        "term": "Metodo dunder",
+        "definition": "Metodo con doppio trattino basso, come __len__ o __add__, che l'interprete invoca per operatori e funzioni built-in.",
+        "example": "class Carta:\n    def __len__(self): return 52\nlen(Carta()) vale 52; gli operatori cercano i dunder sul tipo, non sull'istanza."
+      },
+      {
+        "term": "__repr__ e __str__",
+        "definition": "Il primo mira a una rappresentazione non ambigua per chi sviluppa, il secondo a un testo per l'utente; str ripiega su repr se manca.",
+        "example": "class P:\n    def __repr__(self): return \"P(x=1)\"\nNei log usa f\"{oggetto!r}\" per distinguere la stringa '1' dal numero 1."
+      },
+      {
+        "term": "Contratto tra __eq__ e __hash__",
+        "definition": "Oggetti uguali devono avere lo stesso hash; definire solo __eq__ imposta __hash__ a None e rende il tipo non utilizzabile nei set.",
+        "example": "class Id:\n    def __init__(self, n): self.n = n\n    def __eq__(self, o): return isinstance(o, Id) and self.n == o.n\n    def __hash__(self): return hash(self.n)\nCalcola l'hash solo su campi che non cambiano dopo la creazione."
+      },
+      {
+        "term": "Method resolution order",
+        "definition": "Ordine lineare, calcolato con l'algoritmo C3, in cui Python cerca attributi nelle classi base.",
+        "example": "class A: pass\nclass B(A): pass\nclass C(A): pass\nclass D(B, C): pass\nD.__mro__ è D, B, C, A, object: ogni genitore segue i figli."
+      },
+      {
+        "term": "super cooperativo",
+        "definition": "Uso di super() in ogni classe di una gerarchia multipla, inoltrando **kwargs, così ogni inizializzatore viene chiamato una volta sola.",
+        "example": "class Mixin:\n    def __init__(self, **k): super().__init__(**k); self.log = []\nsuper() indica la classe successiva nell'ordine di risoluzione, non per forza la base scritta nel codice."
+      },
+      {
+        "term": "Descrittore",
+        "definition": "Oggetto attributo di classe con __get__, __set__ o __delete__ che intercetta l'accesso; property, metodi e campi degli ORM si basano su questo.",
+        "example": "class Positivo:\n    def __set_name__(self, o, n): self.n = \"_\" + n\n    def __get__(self, i, o=None): return getattr(i, self.n)\n    def __set__(self, i, v):\n        if v <= 0: raise ValueError(v)\n        setattr(i, self.n, v)\nprezzo = Positivo() riusa la stessa validazione in più classi."
+      },
+      {
+        "term": "Property",
+        "definition": "Attributo calcolato da metodi, che permette di iniziare con un campo semplice e aggiungere controlli senza cambiare l'interfaccia.",
+        "example": "class Cerchio:\n    r = 2\n    @property\n    def area(self): return 3.14 * self.r ** 2\nSi legge c.area senza parentesi; evita di nasconderci chiamate di rete."
+      },
+      {
+        "term": "functools.cached_property",
+        "definition": "Property calcolata al primo accesso e poi salvata nel dizionario dell'istanza; si invalida eliminando l'attributo.",
+        "example": "class Doc:\n    @functools.cached_property\n    def parole(self): return self.testo.split()\nDopo aver cambiato testo esegui del doc.parole."
+      },
+      {
+        "term": "classmethod e staticmethod",
+        "definition": "Il primo riceve la classe e serve per costruttori alternativi ereditabili; il secondo non riceve nulla ed è una funzione nel namespace della classe.",
+        "example": "class Data:\n    @classmethod\n    def da_testo(cls, s): return cls()\nCon cls una sottoclasse ottiene istanze del proprio tipo."
+      },
+      {
+        "term": "Metaclasse",
+        "definition": "Classe le cui istanze sono classi; controlla la creazione dei tipi, ma __init_subclass__ o un decoratore bastano quasi sempre.",
+        "example": "class Meta(type):\n    def __new__(m, nome, basi, ns): return super().__new__(m, nome, basi, ns)\nDue librerie con metaclassi diverse non si combinano per ereditarietà senza una metaclasse comune."
+      },
+      {
+        "term": "__init_subclass__",
+        "definition": "Gancio chiamato a ogni creazione di sottoclasse, utile per registri di plugin e validazioni senza metaclassi.",
+        "example": "class Plugin:\n    registro = {}\n    def __init_subclass__(cls, **k): super().__init_subclass__(**k); Plugin.registro[cls.__name__] = cls\nDefinire class Csv(Plugin) la registra automaticamente."
+      },
+      {
+        "term": "__slots__",
+        "definition": "Elenco di attributi fissi che elimina il dizionario per istanza, riducendo memoria e intercettando nomi errati.",
+        "example": "class Punto:\n    __slots__ = (\"x\", \"y\")\npunto.z = 1 solleva AttributeError; una base senza slots annulla il risparmio."
+      },
+      {
+        "term": "Dataclass",
+        "definition": "Decoratore che genera __init__, __repr__ ed __eq__ dai campi annotati; le annotazioni non vengono verificate a runtime.",
+        "example": "@dataclass(frozen=True, slots=True)\nclass Voce:\n    nome: str\n    tag: list[str] = field(default_factory=list)\ndefault_factory evita liste condivise; frozen blocca la riassegnazione ma non le modifiche a tag."
+      },
+      {
+        "term": "Protocol di typing",
+        "definition": "Interfaccia strutturale: un tipo è compatibile se ha i metodi richiesti, anche senza ereditare.",
+        "example": "class Chiudibile(Protocol):\n    def close(self) -> None: ...\nUn socket supera il controllo statico senza conoscere Chiudibile."
+      },
+      {
+        "term": "Classe base astratta",
+        "definition": "Classe con metodi @abstractmethod che non si istanzia finché tutti non sono definiti; l'errore arriva alla creazione, non alla chiamata.",
+        "example": "class Deposito(ABC):\n    @abstractmethod\n    def leggi(self, k): ...\nDeposito() solleva TypeError elencando leggi."
+      },
+      {
+        "term": "TypeVar",
+        "definition": "Variabile di tipo che collega ingressi e uscite di una funzione generica; da Python 3.12 si scrive anche tra parentesi quadre.",
+        "example": "T = TypeVar(\"T\")\ndef primo(x: list[T]) -> T: return x[0]\nIl verificatore deduce int per primo([1, 2])."
+      },
+      {
+        "term": "ParamSpec",
+        "definition": "Variabile che cattura l'intera firma di una funzione, per decoratori che non cancellano i tipi degli argomenti.",
+        "example": "P = ParamSpec(\"P\"); R = TypeVar(\"R\")\ndef log(f: Callable[P, R]) -> Callable[P, R]: return f\nL'editor continua a suggerire i parametri originali della funzione decorata."
+      },
+      {
+        "term": "TypedDict",
+        "definition": "Tipo statico per dizionari con chiavi note, utile per JSON; a runtime resta un normale dict senza validazione.",
+        "example": "class Utente(TypedDict):\n    id: int\n    nick: NotRequired[str]\nmypy segnala u[\"idd\"], ma i dati esterni vanno comunque validati."
+      },
+      {
+        "term": "TypeGuard e TypeIs",
+        "definition": "Annotazioni di ritorno per predicati che restringono un tipo; TypeIs restringe anche nel ramo falso.",
+        "example": "def tutte_str(x: list[object]) -> TypeGuard[list[str]]: return all(isinstance(i, str) for i in x) — Il verificatore si fida del predicato: un controllo sbagliato inganna tutto il codice a valle."
+      },
+      {
+        "term": "Pattern matching strutturale in Python",
+        "definition": "Istruzione match che confronta forma e contenuto; un nome semplice cattura sempre, mentre le costanti vanno scritte con il punto.",
+        "example": "match evento:\n    case {\"tipo\": \"click\", \"x\": x}: print(x)\n    case _: pass\nI dizionari possono avere chiavi extra; case ROSSO catturerebbe qualunque valore."
+      },
+      {
+        "term": "Global interpreter lock",
+        "definition": "Blocco di CPython che consente a un solo thread alla volta di eseguire bytecode; penalizza il calcolo parallelo, non l'attesa di I/O.",
+        "example": "with ProcessPoolExecutor() as ex: ris = list(ex.map(calcola, dati)) — Per I/O bastano i thread; esistono build free-threaded che rimuovono il vincolo."
+      },
+      {
+        "term": "asyncio.TaskGroup",
+        "definition": "Gruppo di task con concorrenza strutturata, da Python 3.11: se uno fallisce gli altri vengono annullati e attesi.",
+        "example": "async def tutto():\n    async with asyncio.TaskGroup() as g:\n        a = g.create_task(leggi(1)); b = g.create_task(leggi(2))\n    return a.result(), b.result()\nGli errori arrivano raccolti in un ExceptionGroup."
+      },
+      {
+        "term": "Blocco dell'event loop",
+        "definition": "Chiamata sincrona lenta dentro una coroutine che ferma ogni altro task dello stesso ciclo.",
+        "example": "async def h(): return await asyncio.to_thread(leggi_grande_file) — asyncio.run(main(), debug=True) segnala i callback più lenti di 100 ms."
+      },
+      {
+        "term": "except*",
+        "definition": "Clausola che gestisce per tipo i membri di un ExceptionGroup, lasciando propagare quelli non corrispondenti.",
+        "example": "try: avvia()\nexcept* ValueError as eg: print(len(eg.exceptions))\nPiù clausole except* possono essere eseguite per lo stesso gruppo."
+      },
+      {
+        "term": "Concatenamento delle eccezioni",
+        "definition": "raise ... from conserva la causa originale nel traceback; from None la nasconde quando è solo un dettaglio interno.",
+        "example": "try: n = int(testo)\nexcept ValueError as e: raise ConfigError(\"porta non valida\") from e\nIl log mostra sia ConfigError sia il valore che int ha rifiutato."
+      },
+      {
+        "term": "Clausola else di try",
+        "definition": "Blocco eseguito solo se il try non solleva, utile per non proteggere per sbaglio codice che non deve esserlo.",
+        "example": "try: f = open(p)\nexcept FileNotFoundError: f = None\nelse: elabora(f)\nUn FileNotFoundError sollevato in elabora non viene inghiottito."
+      },
+      {
+        "term": "for-else",
+        "definition": "Ramo else eseguito quando un ciclo termina senza break, adatto alle ricerche.",
+        "example": "for u in utenti:\n    if u.admin: break\nelse: raise LookupError(\"nessun admin\")\nLeggilo come «se non interrotto»: con lista vuota viene eseguito."
+      },
+      {
+        "term": "Interning delle stringhe",
+        "definition": "Riuso dello stesso oggetto per stringhe uguali deciso dall'interprete, motivo per cui is può sembrare funzionare tra testi.",
+        "example": "if stato == \"attivo\": avvia() — Usa == per il valore; riserva is a None e sentinelle."
+      },
+      {
+        "term": "Oggetto sentinella in Python",
+        "definition": "Istanza unica usata come predefinito quando anche None è un valore lecito.",
+        "example": "MANCA = object()\ndef leggi(k, default=MANCA):\n    if default is MANCA: raise KeyError(k)\n    return default\nleggi(\"x\", None) restituisce None invece di sollevare."
+      },
+      {
+        "term": "Copia superficiale e profonda in Python",
+        "definition": "copy.copy duplica solo il contenitore esterno, copy.deepcopy anche gli oggetti annidati, gestendo i cicli.",
+        "example": "griglia = [[0] * 3 for _ in range(2)] — [[0] * 3] * 2 ripeterebbe la stessa riga: modificarne una cambierebbe entrambe."
+      },
+      {
+        "term": "collections.defaultdict",
+        "definition": "Dizionario che crea un valore con una factory quando la chiave manca; anche la semplice lettura con [] inserisce la chiave.",
+        "example": "gruppi = defaultdict(list); gruppi[\"a\"].append(1) — Per controllare senza inserire usa in oppure get."
+      },
+      {
+        "term": "itertools.groupby",
+        "definition": "Raggruppa elementi consecutivi con la stessa chiave, quindi richiede di solito dati già ordinati per quella chiave.",
+        "example": "for k, g in groupby(sorted(nomi, key=len), key=len): print(k, list(g)) — g va consumato prima del giro successivo, altrimenti risulta vuoto."
+      },
+      {
+        "term": "functools.lru_cache",
+        "definition": "Memorizza i risultati per argomenti hashabili con una capienza massima; sui metodi trattiene le istanze in memoria.",
+        "example": "@lru_cache(maxsize=256)\ndef fib(n): return n if n < 2 else fib(n - 1) + fib(n - 2)\nfib.cache_info() mostra successi e mancati utilizzi."
+      },
+      {
+        "term": "functools.singledispatch",
+        "definition": "Funzione generica che sceglie l'implementazione in base al tipo del primo argomento, estendibile dall'esterno.",
+        "example": "@singledispatch\ndef html(x): return str(x)\n@html.register\ndef _(x: list): return \"<ul>\"\nEvita catene di isinstance per formati aggiunti da plugin."
+      },
+      {
+        "term": "F-string",
+        "definition": "Letterale con espressioni valutate sul posto e formato dopo i due punti; con = stampa anche il testo dell'espressione.",
+        "example": "riga = f\"{nome:<10}{prezzo:>8.2f} {quantita=}\" — Non usarla per comporre SQL: passa i valori come parametri della query."
+      },
+      {
+        "term": "Guardia __main__",
+        "definition": "Condizione che esegue il codice solo se il file è lanciato direttamente; con multiprocessing in modalità spawn è obbligatoria.",
+        "example": "if __name__ == \"__main__\": main() — Senza la guardia, su Windows ogni processo figlio rieseguirebbe l'avvio."
+      },
+      {
+        "term": "Import circolare in Python",
+        "definition": "Due moduli che si importano a vicenda trovano uno dei due inizializzato a metà; si risolve estraendo la parte comune.",
+        "example": "if TYPE_CHECKING: from modelli import Utente — Se serve solo per le annotazioni, l'import non avviene a runtime."
+      },
+      {
+        "term": "Ambiente virtuale Python",
+        "definition": "Cartella con interprete e pacchetti isolati per progetto; non va spostata né versionata, si ricrea dai requisiti.",
+        "example": "python -m venv .venv — Con python -m pip sei certo di installare nell'interprete corretto."
+      },
+      {
+        "term": "pyproject.toml",
+        "definition": "File standard che dichiara metadati, dipendenze e backend di build, e raccoglie la configurazione di molti strumenti.",
+        "example": "python -m pip install -e . — L'installazione modificabile riflette le modifiche al sorgente senza reinstallare."
+      },
+      {
+        "term": "Monkey patching",
+        "definition": "Sostituzione a runtime di attributi di moduli o classi altrui; accettabile nei test, fragile in produzione.",
+        "example": "with patch(\"servizio.invia\") as finto: ordina(); finto.assert_called_once() — Sostituisci il nome dove viene usato, non dove è definito."
+      },
+      {
+        "term": "Verità di un valore in Python",
+        "definition": "Numeri zero, None e contenitori vuoti valgono falso nelle condizioni; confondere assente e zero è un errore tipico.",
+        "example": "timeout = 30 if timeout is None else timeout — timeout or 30 trasformerebbe in 30 anche uno 0 voluto."
+      },
+      {
+        "term": "Tipizzazione strutturale",
+        "definition": "TypeScript confronta la forma dei tipi e non il nome: un valore è assegnabile se possiede almeno i membri richiesti.",
+        "example": "interface Punto { x: number } const p = { x: 1, y: 2 }; const q: Punto = p; — Due tipi con la stessa forma sono intercambiabili, anche quando non dovrebbero."
+      },
+      {
+        "term": "Controllo delle proprietà in eccesso",
+        "definition": "Verifica aggiuntiva applicata solo ai letterali oggetto, che segnala proprietà non previste dal tipo di destinazione.",
+        "example": "const o: { colore?: string } = { color: \"rosso\" }; — Dà errore su color; passando per una variabile intermedia il controllo può non scattare."
+      },
+      {
+        "term": "Branded type",
+        "definition": "Tipo primitivo intersecato con un marchio fittizio per distinguere valori con la stessa rappresentazione.",
+        "example": "type UserId = string & { readonly __brand: \"UserId\" }; const id = \"u1\" as UserId; — Concentra il cast in una sola funzione che valida la stringa."
+      },
+      {
+        "term": "Unione discriminata",
+        "definition": "Unione di oggetti con un campo letterale comune che permette al compilatore di restringere ogni caso.",
+        "example": "type Esito = { ok: true; dati: string } | { ok: false; errore: string }; — Dentro if (e.ok) esiste solo dati, nel ramo else solo errore."
+      },
+      {
+        "term": "Restringimento del tipo",
+        "definition": "Riduzione di un'unione seguendo il flusso di controllo, tramite typeof, instanceof, in e confronti.",
+        "example": "function f(x: string | number) { return typeof x === \"string\" ? x.trim() : x.toFixed(2); } — Il restringimento di una let si perde dentro un callback se la variabile viene riassegnata."
+      },
+      {
+        "term": "Type predicate",
+        "definition": "Firma x is T che dichiara al compilatore il significato di una funzione booleana; la correttezza del corpo resta responsabilità di chi scrive.",
+        "example": "const presente = <T>(x: T | undefined): x is T => x !== undefined; — lista.filter(presente) restituisce T[] invece di (T | undefined)[]."
+      },
+      {
+        "term": "Funzione di asserzione",
+        "definition": "Funzione con firma asserts che lancia se la condizione è falsa e restringe il tipo nel codice seguente.",
+        "example": "function assicura(c: unknown, m: string): asserts c { if (!c) throw new Error(m); } — Dopo assicura(el, \"manca\") la variabile el non è più nullable."
+      },
+      {
+        "term": "Controllo di esaustività con never",
+        "definition": "Assegnare a never il valore rimasto nel default di uno switch fa fallire la build quando l'unione cresce.",
+        "example": "function mai(x: never): never { throw new Error(\"caso non gestito: \" + x); } — default: return mai(stato) segnala ogni nuovo stato dimenticato."
+      },
+      {
+        "term": "unknown e any",
+        "definition": "unknown accetta tutto ma obbliga a verificare prima dell'uso; any disattiva i controlli e si propaga alle espressioni successive.",
+        "example": "const dati: unknown = JSON.parse(testo); — Annotare unknown impedisce di leggere dati.nome prima di una validazione."
+      },
+      {
+        "term": "Tipo letterale",
+        "definition": "Tipo che ammette un solo valore preciso, spesso in unione per descrivere opzioni chiuse senza enum.",
+        "example": "type Allineamento = \"inizio\" | \"centro\" | \"fine\"; — L'editor completa i tre valori e rifiuta gli errori di battitura."
+      },
+      {
+        "term": "as const",
+        "definition": "Asserzione che impedisce l'allargamento dei letterali e rende profondamente readonly il tipo inferito.",
+        "example": "const ruoli = [\"admin\", \"ospite\"] as const; type Ruolo = (typeof ruoli)[number]; — Lista a runtime e unione di tipi restano sincronizzate; l'array però non viene congelato."
+      },
+      {
+        "term": "Operatore satisfies",
+        "definition": "Verifica che un'espressione rispetti un tipo senza perdere quello più preciso inferito.",
+        "example": "const rotte = { home: \"/\", chi: \"/chi\" } satisfies Record<string, string>; — rotte.hom è un errore, mentre con l'annotazione Record<string, string> passerebbe."
+      },
+      {
+        "term": "keyof",
+        "definition": "Produce l'unione delle chiavi di un tipo, base per accessi tipizzati alle proprietà.",
+        "example": "function prendi<T, K extends keyof T>(o: T, k: K): T[K] { return o[k]; } — prendi(utente, \"eta\") ha il tipo di eta e \"etaa\" viene rifiutato."
+      },
+      {
+        "term": "typeof nel contesto dei tipi",
+        "definition": "Ricava il tipo statico da un valore esistente, evitando di dichiararlo due volte.",
+        "example": "const base = { porta: 80, host: \"localhost\" }; type Config = typeof base; — Da non confondere con typeof a runtime, che restituisce una stringa."
+      },
+      {
+        "term": "Accesso indicizzato ai tipi",
+        "definition": "Estrae il tipo di una proprietà o di un elemento con la sintassi delle parentesi quadre.",
+        "example": "type Ordine = { righe: { sku: string; q: number }[] }; type Riga = Ordine[\"righe\"][number]; — Riga segue automaticamente le modifiche a Ordine."
+      },
+      {
+        "term": "Tipo mappato",
+        "definition": "Trasforma ogni proprietà di un tipo, aggiungendo o togliendo readonly e ?, o rinominando le chiavi con as.",
+        "example": "type Getter<T> = { [K in keyof T & string as `get${Capitalize<K>}`]: () => T[K] }; — Getter<{ nome: string }> ha il metodo getNome."
+      },
+      {
+        "term": "Tipo condizionale",
+        "definition": "Tipo scelto con T extends U ? A : B, valutato quando T diventa noto.",
+        "example": "type Elemento<T> = T extends readonly (infer E)[] ? E : T; — Elemento<string[]> è string, Elemento<number> resta number."
+      },
+      {
+        "term": "Distribuzione dei tipi condizionali",
+        "definition": "Un tipo condizionale su un parametro nudo si applica a ogni membro dell'unione; racchiudere i lati tra quadre lo impedisce.",
+        "example": "type Arr<T> = T extends unknown ? T[] : never; type Uno<T> = [T] extends [unknown] ? T[] : never; — Arr<string | number> è string[] | number[], Uno<string | number> è (string | number)[]."
+      },
+      {
+        "term": "infer",
+        "definition": "Dichiara dentro un tipo condizionale una variabile di tipo ricavata dalla corrispondenza.",
+        "example": "type Ritorno<F> = F extends (...a: any[]) => infer R ? R : never; — È l'idea dietro ReturnType, Parameters e Awaited."
+      },
+      {
+        "term": "Tipo template literal",
+        "definition": "Stringa a livello di tipo costruita per interpolazione, utile per nomi di eventi, rotte e unità CSS.",
+        "example": "type Px = `${number}px`; const largo: Px = \"12px\"; — \"12em\" viene rifiutato; unioni molto grandi moltiplicano le combinazioni e rallentano il compilatore."
+      },
+      {
+        "term": "Utility Pick e Omit",
+        "definition": "Costruiscono un tipo tenendo o togliendo chiavi; Omit non verifica che la chiave da escludere esista.",
+        "example": "type Utente = { id: string; nome: string; hash: string }; type Pubblico = Omit<Utente, \"hash\">; — Per dati esposti Pick è più prudente: i campi nuovi restano esclusi."
+      },
+      {
+        "term": "Utility Record",
+        "definition": "Mappa un insieme di chiavi a un tipo di valore; con un'unione letterale obbliga a coprirle tutte.",
+        "example": "const etichette: Record<\"it\" | \"en\", string> = { it: \"Ciao\", en: \"Hello\" }; — Aggiungere \"fr\" all'unione segnala la traduzione mancante."
+      },
+      {
+        "term": "Awaited",
+        "definition": "Ricava il tipo ottenuto attendendo una Promise, anche annidata.",
+        "example": "async function carica() { return { id: 1 }; } type Dati = Awaited<ReturnType<typeof carica>>; — Evita di esportare un'interfaccia duplicata per il risultato."
+      },
+      {
+        "term": "NoInfer",
+        "definition": "Esclude una posizione dall'inferenza di un parametro generico, che viene dedotto solo dagli altri argomenti.",
+        "example": "function scegli<T extends string>(opz: T[], def: NoInfer<T>) { return def; } — scegli([\"a\", \"b\"], \"c\") è un errore invece di allargare T."
+      },
+      {
+        "term": "Declaration merging",
+        "definition": "Dichiarazioni di interface con lo stesso nome si uniscono, meccanismo usato per estendere i tipi di librerie.",
+        "example": "interface Window { versioneApp: string } interface Window { tema: string } — Un type alias duplicato darebbe invece errore."
+      },
+      {
+        "term": "Module augmentation",
+        "definition": "Aggiunta di membri ai tipi di un modulo esistente tramite declare module; modifica solo i tipi, non il codice eseguito.",
+        "example": "declare module \"express-serve-static-core\" { interface Request { utente?: string } } — Il file deve essere un modulo, quindi contenere almeno un import o export."
+      },
+      {
+        "term": "File di dichiarazione .d.ts",
+        "definition": "File di soli tipi che descrive codice JavaScript; può divergere dall'implementazione senza che il compilatore se ne accorga.",
+        "example": "declare function somma(a: number, b: number): number; — Generalo con tsc --declaration quando il sorgente è TypeScript."
+      },
+      {
+        "term": "Import di soli tipi",
+        "definition": "import type viene sempre cancellato dall'output, evitando effetti collaterali e cicli a runtime.",
+        "example": "import type { Utente } from \"./modelli\"; — Con verbatimModuleSyntax il compilatore obbliga a distinguerlo dagli import di valori."
+      },
+      {
+        "term": "Opzione strict",
+        "definition": "Interruttore di tsconfig che attiva una famiglia di controlli, tra cui strictNullChecks e noImplicitAny.",
+        "example": "tsc --noEmit --strict — Nei progetti esistenti attiva le singole opzioni una alla volta."
+      },
+      {
+        "term": "strictNullChecks",
+        "definition": "Rende null e undefined tipi distinti, da gestire prima di usare un valore.",
+        "example": "const b = document.querySelector(\"button\"); b?.focus(); — Evita b!.focus(): il punto esclamativo zittisce il compilatore ma non crea il pulsante."
+      },
+      {
+        "term": "noUncheckedIndexedAccess",
+        "definition": "Opzione non inclusa in strict che aggiunge undefined al tipo letto da array e indici.",
+        "example": "const nomi: string[] = []; const primo = nomi[0]; — primo diventa string | undefined, segnalando il caso della lista vuota."
+      },
+      {
+        "term": "Bivarianza dei metodi",
+        "definition": "I parametri dei metodi sono confrontati in modo più permissivo rispetto alle proprietà funzione, anche con strictFunctionTypes.",
+        "example": "interface A { gestisci: (e: MouseEvent) => void } — Scrivi i callback come proprietà, non come gestisci(e: MouseEvent): void, per controlli più severi."
+      },
+      {
+        "term": "Overload di funzione in TypeScript",
+        "definition": "Più firme pubbliche per una sola implementazione; l'ordine conta e la firma dell'implementazione non è visibile ai chiamanti.",
+        "example": "function leggi(k: string): string; function leggi(k: string, n: true): number; function leggi(k: string, n?: true): string | number { return n ? 1 : k; } — Se basta un'unione nel parametro, è preferibile agli overload."
+      },
+      {
+        "term": "Tipo funzione con this",
+        "definition": "Primo parametro fittizio che dichiara il tipo di this e viene cancellato nell'output.",
+        "example": "function attiva(this: HTMLElement) { this.hidden = false; } — Chiamare attiva() senza contesto diventa un errore di compilazione."
+      },
+      {
+        "term": "Cancellazione dei tipi in TypeScript",
+        "definition": "I tipi spariscono nell'output JavaScript: non esistono controlli a runtime né instanceof su interfacce.",
+        "example": "const utente = (await (await fetch(\"/api/me\")).json()) as { nome: string }; — Il cast non verifica nulla: ai confini usa uno schema, per esempio Zod."
+      },
+      {
+        "term": "Validazione con schema",
+        "definition": "Definizione unica da cui ricavare sia il controllo a runtime sia il tipo statico, come avviene con Zod o Valibot.",
+        "example": "const Utente = z.object({ id: z.number() }); type Utente = z.infer<typeof Utente>; — Utente.safeParse(dati) restituisce un esito da controllare senza eccezioni."
+      },
+      {
+        "term": "const enum",
+        "definition": "Enum sostituito dai valori al punto d'uso; problematico con isolatedModules e trasformatori che elaborano un file alla volta.",
+        "example": "const Dir = { Su: \"su\", Giu: \"giu\" } as const; type Dir = (typeof Dir)[keyof typeof Dir]; — Questo oggetto const è l'alternativa più portabile."
+      },
+      {
+        "term": "Sintassi cancellabile",
+        "definition": "Sottoinsieme di TypeScript eliminabile togliendo le annotazioni; enum, namespace con codice e proprietà nei parametri ne restano fuori.",
+        "example": "tsc --erasableSyntaxOnly --noEmit — Garantisce che Node possa eseguire i file .ts rimuovendo soltanto i tipi."
+      },
+      {
+        "term": "Riferimenti di progetto",
+        "definition": "Divisione di un monorepo in progetti TypeScript con composite e build incrementali ordinate per dipendenza.",
+        "example": "tsc --build --verbose — Ricompila soltanto i pacchetti a valle di quello modificato."
+      },
+      {
+        "term": "Strategia moduleResolution",
+        "definition": "Regola con cui TypeScript trova i moduli: node16 o nodenext seguono Node, bundler asseconda gli strumenti di build.",
+        "example": "import { somma } from \"./somma.js\"; — Con nodenext l'estensione .js è necessaria anche se il sorgente è somma.ts."
+      },
+      {
+        "term": "Asserzione non-null",
+        "definition": "Il ! finale toglie null e undefined dal tipo senza alcun controllo a runtime.",
+        "example": "const radice = document.getElementById(\"app\")!; — Accettabile se il markup è sotto il tuo controllo, altrimenti lancia un errore esplicito."
+      },
+      {
+        "term": "Concatenamento opzionale",
+        "definition": "L'operatore ?. interrompe l'accesso e restituisce undefined se la parte a sinistra è null o undefined.",
+        "example": "const citta = ordine.cliente?.indirizzo?.citta ?? \"n/d\"; — Usarlo ovunque nasconde dati obbligatori mancanti."
+      },
+      {
+        "term": "Nullish coalescing",
+        "definition": "L'operatore ?? usa il valore di riserva solo per null e undefined, diversamente da || che scarta anche 0 e stringa vuota.",
+        "example": "const volume = opzioni.volume ?? 50; — Un volume impostato a 0 viene rispettato."
+      },
+      {
+        "term": "Temporal dead zone",
+        "definition": "Intervallo tra l'inizio dello scope e la dichiarazione di let, const o class, in cui leggere il nome lancia ReferenceError.",
+        "example": "{ const usa = () => x; let x = 5; usa(); } — Funziona perché usa viene chiamata dopo l'inizializzazione di x."
+      },
+      {
+        "term": "Hoisting",
+        "definition": "Le dichiarazioni vengono registrate all'ingresso dello scope: le function sono subito utilizzabili, le var valgono undefined.",
+        "example": "saluta(); function saluta() { console.log(\"ciao\"); } — Con const saluta = () => {} la stessa chiamata fallirebbe."
+      },
+      {
+        "term": "Catena dei prototipi",
+        "definition": "Sequenza di oggetti consultata da JavaScript quando una proprietà non è propria; le classi sono zucchero su questo meccanismo.",
+        "example": "const vuoto = Object.create(null); vuoto.toString === undefined; — Object.hasOwn(o, k) distingue le proprietà proprie da quelle ereditate."
+      },
+      {
+        "term": "this lessicale",
+        "definition": "Le arrow function non hanno un proprio this e usano quello dello scope in cui sono definite.",
+        "example": "class Timer { n = 0; avvia() { setInterval(() => { this.n++; }, 1000); } } — Con function () {} il valore di this dipenderebbe dalla chiamata."
+      },
+      {
+        "term": "Coda dei microtask",
+        "definition": "Coda svuotata completamente prima del task successivo; le continuazioni delle Promise vi finiscono e possono affamare i timer.",
+        "example": "setTimeout(() => console.log(\"b\")); Promise.resolve().then(() => console.log(\"a\")); — Stampa a prima di b, anche con ritardo zero."
+      },
+      {
+        "term": "Promise.allSettled",
+        "definition": "Attende tutte le Promise e restituisce l'esito di ciascuna, mentre Promise.all respinge al primo errore.",
+        "example": "const esiti = await Promise.allSettled(urls.map(u => fetch(u))); — Filtra per status === \"fulfilled\" e mostra comunque i risultati parziali."
+      },
+      {
+        "term": "AbortController",
+        "definition": "Meccanismo standard per annullare fetch e altre operazioni tramite un signal condiviso.",
+        "example": "const c = new AbortController(); fetch(\"/cerca\", { signal: c.signal }); c.abort(); — In una ricerca durante la digitazione annulla la richiesta precedente a ogni tasto."
+      },
+      {
+        "term": "Promise non gestita",
+        "definition": "Promise avviata senza await né catch, i cui errori sfuggono al try circostante.",
+        "example": "void salva().catch(e => console.error(e)); — La regola no-floating-promises di typescript-eslint trova i casi dimenticati."
+      },
+      {
+        "term": "Generatore asincrono in JavaScript",
+        "definition": "Funzione async function* che produce valori nel tempo, consumati con for await.",
+        "example": "async function* pagine(u) { while (u) { const p = await (await fetch(u)).json(); yield p.voci; u = p.next; } } — Il consumatore può interrompere con break e le pagine rimanenti non vengono richieste."
+      },
+      {
+        "term": "WeakMap",
+        "definition": "Mappa con chiavi deboli che non impedisce la raccolta dell'oggetto chiave; non è enumerabile.",
+        "example": "const meta = new WeakMap(); meta.set(elemento, { clic: 0 }); — I metadati spariscono quando il nodo del DOM non è più raggiungibile."
+      },
+      {
+        "term": "Campo privato con cancelletto",
+        "definition": "Membro #nome realmente inaccessibile dall'esterno a runtime, a differenza di private di TypeScript che è solo un controllo statico.",
+        "example": "class Conto { #saldo = 0; deposita(n) { this.#saldo += n; } } — conto[\"#saldo\"] è undefined, conto.#saldo fuori dalla classe è un errore di sintassi."
+      },
+      {
+        "term": "structuredClone",
+        "definition": "Copia profonda nativa che gestisce cicli, Map, Set e Date, ma rifiuta le funzioni e perde il prototipo delle classi.",
+        "example": "const copia = structuredClone({ d: new Date(), s: new Set([1]) }); — JSON.parse(JSON.stringify(x)) trasformerebbe la data in stringa e il Set in {}."
+      },
+      {
+        "term": "Dichiarazione using",
+        "definition": "Rilascio automatico a fine blocco delle risorse che implementano Symbol.dispose; await using copre il caso asincrono.",
+        "example": "{ using f = apriFile(\"a.txt\"); leggi(f); } — TypeScript lo supporta dalla versione 5.2 trasformandolo in try e finally."
+      },
+      {
+        "term": "Goroutine",
+        "definition": "Funzione eseguita in concorrenza dal runtime Go su pochi thread del sistema, con uno stack che cresce al bisogno.",
+        "example": "go func() { registra(\"avvio\") }() — Prima di avviarla decidi chi ne attende la fine e come si interrompe."
+      },
+      {
+        "term": "Goroutine leak",
+        "definition": "Goroutine bloccata per sempre su un canale o una lettura, che trattiene memoria e risorse fino alla fine del processo.",
+        "example": "ris := make(chan int, 1); go func() { ris <- calcola() }() — Il buffer di 1 permette l'invio anche se il chiamante ha smesso di attendere."
+      },
+      {
+        "term": "Canale senza buffer",
+        "definition": "Canale in cui invio e ricezione si attendono a vicenda, fornendo anche sincronizzazione.",
+        "example": "fatto := make(chan struct{}); go func() { lavora(); close(fatto) }(); <-fatto — struct{} comunica solo l'evento, senza occupare spazio per il valore."
+      },
+      {
+        "term": "Canale con buffer",
+        "definition": "Canale con capienza fissa: l'invio si blocca solo quando è pieno; spesso usato come semaforo.",
+        "example": "sem := make(chan struct{}, 8); sem <- struct{}{}; defer func() { <-sem }() — Consente al massimo otto operazioni simultanee."
+      },
+      {
+        "term": "Chiusura di un canale",
+        "definition": "Segnale che non arriveranno altri valori; spetta a chi invia, perché inviare su un canale chiuso provoca panic.",
+        "example": "v, ok := <-ch; if !ok { return } — ok è false quando il canale è chiuso e svuotato; range termina da solo."
+      },
+      {
+        "term": "Istruzione select",
+        "definition": "Attende più operazioni su canali ed esegue quella pronta, scegliendo a caso se sono diverse; default la rende non bloccante.",
+        "example": "select { case v := <-ch: usa(v); case <-ctx.Done(): return } — Ogni attesa lunga dovrebbe avere il ramo ctx.Done()."
+      },
+      {
+        "term": "Canale nil",
+        "definition": "Canale su cui ogni operazione si blocca per sempre; azzerarlo in un select disattiva quel ramo.",
+        "example": "case v, ok := <-a: if !ok { a = nil; continue }; usa(v) — Permette di fondere due canali finché entrambi non sono chiusi."
+      },
+      {
+        "term": "context.Context",
+        "definition": "Valore che propaga annullamento, scadenze e dati di richiesta; si passa come primo parametro e non si conserva in una struct.",
+        "example": "ctx, cancel := context.WithTimeout(ctx, 2*time.Second); defer cancel() — Omettere cancel trattiene il timer fino alla scadenza; go vet lo segnala."
+      },
+      {
+        "term": "sync.WaitGroup",
+        "definition": "Contatore che attende la fine di un gruppo di goroutine; Add va chiamato prima di avviarle.",
+        "example": "var wg sync.WaitGroup; wg.Add(1); go func() { defer wg.Done(); lavora() }(); wg.Wait() — Va passato per puntatore: una copia attende un contatore diverso."
+      },
+      {
+        "term": "errgroup",
+        "definition": "Pacchetto golang.org/x/sync che attende un gruppo di goroutine, restituisce il primo errore e annulla il contesto condiviso.",
+        "example": "g, ctx := errgroup.WithContext(ctx); g.Go(func() error { return scarica(ctx, u) }); err := g.Wait() — g.SetLimit(10) mette un tetto alle goroutine attive."
+      },
+      {
+        "term": "sync.Once",
+        "definition": "Garantisce una sola esecuzione di una funzione anche con chiamate concorrenti; OnceValue ne conserva il risultato.",
+        "example": "var carica = sync.OnceValue(func() Config { return leggiConfig() }) — carica() è sicura da più goroutine e legge il file una volta."
+      },
+      {
+        "term": "defer in Go",
+        "definition": "Rimanda una chiamata alla fine della funzione, in ordine inverso; gli argomenti però vengono valutati subito.",
+        "example": "f, err := os.Open(p); if err != nil { return err }; defer f.Close() — In un ciclo i file resterebbero aperti fino all'uscita: estrai il corpo in una funzione."
+      },
+      {
+        "term": "panic e recover",
+        "definition": "Interruzione con svolgimento dello stack e relativo recupero, possibile solo in una funzione rinviata nella stessa goroutine.",
+        "example": "defer func() { if r := recover(); r != nil { log.Print(r) } }() — Usalo ai confini, come un gestore HTTP, non come sistema di eccezioni."
+      },
+      {
+        "term": "Valore zero utile",
+        "definition": "Principio Go per cui un tipo dovrebbe funzionare appena dichiarato, senza costruttore.",
+        "example": "var b bytes.Buffer; b.WriteString(\"ok\") — Anche sync.Mutex segue la regola; una map nil invece va in panic alla scrittura."
+      },
+      {
+        "term": "Slice Go",
+        "definition": "Descrittore con puntatore, lunghezza e capacità su un array sottostante, che più slice possono condividere.",
+        "example": "a := []int{1, 2, 3}; b := a[:2]; b[0] = 9 — Anche a[0] vale 9: usa slices.Clone per separare i dati."
+      },
+      {
+        "term": "Aliasing di append",
+        "definition": "append riusa l'array se c'è capacità, sovrascrivendo elementi visibili da altre slice.",
+        "example": "b := append(a[:2:2], 99) — La terza parte dell'espressione limita la capacità e forza una copia, proteggendo a."
+      },
+      {
+        "term": "Preallocazione di slice",
+        "definition": "Creazione con make e capacità nota per evitare riallocazioni ripetute durante gli append.",
+        "example": "out := make([]string, 0, len(in)) — Scrivere make([]string, len(in)) e poi usare append lascerebbe elementi vuoti in testa."
+      },
+      {
+        "term": "Idioma comma ok",
+        "definition": "Secondo valore booleano che distingue «assente» dal valore zero in mappe, canali e type assertion.",
+        "example": "if anni, ok := eta[\"Ada\"]; ok { fmt.Println(anni) } — Senza ok una chiave mancante darebbe semplicemente 0."
+      },
+      {
+        "term": "Type assertion",
+        "definition": "Estrae il tipo concreto da un'interfaccia; la forma a un solo risultato va in panic se il tipo è diverso.",
+        "example": "if f, ok := w.(http.Flusher); ok { f.Flush() } — Schema usato per capacità opzionali di un'implementazione."
+      },
+      {
+        "term": "Type switch",
+        "definition": "Switch sui tipi dinamici di un'interfaccia, con variabile già convertita in ciascun ramo.",
+        "example": "switch x := v.(type) { case int: somma(x); case string: scrivi(x) } — In un ramo con più tipi x conserva il tipo interfaccia."
+      },
+      {
+        "term": "Interfaccia implicita",
+        "definition": "Un tipo soddisfa un'interfaccia semplicemente avendone i metodi, senza dichiararlo.",
+        "example": "var _ io.Writer = (*Registro)(nil) — Questa riga verifica a compilazione che *Registro implementi io.Writer."
+      },
+      {
+        "term": "Accetta interfacce, restituisci struct",
+        "definition": "Linea guida Go: parametri descritti dal comportamento minimo, risultati concreti che possono crescere senza rompere i chiamanti.",
+        "example": "func Conta(r io.Reader) (int, error) { b, err := io.ReadAll(r); return len(b), err } — Nei test basta strings.NewReader, senza file veri."
+      },
+      {
+        "term": "Interfaccia nil tipizzata",
+        "definition": "Un'interfaccia è nil solo se tipo e valore lo sono entrambi: contenere un puntatore nil la rende diversa da nil.",
+        "example": "func f() error { var e *MioErr; if e != nil { return e }; return nil } — Restituire direttamente e farebbe risultare err != nil anche senza errore."
+      },
+      {
+        "term": "Interfaccia nel pacchetto consumatore",
+        "definition": "Definire l'interfaccia dove viene usata, con i soli metodi necessari, invece che accanto all'implementazione.",
+        "example": "type lettore interface { Utente(id int) (Utente, error) } — Il pacchetto del database non deve conoscere chi lo usa e il finto di test ha un metodo."
+      },
+      {
+        "term": "Embedding in Go",
+        "definition": "Campo senza nome i cui metodi vengono promossi al tipo esterno; è composizione, non ereditarietà.",
+        "example": "type Cache struct { sync.RWMutex; dati map[string]int } — Attenzione: anche Lock diventa pubblico; un campo nominato mu lo nasconde."
+      },
+      {
+        "term": "Ricevitore per puntatore",
+        "definition": "Metodo su *T che può modificare il valore ed evita copie; non mescolarlo con ricevitori per valore nello stesso tipo.",
+        "example": "func (c *Conto) Versa(n int) { c.saldo += n } — Con (c Conto) il versamento modificherebbe soltanto una copia."
+      },
+      {
+        "term": "Insieme dei metodi",
+        "definition": "Metodi considerati per soddisfare un'interfaccia: T offre solo quelli per valore, *T entrambi.",
+        "example": "var s fmt.Stringer = &Punto{1, 2} — Se String ha ricevitore puntatore, assegnare Punto{1, 2} non compila."
+      },
+      {
+        "term": "Errore come valore",
+        "definition": "In Go gli errori sono normali valori restituiti come ultimo risultato, da gestire subito prima del percorso principale.",
+        "example": "if err := salva(x); err != nil { return fmt.Errorf(\"salvo %d: %w\", x.ID, err) } — Gestisci o restituisci, non entrambi: altrimenti lo stesso errore appare più volte nei log."
+      },
+      {
+        "term": "Wrapping degli errori",
+        "definition": "Il verbo %w di fmt.Errorf aggiunge contesto conservando l'errore originale per errors.Is e errors.As.",
+        "example": "return fmt.Errorf(\"leggo config: %w\", err) — Incapsulare rende l'errore parte del contratto: usa %v per nasconderlo."
+      },
+      {
+        "term": "errors.Is e errors.As",
+        "definition": "Il primo cerca un errore specifico lungo la catena, il secondo estrae il primo di un certo tipo.",
+        "example": "var pe *fs.PathError; if errors.As(err, &pe) { log.Print(pe.Path) } — Confrontare con == fallirebbe se l'errore è stato incapsulato."
+      },
+      {
+        "term": "Errore sentinella",
+        "definition": "Variabile esportata che rappresenta una condizione riconoscibile, come io.EOF o sql.ErrNoRows.",
+        "example": "var ErrNonTrovato = errors.New(\"non trovato\") — Una volta pubblicata fa parte dell'API: rimuoverla rompe i chiamanti."
+      },
+      {
+        "term": "iota",
+        "definition": "Contatore che riparte da zero in ogni blocco const, usato per enumerazioni e flag di bit.",
+        "example": "const ( Leggi = 1 << iota; Scrivi; Esegui ) — Valgono 1, 2 e 4; per le enumerazioni lascia lo zero a «non specificato»."
+      },
+      {
+        "term": "Opzioni funzionali",
+        "definition": "Configurazione di un costruttore tramite funzioni variadiche, estendibile senza cambiare la firma.",
+        "example": "type Opzione func(*Server); func ConPorta(p int) Opzione { return func(s *Server) { s.porta = p } } — Si usa come Nuovo(ConPorta(9000)); per pochi campi basta una struct Config."
+      },
+      {
+        "term": "Generici in Go",
+        "definition": "Parametri di tipo con vincoli espressi da interfacce; utili per contenitori e algoritmi, superflui se basta un'interfaccia.",
+        "example": "func Mappa[T, U any](s []T, f func(T) U) []U { r := make([]U, 0, len(s)); for _, v := range s { r = append(r, f(v)) }; return r } — I tipi vengono dedotti: Mappa(nomi, strings.ToUpper)."
+      },
+      {
+        "term": "Vincolo con tilde",
+        "definition": "~T in un vincolo include tutti i tipi definiti con T come tipo sottostante.",
+        "example": "type Intero interface { ~int | ~int64 } — Così type Euro int è accettato; senza tilde sarebbe escluso."
+      },
+      {
+        "term": "Iteratore range-over-func",
+        "definition": "Dal Go 1.23 range accetta funzioni che consegnano valori a yield e si fermano quando restituisce false.",
+        "example": "func Pari(n int) iter.Seq[int] { return func(yield func(int) bool) { for i := 0; i < n; i += 2 { if !yield(i) { return } } } } — Ignorare il risultato di yield dopo un break del chiamante provoca panic."
+      },
+      {
+        "term": "Variabile di ciclo per iterazione",
+        "definition": "Dal Go 1.22 ogni giro del for ha la propria variabile, eliminando il vecchio errore delle goroutine che vedono l'ultimo valore.",
+        "example": "for _, u := range urls { go func() { scarica(u) }() } — Il comportamento dipende dalla versione dichiarata in go.mod: nei moduli vecchi serve ancora u := u prima della closure."
+      },
+      {
+        "term": "Rune Go",
+        "definition": "Alias di int32 che rappresenta un code point Unicode; una string Go è invece una sequenza di byte.",
+        "example": "for i, r := range \"però\" { fmt.Println(i, string(r)) } — len(\"però\") è 5 perché ò occupa due byte in UTF-8."
+      },
+      {
+        "term": "strings.Builder",
+        "definition": "Accumulatore che costruisce stringhe senza copiare a ogni concatenazione; non va copiato dopo il primo uso.",
+        "example": "var b strings.Builder; for _, p := range parti { b.WriteString(p) }; s := b.String() — Per unire una slice già pronta basta strings.Join."
+      },
+      {
+        "term": "Tag di struct",
+        "definition": "Metadati testuali su un campo letti tramite reflection da encoder e validatori.",
+        "example": "type Utente struct { Nome string `json:\"nome,omitempty\"` } — I campi con iniziale minuscola vengono ignorati da encoding/json anche con il tag."
+      },
+      {
+        "term": "Esportazione per maiuscola",
+        "definition": "Un identificatore è visibile fuori dal pacchetto se inizia con lettera maiuscola; non esistono parole chiave di accesso.",
+        "example": "type Client struct { URL string; token string } — Gli altri pacchetti possono leggere URL ma non token."
+      },
+      {
+        "term": "Cartella internal",
+        "definition": "Pacchetti importabili solo dal codice sotto la cartella che contiene internal, regola imposta dal toolchain.",
+        "example": "go build ./... — Un import di esempio.it/app/internal/db da un altro modulo viene rifiutato in compilazione, anche se il pacchetto è pubblico su Git."
+      },
+      {
+        "term": "Funzione init in Go",
+        "definition": "Funzione eseguita automaticamente all'avvio dopo le variabili del pacchetto; rende impliciti ordine ed errori, quindi va limitata.",
+        "example": "import _ \"github.com/lib/pq\" — L'import vuoto serve proprio a eseguire init, che registra il driver SQL."
+      },
+      {
+        "term": "Test guidati da tabella",
+        "definition": "Elenco di casi percorso in un ciclo con t.Run, così ogni riga ha nome ed esito propri.",
+        "example": "for _, c := range casi { t.Run(c.nome, func(t *testing.T) { if g := Doppio(c.in); g != c.want { t.Errorf(\"got %d, want %d\", g, c.want) } }) } — go test -run 'TestDoppio/zero' esegue un solo caso."
+      },
+      {
+        "term": "Race detector di Go",
+        "definition": "Strumentazione attivata con -race che segnala accessi concorrenti non sincronizzati realmente avvenuti durante l'esecuzione.",
+        "example": "go test -race ./... — Rallenta e consuma memoria: usalo in CI, non in produzione."
+      },
+      {
+        "term": "Escape analysis di Go",
+        "definition": "Decisione del compilatore se una variabile può restare sullo stack o deve andare nello heap perché sopravvive alla funzione.",
+        "example": "go build -gcflags=-m ./... — Cerca «escapes to heap» nei percorsi caldi prima di ottimizzare a mano."
+      },
+      {
+        "term": "go.mod",
+        "definition": "File che dichiara percorso del modulo, versione del linguaggio e dipendenze; go.sum ne conserva i checksum.",
+        "example": "go mod tidy — Allinea le dipendenze agli import reali: eseguilo prima di ogni commit."
+      },
+      {
+        "term": "Selezione della versione minima",
+        "definition": "Algoritmo dei moduli Go che sceglie la più alta tra le versioni minime richieste, non l'ultima pubblicata.",
+        "example": "go get esempio.it/lib@v1.4.0 — Gli aggiornamenti avvengono solo su richiesta, rendendo riproducibili le build."
+      },
+      {
+        "term": "Record in C#",
+        "definition": "Tipo con uguaglianza per valore, decostruzione e copia con with generate dal compilatore; record class è un riferimento, record struct un valore.",
+        "example": "record Punto(int X, int Y); var a = new Punto(1, 2); var b = a with { Y = 5 }; — a == new Punto(1, 2) è vero; una List interna si confronta però per riferimento."
+      },
+      {
+        "term": "Espressione with",
+        "definition": "Copia superficiale di un record o struct con alcune proprietà modificate, senza toccare l'originale.",
+        "example": "var aggiornato = ordine with { Stato = \"spedito\" }; — Le collezioni contenute restano condivise tra le due copie."
+      },
+      {
+        "term": "Proprietà init",
+        "definition": "Accessor che consente l'assegnazione solo durante la costruzione o nell'inizializzatore di oggetto.",
+        "example": "class Opzioni { public int Porta { get; init; } = 80; } — new Opzioni { Porta = 443 } è lecito, o.Porta = 1 dopo no."
+      },
+      {
+        "term": "Membro required",
+        "definition": "Obbliga chi crea l'oggetto a valorizzare la proprietà nell'inizializzatore, senza costruttori lunghi.",
+        "example": "class Utente { public required string Email { get; init; } } — new Utente() produce un errore di compilazione."
+      },
+      {
+        "term": "Tipi riferimento nullable",
+        "definition": "Analisi statica C# che distingue string da string? e avverte sui possibili null; non aggiunge controlli a runtime.",
+        "example": "string? nome = Trova(); int n = nome?.Length ?? 0; — Attivala con <Nullable>enable</Nullable> e tratta gli avvisi come errori."
+      },
+      {
+        "term": "Operatore null-forgiving",
+        "definition": "Il ! dopo un'espressione sopprime l'avviso di nullabilità senza verificare nulla.",
+        "example": "var u = repo.Trova(id)!; — Se Trova restituisce null l'errore apparirà più avanti: meglio ?? throw new KeyNotFoundException()."
+      },
+      {
+        "term": "Esecuzione differita in LINQ",
+        "definition": "Una query viene valutata quando la si enumera e di nuovo a ogni enumerazione.",
+        "example": "var q = numeri.Where(n => n > 3); numeri.Add(9); — q include anche 9; materializza con ToList() per fissare il risultato."
+      },
+      {
+        "term": "IQueryable e IEnumerable",
+        "definition": "Il primo rappresenta la query come albero traducibile in SQL, il secondo la esegue in memoria.",
+        "example": "var attivi = db.Utenti.Where(u => u.Attivo).Take(20).ToList(); — Chiamare AsEnumerable() prima di Where scaricherebbe l'intera tabella."
+      },
+      {
+        "term": "Albero di espressioni",
+        "definition": "Lambda conservata come struttura dati ispezionabile invece che come codice, usata da ORM e mapper.",
+        "example": "Expression<Func<int, bool>> e = n => n > 5; Func<int, bool> f = e.Compile(); — e.Body mostra il confronto; Compile è costoso, quindi memorizza il delegato."
+      },
+      {
+        "term": "Metodo di estensione in C#",
+        "definition": "Metodo statico con parametro this che si chiama come se appartenesse al tipo; i metodi d'istanza hanno la precedenza.",
+        "example": "static class Testi { public static bool Vuoto(this string? s) => string.IsNullOrWhiteSpace(s); } — nome.Vuoto() funziona anche se nome è null."
+      },
+      {
+        "term": "async void",
+        "definition": "Metodo asincrono che non si può attendere e le cui eccezioni possono chiudere il processo; lecito solo per i gestori di eventi.",
+        "example": "async Task SalvaAsync() { await File.WriteAllTextAsync(\"a.txt\", \"ok\"); } — Restituire Task permette al chiamante di attendere e catturare gli errori."
+      },
+      {
+        "term": "Sync over async",
+        "definition": "Attendere in modo bloccante un Task con .Result o .Wait(), causa di deadlock e di esaurimento del pool di thread.",
+        "example": "var testo = await client.GetStringAsync(url); — Propaga async fino al punto d'ingresso invece di usare .Result."
+      },
+      {
+        "term": "ConfigureAwait(false)",
+        "definition": "Evita di riprendere nel contesto di sincronizzazione catturato; consigliato nelle librerie, irrilevante in ASP.NET Core che non ne ha uno.",
+        "example": "var b = await s.ReadAsync(buf).ConfigureAwait(false); — Nel codice di interfaccia non usarlo prima di aggiornare i controlli."
+      },
+      {
+        "term": "CancellationToken",
+        "definition": "Token passato lungo la catena di chiamate per un annullamento cooperativo; chi lo riceve deve controllarlo o inoltrarlo.",
+        "example": "using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5)); await client.GetAsync(url, cts.Token); — Allo scadere viene sollevata OperationCanceledException."
+      },
+      {
+        "term": "ValueTask",
+        "definition": "Alternativa a Task che evita allocazioni quando il risultato è spesso già pronto; va attesa una sola volta.",
+        "example": "ValueTask<int> LeggiAsync(int k) => cache.TryGetValue(k, out var v) ? new(v) : new(CaricaAsync(k)); — Se devi attenderla più volte convertila con AsTask()."
+      },
+      {
+        "term": "Flusso asincrono in C#",
+        "definition": "IAsyncEnumerable<T> prodotto con yield return in un metodo async e consumato con await foreach.",
+        "example": "await foreach (var riga in LeggiRighe()) Console.WriteLine(riga); — Elabora una riga alla volta senza attendere l'intera risposta."
+      },
+      {
+        "term": "IDisposable e using",
+        "definition": "Contratto per rilasciare risorse in modo deterministico; using chiama Dispose anche in caso di eccezione.",
+        "example": "using var f = File.OpenRead(\"dati.bin\"); — La forma senza graffe rilascia alla fine dello scope che la contiene."
+      },
+      {
+        "term": "IAsyncDisposable",
+        "definition": "Variante con DisposeAsync per risorse la cui chiusura richiede I/O, usata con await using.",
+        "example": "await using var conn = await ApriAsync(); — Evita di bloccare un thread durante lo svuotamento finale dei buffer."
+      },
+      {
+        "term": "Span<T>",
+        "definition": "Vista su memoria contigua di array, stack o memoria nativa senza copie; è una ref struct e non può finire nello heap.",
+        "example": "ReadOnlySpan<char> anno = \"2026-05-01\".AsSpan(0, 4); int a = int.Parse(anno); — Estrae l'anno senza allocare una sottostringa."
+      },
+      {
+        "term": "Memory<T>",
+        "definition": "Controparte di Span<T> conservabile nello heap e utilizzabile attraverso await.",
+        "example": "async Task<int> Leggi(Stream s, Memory<byte> m) => await s.ReadAsync(m); — Ottieni m.Span solo nel tratto sincrono che elabora i byte."
+      },
+      {
+        "term": "stackalloc",
+        "definition": "Allocazione di un blocco sullo stack, liberato all'uscita dal metodo; solo per dimensioni piccole e limitate.",
+        "example": "Span<byte> tmp = stackalloc byte[64]; — Una dimensione fornita dall'utente può causare stack overflow: ripiega su ArrayPool oltre una soglia."
+      },
+      {
+        "term": "ArrayPool",
+        "definition": "Pool di array riutilizzabili che riduce la pressione sul garbage collector; l'array noleggiato può essere più lungo del richiesto.",
+        "example": "var b = ArrayPool<byte>.Shared.Rent(4096); try { Usa(b); } finally { ArrayPool<byte>.Shared.Return(b); } — Non usare b dopo Return: potrebbe appartenere a un altro chiamante."
+      },
+      {
+        "term": "Struct readonly",
+        "definition": "Tipo valore immutabile per cui il compilatore evita copie difensive quando viene passato con in.",
+        "example": "readonly struct Vett(double x, double y) { public double Lung => Math.Sqrt(x * x + y * y); } — Su struct mutabili una proprietà letta da un campo readonly opera su una copia."
+      },
+      {
+        "term": "Boxing in C#",
+        "definition": "Conversione di un tipo valore in object o interfaccia, che alloca una copia nello heap.",
+        "example": "object o = 42; int n = (int)o; — List<int> evita il boxing che ArrayList imponeva a ogni elemento."
+      },
+      {
+        "term": "Pattern di proprietà",
+        "definition": "Pattern C# che verifica proprietà annidate e il non-null in una sola espressione.",
+        "example": "if (ordine is { Totale: > 100, Cliente.Paese: \"IT\" }) Sconta(ordine); — Se ordine è null il risultato è false, senza eccezioni."
+      },
+      {
+        "term": "Pattern di lista",
+        "definition": "Confronto della forma di array e liste con elementi, scarti e il pattern di intervallo ..",
+        "example": "if (args is [\"add\", var nome, ..]) Aggiungi(nome); — Riconosce il comando add seguito da almeno un argomento."
+      },
+      {
+        "term": "Espressione switch in C#",
+        "definition": "Forma compatta che produce un valore; se nessun ramo corrisponde solleva SwitchExpressionException.",
+        "example": "var tariffa = eta switch { < 12 => 0m, < 65 => 10m, _ => 6m }; — I rami si valutano dall'alto: il compilatore segnala quelli irraggiungibili."
+      },
+      {
+        "term": "Costruttore primario in C#",
+        "definition": "Parametri dichiarati accanto al nome della classe e catturati dal corpo; nelle classi comuni non diventano proprietà.",
+        "example": "class Servizio(ILogger log) { public void Fai() => log.LogInformation(\"ok\"); } — log resta modificabile: assegnalo a un campo readonly se vuoi impedirlo."
+      },
+      {
+        "term": "Espressione di collezione",
+        "definition": "Sintassi C# 12 con parentesi quadre per array, liste e span, con lo spread .. per includere altre sequenze.",
+        "example": "int[] a = [1, 2]; List<int> b = [0, .. a, 3]; — b contiene 0, 1, 2 e 3."
+      },
+      {
+        "term": "Delegato",
+        "definition": "Tipo che rappresenta un riferimento a un metodo con firma definita; Action e Func coprono i casi comuni.",
+        "example": "Func<int, int> doppio = n => n * 2; Action<string> log = Console.WriteLine; — I delegati sono multicast: con += si aggiungono altri destinatari."
+      },
+      {
+        "term": "Evento C#",
+        "definition": "Delegato incapsulato che dall'esterno consente solo iscrizione e disiscrizione, non l'invocazione.",
+        "example": "public event EventHandler? Cambiato; void Notifica() => Cambiato?.Invoke(this, EventArgs.Empty); — Un editore longevo tiene in vita gli iscritti: disiscriviti con -=."
+      },
+      {
+        "term": "Parametri out e ref",
+        "definition": "Passaggio per riferimento: out deve essere assegnato dal metodo, ref deve essere già inizializzato dal chiamante.",
+        "example": "if (int.TryParse(testo, out var n)) Usa(n); — Il pattern Try evita eccezioni quando l'input errato è normale."
+      },
+      {
+        "term": "Vincoli generici in C#",
+        "definition": "Clausole where che limitano un parametro di tipo e ne abilitano i membri, come new(), struct o un'interfaccia.",
+        "example": "T Max<T>(T a, T b) where T : IComparable<T> => a.CompareTo(b) >= 0 ? a : b; — Max(3, 7) non subisce boxing, a differenza di una firma con IComparable."
+      },
+      {
+        "term": "Covarianza con out",
+        "definition": "Parametro di interfaccia usato solo in uscita, che consente di trattare IEnumerable<Gatto> come IEnumerable<Animale>.",
+        "example": "IEnumerable<object> o = new List<string> { \"a\" }; — Non vale per List<T>, che è invariante perché permette anche di inserire."
+      },
+      {
+        "term": "Membri statici astratti di interfaccia",
+        "definition": "Permettono di richiedere operatori e metodi statici a un parametro generico, base della matematica generica di .NET.",
+        "example": "T Somma<T>(IEnumerable<T> s) where T : INumber<T> { var t = T.Zero; foreach (var x in s) t += x; return t; } — Un solo metodo copre int, decimal e double."
+      },
+      {
+        "term": "Source generator",
+        "definition": "Componente del compilatore Roslyn che aggiunge codice durante la build, sostituendo reflection a runtime.",
+        "example": "[JsonSerializable(typeof(Utente))] partial class Ctx : JsonSerializerContext { } — Serve alle app compilate con Native AOT, dove la reflection è limitata."
+      },
+      {
+        "term": "Durate della dependency injection .NET",
+        "definition": "Transient crea a ogni richiesta, Scoped una volta per scope, Singleton una volta per applicazione.",
+        "example": "services.AddScoped<IRepo, Repo>(); services.AddSingleton<Orologio>(); — Un singleton che dipende da un servizio scoped lo cattura per sempre: attiva ValidateScopes."
+      },
+      {
+        "term": "decimal",
+        "definition": "Tipo a 128 bit in base dieci adatto agli importi, più lento di double ma esatto sulle cifre decimali comuni.",
+        "example": "bool d = 0.1 + 0.2 == 0.3; bool m = 0.1m + 0.2m == 0.3m; — d è false, m è true: il suffisso m è necessario."
+      },
+      {
+        "term": "Contesto checked",
+        "definition": "Fa sollevare OverflowException alle operazioni intere che eccedono il tipo, altrimenti troncate in silenzio.",
+        "example": "int x = int.MaxValue; int y = checked(x + 1); — Senza checked y diventerebbe int.MinValue."
+      },
+      {
+        "term": "Filtro di eccezione",
+        "definition": "Clausola when valutata prima di svolgere lo stack, così le eccezioni non interessanti restano intatte.",
+        "example": "try { Invia(); } catch (HttpRequestException e) when (e.StatusCode == HttpStatusCode.TooManyRequests) { Attendi(); } — Gli altri codici proseguono verso il chiamante senza rilancio."
+      },
+      {
+        "term": "Rilancio con throw",
+        "definition": "throw; conserva lo stack trace originale, throw ex; lo azzera al punto del rilancio.",
+        "example": "try { Carica(); } catch (IOException e) { log.LogError(e, \"carico\"); throw; } — Per aggiungere contesto crea una nuova eccezione con e come InnerException."
+      },
+      {
+        "term": "Istruzione lock",
+        "definition": "Sezione critica su un oggetto privato dedicato; non si può usare await al suo interno.",
+        "example": "lock (_blocco) { _conta++; } — Nel codice asincrono usa SemaphoreSlim con WaitAsync."
+      },
+      {
+        "term": "Optional di Swift",
+        "definition": "Enum che contiene un valore oppure nil, distinto dal tipo non opzionale e da scartare prima dell'uso.",
+        "example": "let eta: Int? = Int(\"42\"); print(eta ?? 0) — Int(\"ciao\") restituisce nil invece di fallire."
+      },
+      {
+        "term": "Binding opzionale",
+        "definition": "if let e guard let estraggono il valore di un optional in un nuovo nome; da Swift 5.7 la forma if let nome è abbreviata.",
+        "example": "if let utente, utente.attivo { saluta(utente) } — Più condizioni separate da virgola devono essere tutte vere."
+      },
+      {
+        "term": "guard",
+        "definition": "Verifica una precondizione e obbliga il ramo else a uscire, lasciando i valori estratti disponibili nel resto dello scope.",
+        "example": "guard let url = URL(string: testo) else { return nil } — url è utilizzabile subito dopo, senza rientri aggiuntivi."
+      },
+      {
+        "term": "Unwrapping forzato",
+        "definition": "Il ! estrae il valore e interrompe il programma se è nil; riservalo a invarianti dimostrabili.",
+        "example": "let sito = URL(string: \"https://swift.org\")! — Ragionevole con un letterale costante, mai con input dell'utente."
+      },
+      {
+        "term": "Optional implicitamente scartato",
+        "definition": "Tipo T! trattato come non opzionale ma che fallisce se nil, usato per proprietà valorizzate dopo init come gli outlet.",
+        "example": "@IBOutlet var titolo: UILabel! — Accedervi prima del caricamento della vista causa il crash."
+      },
+      {
+        "term": "Automatic Reference Counting",
+        "definition": "Gestione della memoria Swift che conta i riferimenti forti alle istanze di classe e le distrugge a zero, senza pause di raccolta.",
+        "example": "class File { deinit { print(\"chiuso\") } } — deinit viene eseguito appena sparisce l'ultimo riferimento forte."
+      },
+      {
+        "term": "Ciclo di riferimenti forti",
+        "definition": "Due istanze che si trattengono a vicenda non arrivano mai a zero e la memoria non viene liberata.",
+        "example": "class Persona { var casa: Casa? }; class Casa { weak var inquilino: Persona? } — Rendere weak uno dei due lati spezza il ciclo; verifica con il Memory Graph di Xcode."
+      },
+      {
+        "term": "weak e unowned",
+        "definition": "Riferimenti che non trattengono: weak è opzionale e diventa nil, unowned presume che l'oggetto viva e altrimenti interrompe il programma.",
+        "example": "class Carta { unowned let titolare: Cliente; init(_ c: Cliente) { titolare = c } } — Nel dubbio scegli weak: il costo del controllo è minimo."
+      },
+      {
+        "term": "Lista di cattura in Swift",
+        "definition": "Elenco tra parentesi quadre che stabilisce come una closure cattura i valori, tipicamente per non trattenere self.",
+        "example": "servizio.carica { [weak self] dati in self?.mostra(dati) } — Serve per closure conservate; in map o filter, che non escono, è superflua."
+      },
+      {
+        "term": "Closure escaping",
+        "definition": "Closure che può essere chiamata dopo il ritorno della funzione, da marcare @escaping perché implica conservazione.",
+        "example": "func poi(_ f: @escaping () -> Void) { coda.append(f) } — Senza l'attributo l'append viene rifiutato dal compilatore."
+      },
+      {
+        "term": "Trailing closure",
+        "definition": "Sintassi che porta l'ultima closure fuori dalle parentesi tonde, base dello stile dichiarativo di SwiftUI.",
+        "example": "let pari = numeri.filter { $0 % 2 == 0 } — $0 indica il primo parametro; con corpi lunghi meglio un nome esplicito."
+      },
+      {
+        "term": "Autoclosure",
+        "definition": "Attributo che avvolge automaticamente un argomento in una closure, rimandandone la valutazione.",
+        "example": "func debug(_ m: @autoclosure () -> String) { if attivo { print(m()) } } — debug(costoso()) non calcola il messaggio se il log è spento."
+      },
+      {
+        "term": "Semantica di valore in Swift",
+        "definition": "Struct ed enum vengono copiati all'assegnazione, quindi modificare una copia non altera l'altra.",
+        "example": "var a = [1, 2]; var b = a; b.append(3) — a resta [1, 2]: preferisci struct salvo quando serve un'identità condivisa."
+      },
+      {
+        "term": "Copy-on-write in Swift",
+        "definition": "Le collezioni standard condividono il buffer finché una copia non viene modificata mentre il buffer è referenziato altrove.",
+        "example": "if !isKnownUniquelyReferenced(&memoria) { memoria = memoria.copia() } — È il controllo da inserire prima di ogni mutazione in un tipo proprio basato su classe."
+      },
+      {
+        "term": "Metodo mutating",
+        "definition": "Metodo di struct o enum autorizzato a modificare self; non chiamabile su valori let.",
+        "example": "struct Cont { var n = 0; mutating func piu() { n += 1 } } — let c = Cont(); c.piu() è un errore di compilazione."
+      },
+      {
+        "term": "Parametro inout",
+        "definition": "Parametro modificabile il cui valore viene riscritto nella variabile del chiamante, indicata con &.",
+        "example": "func azzera(_ x: inout Int) { x = 0 }; var k = 5; azzera(&k) — La regola di esclusività vieta di passare la stessa variabile a due inout."
+      },
+      {
+        "term": "Enum con valori associati",
+        "definition": "Caso di enum che trasporta dati propri, modellando stati in cui combinazioni impossibili non sono rappresentabili.",
+        "example": "enum Stato { case attesa, pronto([String]), errore(Error) } — Sostituisce tre proprietà opzionali che potrebbero contraddirsi."
+      },
+      {
+        "term": "if case let",
+        "definition": "Verifica di un singolo caso di enum con estrazione, senza scrivere uno switch completo.",
+        "example": "if case let .pronto(voci) = stato { print(voci.count) } — Ignora gli altri casi: se vanno gestiti usa switch, che è esaustivo."
+      },
+      {
+        "term": "@unknown default",
+        "definition": "Ramo per casi futuri di enum esterni che mantiene l'avviso quando ne manca uno già noto.",
+        "example": "switch stile { case .light: chiaro(); case .dark: scuro(); @unknown default: chiaro() } — Con un default semplice un nuovo caso passerebbe inosservato."
+      },
+      {
+        "term": "Programmazione orientata ai protocolli",
+        "definition": "Stile Swift che compone comportamenti con protocolli ed estensioni invece di gerarchie di classi.",
+        "example": "protocol Descrivibile { var nome: String { get } }; extension Descrivibile { func scheda() -> String { \"Scheda: \\(nome)\" } } — Ogni struct conforme ottiene scheda() senza ereditare."
+      },
+      {
+        "term": "Estensione di protocollo e dispatch",
+        "definition": "Un metodo definito solo nell'estensione usa dispatch statico: la versione del tipo non viene chiamata attraverso il protocollo.",
+        "example": "protocol P { func a() }; extension P { func a() {}; func b() {} } — Dichiara anche b nel protocollo se i tipi devono poterlo ridefinire."
+      },
+      {
+        "term": "Tipo opaco some",
+        "definition": "Nasconde il tipo concreto mantenendone l'identità: chi scrive la funzione lo sceglie e resta sempre lo stesso.",
+        "example": "var body: some View { Text(\"Ciao\").padding() } — Evita di scrivere tipi annidati come ModifiedContent<Text, _PaddingLayout>."
+      },
+      {
+        "term": "Tipo esistenziale any",
+        "definition": "Contenitore che può ospitare valori di tipi diversi conformi a un protocollo, con dispatch dinamico.",
+        "example": "let forme: [any Forma] = [Cerchio(), Quadrato()] — Per un solo tipo alla volta usa some o un generico, più efficienti."
+      },
+      {
+        "term": "Conformità condizionale",
+        "definition": "Conformità a un protocollo valida solo se i parametri generici soddisfano un vincolo.",
+        "example": "extension Coppia: Equatable where A: Equatable, B: Equatable {} — È il motivo per cui [Int] è confrontabile e un array di closure no."
+      },
+      {
+        "term": "Property wrapper",
+        "definition": "Tipo @propertyWrapper che incapsula la logica di accesso a una proprietà; il prefisso $ espone il valore proiettato.",
+        "example": "@propertyWrapper struct Limitato { private var v = 0; var wrappedValue: Int { get { v } set { v = min(max(newValue, 0), 100) } } } — @Limitato var volume: Int mantiene il valore tra 0 e 100."
+      },
+      {
+        "term": "Result builder",
+        "definition": "Attributo che trasforma una sequenza di espressioni in un valore composto, meccanismo dietro i blocchi di SwiftUI.",
+        "example": "@resultBuilder enum Righe { static func buildBlock(_ p: String...) -> String { p.joined(separator: \"\\n\") } } — Una funzione con @Righe può elencare stringhe senza virgole né return."
+      },
+      {
+        "term": "Key path",
+        "definition": "Riferimento tipizzato a una proprietà, scritto con barra rovesciata, utilizzabile anche come funzione.",
+        "example": "let nomi = utenti.map(\\.nome) — Anche sort(using: KeyPathComparator(\\.eta)) riceve la proprietà senza closure."
+      },
+      {
+        "term": "Codable",
+        "definition": "Alias di Encodable e Decodable che genera la serializzazione dai campi; CodingKeys rinomina le chiavi.",
+        "example": "struct Utente: Codable { let id: Int; enum CodingKeys: String, CodingKey { case id = \"user_id\" } } — JSONDecoder().decode(Utente.self, from: dati) lancia se un campo obbligatorio manca."
+      },
+      {
+        "term": "Attore Swift",
+        "definition": "Tipo riferimento che serializza l'accesso al proprio stato; dall'esterno le chiamate richiedono await.",
+        "example": "actor Cache { var dati: [String: Int] = [:]; func salva(_ k: String, _ v: Int) { dati[k] = v } } — await cache.salva(\"a\", 1) evita corse critiche senza lock espliciti."
+      },
+      {
+        "term": "Rientranza degli attori",
+        "definition": "Durante un await dentro un attore altre chiamate possono eseguire: lo stato letto prima va ricontrollato dopo.",
+        "example": "let img = try await scarica(u); if let gia = cache[u] { return gia }; cache[u] = img — Conservare il Task in corso evita due download della stessa immagine."
+      },
+      {
+        "term": "@MainActor",
+        "definition": "Attore globale che confina codice al thread principale, richiesto per aggiornare l'interfaccia.",
+        "example": "@MainActor final class Modello { var titolo = \"\" } — Il compilatore pretende await per modificarlo da un contesto in background."
+      },
+      {
+        "term": "Protocollo Sendable",
+        "definition": "Marcatore dei tipi trasferibili in sicurezza tra domini di concorrenza; con Swift 6 le violazioni diventano errori.",
+        "example": "struct Evento: Sendable { let id: Int; let nome: String } — @unchecked Sendable spegne il controllo: usalo solo con un lock interno verificato."
+      },
+      {
+        "term": "async let",
+        "definition": "Avvia un'operazione figlia in concorrenza e ne attende il risultato al primo uso con await.",
+        "example": "async let a = carica(1); async let b = carica(2); let tutti = try await [a, b] — Se lo scope termina prima, le operazioni figlie vengono annullate e attese."
+      },
+      {
+        "term": "TaskGroup in Swift",
+        "definition": "Insieme dinamico di task figli i cui risultati arrivano nell'ordine di completamento.",
+        "example": "await withTaskGroup(of: Int.self) { g in for n in 1...3 { g.addTask { n * n } }; for await r in g { print(r) } } — Restituisci una coppia con l'indice se l'ordine originale conta."
+      },
+      {
+        "term": "Annullamento cooperativo in Swift",
+        "definition": "cancel() imposta soltanto un indicatore: il codice deve controllarlo o usare API che lo rispettano.",
+        "example": "for f in file { try Task.checkCancellation(); elabora(f) } — In SwiftUI il modificatore .task annulla il lavoro quando la vista scompare."
+      },
+      {
+        "term": "defer in Swift",
+        "definition": "Blocco eseguito all'uscita dallo scope corrente, non dalla funzione come in Go.",
+        "example": "do { sem.wait(); defer { sem.signal() }; try usa() } catch { print(error) } — Il segnale parte anche se usa() lancia."
+      },
+      {
+        "term": "try, try? e try!",
+        "definition": "Tre modi di chiamare funzioni che lanciano: propagare, convertire in optional, oppure interrompere il programma in caso di errore.",
+        "example": "let dati = try? Data(contentsOf: url) — try? perde la causa: nei percorsi importanti usa do e catch."
+      },
+      {
+        "term": "Typed throws",
+        "definition": "Dichiarazione del tipo di errore lanciato, da Swift 6, che rende il catch esaustivo e utile nel codice generico o embedded.",
+        "example": "func leggi() throws(ErroreLettura) -> String { throw .vuoto } — Nelle API pubbliche il semplice throws lascia più libertà di evoluzione."
+      },
+      {
+        "term": "Macro Swift",
+        "definition": "Plugin del compilatore che genera codice visibile e controllato dai tipi, come @Observable o #Preview.",
+        "example": "@Observable class Carrello { var voci: [String] = [] } — In Xcode «Expand Macro» mostra il sorgente prodotto."
+      },
+      {
+        "term": "Tipo non copiabile",
+        "definition": "Struct o enum con ~Copyable che ha un solo proprietario, adatto a descrittori e risorse uniche.",
+        "example": "struct Descr: ~Copyable { let fd: Int32; deinit { close(fd) } } — Usarlo dopo averlo consumato è un errore di compilazione."
+      },
+      {
+        "term": "Sottoscript",
+        "definition": "Accesso personalizzato con parentesi quadre, con etichette e getter o setter propri.",
+        "example": "extension Array { subscript(sicuro i: Int) -> Element? { indices.contains(i) ? self[i] : nil } } — voci[sicuro: 9] restituisce nil invece di interrompere l'app."
+      },
+      {
+        "term": "Grapheme cluster in Swift",
+        "definition": "Un Character Swift corrisponde a un carattere percepito, anche se composto da più code point; perciò gli indici delle stringhe non sono interi.",
+        "example": "print(\"👨‍👩‍👧\".count, \"👨‍👩‍👧\".unicodeScalars.count) — Stampa 1 e 5: usa prefix e index(_:offsetBy:) per estrarre parti."
+      },
+      {
+        "term": "Null safety di Kotlin",
+        "definition": "Il sistema di tipi separa String da String? e impone un controllo prima dell'accesso.",
+        "example": "val n = nome?.length ?: 0 — L'operatore Elvis ?: fornisce il ripiego, e accetta anche return o throw."
+      },
+      {
+        "term": "Tipo piattaforma",
+        "definition": "Tipo proveniente da Java senza informazioni di nullabilità, mostrato come String!, che può fallire a runtime.",
+        "example": "val titolo: String? = javaApi.titolo — Dichiara subito il tipo nullable al confine con Java."
+      },
+      {
+        "term": "Smart cast",
+        "definition": "Dopo un controllo is o != null il compilatore tratta la variabile come tipo più preciso, purché non possa cambiare nel frattempo.",
+        "example": "if (x is String) println(x.uppercase()) — Su una var di classe copia prima il valore in una val locale."
+      },
+      {
+        "term": "Data class di Kotlin",
+        "definition": "Classe che genera equals, hashCode, toString, copy e componentN dalle proprietà del costruttore primario.",
+        "example": "data class Utente(val id: Int, val nome: String); val b = a.copy(nome = \"Ada\") — Le proprietà dichiarate nel corpo non partecipano a equals."
+      },
+      {
+        "term": "Classe sealed di Kotlin",
+        "definition": "Gerarchia chiusa nota al compilatore, che rende esaustivo un when usato come espressione.",
+        "example": "sealed interface Esito { data class Ok(val v: Int) : Esito; data object Vuoto : Esito } — Aggiungere un caso fa fallire ogni when senza else."
+      },
+      {
+        "term": "Funzioni di scope",
+        "definition": "let, run, with, apply e also eseguono un blocco su un oggetto; differiscono per nome del ricevitore e valore restituito.",
+        "example": "val p = Persona().apply { nome = \"Ada\"; eta = 36 } — apply restituisce l'oggetto, let il risultato del blocco; non annidarle."
+      },
+      {
+        "term": "Funzione di estensione in Kotlin",
+        "definition": "Funzione risolta staticamente che si chiama come un metodo del tipo, senza accesso ai membri privati.",
+        "example": "fun String.iniziali() = split(\" \").map { it.first() }.joinToString(\"\") — \"Ada Lovelace\".iniziali() vale \"AL\"."
+      },
+      {
+        "term": "Funzione inline con reified",
+        "definition": "inline copia il corpo nel punto di chiamata e permette di conoscere a runtime il tipo generico reified.",
+        "example": "inline fun <reified T> List<*>.solo() = filterIsInstance<T>() — listOf(1, \"a\").solo<String>() restituisce [\"a\"]."
+      },
+      {
+        "term": "Lambda con ricevitore",
+        "definition": "Tipo funzione T.() -> Unit in cui this è il ricevitore, base dei DSL Kotlin come Gradle.",
+        "example": "fun testo(f: StringBuilder.() -> Unit) = StringBuilder().apply(f).toString() — testo { append(\"a\"); append(\"b\") } restituisce \"ab\"."
+      },
+      {
+        "term": "Delega di proprietà",
+        "definition": "La parola by affida lettura e scrittura di una proprietà a un oggetto, come lazy o observable.",
+        "example": "val config by lazy { caricaConfig() } — Il caricamento avviene una volta, al primo accesso, in modo thread-safe."
+      },
+      {
+        "term": "Delega di interfaccia",
+        "definition": "class A(b: B) : B by b genera l'inoltro dei metodi, favorendo la composizione rispetto all'ereditarietà.",
+        "example": "class Contata<T>(val l: MutableList<T>) : MutableList<T> by l { override fun add(element: T): Boolean { println(\"+\"); return l.add(element) } } — Le chiamate interne di l non passano dalla ridefinizione."
+      },
+      {
+        "term": "Funzione suspend",
+        "definition": "Funzione che può sospendersi senza occupare il thread, richiamabile solo da una coroutine o da un'altra suspend.",
+        "example": "suspend fun profilo(id: Int) = withContext(Dispatchers.IO) { leggi(id) } — suspend da sola non cambia thread: lo fa withContext."
+      },
+      {
+        "term": "Concorrenza strutturata in Kotlin",
+        "definition": "Ogni coroutine appartiene a uno scope che ne attende i figli e propaga annullamenti ed errori.",
+        "example": "suspend fun due() = coroutineScope { val a = async { uno() }; val b = async { altro() }; a.await() + b.await() } — Se uno() fallisce, altro() viene annullata; GlobalScope rompe questa garanzia."
+      },
+      {
+        "term": "Flow freddo",
+        "definition": "Flusso asincrono che esegue il produttore a ogni raccolta; StateFlow e SharedFlow sono invece caldi.",
+        "example": "flow { emit(1); delay(100); emit(2) }.map { it * 2 }.collect { println(it) } — Due raccoglitori ripetono il lavoro: usa stateIn per condividerlo."
+      },
+      {
+        "term": "CancellationException inghiottita",
+        "definition": "Errore in cui un catch generico o runCatching impedisce a una coroutine di terminare quando viene annullata.",
+        "example": "try { carica() } catch (e: CancellationException) { throw e } catch (e: Exception) { log(e) } — Rilancia sempre l'annullamento prima di gestire gli altri errori."
+      },
+      {
+        "term": "Companion object",
+        "definition": "Oggetto singolo associato alla classe, sostituto dei membri statici e sede tipica dei metodi factory.",
+        "example": "class Id private constructor(val v: Int) { companion object { fun da(s: String) = Id(s.toInt()) } } — Da Java si accede con Id.Companion, salvo usare @JvmStatic."
+      },
+      {
+        "term": "Value class di Kotlin",
+        "definition": "Involucro tipizzato su un solo valore che il compilatore elimina quando possibile, evitando l'allocazione.",
+        "example": "@JvmInline value class Email(val v: String) — Usata come nullable o generica viene comunque inscatolata in certi casi."
+      },
+      {
+        "term": "Varianza in sito di dichiarazione",
+        "definition": "out e in sul parametro della classe Kotlin dichiarano covarianza e controvarianza una volta per tutti gli usi.",
+        "example": "interface Fonte<out T> { fun prossimo(): T } — Fonte<String> è assegnabile a Fonte<Any> senza wildcard."
+      },
+      {
+        "term": "Sequence di Kotlin",
+        "definition": "Elaborazione pigra elemento per elemento che evita le liste intermedie di map e filter.",
+        "example": "val r = dati.asSequence().map { it * 2 }.first { it > 10 } — Conviene con molti passaggi o uscite anticipate; su liste piccole è spesso più lenta."
+      },
+      {
+        "term": "Record di Java",
+        "definition": "Classe immutabile dichiarata dai componenti, con costruttore, accessor, equals e hashCode generati.",
+        "example": "record Intervallo(int da, int a) { Intervallo { if (da > a) throw new IllegalArgumentException(); } } — Il costruttore compatto valida prima dell'assegnazione dei campi."
+      },
+      {
+        "term": "Interfaccia sealed di Java",
+        "definition": "Tipo che elenca con permits chi può implementarlo, abilitando switch esaustivi senza default.",
+        "example": "sealed interface Forma permits Cerchio, Quadrato {} record Cerchio(double r) implements Forma {} record Quadrato(double l) implements Forma {} — Le classi ammesse devono essere final, sealed o non-sealed."
+      },
+      {
+        "term": "Pattern matching per switch in Java",
+        "definition": "Da Java 21 switch può verificare tipi, scomporre record e usare guardie when.",
+        "example": "double area(Object f) { return switch (f) { case Cerchio(double r) when r > 0 -> Math.PI * r * r; case null -> 0; default -> -1; }; } — Senza case null un valore nullo solleva NullPointerException."
+      },
+      {
+        "term": "Type erasure in Java",
+        "definition": "I parametri generici vengono rimossi in compilazione: a runtime List<String> e List<Integer> hanno la stessa classe.",
+        "example": "boolean b = new ArrayList<String>().getClass() == new ArrayList<Integer>().getClass(); — b è true: per questo non si può scrivere new T[] o instanceof List<String> su un Object."
+      },
+      {
+        "term": "Regola PECS",
+        "definition": "Producer extends, consumer super: wildcard superiore per leggere da una struttura, inferiore per scrivervi.",
+        "example": "static <T> void copia(List<? extends T> da, List<? super T> a) { for (T x : da) a.add(x); } — Permette di copiare List<Integer> in List<Number>."
+      },
+      {
+        "term": "Heap pollution",
+        "definition": "Variabile di tipo parametrizzato che punta a un oggetto di altro tipo, con ClassCastException lontana dalla causa.",
+        "example": "@SafeVarargs static <T> List<T> lista(T... x) { return List.of(x); } — @SafeVarargs è una promessa: non scrivere nell'array e non esporlo."
+      },
+      {
+        "term": "Eccezione controllata",
+        "definition": "Eccezione che il compilatore obbliga a catturare o dichiarare con throws; scomoda nelle lambda.",
+        "example": "String leggi(Path p) { try { return Files.readString(p); } catch (IOException e) { throw new UncheckedIOException(e); } } — Incapsularla conserva la causa e consente leggi dentro stream().map()."
+      },
+      {
+        "term": "try-with-resources",
+        "definition": "Chiude automaticamente risorse AutoCloseable in ordine inverso, conservando le eccezioni di chiusura come soppresse.",
+        "example": "try (var r = Files.newBufferedReader(p)) { System.out.println(r.readLine()); } — e.getSuppressed() mostra eventuali errori avvenuti in close()."
+      },
+      {
+        "term": "Optional di Java",
+        "definition": "Contenitore per risultati forse assenti, pensato come tipo di ritorno e non per campi o parametri.",
+        "example": "String n = trova(7).map(Utente::nome).orElseGet(() -> \"ospite\"); — orElse valuta sempre l'argomento, orElseGet solo quando serve."
+      },
+      {
+        "term": "Stream di Java",
+        "definition": "Pipeline monouso di operazioni intermedie pigre chiusa da un'operazione terminale.",
+        "example": "var perCitta = utenti.stream().collect(Collectors.groupingBy(Utente::citta, Collectors.counting())); — Riutilizzare lo stesso stream solleva IllegalStateException."
+      },
+      {
+        "term": "Riferimento a metodo",
+        "definition": "Sintassi :: che usa un metodo esistente come istanza di un'interfaccia funzionale.",
+        "example": "nomi.sort(Comparator.comparing(String::length)); — String::length riceve la stringa come primo argomento implicito."
+      },
+      {
+        "term": "Variabile effectively final",
+        "definition": "Variabile locale mai riassegnata, requisito per la cattura in lambda e classi anonime.",
+        "example": "int soglia = 5; var alti = voti.stream().filter(v -> v > soglia).toList(); — Riassegnare soglia in qualunque punto impedisce la compilazione."
+      },
+      {
+        "term": "Thread virtuale",
+        "definition": "Thread leggero di Java 21 gestito dalla JVM, adatto a milioni di attese di I/O con codice bloccante semplice.",
+        "example": "try (var ex = Executors.newVirtualThreadPerTaskExecutor()) { ex.submit(() -> scarica(url)); } — Non vanno messi in pool: limita le risorse con un Semaphore."
+      },
+      {
+        "term": "CompletableFuture",
+        "definition": "Risultato asincrono componibile con thenApply, thenCompose e thenCombine, completabile anche a mano.",
+        "example": "var tot = prezzo().thenCombine(tasse(), Double::sum).orTimeout(2, TimeUnit.SECONDS); — Passa un Executor proprio per I/O bloccante, altrimenti occupi il pool comune."
+      },
+      {
+        "term": "volatile in Java",
+        "definition": "Garantisce visibilità e ordinamento delle scritture tra thread, ma non rende atomiche operazioni come l'incremento.",
+        "example": "private volatile boolean attivo = true; — Va bene come segnale di arresto; per contare usa AtomicInteger."
+      },
+      {
+        "term": "Cache degli Integer",
+        "definition": "Gli Integer tra -128 e 127 ottenuti per autoboxing sono condivisi, quindi == sembra funzionare solo sui numeri piccoli.",
+        "example": "Integer a = 1000, b = 1000; boolean u = a.equals(b); — a == b sarebbe in genere false: confronta con equals."
+      },
+      {
+        "term": "Blocco di testo Java",
+        "definition": "Stringa multilinea tra triple virgolette che elimina il rientro comune.",
+        "example": "String j = \"\"\"\n    {\"id\": 1}\n    \"\"\";\nLa posizione delle virgolette finali determina quanto rientro viene tolto."
+      },
+      {
+        "term": "ServiceLoader",
+        "definition": "Scoperta di implementazioni di un'interfaccia dichiarate in META-INF/services o in module-info.",
+        "example": "for (Plugin p : ServiceLoader.load(Plugin.class)) p.avvia(); — Un nuovo jar nel classpath aggiunge un plugin senza modificare l'applicazione."
+      },
+      {
+        "term": "Decadimento degli array in C",
+        "definition": "In quasi tutte le espressioni un array diventa puntatore al primo elemento, perdendo la lunghezza.",
+        "example": "void f(int a[10]) { (void)sizeof a; } — Qui sizeof misura un puntatore: passa sempre la lunghezza come parametro."
+      },
+      {
+        "term": "Puntatore opaco in C",
+        "definition": "Tipo dichiarato ma non definito nell'header, per nascondere i campi e mantenere stabile l'ABI.",
+        "example": "typedef struct Db Db; Db *db_apri(const char *percorso); void db_chiudi(Db *db); — Gli utenti non possono allocare Db sullo stack né toccarne i membri."
+      },
+      {
+        "term": "goto di pulizia",
+        "definition": "Idioma C che concentra il rilascio delle risorse in fondo alla funzione con etichette in ordine inverso.",
+        "example": "int f(void) { int r = -1; char *b = malloc(64); if (!b) goto fine; r = usa(b); free(b); fine: return r; } — Un solo percorso di uscita evita perdite negli errori intermedi."
+      },
+      {
+        "term": "Membro array flessibile",
+        "definition": "Ultimo campo senza dimensione che permette di allocare intestazione e dati in un solo blocco.",
+        "example": "struct Msg { size_t n; char dati[]; }; struct Msg *crea(size_t n) { return malloc(sizeof(struct Msg) + n); } — sizeof non conta dati e l'assegnazione tra struct non lo copia."
+      },
+      {
+        "term": "Letterale composto",
+        "definition": "Espressione C che crea un oggetto temporaneo con nome di tipo tra parentesi e inizializzatore.",
+        "example": "struct P { int x, y; }; void muovi(const struct P *p); void g(void) { muovi(&(struct P){ .x = 3, .y = 4 }); } — Dentro una funzione vive fino alla fine del blocco: non conservarne l'indirizzo altrove."
+      },
+      {
+        "term": "Qualificatore restrict",
+        "definition": "Promessa che, nel suo scope, l'oggetto modificato è raggiunto solo tramite quel puntatore, abilitando la vettorizzazione.",
+        "example": "void somma(size_t n, float *restrict d, const float *restrict s) { for (size_t i = 0; i < n; i++) d[i] += s[i]; } — Se d e s si sovrappongono il comportamento è indefinito."
+      },
+      {
+        "term": "Macro X",
+        "definition": "Elenco definito una volta ed espanso più volte con significati diversi, per tenere allineati enum e nomi.",
+        "example": "#define STATI X(ATTESA) X(PRONTO)\n#define X(n) n,\nenum Stato { STATI };\n#undef X\n#define X(n) #n,\nconst char *nomi[] = { STATI };\nAggiungere uno stato aggiorna insieme enum e stringhe."
+      },
+      {
+        "term": "Macro do while zero",
+        "definition": "Involucro che fa comportare una macro con più istruzioni come una singola, anche in un if senza graffe.",
+        "example": "#define SCAMBIA(a, b) do { int t = (a); (a) = (b); (b) = t; } while (0) — Quando possibile preferisci una funzione static inline, che controlla i tipi."
+      },
+      {
+        "term": "container_of",
+        "definition": "Ricava la struct contenitore dall'indirizzo di un suo membro tramite offsetof, schema comune nel kernel Linux.",
+        "example": "#define container_of(p, T, m) ((T *)((char *)(p) - offsetof(T, m))) — Una lista intrusiva può così ospitare nodi di qualunque tipo."
+      },
+      {
+        "term": "Promozione intera",
+        "definition": "I tipi più piccoli di int vengono convertiti in int prima delle operazioni, con effetti su segno e scorrimenti.",
+        "example": "uint32_t v = (uint32_t)b[0] << 24; — Senza il cast b[0] diventa int e lo scorrimento può invadere il bit di segno."
+      },
+      {
+        "term": "Funzione variadica in C",
+        "definition": "Funzione con puntini che legge argomenti tramite va_list, senza alcun controllo sui tipi.",
+        "example": "void logga(const char *fmt, ...) { va_list a; va_start(a, fmt); vfprintf(stderr, fmt, a); va_end(a); } — Aggiungi __attribute__((format(printf, 1, 2))) perché GCC verifichi i formati."
+      },
+      {
+        "term": "_Generic",
+        "definition": "Selezione C11 di un'espressione in base al tipo statico dell'argomento, usata per simulare overload.",
+        "example": "#define STAMPA(x) printf(_Generic((x), int: \"%d\\n\", double: \"%f\\n\", char *: \"%s\\n\"), (x)) — STAMPA(3) e STAMPA(2.5) scelgono formati diversi a compilazione."
+      },
+      {
+        "term": "Comparatore per qsort",
+        "definition": "Funzione che restituisce negativo, zero o positivo; sottrarre gli interi può traboccare e falsare l'ordine.",
+        "example": "int cmp(const void *a, const void *b) { int x = *(const int *)a, y = *(const int *)b; return (x > y) - (x < y); } — Si usa con qsort(v, n, sizeof *v, cmp)."
+      },
+      {
+        "term": "volatile in C",
+        "definition": "Impone che ogni accesso avvenga realmente, per registri hardware e segnali; non offre atomicità né ordinamento tra thread.",
+        "example": "static volatile sig_atomic_t stop; void gestisci(int s) { (void)s; stop = 1; } — Tra thread usa _Atomic o un mutex."
+      },
+      {
+        "term": "comptime in Zig",
+        "definition": "Esecuzione di normale codice Zig durante la compilazione, usata al posto di macro e generici dedicati.",
+        "example": "fn max(comptime T: type, a: T, b: T) T { return if (a > b) a else b; } — I tipi sono valori: max(u8, 3, 9) genera una versione per u8."
+      },
+      {
+        "term": "Allocatore esplicito in Zig",
+        "definition": "Convenzione per cui le funzioni che allocano ricevono un std.mem.Allocator, rendendo visibili e sostituibili le allocazioni.",
+        "example": "const buf = try allocator.alloc(u8, 256); defer allocator.free(buf); — Nei test std.testing.allocator segnala le perdite."
+      },
+      {
+        "term": "errdefer in Zig",
+        "definition": "Blocco di pulizia eseguito solo se la funzione esce con un errore.",
+        "example": "const p = try allocator.create(Nodo); errdefer allocator.destroy(p); try p.init(); — Se init riesce la proprietà di p passa al chiamante."
+      },
+      {
+        "term": "Monade in Haskell",
+        "definition": "Classe di tipi che concatena calcoli con contesto tramite >>=; la notazione do ne è lo zucchero sintattico.",
+        "example": "somma = do { x <- Just 3; y <- Nothing; pure (x + y) } — Il risultato è Nothing: nella monade Maybe un'assenza interrompe la catena."
+      },
+      {
+        "term": "Classe di tipi in Haskell",
+        "definition": "Insieme di operazioni che un tipo può implementare con una instance separata dalla sua definizione.",
+        "example": "class Area a where { area :: a -> Double }; instance Area Cerchio where { area (Cerchio r) = pi * r * r } — Il compilatore sceglie l'istanza dal tipo, anche dal solo tipo di ritorno."
+      },
+      {
+        "term": "Thunk e space leak",
+        "definition": "Accumulo di calcoli non ancora valutati in un linguaggio pigro, che consuma memoria fino a un picco inatteso.",
+        "example": "totale = foldl' (+) 0 [1 .. 1000000] — foldl' forza l'accumulatore a ogni passo; foldl può costruire una lunga catena."
+      },
+      {
+        "term": "Maybe ed Either",
+        "definition": "Tipi Haskell per risultati assenti o errori descritti; per convenzione Left contiene l'errore e Right il valore.",
+        "example": "dividi _ 0 = Left \"divisione per zero\"; dividi a b = Right (a / b) — either putStrLn print (dividi 6 2) gestisce entrambi i casi."
+      },
+      {
+        "term": "Implicit in Scala 3",
+        "definition": "Parametri using risolti dal compilatore con valori given, evoluzione degli implicit di Scala 2.",
+        "example": "def ordina[T](xs: List[T])(using o: Ordering[T]) = xs.sorted(using o) — Chiamando ordina(List(3, 1)) l'ordinamento di Int viene trovato da solo."
+      },
+      {
+        "term": "Operatore pipe di Elixir",
+        "definition": "|> passa il risultato come primo argomento della funzione successiva, rendendo lineari le trasformazioni.",
+        "example": "\" Ada \" |> String.trim() |> String.upcase() — Restituisce \"ADA\"; una sola chiamata non ha bisogno della pipe."
+      },
+      {
+        "term": "Clausola with di Elixir",
+        "definition": "Concatena più match su tuple {:ok, _} e restituisce il primo valore che non corrisponde.",
+        "example": "with {:ok, u} <- trova(id), {:ok, c} <- carrello(u), do: {:ok, totale(c)} — Un {:error, motivo} intermedio esce senza case annidati."
+      },
+      {
+        "term": "GenServer",
+        "definition": "Comportamento OTP per processi con stato che elaborano un messaggio alla volta tramite call sincrone e cast asincrone.",
+        "example": "def handle_call(:leggi, _da, stato), do: {:reply, stato, stato} — Un lavoro lento qui blocca tutti i chiamanti: delegalo a un Task."
+      },
+      {
+        "term": "Let it crash",
+        "definition": "Filosofia Erlang: lasciare fallire il processo in stato anomalo e affidarne il riavvio pulito a un supervisor.",
+        "example": "Supervisor.start_link([Cache, Coda], strategy: :one_for_one) — Vale per guasti imprevisti; un input errato va invece gestito come valore."
+      },
+      {
+        "term": "Blocco Ruby",
+        "definition": "Porzione di codice passata a un metodo ed eseguita con yield, usata per iterazioni e risorse.",
+        "example": "def cronometra; t = Time.now; yield; Time.now - t; end — File.open(\"a\") { |f| f.read } chiude il file alla fine del blocco."
+      },
+      {
+        "term": "Proc e lambda in Ruby",
+        "definition": "Entrambi oggetti richiamabili: la lambda controlla il numero di argomenti e il suo return esce solo da sé stessa.",
+        "example": "doppio = ->(n) { n * 2 }; doppio.call(4) — return dentro un Proc termina il metodo che lo ha definito."
+      },
+      {
+        "term": "method_missing",
+        "definition": "Gancio Ruby chiamato quando un metodo non esiste, alla base di proxy e DSL; va accompagnato da respond_to_missing?.",
+        "example": "def method_missing(n, *a) = n.end_with?(\"?\") ? @dati.key?(n.to_s.chomp(\"?\")) : super — Chiamare super conserva il NoMethodError per i nomi sbagliati."
+      },
+      {
+        "term": "Refinement di Ruby",
+        "definition": "Modifica di una classe visibile solo nei file che la attivano con using, alternativa al monkey patching globale.",
+        "example": "module Grida; refine String do; def grida = upcase + \"!\"; end; end — Dopo using Grida vale \"ciao\".grida; altrove il metodo non esiste."
+      },
+      {
+        "term": "Symbol di Ruby",
+        "definition": "Identificatore immutabile e unico, scritto con i due punti, usato come chiave o nome.",
+        "example": "opz = { porta: 80 }; opz[:porta] — opz[\"porta\"] è nil: stringa e simbolo sono chiavi diverse."
+      },
+      {
+        "term": "Metatabella di Lua",
+        "definition": "Tabella che definisce il comportamento di un'altra per operatori e campi mancanti, con cui si costruiscono classi e proxy.",
+        "example": "local Conto = {}; Conto.__index = Conto; local c = setmetatable({ saldo = 0 }, Conto) — I metodi definiti in Conto diventano disponibili su c."
+      },
+      {
+        "term": "Sintassi con due punti in Lua",
+        "definition": "o:f(x) equivale a o.f(o, x); confondere punto e due punti sposta tutti gli argomenti.",
+        "example": "function Conto:versa(n) self.saldo = self.saldo + n end — c.versa(5) passerebbe 5 come self e fallirebbe."
+      },
+      {
+        "term": "strict_types in PHP",
+        "definition": "Dichiarazione per file che disattiva la conversione implicita degli scalari nelle chiamate effettuate da quel file.",
+        "example": "declare(strict_types=1); function doppio(int $n): int { return $n * 2; } — doppio(\"4\") solleva TypeError invece di restituire 8."
+      },
+      {
+        "term": "Confronto debole in PHP",
+        "definition": "== converte i tipi prima di confrontare, con risultati sorprendenti sulle stringhe numeriche; usa ===.",
+        "example": "var_dump(\"1e3\" == \"1000\", \"1e3\" === \"1000\"); — Stampa true e poi false: per confrontare hash usa hash_equals."
+      },
+      {
+        "term": "Trait di PHP",
+        "definition": "Insieme di metodi copiato nelle classi che lo usano, per riuso orizzontale senza ereditarietà.",
+        "example": "trait Orario { public function ora(): string { return date(\"H:i\"); } } class Log { use Orario; } — In caso di conflitto tra due trait serve insteadof."
+      },
+      {
+        "term": "Dispatch multiplo in Julia",
+        "definition": "Scelta del metodo in base ai tipi di tutti gli argomenti, non solo del primo.",
+        "example": "scontro(a::Nave, b::Asteroide) = \"danno\"; scontro(a::Nave, b::Nave) = \"rimbalzo\" — Un altro pacchetto può aggiungere combinazioni senza toccare questo codice."
+      },
+      {
+        "term": "Stabilità di tipo in Julia",
+        "definition": "Proprietà di una funzione il cui tipo di ritorno dipende solo dai tipi degli argomenti, essenziale per codice macchina veloce.",
+        "example": "f(x) = x > 0 ? x : zero(x) — Con 0 al posto di zero(x) un Float64 darebbe un'unione; @code_warntype la evidenzia."
+      },
+      {
+        "term": "Vettorizzazione in R",
+        "definition": "Operazioni applicate a interi vettori da codice compilato, più chiare e veloci dei cicli elemento per elemento.",
+        "example": "prezzi <- c(10, 20); netti <- prezzi * 0.9 — Attento al riciclo: un vettore più corto viene ripetuto, a volte senza avvisi."
+      },
+      {
+        "term": "Railway oriented programming",
+        "definition": "Stile diffuso in F# che compone passaggi restituendo Result, con successo ed errore come due binari paralleli.",
+        "example": "let registra r = r |> valida |> Result.bind salva |> Result.map notifica — Un errore in valida salta salva e notifica senza eccezioni."
+      },
+      {
+        "term": "Computation expression in F#",
+        "definition": "Blocco con builder che personalizza let!, return e yield, usato per async, task, seq e contesti propri.",
+        "example": "let leggi (url: string) = task {\n    let! t = http.GetStringAsync(url)\n    return t.Length }\nlet! attende il Task senza bloccare il thread."
+      },
+      {
+        "term": "Macro igienica",
+        "definition": "Macro in cui i nomi introdotti non collidono con quelli del chiamante, come in Scheme e, per le variabili locali, in Rust.",
+        "example": "(define-syntax scambia! (syntax-rules () ((_ a b) (let ((tmp a)) (set! a b) (set! b tmp))))) — Funziona anche se una variabile del chiamante si chiama tmp."
+      },
+      {
+        "term": "Cascata in Dart",
+        "definition": "L'operatore .. esegue più operazioni sullo stesso oggetto restituendo l'oggetto stesso.",
+        "example": "final b = StringBuffer()..write(\"a\")..write(\"b\"); — Con ?.. la catena viene saltata se il ricevitore è null."
+      },
+      {
+        "term": "Quoting in shell",
+        "definition": "Le virgolette doppie attorno alle variabili impediscono divisione in parole ed espansione dei caratteri jolly.",
+        "example": "for f in *.txt; do mv -- \"$f\" \"${f%.txt}.md\"; done — Senza virgolette un file con spazi diventerebbe più argomenti."
+      },
+      {
+        "term": "Modalità rigorosa di Bash",
+        "definition": "Combinazione set -euo pipefail che interrompe lo script su errori, variabili non definite e fallimenti nelle pipe.",
+        "example": "set -euo pipefail; tmp=$(mktemp); trap 'rm -f \"$tmp\"' EXIT — set -e non scatta nei comandi dentro if o &&: controlla comunque i passaggi critici."
+      }
+    ]
+  }
+]

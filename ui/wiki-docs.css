@@ -34,3 +34,11 @@
  .wiki-folder{flex-wrap:wrap}
  .wiki-folder input{flex-basis:100%}
 }
+
+.atlas-head .wiki-space { max-width:min(28vw,16rem); min-width:7rem; padding:7px; color:inherit; background:var(--panel,#15151a); border:1px solid var(--line,#444); border-radius:8px }
+dialog.wiki-create { width:min(430px,94vw); height:auto; padding:22px }
+.wiki-create input { display:block; margin-top:8px; width:100%; box-sizing:border-box }
+.wiki-create footer { display:flex; justify-content:flex-end; gap:10px }
+.wiki-create [role=alert] { color:#ff967a }
+@media(max-width:900px){.atlas-head:has(.wiki-space){flex-wrap:wrap}.atlas-head .wiki-space{max-width:45vw}}
+.atlas-side .example { white-space:pre-wrap; overflow-wrap:anywhere }

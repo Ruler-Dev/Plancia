@@ -1,0 +1,3064 @@
+[
+  {
+    "id": "disegno-illustrazione",
+    "name": "Disegno e illustrazione",
+    "description": "Osservazione e disegno dal vero, linea e costruzione, prospettiva e anatomia, luce valori e colore, pittura digitale, concept art e visual development per i giochi, materiali tradizionali e flusso di lavoro professionale.",
+    "entries": [
+      {
+        "term": "Disegno di gesto",
+        "definition": "Schizzo rapidissimo che cattura l'azione, il ritmo e la direzione di una posa invece dei dettagli; si esegue con tratti ampi e continui, di solito in 30-120 secondi.",
+        "example": "Per scaldarti, fai dieci pose da 30 secondi partendo dalla linea di azione e ignora mani e viso."
+      },
+      {
+        "term": "Linea di azione",
+        "definition": "Linea curva immaginaria che attraversa la figura dalla testa ai piedi e ne esprime il movimento principale; la si traccia per prima e si costruisce il resto attorno a essa.",
+        "example": "In un lancio di giavellotto la linea di azione parte dal piede d'appoggio e arriva alla punta dell'arma in un unico arco."
+      },
+      {
+        "term": "Contorno cieco",
+        "definition": "Esercizio in cui si disegna il profilo di un soggetto guardando solo il soggetto e mai il foglio, senza staccare la matita; allena il coordinamento occhio-mano.",
+        "example": "Disegna la tua mano sinistra in contorno cieco per cinque minuti e confronta quanto le proporzioni si sono avvicinate al vero."
+      },
+      {
+        "term": "Contorno modificato",
+        "definition": "Variante del contorno cieco in cui si può guardare il foglio brevemente per correggere la posizione dei tratti; unisce osservazione e controllo.",
+        "example": "Con il contorno modificato di una scarpa guardi il foglio solo ai punti di svolta, circa ogni dieci secondi."
+      },
+      {
+        "term": "Misurazione con la matita",
+        "definition": "Metodo che usa la matita tenuta a braccio teso come unità di misura per confrontare proporzioni e angoli di un soggetto; il braccio resta sempre alla stessa distanza dall'occhio.",
+        "example": "Misura l'altezza della testa del modello sulla matita e verifica che il corpo contenga sette teste e mezza."
+      },
+      {
+        "term": "Unità di misura (modulo)",
+        "definition": "Elemento scelto come riferimento (spesso la testa o una forma semplice) con cui si esprimono tutte le altre misure del disegno.",
+        "example": "Scegli la larghezza della tazza come modulo: il vaso accanto è alto tre moduli e largo due."
+      },
+      {
+        "term": "Sight-size",
+        "definition": "Tecnica accademica in cui il disegno viene posto accanto al soggetto e alla stessa scala apparente, osservando da una distanza fissa e confrontando direttamente.",
+        "example": "Con il sight-size, un segno di piombo sul pavimento a 3 metri ti fa tornare sempre nello stesso punto di vista."
+      },
+      {
+        "term": "Filo a piombo",
+        "definition": "Linea verticale reale o immaginaria usata per allineare punti della figura che stanno uno sopra l'altro; aiuta a controllare l'equilibrio della posa.",
+        "example": "Il filo a piombo dalla fossetta del collo cade sul piede d'appoggio: la posa è in equilibrio."
+      },
+      {
+        "term": "Trasposizione di angoli",
+        "definition": "Scelta di riferire ogni direzione a una linea orizzontale o verticale per stimare l'inclinazione di un bordo; si può usare la matita come goniometro.",
+        "example": "L'angolo della spalla si legge rispetto all'orizzontale: sale di circa 15 gradi verso destra."
+      },
+      {
+        "term": "Punti di confronto",
+        "definition": "Coppie di punti del soggetto che stanno sulla stessa verticale o orizzontale e che si usano come ancore per posizionare altri elementi.",
+        "example": "Il gomito e la caviglia sono allineati verticalmente: tracci una verticale leggera per fissare entrambi."
+      },
+      {
+        "term": "Disegno per spazio negativo",
+        "definition": "Area vuota che circonda o si trova tra le forme di un soggetto; disegnarla invece del soggetto aiuta a evitare i pregiudizi sulle forme familiari.",
+        "example": "Per disegnare una sedia, disegna prima il vuoto tra le gambe e lo schienale come fosse una sagoma scura."
+      },
+      {
+        "term": "Forma di contenimento (envelope)",
+        "definition": "Forma geometrica semplice che racchiude l'intero soggetto o una sua parte, usata per fissare le proporzioni generali prima dei dettagli.",
+        "example": "Racchiudi il cavallo in un trapezio allungato di 4 per 3 unità e poi taglia le sporgenze."
+      },
+      {
+        "term": "Disegno di blocco (blocking in)",
+        "definition": "Fase iniziale in cui si stabiliscono con linee dritte e forme semplici le grandi proporzioni e i punti chiave prima di rifinire.",
+        "example": "Il blocking in di una testa usa sei linee rette: cranio, mento e due diagonali per le mandibole."
+      },
+      {
+        "term": "Linea portante",
+        "definition": "Tratto che definisce la direzione principale di una forma o la sua struttura invece del suo contorno rifinito; viene cancellata o assorbita nel disegno finale.",
+        "example": "La linea portante del braccio parte dalla spalla e arriva al polso senza seguire il bicipite."
+      },
+      {
+        "term": "Disegno costruttivo",
+        "definition": "Metodo che costruisce gli oggetti da forme tridimensionali semplici (scatole, cilindri, sfere) mostrando le linee nascoste per garantire solidità.",
+        "example": "Una lattina nasce come cilindro con due ellissi: tracci anche l'ellisse nascosta del fondo."
+      },
+      {
+        "term": "Quadrettatura di trasferimento",
+        "definition": "Reticolo di quadrati sovrapposto a una foto e riprodotto in scala sul foglio per trasferire proporzioni con precisione.",
+        "example": "Dividi la foto in celle da 2 cm e il foglio in celle da 4 cm: il disegno risulta raddoppiato."
+      },
+      {
+        "term": "Copia dal maestro (master copy)",
+        "definition": "Copia attenta di un dipinto o disegno di un maestro per capirne le scelte di composizione, valore e colore.",
+        "example": "Copia un'illustrazione di Sargent in grisaille e annota come risolve il passaggio tra fronte e naso."
+      },
+      {
+        "term": "Studio di valori",
+        "definition": "Disegno in scala di grigi che risolve i rapporti tra chiari e scuri prima del colore; di solito usa 3-5 valori.",
+        "example": "Prima di dipingere la tavola fai uno studio di valori da 8 cm con soli tre grigi."
+      },
+      {
+        "term": "Studio ravvicinato",
+        "definition": "Disegno ingrandito di una porzione specifica (una mano, un occhio, un nodo di corda) per capirne la struttura prima di inserirla nell'opera.",
+        "example": "Fai tre studi ravvicinati dell'elsa della spada da angolazioni diverse prima del concept finale."
+      },
+      {
+        "term": "Disegno di memoria",
+        "definition": "Pratica di disegnare soggetti senza riferimento per consolidare la comprensione di forma e struttura; si confronta poi il risultato con la fonte.",
+        "example": "Guarda una bicicletta per un minuto, nascondila e disegnala: ti accorgi che avevi dimenticato il tubo obliquo."
+      },
+      {
+        "term": "Disegno dal vero",
+        "definition": "Disegno di soggetti reali presenti davanti all'artista, in particolare la figura umana; è la palestra principale per osservazione e sintesi.",
+        "example": "Una sessione di disegno dal vero tipica alterna pose da 1, 2, 5 e 20 minuti."
+      },
+      {
+        "term": "Studio di posa lunga",
+        "definition": "Disegno di una posa mantenuta 20 minuti o più, dedicato a proporzioni precise, valori e dettagli anatomici.",
+        "example": "In una posa lunga da 40 minuti dedichi i primi 10 al blocking e gli ultimi 10 ai bordi."
+      },
+      {
+        "term": "Sessione di gesti",
+        "definition": "Serie di pose brevi, di solito da 15 a 60 secondi, che costringe a sintetizzare e a evitare i dettagli.",
+        "example": "In una sessione da 10 minuti fai venti pose da 30 secondi su un foglio A3."
+      },
+      {
+        "term": "Linea continua",
+        "definition": "Tratto che segue un contorno senza staccare la mano dal foglio; produce disegni ritmici e favorisce la scoperta delle connessioni tra le parti.",
+        "example": "Disegna un cane con una linea continua: se ti fermi, hai sbagliato punto."
+      },
+      {
+        "term": "Studio della sagoma",
+        "definition": "Disegno dell'ombra piena di un soggetto per verificarne la leggibilità; se la sagoma è confusa il design va rivisto.",
+        "example": "Riempi di nero il guerriero: se non distingui l'arma dal braccio, ridisegnala più lontana dal corpo."
+      },
+      {
+        "term": "Punto di vista (vantage point)",
+        "definition": "Posizione dell'occhio dell'osservatore rispetto al soggetto, che determina cosa si vede e come appare la prospettiva.",
+        "example": "Un punto di vista a 30 cm da terra fa sembrare enormi le scale di un tempio."
+      },
+      {
+        "term": "Gerarchia dei dettagli",
+        "definition": "Criterio con cui si decide quali parti dell'immagine ricevono più informazione e quali vengono semplificate per guidare lo sguardo.",
+        "example": "Concentra l'80% dei dettagli sul volto e lascia il mantello a macchie larghe."
+      },
+      {
+        "term": "Semplificazione",
+        "definition": "Riduzione di forme complesse ai loro elementi essenziali, eliminando ciò che non serve alla lettura del soggetto.",
+        "example": "Un fogliame diventa tre masse di luce, mezzatinta e ombra invece di centinaia di foglie."
+      },
+      {
+        "term": "Sintesi",
+        "definition": "Capacità di tradurre un soggetto in pochi segni significativi che ne conservano il carattere; è l'opposto della copia meccanica.",
+        "example": "Il mento di un anziano si sintetizza con due linee d'ombra e un tratto di luce."
+      },
+      {
+        "term": "Scala di confronto (benchmark)",
+        "definition": "Elemento di dimensione nota inserito nel disegno per far capire la grandezza degli altri oggetti.",
+        "example": "Una porta da 2 metri accanto al golem chiarisce che la creatura è alta circa 6 metri."
+      },
+      {
+        "term": "Allineamento visivo",
+        "definition": "Verifica di quali punti del soggetto cadono sulla stessa linea di vista, usata per controllare le posizioni relative.",
+        "example": "Il naso, il bottone della camicia e la punta del piede si allineano su una verticale: tracciala per verificarlo."
+      },
+      {
+        "term": "Disegno di strada (urban sketching)",
+        "definition": "Pratica di disegnare dal vivo scene urbane su taccuino, di solito a penna e acquerello, per documentare luoghi e allenare la velocità.",
+        "example": "Disegna una facciata in 15 minuti con penna a pennello e tre macchie di acquerello."
+      },
+      {
+        "term": "Taccuino di schizzi",
+        "definition": "Quaderno di lavoro dove si accumulano studi, idee e appunti visivi senza l'obbligo di produrre un'opera finita.",
+        "example": "Dedica una pagina al giorno a un oggetto della scrivania e datala: dopo 30 giorni vedi i progressi."
+      },
+      {
+        "term": "Raccolta di riferimenti (reference)",
+        "definition": "Raccolta organizzata di immagini, foto e oggetti reali usati come base per un disegno, scelti per forma, luce e materiali.",
+        "example": "Per un fabbro raccogli otto foto di postura, tre di fucina e una di grembiuli di cuoio."
+      },
+      {
+        "term": "Fotografia di riferimento",
+        "definition": "Foto scattata o scelta per studiare luce, posa o dettagli; va usata per capire e non per copiare pedissequamente.",
+        "example": "Scatta il modello con una sola lampada laterale da 45 gradi per avere ombre chiare da studiare."
+      },
+      {
+        "term": "Modello vivente",
+        "definition": "Persona che posa per l'artista; offre informazioni sul peso, la tensione e la profondità che una foto appiattisce.",
+        "example": "Un modello in piedi su una pedana di 30 cm permette di disegnare il piano sotto la gamba d'appoggio."
+      },
+      {
+        "term": "Manichino di legno",
+        "definition": "Figura articolata usata per studiare pose e proporzioni quando non c'è un modello; non sostituisce la vita ma aiuta la costruzione.",
+        "example": "Disponi il manichino in torsione e disegna le spalle e il bacino come due blocchi inclinati."
+      },
+      {
+        "term": "Tratto di scoperta",
+        "definition": "Tratto leggero e ripetuto che cerca la forma esatta senza fissarla; i segni sbagliati restano visibili e vengono assorbiti.",
+        "example": "Ripassa il profilo del braccio tre volte con 2B leggera e poi rinforza solo la linea corretta."
+      },
+      {
+        "term": "Tratto sicuro (linea decisa)",
+        "definition": "Tratto tracciato con un solo gesto fluido dopo aver capito la forma; richiede scelta e controllo del braccio.",
+        "example": "Una volta fissato l'ovale del volto, traccia la mascella con un gesto solo dall'orecchio al mento."
+      },
+      {
+        "term": "Disegno con il braccio",
+        "definition": "Tecnica di tracciare movimenti ampi usando spalla e gomito invece del polso, per ottenere linee fluide e regolari.",
+        "example": "Per una curva lunga 20 cm blocca il polso e muovi tutto il braccio."
+      },
+      {
+        "term": "Presa della matita (impugnatura)",
+        "definition": "Modo di tenere lo strumento: da scrittura per il dettaglio, sopra la mano per il tratteggio ampio, a pugno per i gesti.",
+        "example": "Per ombreggiare un fondo tieni la matita sotto il palmo e usa il fianco della mina."
+      },
+      {
+        "term": "Foglio di studio",
+        "definition": "Pagina composta da più disegni correlati (volti, mani, dettagli) disposti con intenzione, utile come riferimento successivo.",
+        "example": "Un foglio di studio di dodici mani in pose diverse diventa un archivio per le illustrazioni future."
+      },
+      {
+        "term": "Disegno a tempo",
+        "definition": "Esercizio con limite di tempo stabilito per forzare decisioni rapide e ridurre il perfezionismo.",
+        "example": "Imposta il timer a 5 minuti e rinuncia a rifinire quando suona: il disegno va consegnato com'è."
+      },
+      {
+        "term": "Esercizio di costruzione",
+        "definition": "Esercizio ripetuto che ricostruisce un soggetto a partire da forme di base per interiorizzare il metodo costruttivo.",
+        "example": "Ricostruisci venti scarpe da scatole e cilindri finché la suola non ti sembra più difficile."
+      },
+      {
+        "term": "Ricalco (tracing)",
+        "definition": "Copia meccanica dei contorni di un'immagine; utile per studio e analisi, ma non sostituisce l'osservazione e può violare diritti se usato su opere altrui.",
+        "example": "Ricalca solo le tue foto di riferimento e sovrapponi poi un tuo disegno a mano per vedere gli errori di proporzione."
+      },
+      {
+        "term": "Distorsione di proporzione",
+        "definition": "Errore sistematico in cui parti del soggetto appaiono più grandi o piccole del reale, spesso per eccessiva attenzione ai dettagli.",
+        "example": "Le teste troppo piccole nei disegni sono tipiche: confronta sempre la testa con il torace."
+      },
+      {
+        "term": "Metodo del flip (specchio)",
+        "definition": "Verifica che consiste nel rovesciare il disegno (con specchio o filtro) per scoprire errori che l'occhio non nota più.",
+        "example": "Dopo 30 minuti di lavoro, capovolgi la tela orizzontalmente e correggi la spalla destra storta."
+      },
+      {
+        "term": "Peso della linea (line weight)",
+        "definition": "Spessore variabile del tratto usato per distinguere piani, ombre e importanza degli oggetti: linee spesse in primo piano e sulle ombre, sottili sul lontano.",
+        "example": "In un'illustrazione a china usa una linea di 2 mm per il contorno esterno e 0,3 mm per le pieghe interne."
+      },
+      {
+        "term": "Linea di contorno",
+        "definition": "Linea che delimita il bordo di una forma e ne separa l'interno dallo sfondo; può seguire anche la curvatura interna, e allora è detta contorno trasversale.",
+        "example": "Il contorno del vaso suggerisce il volume se aggiungi tre linee trasversali che ne seguono la curvatura."
+      },
+      {
+        "term": "Linea trasversale (cross-contour)",
+        "definition": "Linea che attraversa una forma seguendone la superficie, come i paralleli su un globo, per mostrarne la direzione e la curvatura.",
+        "example": "Tre linee trasversali sul braccio rivelano che il polso ruota verso l'osservatore."
+      },
+      {
+        "term": "Tratteggio",
+        "definition": "Serie di linee parallele ravvicinate che creano un valore; più sono fitte e più la zona appare scura.",
+        "example": "Ombreggia la guancia con tratteggio a 45 gradi, due linee per millimetro."
+      },
+      {
+        "term": "Tratteggio incrociato",
+        "definition": "Sovrapposizione di strati di tratteggio con direzioni diverse per ottenere ombre più profonde e superfici modellate.",
+        "example": "Nell'ombra propria della sfera aggiungi un secondo strato di tratti a 90 gradi rispetto al primo."
+      },
+      {
+        "term": "Tratteggio a contorno (contour hatching)",
+        "definition": "Tratteggio le cui linee seguono la forma della superficie invece di essere dritte, rafforzando l'impressione di volume.",
+        "example": "Sul tronco di un albero usa un tratteggio curvo che segue la corteccia a spirale."
+      },
+      {
+        "term": "Puntinato (stippling)",
+        "definition": "Tecnica che costruisce i valori con migliaia di puntini: più punti, più scuro. Molto lenta ma controllata, tipica dell'incisione e della china.",
+        "example": "Uno studio a puntinato di un teschio da 10 cm richiede circa 4.000 punti con una penna 0,2."
+      },
+      {
+        "term": "Sfumino (stump)",
+        "definition": "Cilindro di carta pressata che si usa per sfumare grafite o carboncino ed eliminare le tracce del tratto.",
+        "example": "Passa lo sfumino sul cielo a pressione leggera per ottenere un gradiente senza righe."
+      },
+      {
+        "term": "Linea sporca (sketchy line)",
+        "definition": "Tratto ripetuto e imperfetto che dà un senso di energia e vita, usato soprattutto nello schizzo e nei fumetti espressivi.",
+        "example": "Per la nebbia sul cimitero lascia i tratti sporchi invece di pulire il tracciato."
+      },
+      {
+        "term": "Pulizia delle linee (cleanup)",
+        "definition": "Fase in cui lo schizzo grezzo viene ricalcato con tratti puliti e definitivi, scegliendo quali linee tenere.",
+        "example": "Abbassa l'opacità dello schizzo al 30% e ripassa su un nuovo livello con pennello da 4 px."
+      },
+      {
+        "term": "Inchiostrazione (inking)",
+        "definition": "Processo di ripassare a china o in digitale un disegno a matita per ottenere linee nere nette adatte alla stampa.",
+        "example": "Per inchiostrare in digitale scegli un pennello con inizio e fine affusolati e stabilizzazione al 40%."
+      },
+      {
+        "term": "Riempimento di nero (spotting blacks)",
+        "definition": "Scelta di aree da riempire di nero pieno per creare contrasto e guidare lo sguardo; sono macchie, non ombre graduali.",
+        "example": "Metti nero pieno sotto la sedia e nel mantello: il resto resta a linee sottili."
+      },
+      {
+        "term": "Linee di velocità",
+        "definition": "Linee parallele o radiali che suggeriscono movimento rapido; la loro direzione indica la traiettoria.",
+        "example": "Per un affondo di spada traccia sei linee orizzontali che nascono dalla punta e si allungano."
+      },
+      {
+        "term": "Forma di base (primitiva)",
+        "definition": "Solido semplice (cubo, sfera, cilindro, cono) usato come blocco costruttivo per rappresentare oggetti complessi.",
+        "example": "Una torre diventa un cilindro e un cono; il castello, cinque cubi uniti."
+      },
+      {
+        "term": "Scomposizione in forme",
+        "definition": "Analisi di un soggetto complesso in una combinazione di forme primitive per capirne la struttura prima di disegnarlo.",
+        "example": "Scomponi una mano in un blocco palmare e cinque catene di cilindri sottili."
+      },
+      {
+        "term": "Piani della forma",
+        "definition": "Superfici piane semplificate con cui si approssima un volume curvo, utili per decidere dove cade la luce.",
+        "example": "Il naso si divide in piano superiore, due laterali e base: le ombre seguono questi quattro piani."
+      },
+      {
+        "term": "Linee di contorno nascoste",
+        "definition": "Linee tratteggiate che mostrano il retro o l'interno di un solido costruito, usate per verificarne la coerenza.",
+        "example": "Disegna le linee nascoste del cubo con tratto leggero per controllare che le facce convergano."
+      },
+      {
+        "term": "Ellisse in prospettiva",
+        "definition": "Rappresentazione di un cerchio visto di scorcio; più si guarda dall'alto più l'ellisse è larga e aperta, più si guarda di taglio più è stretta.",
+        "example": "Una tazza vista a 30 gradi dall'alto ha un'ellisse con asse minore pari a metà dell'asse maggiore."
+      },
+      {
+        "term": "Asse maggiore e minore",
+        "definition": "Le due linee perpendicolari che passano per il centro di un'ellisse; l'asse minore coincide con l'asse di rotazione del cilindro.",
+        "example": "Fai passare l'asse del cilindro per il centro delle ellissi: se sbagli, la lattina pende."
+      },
+      {
+        "term": "Sezione trasversale",
+        "definition": "Taglio immaginario perpendicolare a un oggetto che rivela la sua forma interna; si usa per costruire arti, vasi e carene.",
+        "example": "Il braccio ha una sezione ovale a livello del bicipite e quasi circolare al polso."
+      },
+      {
+        "term": "Contorno di volume (silhouette interna)",
+        "definition": "Linee interne che descrivono piani e rientranze senza coincidere con il bordo esterno del soggetto.",
+        "example": "La piega del gomito è un contorno interno che il bordo esterno non mostra."
+      },
+      {
+        "term": "Ritmo",
+        "definition": "Ripetizione organizzata di linee, forme o valori che guida l'occhio lungo il disegno; può essere regolare o variato.",
+        "example": "Le finestre del palazzo creano un ritmo di sei aperture, e una chiusa spezza la serie."
+      },
+      {
+        "term": "Flusso",
+        "definition": "Percorso continuo che l'occhio compie seguendo linee e forme collegate; migliora se le curve si raccordano senza angoli bruschi.",
+        "example": "Il flusso del mantello continua il gesto del braccio e porta lo sguardo al volto."
+      },
+      {
+        "term": "Forma e controforma",
+        "definition": "Rapporto tra una figura e lo spazio che la circonda; progettare entrambi rende il disegno più leggibile.",
+        "example": "Tra il braccio piegato e il busto si apre una controforma triangolare da curare."
+      },
+      {
+        "term": "Bordo netto, sfumato e perso",
+        "definition": "Tre gradi di trattamento di un bordo: netto per fuoco e contrasto, sfumato per transizioni dolci, perso quando si fonde con lo sfondo.",
+        "example": "Il profilo del volto è netto, la guancia ombra è sfumata e la nuca è persa nello scuro."
+      },
+      {
+        "term": "Bordi perduti e ritrovati (lost and found)",
+        "definition": "Alternanza tra tratti in cui il bordo si dissolve e tratti in cui riappare nitido, per suggerire atmosfera e permettere all'occhio di completare la forma.",
+        "example": "Il fianco del cavaliere si perde nel fumo per 10 cm e riemerge netto al ginocchio."
+      },
+      {
+        "term": "Tangenza",
+        "definition": "Punto in cui due linee o forme si toccano senza sovrapporsi in modo netto, creando ambiguità visiva e un punto di tensione indesiderato.",
+        "example": "Il bordo della montagna che sfiora esattamente la testa del personaggio è una tangenza da spostare di 2 cm."
+      },
+      {
+        "term": "Sovrapposizione",
+        "definition": "Parziale copertura di una forma da parte di un'altra, indizio di profondità semplice ed efficace.",
+        "example": "Sovrapponi tre alberi a intervalli diversi: il più vicino copre un terzo del secondo."
+      },
+      {
+        "term": "Gradiente",
+        "definition": "Passaggio graduale tra due valori o colori; in disegno tradizionale si ottiene con pressione variabile o sfumino.",
+        "example": "Un gradiente dal bianco al grigio 6 sul cilindro suggerisce la curvatura dal lato illuminato all'ombra."
+      },
+      {
+        "term": "Linea di ripresa (ghosting)",
+        "definition": "Tracciato preparatorio molto leggero, quasi invisibile, che serve da guida e poi viene confermato dal tratto finale.",
+        "example": "Traccia l'arco del sopracciglio con una linea fantasma prima di inchiostrare."
+      },
+      {
+        "term": "Pennello a secco (dry brush)",
+        "definition": "Tecnica che usa un pennello con poco colore o inchiostro per ottenere trame irregolari e bordi sbriciolati.",
+        "example": "Per l'erba secca passa il pennello quasi scarico in tre pennellate rapide verso l'alto."
+      },
+      {
+        "term": "Grafite (grado)",
+        "definition": "Scala di durezza delle matite da 9H (durissima e chiara) a 9B (morbidissima e scura); la gradazione HB sta in mezzo.",
+        "example": "Costruisci con 2H, definisci le ombre con 4B e scurisci solo i neri con 6B."
+      },
+      {
+        "term": "Carboncino",
+        "definition": "Materiale di legno bruciato in bastoncini o matite che dà neri profondi e si sfuma facilmente; richiede fissativo.",
+        "example": "Stendi un fondo di carboncino sul foglio, poi cancella con la gomma pane per tirare fuori le luci."
+      },
+      {
+        "term": "Gomma pane",
+        "definition": "Gomma malleabile che non lascia residui, usata anche per sollevare grafite o carboncino e creare luci morbide.",
+        "example": "Modella la gomma pane a punta per tracciare un riflesso di 1 mm sul bordo della sfera."
+      },
+      {
+        "term": "Fissativo",
+        "definition": "Spray protettivo che blocca i pigmenti secchi come carboncino e pastello e ne evita lo sbavamento.",
+        "example": "Applica il fissativo a 30 cm in due mani leggere, ventilando bene l'ambiente."
+      },
+      {
+        "term": "Penna a china (fineliner)",
+        "definition": "Penna a punta sintetica con inchiostro permanente e spessore costante (0,1-0,8 mm), usata per linee pulite e dettagli.",
+        "example": "Usa una 0,3 per i contorni e una 0,1 per le texture della pelle."
+      },
+      {
+        "term": "Pennarello a pennello (brush pen)",
+        "definition": "Penna con punta flessibile che varia lo spessore della linea in base alla pressione; ideale per inchiostrazione espressiva.",
+        "example": "Con una brush pen un tratto va da 0,5 a 4 mm cambiando solo la pressione."
+      },
+      {
+        "term": "Pennarelli alcolici (marker)",
+        "definition": "Pennarelli a base di alcol che si stratificano in modo trasparente e si fondono; popolari per illustrazione di personaggi e design.",
+        "example": "Passa tre toni di pelle sovrapposti mentre l'inchiostro è ancora umido per ottenere un passaggio morbido."
+      },
+      {
+        "term": "Gouache",
+        "definition": "Colore opaco ad acqua, simile all'acquerello ma coprente, che permette di sovrapporre chiari su scuri; molto usato nell'illustrazione.",
+        "example": "Stendi un cielo piatto in gouache e poi sovrapponi nuvole più chiare con pennello piatto."
+      },
+      {
+        "term": "Acquerello",
+        "definition": "Pittura trasparente a base d'acqua in cui i chiari sono dati dalla carta bianca; richiede pianificazione perché gli errori sono difficili da correggere.",
+        "example": "Per una nuvola lascia il bianco del foglio con maschera liquida e dipingi solo il cielo attorno."
+      },
+      {
+        "term": "Velatura",
+        "definition": "Strato sottile e trasparente di colore steso su uno strato asciutto per modificare tono e saturazione senza coprire il disegno.",
+        "example": "Una velatura di blu al 15% sulle ombre le raffredda senza perdere i dettagli."
+      },
+      {
+        "term": "Mezzatinta",
+        "definition": "Valore intermedio tra luce piena e ombra propria; è la zona dove la forma gira sul lato in penombra.",
+        "example": "La mezzatinta occupa metà della sfera, tra la luce e l'ombra propria."
+      },
+      {
+        "term": "Ombra propria",
+        "definition": "Ombra sul lato non illuminato di un oggetto, distinta dall'ombra portata sulle altre superfici.",
+        "example": "Sulla sfera l'ombra propria è una fascia curva e l'ombra portata una macchia a terra."
+      },
+      {
+        "term": "Ombra portata",
+        "definition": "Ombra proiettata da un oggetto su un'altra superficie; ha forma e direzione che dipendono dalla luce e dal piano.",
+        "example": "Con la luce a 30 gradi l'ombra portata del palo è lunga circa due volte l'altezza."
+      },
+      {
+        "term": "Luce riflessa",
+        "definition": "Luce secondaria che rimbalza da una superficie vicina sul lato in ombra dell'oggetto, schiarendolo leggermente senza raggiungere la luce principale.",
+        "example": "Una parete rossa a destra dà una luce riflessa calda sul bordo dell'ombra del volto."
+      },
+      {
+        "term": "Ombra di contatto (occlusion shadow)",
+        "definition": "Ombra molto scura e netta nel punto in cui un oggetto tocca una superficie, che lo ancora al suolo.",
+        "example": "Un'ombra di contatto di 2 mm sotto il piede evita che il personaggio sembri fluttuare."
+      },
+      {
+        "term": "Contrasto di valore",
+        "definition": "Differenza di luminosità tra due aree adiacenti, il mezzo principale con cui si crea leggibilità e punto focale.",
+        "example": "Metti il valore più chiaro vicino al più scuro solo sul volto: lì il contrasto sarà massimo."
+      },
+      {
+        "term": "Chiaroscuro",
+        "definition": "Uso drammatico del contrasto tra luce e ombra per modellare le forme e creare atmosfera, tipico di Caravaggio e Rembrandt.",
+        "example": "In un chiaroscuro a lume di candela l'80% del quadro resta nell'ombra."
+      },
+      {
+        "term": "Tenebrismo",
+        "definition": "Variante estrema del chiaroscuro in cui lo sfondo è quasi nero e le luci sono concentrate in pochi punti, per un forte effetto drammatico.",
+        "example": "Un ritratto tenebrista illumina solo la fronte e la mano e lascia il resto nel nero."
+      },
+      {
+        "term": "Linea dell'orizzonte",
+        "definition": "Linea orizzontale all'altezza degli occhi dell'osservatore su cui convergono i punti di fuga; ogni cosa sopra di essa si vede dal basso, ogni cosa sotto dall'alto.",
+        "example": "Per un personaggio visto dal suo livello, fai passare l'orizzonte all'altezza dei suoi occhi, a 1,6 metri da terra."
+      },
+      {
+        "term": "Punto di fuga",
+        "definition": "Punto sull'orizzonte in cui convergono le rette parallele che si allontanano dall'osservatore.",
+        "example": "I binari di una ferrovia convergono in un unico punto di fuga al centro del quadro."
+      },
+      {
+        "term": "Prospettiva a un punto",
+        "definition": "Sistema con un solo punto di fuga, in cui una faccia degli oggetti è parallela al quadro; adatto a corridoi, strade e inquadrature frontali.",
+        "example": "Una stanza vista di fronte si disegna in un punto: la parete di fondo è un rettangolo e le altre fuggono verso il centro."
+      },
+      {
+        "term": "Prospettiva a due punti",
+        "definition": "Sistema con due punti di fuga sull'orizzonte, in cui gli oggetti sono ruotati rispetto al quadro e mostrano uno spigolo verticale in primo piano.",
+        "example": "Un edificio visto da un angolo si costruisce con un punto di fuga a sinistra e uno a destra, a 120 cm di distanza."
+      },
+      {
+        "term": "Prospettiva a tre punti",
+        "definition": "Sistema con due punti di fuga orizzontali e un terzo verticale, per vedere gli oggetti da un'angolazione marcata dall'alto o dal basso.",
+        "example": "Un grattacielo visto dal basso converge in alto verso un terzo punto di fuga fuori dal foglio."
+      },
+      {
+        "term": "Prospettiva curvilinea (a cinque punti)",
+        "definition": "Sistema che usa linee curve e cinque punti di fuga disposti in cerchio per simulare ottiche grandangolari estreme come il fisheye.",
+        "example": "Una vista panoramica di una piazza a 180 gradi richiede linee curve in alto e in basso."
+      },
+      {
+        "term": "Punto di vista basso (worm's-eye view)",
+        "definition": "Inquadratura dal basso che ingrandisce e rende imponente il soggetto, con l'orizzonte molto sotto di esso.",
+        "example": "Un drago visto da terra con orizzonte al margine inferiore sembra alto il doppio."
+      },
+      {
+        "term": "Punto di vista alto (bird's-eye view)",
+        "definition": "Inquadratura dall'alto che mostra la disposizione degli elementi e rimpicciolisce i soggetti, con l'orizzonte molto sopra di essi.",
+        "example": "Una mappa di dungeon vista dall'alto con orizzonte fuori campo mostra chiaramente la disposizione delle stanze."
+      },
+      {
+        "term": "Scorcio",
+        "definition": "Accorciamento apparente di una forma che si estende verso l'osservatore; le parti vicine appaiono più grandi e sovrapposte a quelle lontane.",
+        "example": "Un braccio puntato verso il pubblico mostra il pugno enorme e l'avambraccio ridotto a due dita."
+      },
+      {
+        "term": "Piano del quadro",
+        "definition": "Superficie immaginaria trasparente tra osservatore e scena su cui si proietta il disegno; la sua distanza influenza la deformazione.",
+        "example": "Se avvicini il piano del quadro al soggetto, il disegno risulta più piccolo e le linee convergono meno."
+      },
+      {
+        "term": "Cono visivo",
+        "definition": "Area visibile da una posizione fissa, di circa 60 gradi, entro la quale la prospettiva appare naturale; oltre i bordi aumenta la deformazione.",
+        "example": "Mantieni tutti i soggetti principali dentro il cono visivo da 60 gradi per evitare che le sfere si allunghino ai bordi."
+      },
+      {
+        "term": "Punto di stazione",
+        "definition": "Posizione dell'occhio dell'osservatore in pianta, che determina la distanza dalla scena e quanto la prospettiva appare forzata.",
+        "example": "Un punto di stazione lontano 6 metri dall'edificio riduce la distorsione rispetto a uno a 2 metri."
+      },
+      {
+        "term": "Punto di misura",
+        "definition": "Punto sull'orizzonte usato per trasferire lunghezze uguali lungo una linea in fuga, così da dividere uno spazio in parti regolari.",
+        "example": "Con un punto di misura ripeti sei colonne a distanza uguale lungo un porticato."
+      },
+      {
+        "term": "Divisione prospettica",
+        "definition": "Metodo geometrico per dividere una superficie in parti uguali rispettando la convergenza, usando le diagonali e il centro.",
+        "example": "Dividi la facciata in quattro finestre uguali: tracci le diagonali, il centro e poi ripeti."
+      },
+      {
+        "term": "Diagonali e centro",
+        "definition": "Tecnica che trova il centro di un piano in prospettiva incrociando le sue diagonali, per posizionare porte o assi.",
+        "example": "Per mettere la porta al centro del muro in fuga, traccia le due diagonali e alza una verticale dall'incrocio."
+      },
+      {
+        "term": "Griglia prospettica",
+        "definition": "Reticolo di linee in fuga che fa da guida per costruire pavimenti, strade e superfici regolari.",
+        "example": "Una griglia a pavimento 10x10 aiuta a piazzare le colonne di una sala a distanza uguale."
+      },
+      {
+        "term": "Pavimento a scacchiera",
+        "definition": "Esercizio classico che disegna un pavimento a scacchi in prospettiva per capire le proporzioni dei quadrati lungo le fughe.",
+        "example": "Un pavimento 8x8 a scacchi mostra i quadrati più bassi e stretti man mano che si allontanano."
+      },
+      {
+        "term": "Convergenza delle linee",
+        "definition": "Fenomeno per cui rette parallele nella realtà sembrano avvicinarsi allontanandosi; è la base della resa della profondità.",
+        "example": "Le travi del soffitto convergono verso il punto di fuga e si fanno più ravvicinate verso il fondo."
+      },
+      {
+        "term": "Prospettiva atmosferica",
+        "definition": "Indizio di profondità in cui gli oggetti lontani appaiono più chiari, meno contrastati e più azzurrati per l'aria interposta.",
+        "example": "Tre file di montagne passano dal blu grigio al 40% di contrasto al 10% dell'ultima."
+      },
+      {
+        "term": "Prospettiva aerea per colori",
+        "definition": "Uso di caldi per i primi piani e freddi per i piani lontani per rafforzare la profondità senza cambiare le forme.",
+        "example": "Il sentiero in primo piano è arancio, la collina a metà è verde e l'orizzonte è violetto."
+      },
+      {
+        "term": "Piani di profondità",
+        "definition": "Suddivisione dell'immagine in primo piano, piano medio e sfondo, ciascuno con valori, dettagli e colori trattati in modo coerente.",
+        "example": "Un paesaggio a tre piani usa il primo con valori scuri, il medio con valori medi e lo sfondo con valori chiari."
+      },
+      {
+        "term": "Quinta (repoussoir)",
+        "definition": "Elemento scuro in primo piano, come un albero o una figura di spalle, che incornicia la scena e accentua la profondità.",
+        "example": "Un ramo scuro in alto a sinistra fa da repoussoir e spinge l'occhio verso il castello."
+      },
+      {
+        "term": "Distorsione prospettica",
+        "definition": "Deformazione di forme vicine ai bordi del campo o con ottiche molto ravvicinate, che le allunga o le schiaccia.",
+        "example": "Un volto ripreso da 20 cm ha il naso gigante rispetto alle orecchie: è distorsione prospettica."
+      },
+      {
+        "term": "Lunghezza focale",
+        "definition": "Parametro dell'obiettivo che determina l'ampiezza dell'inquadratura e l'enfasi della prospettiva; si usa anche in disegno per simulare grandangoli o teleobiettivi.",
+        "example": "Un 24 mm esagera la profondità, un 85 mm la comprime e va bene per ritratti."
+      },
+      {
+        "term": "Compressione prospettica",
+        "definition": "Effetto del teleobiettivo per cui piani distanti appaiono avvicinati e quasi alla stessa scala.",
+        "example": "Con focale 200 mm una fila di lampioni lunga 300 m sembra una parete di pali."
+      },
+      {
+        "term": "Dilatazione prospettica",
+        "definition": "Effetto del grandangolo per cui primi piani appaiono enormi e le distanze sembrano molto più lunghe.",
+        "example": "Con un 16 mm il pugno in primo piano è più grande della testa dell'avversario."
+      },
+      {
+        "term": "Punto di fuga fuori dal foglio",
+        "definition": "Punto di fuga posizionato oltre il bordo del supporto, da gestire con corde, righe lunghe o metodo digitale di trasformazione.",
+        "example": "Con punti di fuga a 2 metri dal foglio, fissa un filo teso sul tavolo per tracciare le linee."
+      },
+      {
+        "term": "Righello prospettico (ruler digitale)",
+        "definition": "Funzione dei programmi di disegno che vincola i tratti ai punti di fuga impostati e permette linee corrette in modo rapido.",
+        "example": "Attiva il righello a due punti e traccia una strada: ogni linea segue le fughe senza esitazioni."
+      },
+      {
+        "term": "Trasformazione prospettica",
+        "definition": "Comando digitale che deforma un livello per adattarlo a un piano in prospettiva, ad esempio per applicare un'insegna su una facciata.",
+        "example": "Applica la trasformazione prospettica all'insegna di 800 px per farla aderire alla parete inclinata."
+      },
+      {
+        "term": "Prospettiva isometrica",
+        "definition": "Proiezione assonometrica in cui i tre assi formano angoli uguali di 120 gradi e le lunghezze non diminuiscono con la distanza; tipica di giochi e infografiche.",
+        "example": "Una stanza isometrica usa linee a 30 gradi dall'orizzontale e mantiene la stessa scala su tutti gli spigoli."
+      },
+      {
+        "term": "Proiezione ortogonale",
+        "definition": "Rappresentazione che proietta i punti perpendicolarmente a un piano: vista frontale, laterale e dall'alto senza fughe.",
+        "example": "Le tre viste ortogonali di un'arma mostrano la lunghezza reale di 90 cm senza deformazioni."
+      },
+      {
+        "term": "Assonometria",
+        "definition": "Famiglia di proiezioni parallele (isometrica, dimetrica, trimetrica) che mostrano un oggetto tridimensionale senza convergenza.",
+        "example": "Un dettaglio di meccanismo in assonometria permette di leggere gli ingranaggi senza scorci."
+      },
+      {
+        "term": "Proiezione obliqua",
+        "definition": "Proiezione in cui una faccia dell'oggetto resta frontale e quindi senza deformazione, mentre la profondità è tracciata con linee inclinate.",
+        "example": "Il fronte di un negozio resta rettangolare e la profondità va indietro con linee a 45 gradi."
+      },
+      {
+        "term": "Vista in pianta",
+        "definition": "Proiezione dall'alto di un edificio o scena che mostra posizioni e rapporti tra elementi su un piano orizzontale.",
+        "example": "Disegna la pianta del villaggio con 14 case, il pozzo al centro e due strade."
+      },
+      {
+        "term": "Alzato",
+        "definition": "Vista frontale o laterale in proiezione ortogonale di un edificio o oggetto, usata per definire altezze e aperture.",
+        "example": "L'alzato della torre fissa porta a 2,2 m e finestre a 6 m di altezza."
+      },
+      {
+        "term": "Sezione",
+        "definition": "Vista ottenuta tagliando idealmente un oggetto per mostrare l'interno; indispensabile per capire spessori e dislivelli.",
+        "example": "La sezione della grotta rivela il passaggio sotterraneo a 12 metri sotto il villaggio."
+      },
+      {
+        "term": "Scatola di scorcio (foreshortening box)",
+        "definition": "Parallelepipedo in prospettiva usato come ausilio per inscrivere busto, braccia o gambe in scorcio e controllarne i piani.",
+        "example": "Inscrivi il torso di un guerriero che si china in una scatola a due punti di fuga."
+      },
+      {
+        "term": "Cerchio prospettico",
+        "definition": "Cerchio costruito in un quadrato prospettico usando diagonali e mediane per ottenere un'ellisse corretta.",
+        "example": "Per una ruota di carro costruisci il quadrato in prospettiva e inscrivi l'ellisse toccando le mezzerie."
+      },
+      {
+        "term": "Ombra prospettica",
+        "definition": "Costruzione geometrica dell'ombra portata usando un punto di fuga per la luce e uno per le linee d'ombra al suolo.",
+        "example": "Con il sole basso dietro il soggetto, le ombre fuggono verso l'osservatore da un punto sull'orizzonte."
+      },
+      {
+        "term": "Riflesso in prospettiva",
+        "definition": "Costruzione dell'immagine riflessa su una superficie piana (acqua, specchio), capovolgendo le altezze rispetto alla linea di riflessione.",
+        "example": "Un albero alto 6 m sulla riva ha il riflesso lungo 6 m che parte dal piede."
+      },
+      {
+        "term": "Scala umana",
+        "definition": "Uso di una figura come riferimento per indicare le dimensioni di un ambiente o oggetto.",
+        "example": "Una piccola figura alla base della cascata comunica che il salto è di oltre 100 metri."
+      },
+      {
+        "term": "Disegno di architettura immaginaria",
+        "definition": "Pratica di inventare edifici in prospettiva combinando forme, stili e logiche costruttive credibili.",
+        "example": "Un tempio fantastico con tre livelli, arcate e due scalinate richiede una griglia prospettica e proporzioni coerenti."
+      },
+      {
+        "term": "Cadute delle verticali (keystoning)",
+        "definition": "Convergenza indesiderata delle verticali dovuta all'inclinazione della macchina o del piano, da correggere o accentuare di proposito.",
+        "example": "Un grattacielo fotografato dal basso mostra verticali convergenti: raddrizzale se vuoi una vista architettonica."
+      },
+      {
+        "term": "Inclinazione del piano (Dutch angle)",
+        "definition": "Inquadratura ruotata rispetto all'orizzonte per generare tensione o disorientamento; l'orizzonte diventa diagonale.",
+        "example": "Una scena d'inseguimento inclinata di 15 gradi rende il vicolo instabile."
+      },
+      {
+        "term": "Proporzioni in teste",
+        "definition": "Sistema che misura l'altezza di una figura in multipli dell'altezza della testa; la figura realistica adulta è circa 7,5 teste, quella eroica 8.",
+        "example": "Un cavaliere stilizzato di 6 teste ha gambe corte e testa grande; uno eroico di 8 teste appare più imponente."
+      },
+      {
+        "term": "Canone di proporzioni",
+        "definition": "Insieme di regole che fissa le misure relative delle parti del corpo, come i canoni classico, rinascimentale o fumettistico.",
+        "example": "Nel canone classico l'ombelico cade a metà della distanza tra pube e capezzoli, e il mento a un ottavo dell'altezza."
+      },
+      {
+        "term": "Scatola del torace e del bacino",
+        "definition": "Semplificazione del busto in due blocchi (cassa toracica e bacino) che si inclinano e ruotano in modo opposto nella posa.",
+        "example": "Nel contrapposto la spalla destra scende e l'anca destra sale: disegna i due blocchi inclinati in senso contrario."
+      },
+      {
+        "term": "Contrapposto",
+        "definition": "Posa in cui il peso poggia su una gamba, il bacino e le spalle si inclinano in direzioni opposte e la figura guadagna naturalezza.",
+        "example": "Una figura in contrapposto con peso sulla gamba sinistra ha l'anca sinistra più alta di 5 centimetri."
+      },
+      {
+        "term": "Baricentro e base d'appoggio",
+        "definition": "Punto di equilibrio del corpo e area in cui poggiano i piedi; la figura è credibile se la verticale del baricentro cade dentro la base.",
+        "example": "Un lanciatore che si sbilancia in avanti ha il baricentro fuori dalla base e deve fare un passo."
+      },
+      {
+        "term": "Ritmo della figura",
+        "definition": "Alternanza di curve e rette nel corpo che dà vitalità alla posa; un braccio che scende diritto è compensato da una gamba piegata.",
+        "example": "In una figura seduta, la schiena curva risponde alla gamba tesa per creare un ritmo a S."
+      },
+      {
+        "term": "Linea a S (S-curve)",
+        "definition": "Curva a doppia inflessione che attraversa il corpo o la composizione e dà fluidità ed eleganza.",
+        "example": "Una danzatrice con una linea a S dalla testa al piede appare più leggera di una in posa verticale."
+      },
+      {
+        "term": "Struttura scheletrica",
+        "definition": "Insieme delle ossa e delle articolazioni che determina proporzioni e movimenti; la sua conoscenza guida il disegno di arti e pose.",
+        "example": "Il gomito si piega solo in un senso: ricordalo prima di disegnare un braccio piegato all'indietro."
+      },
+      {
+        "term": "Punti di riferimento ossei",
+        "definition": "Zone dove l'osso è vicino alla pelle e visibile (clavicola, rotula, cresta iliaca), usate come ancore costanti nella costruzione.",
+        "example": "Cerca la cresta iliaca e la clavicola: la distanza tra i due punti ti dà il busto."
+      },
+      {
+        "term": "Muscoli superficiali",
+        "definition": "Muscoli più esterni che determinano il rilievo della forma sotto la pelle; si studiano per gruppi e funzioni più che uno per uno.",
+        "example": "Il deltoide, il pettorale e il gran dorsale formano la spalla: disegnali come tre masse."
+      },
+      {
+        "term": "Insiemi muscolari (gruppi)",
+        "definition": "Raggruppamento di muscoli che lavorano insieme e formano una massa visiva unica, per semplificare l'anatomia.",
+        "example": "I quadricipiti si leggono come un unico blocco a goccia sulla coscia."
+      },
+      {
+        "term": "Anatomia plastica",
+        "definition": "Studio di come le forme interne si manifestano in superficie nei vari movimenti, orientato all'espressività più che alla nomenclatura.",
+        "example": "Studia come il tricipite si gonfia quando il braccio si piega e sparisce quando si estende."
+      },
+      {
+        "term": "Anatomia artistica",
+        "definition": "Disciplina che studia ossa, muscoli e superficie del corpo allo scopo di rappresentarlo con credibilità e carattere.",
+        "example": "Un corso di anatomia artistica di 12 settimane copre scheletro, muscoli, mani e viso."
+      },
+      {
+        "term": "Écorché",
+        "definition": "Figura o disegno anatomico privo di pelle che mostra i muscoli; si usa come modello di studio per capire la struttura sotto la forma.",
+        "example": "Disegna un écorché del braccio, poi copri con la pelle per vedere dove la forma cambia."
+      },
+      {
+        "term": "Forma del volto",
+        "definition": "Divisione del volto in piani e proporzioni: occhi a metà della testa, naso a metà tra occhi e mento, bocca a un terzo tra naso e mento.",
+        "example": "Nel volto frontale la distanza tra gli occhi vale un occhio; il naso è largo come lo spazio tra le iridi."
+      },
+      {
+        "term": "Metodo Loomis",
+        "definition": "Metodo di costruzione della testa che parte da una sfera con piani laterali tagliati e linee guida per posizionare i tratti del volto.",
+        "example": "Con il metodo Loomis disegni una sfera, tagli i lati e tracci la linea degli occhi a metà."
+      },
+      {
+        "term": "Linea mediana del volto",
+        "definition": "Linea verticale che divide il volto in due metà e segue la curvatura della testa; indica la rotazione del volto.",
+        "example": "Quando il volto ruota di tre quarti, la linea mediana si sposta verso il lato più lontano."
+      },
+      {
+        "term": "Ritratto di tre quarti",
+        "definition": "Vista in cui la testa è ruotata di circa 45 gradi rispetto all'osservatore; mostra volume e profilo parziale.",
+        "example": "Nel tre quarti l'occhio lontano appare più piccolo del 15% e l'orecchio compare dietro la mascella."
+      },
+      {
+        "term": "Espressione facciale",
+        "definition": "Configurazione dei muscoli del volto che comunica un'emozione; si legge soprattutto da sopracciglia, occhi e bocca.",
+        "example": "La rabbia abbassa e avvicina le sopracciglia; la sorpresa le solleva e apre la bocca di due dita."
+      },
+      {
+        "term": "Foglio di espressioni",
+        "definition": "Tavola con le espressioni principali di un personaggio, usata per fissarne la gamma emotiva prima della produzione.",
+        "example": "Per un protagonista prepara un foglio con 12 espressioni: neutra, gioia, rabbia, paura, scherno e altre."
+      },
+      {
+        "term": "Mano a blocchi",
+        "definition": "Semplificazione della mano in un blocco palmare e cinque catene di segmenti che si piegano in ordine; il pollice è una struttura a parte.",
+        "example": "Una mano che afferra una tazza si costruisce con il blocco palmare e quattro segmenti a C attorno al cilindro."
+      },
+      {
+        "term": "Proporzioni della mano",
+        "definition": "Rapporti di grandezza tra dita e palmo: il dito medio è lungo circa quanto il palmo e il pollice raggiunge l'attaccatura dell'indice.",
+        "example": "Una mano è larga quattro dita e lunga quanto il volto dal mento all'attaccatura dei capelli."
+      },
+      {
+        "term": "Piede a blocchi",
+        "definition": "Semplificazione del piede in un cuneo con tallone, arco e cinque dita, vista in prospettiva per posizionarlo sul terreno.",
+        "example": "Il piede di un guerriero è un cuneo che si alza di 6 cm al tallone dentro lo stivale."
+      },
+      {
+        "term": "Peso della posa",
+        "definition": "Sensazione di gravità trasmessa dalla posa: schiacciamento dove il corpo poggia, tensione dove si solleva.",
+        "example": "Un gigante seduto mostra pieghe di carne compresse sulla pietra e tendini tesi sui fianchi."
+      },
+      {
+        "term": "Linea del movimento",
+        "definition": "Direzione dominante dell'azione, che attraversa la figura e anticipa il moto successivo.",
+        "example": "Una schivata mostra la linea del movimento che parte dal piede avanti e porta il busto all'indietro."
+      },
+      {
+        "term": "Posa dinamica",
+        "definition": "Posa che comunica movimento o forza grazie a linee diagonali, torsioni, asimmetrie e scorci marcati.",
+        "example": "Un salto con calcio in diagonale a 30 gradi dal suolo è più dinamico di una posa frontale e simmetrica."
+      },
+      {
+        "term": "Posa di potere (power pose)",
+        "definition": "Posa ampia, stabile e frontale che comunica autorità e sicurezza, con gambe divaricate e petto aperto.",
+        "example": "Il boss finale resta in power pose, gambe a 60 cm, braccia lungo i fianchi e mento alto."
+      },
+      {
+        "term": "Posa di debolezza",
+        "definition": "Posa chiusa e contratta che comunica fragilità o paura: spalle in avanti, ginocchia vicine, mani strette.",
+        "example": "Il personaggio spaventato ha spalle curve e piedi rivolti verso l'interno per apparire piccolo."
+      },
+      {
+        "term": "Lettura della posa",
+        "definition": "Capacità di capire l'azione o lo stato d'animo di un personaggio dalla sola sagoma, senza dettagli interni.",
+        "example": "Se in nero la posa dell'arciere non è chiara, ruota il braccio che regge l'arco di 20 gradi."
+      },
+      {
+        "term": "Drappeggio",
+        "definition": "Rappresentazione di tessuti che ricadono sul corpo, con pieghe determinate da punti di tensione, peso e movimento.",
+        "example": "Un mantello appeso alla spalla forma pieghe che partono dal punto di appoggio e si allargano verso il basso."
+      },
+      {
+        "term": "Tipologie di pieghe",
+        "definition": "Classificazione delle pieghe in pipe, zigzag, a spirale, mezza-lacuna, a goccia e a diamante, ciascuna con una causa diversa.",
+        "example": "La piega a tubo cade da una spalla, quella a zigzag si forma nel gomito piegato."
+      },
+      {
+        "term": "Punto di tensione",
+        "definition": "Punto dove il tessuto è trattenuto o tirato (spalla, cintura, ginocchio) e da cui partono le pieghe principali.",
+        "example": "Nella cintura stretta le pieghe si dirigono a raggiera verso i fianchi."
+      },
+      {
+        "term": "Abito e figura",
+        "definition": "Relazione tra abito e corpo sottostante: la forma si legge attraverso pieghe e rilievi che seguono volumi e articolazioni.",
+        "example": "Una camicia attillata mostra la clavicola, un cappotto largo lascia intravedere solo spalle e gomiti."
+      },
+      {
+        "term": "Strati di abbigliamento",
+        "definition": "Sovrapposizione ordinata di capi (sottoveste, armatura, mantello) con spessori e comportamenti diversi del tessuto.",
+        "example": "Un cavaliere ha tre strati: tunica, cotta di maglia e sopravveste, ciascuno con piega propria."
+      },
+      {
+        "term": "Tipi corporei (body types)",
+        "definition": "Classificazioni delle corporature (esile, atletica, robusta, massiccia) usate per differenziare i personaggi.",
+        "example": "Un cast di cinque personaggi con altezza da 5,5 a 8 teste e larghezze di spalla diverse è subito riconoscibile."
+      },
+      {
+        "term": "Differenze di età",
+        "definition": "Modifiche di proporzioni, forme e tessuti per rappresentare le età: bambino con testa grande, anziano con curvatura e perdita di tono.",
+        "example": "Un bambino di 4 anni ha 5 teste di altezza, un adolescente 7, un anziano ne perde una per la curva della schiena."
+      },
+      {
+        "term": "Differenze di genere nel disegno",
+        "definition": "Differenze medie di struttura (spalle, bacino, muscolatura, mento) usate come base, ma da variare per carattere e stile.",
+        "example": "Nel canone tradizionale le spalle maschili sono larghe quanto due teste e mezza, le femminili due."
+      },
+      {
+        "term": "Silhouette atletica",
+        "definition": "Corporatura con torace sviluppato, vita stretta e arti lunghi che comunica agilità; è il tipo base di molti eroi di gioco.",
+        "example": "Un rogue ha spalle strette, gambe lunghe e vita sottile: la sagoma è slanciata come un triangolo rovesciato."
+      },
+      {
+        "term": "Silhouette massiccia",
+        "definition": "Corporatura con tronco e spalle larghe, gambe corte e braccia pesanti che comunica forza e stabilità.",
+        "example": "Un guerriero nano ha 5,5 teste di altezza, il tronco quadrato e gli avambracci grossi quanto i polpacci."
+      },
+      {
+        "term": "Camminata (walk cycle study)",
+        "definition": "Studio delle pose chiave di una camminata (contatto, discesa, passaggio, salita) per disegnarla in modo credibile.",
+        "example": "In un walk cycle di 12 fotogrammi il contatto e il passaggio sono i due momenti chiave."
+      },
+      {
+        "term": "Corsa e salto (run and jump study)",
+        "definition": "Studio dei momenti chiave di corsa e salto: fase aerea, spinta e atterraggio, con la torsione del busto e il bilanciamento delle braccia.",
+        "example": "In una corsa le braccia oscillano in opposizione alle gambe e il busto si inclina in avanti di 10 gradi."
+      },
+      {
+        "term": "Anticipazione",
+        "definition": "Posa preparatoria che precede l'azione principale e ne annuncia la direzione, rendendola leggibile.",
+        "example": "Prima del pugno il braccio arretra e il busto si torce per tre fotogrammi."
+      },
+      {
+        "term": "Follow-through",
+        "definition": "Continuazione del movimento di parti morbide (capelli, mantelli, code) dopo l'arresto del corpo.",
+        "example": "Dopo l'arresto del cavaliere il mantello oscilla ancora per due battute prima di fermarsi."
+      },
+      {
+        "term": "Squash e stretch",
+        "definition": "Deformazione elastica di forme per esprimere flessibilità, peso e velocità mantenendo costante il volume.",
+        "example": "Una palla che cade si allunga del 30% verso il basso e si schiaccia del 20% all'impatto."
+      },
+      {
+        "term": "Arco del movimento",
+        "definition": "Traiettoria curva seguita da arti e oggetti in movimento; l'arco rende l'azione naturale e fluida.",
+        "example": "La spada percorre un arco di circa 140 gradi dalla guardia alta al colpo basso."
+      },
+      {
+        "term": "Studio di pose di combattimento",
+        "definition": "Raccolta di pose d'azione (guardia, colpo, parata, caduta) con attenzione al baricentro, al braccio dominante e alla leggibilità.",
+        "example": "Fai 24 pose di spadaccino divise in guardia, attacco e difesa, ognuna con una linea di azione chiara."
+      },
+      {
+        "term": "Interazione con oggetti",
+        "definition": "Rappresentazione della presa, dell'appoggio e del peso di un oggetto sul corpo; rende la scena credibile e ricca di narrazione.",
+        "example": "Un guerriero che porta uno scudo da 5 kg inclina la spalla e piega il gomito più del normale."
+      },
+      {
+        "term": "Interazione tra figure",
+        "definition": "Disposizione di due o più personaggi con tangenze, sovrapposizioni e linee di sguardo studiate per leggibilità e rapporto.",
+        "example": "In una scena di duello le due sagome devono restare separate da almeno 2 cm di sfondo per non fondersi."
+      },
+      {
+        "term": "Gruppo di figure",
+        "definition": "Insieme di personaggi trattati come una forma unica con livelli di grandezza e dettaglio differenziati per profondità e gerarchia.",
+        "example": "Una folla di cinquanta persone si dipinge in tre fasce: dieci figure definite, trenta solo suggerite e dieci come macchie."
+      },
+      {
+        "term": "Figura in lontananza",
+        "definition": "Figura piccola resa con pochi tratti di colore e valore, senza tratti del viso, ma con la posa riconoscibile.",
+        "example": "Una figura alta 40 px sul ponte viene dipinta con tre macchie: testa, corpo e gambe."
+      },
+      {
+        "term": "Modello di riferimento 3D (posabile)",
+        "definition": "Figura tridimensionale digitale usata per controllare proporzioni, scorci e illuminazione prima di disegnare.",
+        "example": "Importa il manichino 3D, ruotalo a 3/4 e disegna la posa sopra senza ricalcare ogni muscolo."
+      },
+      {
+        "term": "Punto focale",
+        "definition": "Zona dell'immagine in cui lo sguardo si ferma per prima e più a lungo; si crea con contrasto di valore, saturazione, dettaglio o posizione.",
+        "example": "Nel paesaggio il punto focale è la lanterna rossa: l'unico elemento saturo in una scena di grigi."
+      },
+      {
+        "term": "Punto focale secondario",
+        "definition": "Elemento di interesse di importanza minore che sostiene il principale e crea un percorso di lettura; ha meno contrasto ed è più piccolo.",
+        "example": "Accanto all'eroe, una torcia accesa funziona da secondo punto focale senza rubargli la scena."
+      },
+      {
+        "term": "Percorso dello sguardo",
+        "definition": "Itinerario che l'occhio segue attraverso l'immagine, guidato da linee, contrasti e posizione degli elementi.",
+        "example": "Una strada serpeggiante guida lo sguardo dal primo piano al castello in tre curve."
+      },
+      {
+        "term": "Linee guida (leading lines)",
+        "definition": "Linee reali o implicite che portano l'occhio verso il punto focale: strade, braccia, ombre, bordi.",
+        "example": "Le travi del soffitto fuggono verso il trono e mostrano subito dove guardare."
+      },
+      {
+        "term": "Regola dei terzi",
+        "definition": "Griglia che divide il quadro in nove parti uguali con due linee verticali e due orizzontali; i punti focali si pongono sulle intersezioni.",
+        "example": "In una tavola 3000x2000 px metti l'occhio del personaggio a circa x=1000, y=667."
+      },
+      {
+        "term": "Sezione aurea",
+        "definition": "Rapporto di circa 1,618 tra due parti, usato per proporzionare composizioni; produce spirali e divisioni che l'occhio trova armoniche.",
+        "example": "Dividi una tela da 1618 px in 1000 e 618 px: la linea dell'orizzonte cade su 618."
+      },
+      {
+        "term": "Spirale aurea (fibonacci)",
+        "definition": "Spirale basata sui rapporti della sequenza di Fibonacci, usata come guida per posizionare punti focali e curve di lettura.",
+        "example": "Disponi dall'esterno le masse sulla spirale: la più grande a sinistra, la più piccola al centro dell'occhio."
+      },
+      {
+        "term": "Composizione triangolare",
+        "definition": "Struttura in cui gli elementi principali formano un triangolo che dà stabilità e unità al gruppo.",
+        "example": "Tre eroi disposti a triangolo con il capo in cima trasmettono un senso di ordine e gerarchia."
+      },
+      {
+        "term": "Composizione diagonale",
+        "definition": "Uso di linee oblique dominanti per dare dinamismo; più la diagonale è inclinata più la scena appare instabile o veloce.",
+        "example": "Un ponte inclinato di 25 gradi attraversa il quadro e rende l'inseguimento più teso."
+      },
+      {
+        "term": "Composizione a S",
+        "definition": "Disposizione degli elementi lungo una curva a S che dà profondità e movimento morbido.",
+        "example": "Un fiume a S dal primo piano alla montagna conduce l'occhio per tutta la valle."
+      },
+      {
+        "term": "Composizione circolare",
+        "definition": "Struttura in cui elementi e linee si dispongono in cerchio o ellisse, creando un flusso continuo che tiene lo sguardo dentro.",
+        "example": "Dodici figure attorno a un fuoco compongono un cerchio che riporta al centro."
+      },
+      {
+        "term": "Composizione a L",
+        "definition": "Disposizione con un elemento forte lungo un lato verticale e uno lungo la base, a formare una L che incornicia il resto.",
+        "example": "Un albero a sinistra e una riva in basso formano una L che incornicia il lago."
+      },
+      {
+        "term": "Composizione a croce",
+        "definition": "Struttura con una verticale e un'orizzontale dominanti che si incrociano nel punto focale.",
+        "example": "Un faro sull'orizzonte crea una croce solida tra mare e torre."
+      },
+      {
+        "term": "Composizione simmetrica",
+        "definition": "Disposizione speculare rispetto a un asse, che comunica ordine, solennità e stasi.",
+        "example": "Il portale del tempio è perfettamente simmetrico: il personaggio al centro sembra inevitabile."
+      },
+      {
+        "term": "Composizione asimmetrica",
+        "definition": "Distribuzione di pesi diversi in equilibrio attorno a un asse, più dinamica e naturale della simmetria.",
+        "example": "Un personaggio grande a sinistra è bilanciato da tre piccoli elementi chiari a destra."
+      },
+      {
+        "term": "Peso visivo",
+        "definition": "Forza con cui un elemento attira l'attenzione per dimensione, contrasto, colore, isolamento e dettaglio; va bilanciato.",
+        "example": "Un piccolo punto rosso su fondo grigio pesa quanto un grande blocco scuro."
+      },
+      {
+        "term": "Equilibrio dinamico",
+        "definition": "Equilibrio tra elementi diversi per peso e posizione, come un grande elemento vicino al centro e uno piccolo lontano (leva).",
+        "example": "Una grande rupe a sinistra bilancia la minuscola nave lontana a destra grazie al contrasto di colore."
+      },
+      {
+        "term": "Spazio di respiro",
+        "definition": "Margine libero attorno a un soggetto, soprattutto davanti al suo sguardo o direzione di movimento, che evita la sensazione di costrizione.",
+        "example": "Lascia metà del quadro libera davanti al personaggio che cammina verso destra."
+      },
+      {
+        "term": "Margine di sicurezza",
+        "definition": "Zona interna al bordo in cui non si pongono elementi essenziali per evitare tagli in stampa o ritagli diversi tra piattaforme.",
+        "example": "Tieni tutto il testo e i volti entro il 90% centrale del file per sopravvivere al ritaglio."
+      },
+      {
+        "term": "Ritaglio (crop)",
+        "definition": "Scelta del confine dell'immagine che include ed esclude elementi; può cambiare radicalmente il significato e il ritmo.",
+        "example": "Taglia la figura alle ginocchia per aumentare l'intimità e togliere la zona vuota in basso."
+      },
+      {
+        "term": "Inquadratura (framing)",
+        "definition": "Scelta di cosa mostrare, da quale distanza e con quale angolazione, in base alla narrazione.",
+        "example": "Un primo piano sulla mano che stringe la chiave comunica più tensione di una veduta d'insieme."
+      },
+      {
+        "term": "Formato del quadro (aspect ratio)",
+        "definition": "Rapporto tra larghezza e altezza del quadro che influenza composizione e uso: 16:9 per schermo, 2:3 per copertine, 1:1 per social.",
+        "example": "Per un banner di gioco in 16:9 componi su orizzontale e lascia un terzo a sinistra libero per il titolo."
+      },
+      {
+        "term": "Quadro verticale e orizzontale",
+        "definition": "Orientamento del quadro, che orienta la lettura: l'orizzontale evoca spazio e viaggio, il verticale altezza e individuo.",
+        "example": "Una torre su tavola verticale 2:3 sembra più alta che su una tavola orizzontale."
+      },
+      {
+        "term": "Cornice interna (frame within frame)",
+        "definition": "Uso di elementi della scena (porte, finestre, rami) per incorniciare il soggetto e creare profondità.",
+        "example": "Una porta ad arco scura incornicia il paesaggio luminoso oltre il muro."
+      },
+      {
+        "term": "Notan",
+        "definition": "Principio giapponese di equilibrio tra chiari e scuri in due soli valori, usato per verificare la composizione prima di dipingere.",
+        "example": "Fai un notan in nero e bianco al 30% di nero: se funziona così, funzionerà anche a colori."
+      },
+      {
+        "term": "Miniatura (thumbnail)",
+        "definition": "Schizzo piccolissimo, di solito 3-6 cm, per esplorare rapidamente molte composizioni e scegliere le migliori.",
+        "example": "Prima della tavola fai venti thumbnail da 4 cm e ingrandisci solo i due più chiari."
+      },
+      {
+        "term": "Esplorazione compositiva",
+        "definition": "Fase di prove di più disposizioni con lo stesso soggetto per capire quale racconta meglio.",
+        "example": "Per il boss prova cinque inquadrature: dall'alto, dal basso, laterale, frontale e in lontananza."
+      },
+      {
+        "term": "Gerarchia visiva",
+        "definition": "Ordine di lettura degli elementi dell'immagine, dal più importante al meno, definito da contrasto, dimensione, colore e posizione.",
+        "example": "Una tavola con gerarchia chiara ha un punto focale, due secondari e un fondo silenzioso."
+      },
+      {
+        "term": "Ritmo visivo",
+        "definition": "Ripetizione di forme, colori o valori con variazioni che crea un battito leggibile nell'immagine.",
+        "example": "Le colonne di una navata ripetono ogni 3 metri con variazioni di luce, e danno un ritmo solenne."
+      },
+      {
+        "term": "Variazione e ripetizione",
+        "definition": "Principio per cui ripetere elementi crea unità e variarli evita monotonia; si regola cambiando dimensione, spaziatura o angolo.",
+        "example": "Un bosco con alberi di tre altezze e due inclinazioni appare naturale anche se ripete solo due sagome."
+      },
+      {
+        "term": "Contrasto di forma",
+        "definition": "Accostamento di forme diverse (angolare contro tonda, grande contro piccola) per creare interesse e gerarchia.",
+        "example": "Una torre spigolosa contro nuvole rotonde fa risaltare entrambe."
+      },
+      {
+        "term": "Contrasto di temperatura",
+        "definition": "Accostamento di colori caldi e freddi per evidenziare un punto o creare atmosfera.",
+        "example": "Un cielo blu freddo con un tramonto arancio dietro l'eroe separa il personaggio dallo sfondo."
+      },
+      {
+        "term": "Contrasto di saturazione",
+        "definition": "Differenza tra aree molto saturate e aree spente, usata per attirare lo sguardo su un elemento chiave.",
+        "example": "In un bosco spento di verdi grigi, la sola cappa rossa dell'eroina è satura al 90%."
+      },
+      {
+        "term": "Contrasto di dettaglio",
+        "definition": "Concentrazione di dettaglio in una zona e semplificazione altrove, per guidare lo sguardo.",
+        "example": "Il volto ha pori e ciglia, mentre il mantello è reso con quattro pennellate."
+      },
+      {
+        "term": "Zona di silenzio",
+        "definition": "Area a basso contrasto e poco dettaglio dove l'occhio può riposare e che rafforza il punto focale.",
+        "example": "Metà del cielo resta una zona di silenzio liscia, a valori compresi in un range di 10%."
+      },
+      {
+        "term": "Accenti",
+        "definition": "Piccoli tocchi di massimo contrasto, colore o luce posti con parsimonia per vivacizzare e rifinire l'immagine.",
+        "example": "Dopo il dipinto aggiungi tre accenti: un riflesso sull'elsa, un punto rosso e uno scintillio."
+      },
+      {
+        "term": "Tangenti nascoste",
+        "definition": "Casi di coincidenza accidentale tra bordi di elementi lontani nel quadro che, in 2D, sembrano toccarsi e rovinano la lettura.",
+        "example": "Il ramo dietro la testa sembra uscire dal suo cranio: spostalo di 3 cm a sinistra."
+      },
+      {
+        "term": "Gemelli (twinning)",
+        "definition": "Ripetizione di due elementi quasi identici in posizione o forma, che appare rigida e artificiale.",
+        "example": "Due montagne della stessa altezza a eguale distanza dal centro sono un caso di twinning: cambiale di un terzo."
+      },
+      {
+        "term": "Equilibrio dei valori",
+        "definition": "Distribuzione dei chiari e scuri nell'immagine secondo proporzioni intenzionali, spesso 60-30-10 tra medio, scuro e chiaro.",
+        "example": "Imposta 60% di medi, 30% di scuri e 10% di luci: poi sposta solo il 10% per cambiare l'umore."
+      },
+      {
+        "term": "Limite del bordo",
+        "definition": "Posizione di elementi troppo vicini al bordo del quadro che crea tensione o impressione di taglio non voluta.",
+        "example": "La mano che sfiora il bordo destro per 2 mm sembra tagliata: portala dentro di 5 mm o fuori di 20."
+      },
+      {
+        "term": "Direzione dello sguardo",
+        "definition": "Direzione verso cui i soggetti guardano, che orienta lo spettatore e determina dove lasciare spazio.",
+        "example": "Se tutti i personaggi guardano a destra, il drago a destra diventa il centro dell'attenzione."
+      },
+      {
+        "term": "Silenzio compositivo",
+        "definition": "Scelta di ridurre elementi e contrasti per comunicare calma, vastità o solitudine.",
+        "example": "Un deserto con una sola figura a 5% dell'altezza comunica solitudine più di un deserto affollato."
+      },
+      {
+        "term": "Densità",
+        "definition": "Quantità di elementi e dettagli per unità di superficie; zone dense e vuote si alternano per creare ritmo.",
+        "example": "Un mercato denso a sinistra e una piazza vuota a destra danno un contrasto netto di ritmo."
+      },
+      {
+        "term": "Asse del quadro",
+        "definition": "Linea ideale lungo cui si dispongono gli elementi principali; può essere verticale, orizzontale o diagonale.",
+        "example": "L'asse diagonale dal basso a sinistra all'alto a destra unisce eroe, ponte e castello."
+      },
+      {
+        "term": "Controllo della lettura a piccola scala",
+        "definition": "Verifica della leggibilità riducendo l'immagine a 100-200 px per accertarsi che forme e valori reggano anche piccoli.",
+        "example": "Se a 150 px non distingui l'eroe dal fondo, aumenta il contrasto attorno alla testa."
+      },
+      {
+        "term": "Test dello strizzare gli occhi (squint test)",
+        "definition": "Controllo dei valori guardando l'immagine con gli occhi socchiusi per sfocare i dettagli e vedere le masse principali.",
+        "example": "Nello squint test il mantello e lo sfondo si fondono: schiarisci lo sfondo del 15%."
+      },
+      {
+        "term": "Scala dei valori",
+        "definition": "Sequenza ordinata di grigi dal bianco al nero, spesso in 9 o 10 gradini, usata per misurare e controllare la luminosità.",
+        "example": "Crea una scala a 9 valori da 0 a 100 e confronta con essa le tue macchie di luce."
+      },
+      {
+        "term": "Valore locale",
+        "definition": "Luminosità propria di una superficie in luce neutra, indipendente dall'illuminazione; la pelle chiara ha valore locale alto, il cuoio scuro basso.",
+        "example": "Una camicia bianca all'ombra può risultare più scura di un mantello nero in piena luce, ma il suo valore locale resta alto."
+      },
+      {
+        "term": "Raggruppamento dei valori",
+        "definition": "Riunire i molti valori reali in poche famiglie (luce, mezzotono, ombra) per semplificare la lettura e rendere forti le masse.",
+        "example": "Un volto si raggruppa in due valori: luce sul lato sinistro, ombra sul destro, con un terminator netto."
+      },
+      {
+        "term": "Terminatore",
+        "definition": "Linea in cui la luce diretta passa all'ombra propria su una forma; è il confine tra zona illuminata e zona in ombra.",
+        "example": "Su una sfera illuminata da sinistra il terminatore è un arco verticale al centro e un po' spostato a destra."
+      },
+      {
+        "term": "Ombra di nucleo (core shadow)",
+        "definition": "Zona più scura dell'ombra propria, subito dopo il terminatore e prima della luce riflessa; è la parte che rende la forma solida.",
+        "example": "La core shadow del naso è la fascia stretta sul lato opposto alla luce, prima del riflesso della guancia."
+      },
+      {
+        "term": "Luce principale (key light)",
+        "definition": "Sorgente di luce dominante che definisce direzione e carattere dell'illuminazione e il modellato delle forme.",
+        "example": "La key light arriva da 45 gradi in alto a sinistra e crea un triangolo di luce sulla guancia."
+      },
+      {
+        "term": "Luce di riempimento (fill light)",
+        "definition": "Sorgente secondaria più debole che schiarisce le ombre della luce principale e riduce il contrasto.",
+        "example": "Una fill light azzurra al 20% attenua le ombre nere dell'armatura senza appiattirla."
+      },
+      {
+        "term": "Luce di contorno (rim light)",
+        "definition": "Luce posta dietro il soggetto che disegna un sottile bordo luminoso sui contorni e separa la figura dallo sfondo.",
+        "example": "Un rim light arancio sul lato destro dell'elmo distacca la silhouette da un fondo scuro."
+      },
+      {
+        "term": "Controluce",
+        "definition": "Illuminazione dove la sorgente è dietro il soggetto rispetto all'osservatore; produce sagome scure, bordi luminosi e spesso effetti atmosferici.",
+        "example": "Un cavaliere in controluce all'alba è una sagoma scura con aureola di polvere dorata."
+      },
+      {
+        "term": "Luce frontale",
+        "definition": "Illuminazione che arriva dalla direzione dell'osservatore; riduce le ombre e appiattisce i volumi.",
+        "example": "Una luce frontale su un volto lascia quasi nessuna ombra: i piani non si leggono."
+      },
+      {
+        "term": "Luce laterale",
+        "definition": "Illuminazione da un lato che esalta rilievi e textures; divide il soggetto in una metà in luce e una in ombra.",
+        "example": "La luce laterale su una parete di roccia evidenzia ogni crepa con ombre lunghe."
+      },
+      {
+        "term": "Luce dall'alto",
+        "definition": "Illuminazione verticale che scava le orbite e crea ombre sotto naso e mento; effetto severo o drammatico.",
+        "example": "Una luce zenitale sul mago lascia gli occhi in ombra e il mento in luce."
+      },
+      {
+        "term": "Luce dal basso",
+        "definition": "Illuminazione che proviene dal basso e capovolge le ombre naturali; tipica del fuoco o di scene inquietanti.",
+        "example": "Un falò che illumina il volto dal basso fa risaltare le narici e getta ombre verso l'alto."
+      },
+      {
+        "term": "Luce diffusa",
+        "definition": "Illuminazione morbida senza ombre nette, prodotta da cielo coperto o grandi fonti; le transizioni sono graduali.",
+        "example": "In una giornata nuvolosa le ombre portate sono sfumate e a contrasto del 15%."
+      },
+      {
+        "term": "Luce dura",
+        "definition": "Illuminazione da una fonte piccola o lontana che produce ombre nette e forte contrasto.",
+        "example": "Il sole del mezzogiorno nel deserto proietta ombre nette alte come la metà del soggetto."
+      },
+      {
+        "term": "Luce ambientale",
+        "definition": "Illuminazione di fondo diffusa che arriva da tutte le direzioni, in genere dal cielo e dall'ambiente, e schiarisce le ombre.",
+        "example": "In un'ombra all'aperto la luce ambientale azzurra dà a ogni ombra una dominante fredda."
+      },
+      {
+        "term": "Rimbalzo (bounce light)",
+        "definition": "Luce che rimbalza da una superficie vicina verso il soggetto e ne tinge le ombre con il colore della superficie.",
+        "example": "L'erba verde fa rimbalzare luce verdastra sotto il mento di un personaggio disteso."
+      },
+      {
+        "term": "Dispersione sottosuperficiale (SSS)",
+        "definition": "Fenomeno per cui la luce penetra in materiali translucidi (pelle, cera, foglie) e riemerge colorata; si dipinge con aloni caldi sul bordo ombra.",
+        "example": "Per un orecchio controluce dipingi un bordo rosso saturo dove la luce lo attraversa: è la SSS."
+      },
+      {
+        "term": "Riflesso speculare",
+        "definition": "Punto di luce nitido su una superficie lucida, la cui forma ripete la sorgente e la cui posizione dipende dall'angolo di visione.",
+        "example": "Un elmo di metallo lucido mostra un highlight bianco a mezzaluna vicino al bordo superiore."
+      },
+      {
+        "term": "Riflesso diffuso (sheen)",
+        "definition": "Riflesso morbido e ampio tipico di tessuti, velluti o superfici opache, che schiarisce i bordi inclinati.",
+        "example": "Un mantello di velluto ha uno sheen largo e freddo ai bordi delle pieghe."
+      },
+      {
+        "term": "Fresnel",
+        "definition": "Fenomeno per cui un materiale riflette di più ad angoli radenti; si dipinge con bordi più riflettenti agli spigoli lontani dall'osservatore.",
+        "example": "Un lago riflette il cielo vicino all'orizzonte e mostra il fondo ai tuoi piedi."
+      },
+      {
+        "term": "Occlusione ambientale (AO nella pittura)",
+        "definition": "Scurimento di angoli e zone di contatto dove la luce ambiente arriva poco; si dipinge con ombra morbida nelle fessure.",
+        "example": "Una riga di AO sotto il tetto e agli spigoli della stanza dà solidità a tutta l'architettura."
+      },
+      {
+        "term": "Contrasto simultaneo",
+        "definition": "Fenomeno per cui un colore o valore appare diverso a seconda di ciò che lo circonda; un grigio sembra più chiaro su fondo scuro.",
+        "example": "Il grigio 50 sembra più chiaro nel cerchio su fondo nero che su fondo bianco, pur essendo identico."
+      },
+      {
+        "term": "Ora del giorno",
+        "definition": "Variazione di direzione, temperatura e intensità della luce solare nell'arco della giornata, che definisce il carattere della scena.",
+        "example": "Alle 6 del mattino la luce è bassa e arancio, a mezzogiorno alta e quasi bianca."
+      },
+      {
+        "term": "Ora magica (golden hour)",
+        "definition": "Periodo vicino all'alba e al tramonto in cui la luce è bassa, calda e morbida; molto usato per atmosfere dorate.",
+        "example": "Un villaggio in golden hour ha tetti arancio, ombre lunghe viola e cielo giallo."
+      },
+      {
+        "term": "Ora blu",
+        "definition": "Breve periodo prima dell'alba o dopo il tramonto in cui il cielo è azzurro scuro e la luce è fredda e uniforme.",
+        "example": "Nell'ora blu le finestre accese in giallo staccano forte sulle facciate blu."
+      },
+      {
+        "term": "Luce lunare",
+        "definition": "Illuminazione notturna fredda e debole, con valori compressi e bordi morbidi; il colore tende a blu o verde-grigio.",
+        "example": "Una scena di luna usa solo valori tra 10 e 40, con un picco del 70 sulla lama."
+      },
+      {
+        "term": "Luce di fuoco",
+        "definition": "Illuminazione calda, instabile e radiale, con ombre mobili che si allungano e un forte contrasto di temperatura.",
+        "example": "Un falò crea un cerchio caldo di 3 metri e fuori da questo tutto è blu scuro."
+      },
+      {
+        "term": "Luce magica",
+        "definition": "Illuminazione stilizzata con sorgente emissiva colorata, aloni e particelle che può ignorare la fisica per ottenere effetto.",
+        "example": "Una sfera viola illumina il volto del mago dal basso con un alone ciano ai bordi."
+      },
+      {
+        "term": "Raggi di luce (god rays)",
+        "definition": "Fasci di luce visibili in un'atmosfera polverosa o nebbiosa, che nascono da una fessura e divergono.",
+        "example": "Dalla finestra rotta della cattedrale scendono tre raggi di luce con polvere dorata."
+      },
+      {
+        "term": "Nebbia volumetrica",
+        "definition": "Atmosfera tridimensionale che diffonde la luce rendendola visibile in volume e schiarendo il lontano.",
+        "example": "La nebbia volumetrica riempie la foresta e rende ogni albero un'ombra più chiara del precedente."
+      },
+      {
+        "term": "Luminescenza (glow)",
+        "definition": "Alone luminoso attorno a una fonte intensa, ottenuto con sfumature a strati e modalità additive; indica l'energia della sorgente.",
+        "example": "L'incantesimo ha un nucleo bianco, un alone giallo largo 40 px e un alone arancio largo 120 px."
+      },
+      {
+        "term": "Bagliore (bloom)",
+        "definition": "Effetto in cui le zone molto luminose sanguinano nelle aree vicine e ammorbidiscono i bordi; simula il limite ottico di un'ottica.",
+        "example": "Sfuma un bagliore bianco morbido attorno al sole per renderlo più intenso del cielo."
+      },
+      {
+        "term": "Alte luci (highlights)",
+        "definition": "Zone più chiare dell'immagine, in genere riflessi diretti della luce; si lasciano per ultime e con parsimonia.",
+        "example": "Aggiungi tre highlights netti sull'armatura: sul sopracciglio dell'elmo, sulla spalla e sulla ginocchiera."
+      },
+      {
+        "term": "Dominante di colore",
+        "definition": "Tinta uniforme che prevale su un'intera immagine per effetto della luce o dell'ambiente.",
+        "example": "Una dominante verdastra dà a una scena di foresta un'atmosfera di umidità e sospetto."
+      },
+      {
+        "term": "Alta chiave (high key)",
+        "definition": "Resa con prevalenza di valori chiari e poco contrasto, per comunicare leggerezza, gioia o irrealtà.",
+        "example": "Una scena di nebbia alta chiave usa valori tra 60 e 100 e quasi nessun nero."
+      },
+      {
+        "term": "Bassa chiave (low key)",
+        "definition": "Resa con prevalenza di valori scuri e luci puntuali, per comunicare mistero, tensione o dramma.",
+        "example": "Una cripta bassa chiave ha il 85% di valori sotto il 30 e una sola candela."
+      },
+      {
+        "term": "Valori compressi",
+        "definition": "Restrizione dei valori in un intervallo stretto, per atmosfere nebbiose, silenziose o lontane.",
+        "example": "Un mattino di nebbia comprime tutti i valori tra 55 e 80 e rende i contrasti quasi invisibili."
+      },
+      {
+        "term": "Valori estesi",
+        "definition": "Uso dell'intera gamma dal nero al bianco per scene con forte luce e profondità.",
+        "example": "Un deserto al sole usa neri pieni nelle ombre sotto le rocce e bianchi quasi puri sulla sabbia."
+      },
+      {
+        "term": "Mappa dei valori",
+        "definition": "Versione in scala di grigi di un'immagine usata per controllare la struttura dei valori prima o dopo il colore.",
+        "example": "Metti un livello di desaturazione sopra il dipinto per leggere la mappa dei valori mentre lavori."
+      },
+      {
+        "term": "Cattura dei valori (value check)",
+        "definition": "Controllo periodico in scala di grigi per verificare che i valori reggano e che il punto focale resti il più contrastato.",
+        "example": "Ogni 20 minuti attiva il filtro in bianco e nero e verifica che il volto sia il punto più contrastato."
+      },
+      {
+        "term": "Lume di candela",
+        "definition": "Illuminazione calda e debole, con falloff rapido e alone arancio; fa emergere i volti dal buio.",
+        "example": "A 1 metro dalla candela la luce cala a un quarto: dipingi un gradiente forte dal viso alle spalle."
+      },
+      {
+        "term": "Falloff della luce",
+        "definition": "Diminuzione dell'intensità luminosa con la distanza dalla sorgente, secondo la legge dell'inverso del quadrato.",
+        "example": "Raddoppiando la distanza dalla lampada l'intensità scende a un quarto: i muri lontani sono quasi neri."
+      },
+      {
+        "term": "Ombra morbida (penumbra)",
+        "definition": "Zona di transizione tra luce e ombra piena prodotta da sorgenti ampie; più la sorgente è grande, più la penumbra è larga.",
+        "example": "L'ombra di un albero sul prato ha penumbra più larga alla base lontana dalla sorgente."
+      },
+      {
+        "term": "Ombra netta",
+        "definition": "Ombra con bordi netti e precisi prodotta da una sorgente piccola o lontana come il sole.",
+        "example": "Le ombre di un recinto a mezzogiorno sono linee nere nette sul terreno."
+      },
+      {
+        "term": "Ombra colorata",
+        "definition": "Ombra che prende il colore opposto o complementare della luce principale o il colore del cielo.",
+        "example": "In pieno sole le ombre sono blu-viola perché il cielo azzurro le illumina."
+      },
+      {
+        "term": "Sagoma controluce (silhouette lighting)",
+        "definition": "Illuminazione in cui il soggetto appare come sagoma scura contro uno sfondo luminoso; massimizza la leggibilità della forma.",
+        "example": "Un guerriero in cima alla duna contro un tramonto viola è solo una sagoma nera di 120 px."
+      },
+      {
+        "term": "Trasparenza e traslucenza",
+        "definition": "Proprietà dei materiali che lasciano passare la luce, vedendo attraverso (trasparente) o solo luminosità (traslucido).",
+        "example": "Il vetro lascia vedere il fondo, mentre la cera di candela mostra solo un alone caldo."
+      },
+      {
+        "term": "Tinta (hue)",
+        "definition": "Posizione di un colore sulla ruota cromatica (rosso, giallo, blu e le loro intermedie), indipendente da chiarezza e intensità.",
+        "example": "Sposta la tinta della pelle di 10 gradi verso l'arancio per scaldare il volto senza cambiare la luminosità."
+      },
+      {
+        "term": "Saturazione (croma)",
+        "definition": "Intensità o purezza di un colore: alta se vivido, bassa se vicino al grigio.",
+        "example": "Abbassa al 40% la saturazione dei grigi sullo sfondo per far risaltare il rosso dell'eroe al 90%."
+      },
+      {
+        "term": "Luminosità (lightness)",
+        "definition": "Quantità di chiaro o scuro di un colore, misurabile in scala di grigi; è il parametro che regge la forma.",
+        "example": "Due colori di luminosità uguale, come un rosso e un verde, si confondono in scala di grigi."
+      },
+      {
+        "term": "Ruota cromatica",
+        "definition": "Diagramma circolare che dispone le tinte secondo le relazioni tra loro, utile per progettare armonie.",
+        "example": "Sulla ruota, i complementari sono opposti a 180 gradi: arancio e blu."
+      },
+      {
+        "term": "Colori primari, secondari e terziari",
+        "definition": "Tre livelli di mescolanza: primari non ottenibili da altri, secondari da due primari, terziari da un primario e un secondario.",
+        "example": "In pittura tradizionale rosso e giallo danno arancio (secondario) e con il blu danno un terziario scuro."
+      },
+      {
+        "term": "Colori complementari",
+        "definition": "Coppie di tinte opposte sulla ruota che si esaltano a vicenda se accostate e si neutralizzano se mescolate.",
+        "example": "Per spegnere un rosso aggiungi una piccola quantità di verde invece del nero."
+      },
+      {
+        "term": "Colori analoghi",
+        "definition": "Tinte vicine sulla ruota (di solito tre) che creano armonia e calma quando usate insieme.",
+        "example": "Un'illustrazione di foresta con verde-giallo, verde e verde-blu risulta compatta e rilassante."
+      },
+      {
+        "term": "Triade cromatica",
+        "definition": "Armonia di tre tinte equidistanti sulla ruota (120 gradi), vivace e bilanciata se si dà dominanza a una.",
+        "example": "Una tavola con viola dominante e piccoli tocchi di arancio e verde risulta fresca ma coerente."
+      },
+      {
+        "term": "Schema complementare diviso",
+        "definition": "Combinazione di una tinta con i due colori adiacenti al suo complementare; più sottile della complementare pura.",
+        "example": "Per un cielo blu, abbina arancio-giallo e arancio-rosso invece del solo arancio."
+      },
+      {
+        "term": "Temperatura del colore",
+        "definition": "Qualità percepita di caldo (rossi, arancio, gialli) o freddo (blu, verdi azzurrati, viola) di un colore, relativa al contesto.",
+        "example": "Un grigio può sembrare caldo accanto a un blu freddo e freddo accanto a un arancio."
+      },
+      {
+        "term": "Colore dominante",
+        "definition": "Tinta o famiglia di tinte che occupa la maggior parte dell'immagine e ne determina il carattere.",
+        "example": "Il blu domina l'80% della scena e fa risaltare il giallo del personaggio."
+      },
+      {
+        "term": "Colore d'accento",
+        "definition": "Tinta usata in piccola quantità, di solito complementare o ad alta saturazione, per attirare l'attenzione.",
+        "example": "Nel paesaggio spento il fiore rosso è l'unico accento e copre meno del 2% dell'immagine."
+      },
+      {
+        "term": "Tavolozza limitata",
+        "definition": "Scelta di pochi colori di partenza (da 3 a 6) per ottenere armonia e velocità, mescolando tutto il resto da essi.",
+        "example": "Una tavolozza limitata di bianco, nero, rosso ocra, giallo ocra e blu ultramarino basta per un ritratto."
+      },
+      {
+        "term": "Tavolozza di Zorn",
+        "definition": "Tavolozza di quattro colori (bianco, nero avorio, ocra gialla, rosso ossido) che permette di mescolare pelle e atmosfere sobrie.",
+        "example": "Con la tavolozza di Zorn il verde non esiste, ma nero e ocra danno un verde oliva credibile."
+      },
+      {
+        "term": "Maschera di gamma (gamut mask)",
+        "definition": "Sagoma disegnata sulla ruota cromatica che limita le tinte consentite a poche zone; fa sì che i mix restino armonici.",
+        "example": "Una gamut mask a due lobi arancio e azzurro rende il dipinto coerente senza dover calcolare ogni colore."
+      },
+      {
+        "term": "Script del colore (color script)",
+        "definition": "Sequenza di piccoli dipinti che mostra l'evoluzione di colore, luce e umore lungo una storia o un livello.",
+        "example": "Il color script del gioco passa da gialli caldi nel villaggio a blu viola nella cripta e a rosso nel finale."
+      },
+      {
+        "term": "Armonia cromatica",
+        "definition": "Combinazione di colori che l'occhio percepisce come equilibrata, basata su rapporti di tinta, valore e saturazione.",
+        "example": "L'armonia cresce se le tinte si ripetono in aree diverse: l'azzurro del cielo ritorna nel mantello."
+      },
+      {
+        "term": "Discordanza cromatica",
+        "definition": "Accostamento intenzionale di colori che producono tensione o disagio visivo, usato per inquietare o richiamare l'attenzione.",
+        "example": "Un magenta acido accanto a un verde giallastro rende malato lo sfondo di una cella."
+      },
+      {
+        "term": "Mescolanza di colori",
+        "definition": "Combinazione di due o più pigmenti o valori digitali per ottenere nuove tinte; in pittura tradizionale è sottrattiva.",
+        "example": "Per un verde bosco mescola blu di Prussia e giallo ocra; aggiungi rosso per scurirlo senza usare nero."
+      },
+      {
+        "term": "Mescolanza ottica",
+        "definition": "Fusione percepita di colori accostati in piccole zone, che l'occhio unisce a distanza (puntinismo, retinatura).",
+        "example": "Punti blu e gialli sul prato da lontano si fondono in un verde luminoso."
+      },
+      {
+        "term": "Mescolanza additiva",
+        "definition": "Combinazione di luci colorate (RGB) in cui sommando i colori si ottiene più luce e, al massimo, il bianco.",
+        "example": "Sullo schermo rosso e verde sommati danno giallo."
+      },
+      {
+        "term": "Mescolanza sottrattiva",
+        "definition": "Combinazione di pigmenti o filtri in cui ogni colore assorbe luce e il risultato è più scuro e meno saturo.",
+        "example": "Mescolando tutti i pigmenti saturi si ottiene un bruno scuro, non il nero puro."
+      },
+      {
+        "term": "Spazio colore RGB",
+        "definition": "Modello in cui i colori sono ottenuti da tre canali di luce (rosso, verde, blu), usato per schermi e per il lavoro digitale.",
+        "example": "Dipingi in RGB a 8 bit per canale: ogni canale ha 256 livelli, in totale oltre 16 milioni di colori."
+      },
+      {
+        "term": "Spazio colore CMYK",
+        "definition": "Modello a quattro inchiostri (ciano, magenta, giallo, nero) per la stampa, con una gamma più ristretta dell'RGB.",
+        "example": "Un neon turchese brillante a schermo diventa meno vivido in CMYK perché fuori gamma."
+      },
+      {
+        "term": "HSB e HSL",
+        "definition": "Modelli che descrivono il colore con tinta, saturazione e luminosità, più intuitivi per ragionare come un pittore.",
+        "example": "Nel selettore HSB tieni la tinta a 210 e muovi solo la saturazione per trovare il blu giusto."
+      },
+      {
+        "term": "Profilo colore",
+        "definition": "Descrizione di come interpretare i valori numerici di un colore per un dispositivo, ad esempio sRGB o Adobe RGB.",
+        "example": "Esporta il file per il web in sRGB, altrimenti i colori su un altro schermo sembrano spenti."
+      },
+      {
+        "term": "Gamma colore (gamut)",
+        "definition": "Insieme dei colori riproducibili da un dispositivo o da uno spazio colore.",
+        "example": "Un verde molto vivo è dentro la gamma di P3 ma fuori da sRGB: lo schermo lo clippa."
+      },
+      {
+        "term": "Taratura del monitor (calibrazione)",
+        "definition": "Regolazione dello schermo con uno strumento per ottenere colori e luminosità corretti e riproducibili.",
+        "example": "Calibra a 120 cd/m2 e punto di bianco D65 prima di consegnare illustrazioni per la stampa."
+      },
+      {
+        "term": "Colore locale",
+        "definition": "Colore proprio di un oggetto in luce neutra, ad esempio il rosso di una mela, prima che luce e ambiente lo modifichino.",
+        "example": "Il colore locale della pelle è rosato, ma nel tramonto diventa arancio e nell'ombra azzurrato."
+      },
+      {
+        "term": "Colore atmosferico",
+        "definition": "Colore dell'aria interposta che, con la distanza, tinge gli oggetti di azzurro o di dominanti della luce.",
+        "example": "Le montagne a 20 chilometri passano dal verde al blu-grigio per la luce diffusa dall'aria."
+      },
+      {
+        "term": "Grisaglia",
+        "definition": "Pittura monocroma in grigi che risolve forma e valori prima di aggiungere colore per velature o livelli.",
+        "example": "Dipingi la figura in grisaglia su un livello e aggiungi il colore con un livello in modalità Colore."
+      },
+      {
+        "term": "Colorazione su livelli",
+        "definition": "Metodo digitale che separa linee, colori base, ombre e luci su livelli diversi, per poter modificare ciascuno indipendentemente.",
+        "example": "Prima i colori piatti su un livello sotto i contorni, poi un livello Moltiplica per le ombre."
+      },
+      {
+        "term": "Colori piatti (flats)",
+        "definition": "Aree di colore uniforme che riempiono le forme senza sfumature, base per ombre e luci successive.",
+        "example": "Riempi tutti i vestiti con colori piatti e blocca la trasparenza prima di aggiungere ombre."
+      },
+      {
+        "term": "Blocco di colore (colour block-in)",
+        "definition": "Fase in cui si stendono rapidamente grandi masse di colore per fissare armonia e valori prima dei dettagli.",
+        "example": "Con un pennello da 200 px stendi cielo, terreno e figura in tre colori in cinque minuti."
+      },
+      {
+        "term": "Spostamento di tinta nell'ombra (hue shift)",
+        "definition": "Cambio di tinta tra luce, mezzotono e ombra (ad esempio luci gialle, ombre viola) per colori più ricchi e meno meccanici.",
+        "example": "La pelle passa da arancio in luce a rosso in mezzotono e a viola scuro in ombra."
+      },
+      {
+        "term": "Ombre vive",
+        "definition": "Ombre che mantengono saturazione e tinta invece di ridursi a grigio o nero, per immagini più ricche e luminose.",
+        "example": "Dipingi le ombre del mantello rosso in bordeaux saturo invece che nero."
+      },
+      {
+        "term": "Nero cromatico",
+        "definition": "Nero ottenuto mescolando colori scuri complementari, più vivo e luminoso del nero di tubetto.",
+        "example": "Per un nero caldo mescola blu di Prussia e terra di Siena bruciata."
+      },
+      {
+        "term": "Bianco puro e picchi",
+        "definition": "Uso del bianco puro solo per le luci più intense o speculari, perché un bianco moderato mantiene più forza e spazio per i punti brillanti.",
+        "example": "Tieni il bianco a 92% per il cielo e usa 100% solo sul riflesso del sole nell'acqua."
+      },
+      {
+        "term": "Colore ed emozione",
+        "definition": "Associazione tra colori e stati d'animo (rossi per tensione, azzurri per calma) che varia con la cultura e il contesto e va verificata.",
+        "example": "Il bianco indica lutto in alcune culture e purezza in altre: confermalo con il pubblico di destinazione."
+      },
+      {
+        "term": "Daltonismo (accessibilità del colore)",
+        "definition": "Difficoltà a distinguere alcune tinte; riguarda circa l'8% degli uomini e conviene non affidare il significato solo al colore.",
+        "example": "Differenzia le fazioni con colore e anche con forma dell'emblema, così restano leggibili in protanopia."
+      },
+      {
+        "term": "Simulatore di deficit cromatico",
+        "definition": "Filtro che mostra come l'immagine appare a chi ha deuteranopia, protanopia o tritanopia, per verificare la leggibilità.",
+        "example": "Controlla l'interfaccia con il simulatore: il verde e il rosso della barra vita devono differire anche per luminosità."
+      },
+      {
+        "term": "Inversione di colore",
+        "definition": "Filtro che sostituisce ogni colore con il suo complementare, usato per individuare errori di valore o creare effetti.",
+        "example": "Inverti l'immagine per vedere se il volto in luce diventa il punto più scuro e quindi la forma regge."
+      },
+      {
+        "term": "Schema monocromatico",
+        "definition": "Uso di una sola tinta con variazioni di valore e saturazione; molto unitario e adatto ad atmosfere forti.",
+        "example": "Una scena sottomarina dipinta con soli blu-verdi ha atmosfera compatta e un solo accento arancio."
+      },
+      {
+        "term": "Rapporto 60-30-10",
+        "definition": "Regola pratica che distribuisce i colori in 60% dominante, 30% secondario e 10% accento per ottenere equilibrio.",
+        "example": "Un interno con pareti beige al 60%, legno scuro al 30% e candele rosse al 10% è equilibrato."
+      },
+      {
+        "term": "Colore sporco",
+        "definition": "Mescolanza eccessiva che porta a tinte opache, grigiastre e senza vita; si evita con pennellate decise e meno strati.",
+        "example": "Se rimescoli le ombre per cinque volte diventano fango: ridipingile una sola volta con colore pulito."
+      },
+      {
+        "term": "Sovrapposizione di colore (colour overlay)",
+        "definition": "Livello che applica una tinta sull'intera immagine o su una zona, usato per unificare l'atmosfera.",
+        "example": "Un livello arancio all'8% in Sovrapponi unifica una scena troppo varia."
+      },
+      {
+        "term": "Colore selettivo",
+        "definition": "Scelta di mantenere colorata una sola parte dell'immagine mentre il resto è desaturato, per enfatizzare il soggetto.",
+        "example": "Il mantello rosso resta saturo mentre città e cielo sono desaturati al 20%."
+      },
+      {
+        "term": "Tavoletta grafica",
+        "definition": "Dispositivo con superficie sensibile alla penna che permette di disegnare al computer con pressione e inclinazione, in versione senza schermo o con schermo integrato.",
+        "example": "Una tavoletta da 8 pollici basta per illustrazioni A4 se imposti la mappatura proporzionale sul monitor."
+      },
+      {
+        "term": "Tavoletta con schermo (pen display)",
+        "definition": "Monitor sensibile alla penna su cui si disegna direttamente, riducendo la distanza tra gesto e risultato.",
+        "example": "Su un pen display da 16 pollici calibra la parallasse per far coincidere punta e cursore."
+      },
+      {
+        "term": "Sensibilità alla pressione",
+        "definition": "Capacità della penna di variare spessore, opacità o altro in base alla forza applicata, rilevata in livelli (ad esempio 8192).",
+        "example": "Mappa la pressione sull'opacità tra il 20% e il 100% per ombreggiare con un solo pennello."
+      },
+      {
+        "term": "Curva di pressione",
+        "definition": "Grafico che definisce come la forza fisica diventa risposta del pennello, per adattare la penna alla propria mano.",
+        "example": "Se hai la mano leggera, abbassa la curva in modo che il 30% di forza dia già il 70% di risposta."
+      },
+      {
+        "term": "Inclinazione della penna (tilt)",
+        "definition": "Informazione sull'angolo tra penna e superficie che alcune penne trasmettono per simulare l'uso di fianco della mina.",
+        "example": "Con il tilt attivo un pennello a carboncino cambia da tratto sottile a fascia larga inclinando la penna."
+      },
+      {
+        "term": "Tasti rapidi (shortcuts)",
+        "definition": "Combinazioni di tasti o pulsanti della penna per richiamare comandi frequenti senza passare dai menu.",
+        "example": "Assegna a un tasto della tavoletta Annulla e a un altro la mano per spostare la tela."
+      },
+      {
+        "term": "Livelli",
+        "definition": "Fogli trasparenti sovrapposti su cui si dipinge in modo indipendente, per modificare parti dell'immagine senza toccare le altre.",
+        "example": "Usa un livello per linee, uno per colori piatti, uno per ombre e uno per luci."
+      },
+      {
+        "term": "Gruppi di livelli",
+        "definition": "Cartelle che raccolgono livelli correlati per ordinare il progetto e applicare effetti all'insieme.",
+        "example": "Raccogli tutti i livelli del personaggio in un gruppo e rinominalo «eroe»."
+      },
+      {
+        "term": "Maschera di ritaglio (clipping mask)",
+        "definition": "Funzione per cui un livello è visibile solo dove è presente il livello sottostante; consente di dipingere dentro una forma senza uscire.",
+        "example": "Applica il livello delle ombre come clipping mask al livello dei vestiti per non uscire dai bordi."
+      },
+      {
+        "term": "Maschera di livello",
+        "definition": "Maschera in bianco e nero collegata a un livello che ne nasconde o mostra parti senza cancellarle.",
+        "example": "Nascondi con una maschera il bordo della foto inserita: puoi tornare indietro in ogni momento."
+      },
+      {
+        "term": "Blocco della trasparenza (alpha lock)",
+        "definition": "Opzione che impedisce di dipingere sulle zone trasparenti di un livello, così si colora solo ciò che c'è già.",
+        "example": "Con l'alpha lock cambi il colore della sciarpa senza uscire dalla sua forma."
+      },
+      {
+        "term": "Modalità di fusione",
+        "definition": "Regole matematiche con cui un livello si combina con quelli sotto: Moltiplica, Scherma, Sovrapponi, Colore e altre.",
+        "example": "Imposta il livello delle ombre su Moltiplica e quello delle luci su Scherma o Aggiungi."
+      },
+      {
+        "term": "Moltiplica (multiply)",
+        "definition": "Modalità di fusione che scurisce l'immagine moltiplicando i valori; il bianco resta invisibile, ideale per ombre.",
+        "example": "Dipingi le ombre in viola su un livello Moltiplica al 60% per averle sempre sature."
+      },
+      {
+        "term": "Scherma (screen)",
+        "definition": "Modalità di fusione che schiarisce l'immagine invertendo e moltiplicando; il nero resta invisibile, adatta a luci e bagliori.",
+        "example": "Una linea blu su un livello Scherma dà un rim light freddo che non copre i dettagli."
+      },
+      {
+        "term": "Sovrapponi (overlay)",
+        "definition": "Modalità che combina Moltiplica e Scherma in base al valore sottostante: aumenta il contrasto e arricchisce il colore.",
+        "example": "Un livello arancio in Sovrapponi sulle luci riscalda l'immagine mantenendo i valori."
+      },
+      {
+        "term": "Scherma colore (color dodge)",
+        "definition": "Modalità che illumina molto in base al colore del livello, creando luci intense e saturate; va usata con prudenza.",
+        "example": "Un tocco di arancio in Scherma colore sul bordo dell'incantesimo produce un'ustione di luce."
+      },
+      {
+        "term": "Aggiungi (linear dodge / add)",
+        "definition": "Modalità che somma i valori dei livelli; produce luci molto forti e adatte a energia, fuoco e magia.",
+        "example": "Dipingi il nucleo di una fiamma a 15% di opacità in Aggiungi per ottenere un bagliore vivo."
+      },
+      {
+        "term": "Modalità Colore",
+        "definition": "Modalità che applica tinta e saturazione del livello mantenendo la luminosità di quello sotto; ideale per colorare una grisaglia.",
+        "example": "Colora la grisaglia con un livello in modalità Colore e poi regola i valori sul livello sotto."
+      },
+      {
+        "term": "Opacità e flusso",
+        "definition": "Due controlli del pennello: l'opacità limita la quantità totale di colore per tratto, il flusso la quantità depositata a ogni passaggio.",
+        "example": "Con flusso al 20% e opacità al 100% ottieni una sfumatura che costruisci tratto dopo tratto."
+      },
+      {
+        "term": "Dinamica del pennello",
+        "definition": "Insieme dei parametri che fanno cambiare il segno in base a pressione, velocità, inclinazione e casualità.",
+        "example": "Un pennello con dimensione legata alla pressione e tilt dà una linea espressiva simile alla china."
+      },
+      {
+        "term": "Punta del pennello (brush tip)",
+        "definition": "Forma base del segno (tonda, piatta, texture) che viene ripetuta lungo il tracciato per formare la pennellata.",
+        "example": "Una punta con texture di carta e dispersione al 15% sembra carbone su carta ruvida."
+      },
+      {
+        "term": "Stabilizzatore",
+        "definition": "Funzione che leviga il tracciato della penna in tempo reale, utile per linee pulite ma con una leggera latenza.",
+        "example": "Per inchiostrare porta lo stabilizzatore al 50%, e per gli schizzi tienilo a zero."
+      },
+      {
+        "term": "Pennello colore misto (mixer brush)",
+        "definition": "Pennello che mescola i colori sulla tela in modo simile al pennello vero, portando con sé il colore raccolto.",
+        "example": "Con il mixer brush passa dalla pelle luce alla pelle ombra e sfuma il bordo senza alone."
+      },
+      {
+        "term": "Pennello a immagine (image brush)",
+        "definition": "Pennello i cui segni derivano da immagini scansionate o dipinte, per ottenere textures realistiche di pennellate.",
+        "example": "Crea un pennello da una pennellata tradizionale di gouache scansionata a 600 dpi."
+      },
+      {
+        "term": "Pennelli personalizzati",
+        "definition": "Pennelli creati o modificati dall'artista per adattarli al proprio stile e flusso di lavoro.",
+        "example": "Limita il tuo set a 8 pennelli personalizzati: uno per schizzo, uno per blocco, uno per bordi, uno per texture."
+      },
+      {
+        "term": "Selezione a lazo",
+        "definition": "Strumento che crea una selezione a mano libera attorno a una zona per modificare solo quella parte.",
+        "example": "Seleziona col lazo il cielo, sfuma il bordo a 20 px e dipingi un gradiente."
+      },
+      {
+        "term": "Bacchetta magica",
+        "definition": "Strumento che seleziona aree di colore simile; utile per colori piatti, ma richiede soglia e bordi puliti.",
+        "example": "Seleziona il fondo bianco con tolleranza 10 e invertilo per isolare il personaggio."
+      },
+      {
+        "term": "Sfumatura della selezione",
+        "definition": "Ammorbidimento del bordo di una selezione per ottenere transizioni graduali invece di bordi netti.",
+        "example": "Sfuma di 30 px il bordo della zona luce per evitare un taglio visibile."
+      },
+      {
+        "term": "Trasformazione libera",
+        "definition": "Comando per ruotare, scalare e deformare un livello; ripetuti ricampionamenti degradano la qualità.",
+        "example": "Trasforma lo scudo una sola volta alla scala finale invece di ridimensionarlo più volte."
+      },
+      {
+        "term": "Deformazione a griglia (warp)",
+        "definition": "Trasformazione che piega un livello su una griglia di punti, usata per adattare tessuti, riflessi e textures.",
+        "example": "Deforma la texture della stoffa sul braccio piegato usando la griglia 4x4."
+      },
+      {
+        "term": "Liquify (fluidifica)",
+        "definition": "Strumento che spinge e tira i pixel come se fossero fluidi, utile per correggere proporzioni e forme.",
+        "example": "Con Liquify abbassa la spalla destra di 12 px prima di rifinire il tessuto."
+      },
+      {
+        "term": "Simmetria",
+        "definition": "Funzione che riflette automaticamente i tratti su uno o più assi, utile per veicoli, volti e disegni radiali.",
+        "example": "Attiva la simmetria verticale per disegnare un elmo e poi rompila con dettagli asimmetrici."
+      },
+      {
+        "term": "Dimensione e risoluzione del canvas",
+        "definition": "Dimensioni in pixel e densità (dpi) del file, decise in base all'uso: schermo a 72-150 dpi, stampa a 300 dpi.",
+        "example": "Per una copertina A4 in stampa serve un file di circa 2480x3508 px a 300 dpi."
+      },
+      {
+        "term": "Profondità di colore (bit depth)",
+        "definition": "Numero di bit per canale: 8 bit offrono 256 livelli, 16 bit ne offrono 65.536 e riducono il banding nei gradienti.",
+        "example": "Dipingi un cielo con gradiente morbido in 16 bit per evitare le strisce visibili."
+      },
+      {
+        "term": "Banding",
+        "definition": "Strisce visibili in un gradiente dovute a pochi livelli di colore disponibili; si riduce con rumore o con più bit.",
+        "example": "Aggiungi un rumore dell'1% sul cielo per rompere il banding del gradiente scuro."
+      },
+      {
+        "term": "Anteprima di navigazione (navigator)",
+        "definition": "Pannello che mostra l'intera immagine in piccolo mentre si lavora in dettaglio, utile per controllare la composizione.",
+        "example": "Tieni aperto il navigator in un angolo e guardalo ogni cinque minuti."
+      },
+      {
+        "term": "Zoom di lavoro",
+        "definition": "Livello di ingrandimento usato durante il disegno; si alterna zoom ampio per forme e stretto per rifiniture.",
+        "example": "Lavora al 25-50% per la composizione e arriva al 100% solo per gli occhi e le mani."
+      },
+      {
+        "term": "Cronologia e annulla",
+        "definition": "Registro delle azioni che consente di tornare indietro; in alcuni programmi si può anche creare un'istantanea.",
+        "example": "Crea un'istantanea prima di una modifica rischiosa per poter tornare in un clic."
+      },
+      {
+        "term": "Salvataggio incrementale",
+        "definition": "Pratica di salvare versioni numerate o datate di un file per poter recuperare stati precedenti.",
+        "example": "Salva eroe_v01, eroe_v02 e così via: se il cliente cambia idea hai ogni tappa."
+      },
+      {
+        "term": "Formato PSD",
+        "definition": "Formato nativo di Photoshop che conserva livelli, maschere, modalità di fusione e testo; è lo standard di consegna per i file di lavoro.",
+        "example": "Consegna il PSD con livelli nominati e raggruppati insieme a un PNG finale."
+      },
+      {
+        "term": "Formato PNG",
+        "definition": "Formato raster senza perdita con supporto alla trasparenza, adatto a illustrazioni con bordi netti e a sprite.",
+        "example": "Esporta le icone in PNG a 512x512 con sfondo trasparente."
+      },
+      {
+        "term": "Formato JPEG",
+        "definition": "Formato raster con compressione con perdita, leggero e adatto a immagini finali o anteprime, ma non a file modificabili.",
+        "example": "Invia al cliente un JPEG a qualità 90 per l'approvazione e conserva il PSD."
+      },
+      {
+        "term": "Formato TIFF",
+        "definition": "Formato raster senza perdita e con livelli opzionali, tipico di stampa professionale e archivio.",
+        "example": "Per la stampa d'arte consegna un TIFF a 16 bit in Adobe RGB."
+      },
+      {
+        "term": "Formato SVG (vettoriale)",
+        "definition": "Formato vettoriale che descrive forme con coordinate e curve; si ingrandisce senza perdita ed è adatto a loghi e icone.",
+        "example": "Disegna il logo in vettoriale per poterlo stampare su una tazza o su un cartellone."
+      },
+      {
+        "term": "Grafica vettoriale",
+        "definition": "Disegno basato su punti e curve matematiche (curve di Bézier) invece che su pixel, per forme nette a qualsiasi scala.",
+        "example": "Un emblema in vettoriale resta nitido sia su una scheda di 5 cm sia su un poster di 2 metri."
+      },
+      {
+        "term": "Curva di Bézier",
+        "definition": "Curva definita da punti di ancoraggio e maniglie di controllo che regolano direzione e curvatura; base degli strumenti penna vettoriali.",
+        "example": "Con tre punti di ancoraggio ben posizionati disegni un'onda senza spigoli."
+      },
+      {
+        "term": "Raster (immagine a pixel)",
+        "definition": "Immagine composta da una griglia di pixel, ideale per pittura e fotoritocco ma dipendente dalla risoluzione.",
+        "example": "Un dipinto raster di 4000x3000 px si stampa fino a 34x25 cm a 300 dpi."
+      },
+      {
+        "term": "Livello di riferimento",
+        "definition": "Livello (spesso una foto o uno schizzo) usato come guida e non incluso nell'esportazione finale.",
+        "example": "Metti la foto al 40% di opacità in un livello di riferimento bloccato e nascosto in esportazione."
+      },
+      {
+        "term": "Livello di schizzo",
+        "definition": "Livello di costruzione iniziale a bassa opacità su cui si traccia il disegno pulito o la pittura.",
+        "example": "Abbassa il livello di schizzo al 25% mentre dipingi i colori piatti."
+      },
+      {
+        "term": "Livello di regolazione",
+        "definition": "Livello non distruttivo che applica correzioni di colore o luminosità (curve, tonalità, bilanciamento) a tutto ciò che sta sotto.",
+        "example": "Metti una curva in cima ai livelli per scurire l'immagine del 10% senza toccare il dipinto."
+      },
+      {
+        "term": "Istogramma",
+        "definition": "Grafico che mostra la distribuzione dei valori di luminosità di un'immagine, utile per individuare ombre e luci tagliate.",
+        "example": "Se l'istogramma è tutto a sinistra, il dipinto è troppo scuro e dovresti alzare i mezzitoni."
+      },
+      {
+        "term": "Curve",
+        "definition": "Strumento di correzione che modifica i valori tramite una curva su un grafico, con controllo preciso su ombre, mezzitoni e luci.",
+        "example": "Una leggera curva a S aumenta il contrasto spostando i neri a 10 e i bianchi a 245."
+      },
+      {
+        "term": "Regolazione dei livelli (levels)",
+        "definition": "Strumento che regola punto nero, punto bianco e gamma per rimappare l'intervallo dei valori.",
+        "example": "Porta il punto nero a 12 e il bianco a 240 per riportare il dipinto a un intervallo sicuro."
+      },
+      {
+        "term": "Costruzione per masse (massing)",
+        "definition": "Approccio che parte dalle grandi macchie di valore e colore, con pennelli larghi e senza dettagli, per costruire la figura in modo solido.",
+        "example": "Con un pennello da 150 px stendi tre masse (cielo, rocce, acqua) prima di toccare qualsiasi dettaglio."
+      },
+      {
+        "term": "Fase di definizione (rendering)",
+        "definition": "Fase finale in cui si rifiniscono forme, bordi e materiali dopo che composizione, valori e colori sono stabili.",
+        "example": "Entra nel rendering solo dopo che il blocco di colore passa il controllo in scala di grigi."
+      },
+      {
+        "term": "Dal generale al particolare",
+        "definition": "Principio di lavoro che procede dalle grandi forme alle piccole, con pennelli e zoom via via più piccoli.",
+        "example": "Usa pennelli da 200, 80, 30 e infine 8 px nel corso della stessa tavola."
+      },
+      {
+        "term": "Overpaint (ridipingere sopra)",
+        "definition": "Dipingere direttamente su un livello sottostante o su una base (foto, 3D) per unificare stile, colore e dettaglio.",
+        "example": "Sul render grezzo di una stanza esegui un overpaint di luce e polvere in due ore."
+      },
+      {
+        "term": "Photobashing",
+        "definition": "Tecnica in cui si assemblano fotografie e texture per costruire velocemente un'immagine, poi fusa con pittura per unificarla.",
+        "example": "Per una città montana incolla tre foto di roccia e cinque di architettura, poi dipingi sopra per fondere luci."
+      },
+      {
+        "term": "Kitbashing digitale",
+        "definition": "Costruzione di forme e dettagli assemblando elementi preesistenti (modelli, brush, texture) che vengono modificati.",
+        "example": "Con un kit di 30 pezzi sci-fi costruisci un corridoio in venti minuti e poi lo dipingi sopra."
+      },
+      {
+        "term": "Dipingere con le textures",
+        "definition": "Uso di pennelli e immagini di materiali per dare rapidamente trama a superfici (pietra, tessuto, metallo) senza dipingerla tratto per tratto.",
+        "example": "Applica una texture di muschio con un pennello a spruzzo per coprire il muro in due passaggi."
+      },
+      {
+        "term": "Pennellata espressiva",
+        "definition": "Segno visibile e sicuro che lascia traccia del gesto, usato per vitalità e stile anziché per lisciare tutto.",
+        "example": "Lascia visibili le pennellate nel cielo e leviga solo il volto dell'eroe."
+      },
+      {
+        "term": "Sfumare (blending)",
+        "definition": "Fusione dei colori o valori adiacenti per ottenere transizioni morbide; si fa con pennello, smudge o mixer.",
+        "example": "Sfuma il bordo tra luce e mezzotono su un'area di 30 px con pennello morbido al 30% di flusso."
+      },
+      {
+        "term": "Strumento sfumino (smudge)",
+        "definition": "Strumento che trascina i pixel come se si spalmasse colore umido; efficace per sfumature, ma rischia di appiattire il dipinto.",
+        "example": "Usa lo smudge a 40% di forza solo per ammorbidire i bordi del fumo."
+      },
+      {
+        "term": "Sfumatura per accostamento",
+        "definition": "Alternativa allo smudge: affiancare pennellate di valori vicini così l'occhio le fonde, mantenendo vivace la superficie.",
+        "example": "Dipingi la guancia con otto pennellate di tre valori vicini e lasciale visibili."
+      },
+      {
+        "term": "Controllo dei bordi",
+        "definition": "Gestione consapevole di bordi netti, morbidi e perduti per guidare l'occhio e suggerire forma, distanza e luce.",
+        "example": "Rendi nitido il bordo della lama, morbido quello del ginocchio e perduto quello del mantello nell'ombra."
+      },
+      {
+        "term": "Pennellate di passaggio",
+        "definition": "Pennellate che fondono una forma nell'altra a metà passaggio, usate per dare continuità a un volume.",
+        "example": "Con tre pennellate di passaggio il mento si unisce al collo senza taglio netto."
+      },
+      {
+        "term": "Picchi di dettaglio",
+        "definition": "Zone di massima rifinitura messe in punti strategici (occhi, mani, oggetto chiave) mentre il resto resta più sintetico.",
+        "example": "Rifinisci solo le due mani e il volto: il resto del corpo resta a pennellate larghe."
+      },
+      {
+        "term": "Texture di superficie",
+        "definition": "Trama visiva che comunica il materiale: grana della pietra, intreccio della stoffa, porosità della pelle.",
+        "example": "Per un muro di pietra usa una texture a 12% di opacità sopra le luci e meno nelle ombre."
+      },
+      {
+        "term": "Resa dei materiali",
+        "definition": "Capacità di far percepire metallo, legno, pelle, tessuto o vetro con scelte di luce, bordo, riflesso e texture.",
+        "example": "Il metallo ha contrasto altissimo e riflessi netti, la stoffa transizioni morbide e sheen sottile."
+      },
+      {
+        "term": "Resa del metallo",
+        "definition": "Metodo per dipingere il metallo con contrasti forti, riflessi dell'ambiente, bordi netti e un velo di colore dalla luce.",
+        "example": "Su un'armatura lucida dipingi il cielo azzurro in alto e il terreno marrone in basso come riflessi."
+      },
+      {
+        "term": "Resa della pelle",
+        "definition": "Insieme di scelte per dipingere la pelle: variazioni di tinta, dispersione sottosuperficiale, luci morbide e piccoli rossori.",
+        "example": "Aggiungi un po' di rosso su naso, guance e orecchie e un po' di verde freddo sotto gli occhi."
+      },
+      {
+        "term": "Resa dei capelli",
+        "definition": "Metodo per dipingere i capelli come masse di luce e ombra con pochi fili definiti e riflessi lungo la direzione delle ciocche.",
+        "example": "Dipingi il volume dei capelli come tre grandi ciocche e disegna solo una decina di fili sui bordi."
+      },
+      {
+        "term": "Resa del tessuto",
+        "definition": "Metodo per rappresentare le stoffe attraverso pieghe, trama, peso e comportamento della luce.",
+        "example": "Un mantello di lana ha pieghe pesanti e poca luce speculare, la seta pieghe fini e riflessi larghi."
+      },
+      {
+        "term": "Resa del vetro e dell'acqua",
+        "definition": "Metodo per rappresentare trasparenza, riflessi e rifrazioni: fondo visibile attenuato e riflessi che aumentano all'inclinazione.",
+        "example": "Per una bottiglia dipingi lo sfondo deformato e due highlights lunghi e sottili ai bordi."
+      },
+      {
+        "term": "Resa del fuoco",
+        "definition": "Metodo per dipingere il fuoco con nucleo chiaro, bordi arancio e rosso, forme di fiamma allungate e alone di luce.",
+        "example": "Parti dal rosso scuro, aggiungi arancio e solo alla fine il giallo quasi bianco al centro."
+      },
+      {
+        "term": "Resa del fumo e della polvere",
+        "definition": "Metodo per dipingere masse morbide e trasparenti con bordi perduti, gradienti e illuminazione dall'esterno.",
+        "example": "Il fumo ha un lato in luce e uno in ombra come una sfera, ma con bordi frammentati."
+      },
+      {
+        "term": "Resa di vegetazione",
+        "definition": "Metodo per dipingere foglie e alberi come masse con tre valori e pochi dettagli sui bordi, evitando di disegnare ogni foglia.",
+        "example": "Dipingi la chioma con una macchia scura, una media e una chiara e sfrangia solo il contorno."
+      },
+      {
+        "term": "Resa della roccia",
+        "definition": "Metodo per rendere pietra e roccia con piani netti, spigoli ruvidi e variazioni di colore minime che comunicano peso.",
+        "example": "Taglia la roccia in piani con un pennello quadrato: piani superiori chiari, laterali scuri."
+      },
+      {
+        "term": "Resa del cielo e delle nuvole",
+        "definition": "Metodo per dipingere cielo e nuvole come gradienti con forme morbide, volume (luce sopra, ombra sotto) e prospettiva.",
+        "example": "Le nuvole vicino all'orizzonte sono più piccole, piatte e chiare di quelle sopra la testa."
+      },
+      {
+        "term": "Foschia (haze)",
+        "definition": "Strato di foschia che schiarisce e desatura gli oggetti più lontani, aumentando la profondità.",
+        "example": "Una sfumatura azzurra al 20% sopra la seconda fila di colline dà subito più profondità."
+      },
+      {
+        "term": "Rumore e grana",
+        "definition": "Rumore di grana aggiunto per unificare l'immagine, evitare banding e dare un aspetto più organico.",
+        "example": "Applica una grana monocromatica del 2% a tutta l'immagine come ultimo passaggio."
+      },
+      {
+        "term": "Aberrazione cromatica",
+        "definition": "Effetto ottico in cui i colori si separano ai bordi del quadro; usato in dosi minime per simulare un'ottica.",
+        "example": "Sposta il canale rosso di 2 px a sinistra ai bordi per un effetto lente sottile."
+      },
+      {
+        "term": "Profondità di campo",
+        "definition": "Zona di nitidezza intorno al fuoco; il resto sfuoca progressivamente. In pittura si simula con bordi più morbidi nei piani fuori fuoco.",
+        "example": "Sfuoca di 8 px lo sfondo e lascia nitido solo il soggetto, per rendere la profondità di una foto."
+      },
+      {
+        "term": "Bokeh",
+        "definition": "Aspetto delle luci fuori fuoco come dischi morbidi, usato per dare senso di distanza e atmosfera fotografica.",
+        "example": "Dipingi le luci della città come cerchi di 40 px a opacità 50% dietro l'eroina."
+      },
+      {
+        "term": "Motion blur",
+        "definition": "Sfocatura lungo la direzione del movimento che comunica velocità; va applicata alle parti che si muovono, non a tutto.",
+        "example": "Applica un motion blur di 30 px alle ruote e agli arti del cavaliere ma non al volto."
+      },
+      {
+        "term": "Effetti di particelle dipinti",
+        "definition": "Scintille, polvere, cenere o neve dipinte a mano per dare vita all'atmosfera; si usano in scarsa quantità e con dimensioni variabili.",
+        "example": "Aggiungi 30 scintille di tre dimensioni attorno al fabbro, concentrate vicino alla forgia."
+      },
+      {
+        "term": "Pennello a dispersione (scatter brush)",
+        "definition": "Pennello che sparge elementi (foglie, pietre, erba) in modo casuale lungo il tracciato per riempire velocemente superfici naturali.",
+        "example": "Usa uno scatter brush di sassolini lungo il sentiero e poi ritocca a mano i primi piani."
+      },
+      {
+        "term": "Pennello di fogliame",
+        "definition": "Pennello progettato per produrre masse di foglie con forme variate; richiede ritocco manuale per evitare ripetizioni evidenti.",
+        "example": "Dopo il pennello di fogliame, cancella le ripetizioni più evidenti e aggiungi tre foglie grandi in primo piano."
+      },
+      {
+        "term": "Correzione di valori a fine lavoro",
+        "definition": "Ultimo controllo e aggiustamento dei valori per garantire leggibilità, spesso con livelli di regolazione e piccoli ritocchi.",
+        "example": "Nel final value pass schiarisci di 10 punti il volto e scurisci di 8 il bordo del quadro."
+      },
+      {
+        "term": "Vignettatura",
+        "definition": "Leggero scurimento ai bordi che concentra lo sguardo sul centro; da usare con sobrietà per non sembrare artificiale.",
+        "example": "Applica una vignettatura del 10% a bordi larghi per spingere l'occhio verso la figura."
+      },
+      {
+        "term": "Nitidezza finale (sharpening)",
+        "definition": "Operazione di accentuazione dei bordi prima dell'esportazione, adattata alla dimensione di uscita per evitare aloni.",
+        "example": "Dopo il ridimensionamento a 1920 px applica una maschera di contrasto di raggio 0,6."
+      },
+      {
+        "term": "Ridimensionamento e ricampionamento",
+        "definition": "Cambio della risoluzione di un'immagine con interpolazione; scalare verso il basso va bene, scalare verso l'alto degrada.",
+        "example": "Dipingi a 4000 px e riduci a 2000 per l'invio: la nitidezza ne guadagna."
+      },
+      {
+        "term": "Dipingere a dimensione di consegna",
+        "definition": "Scelta di lavorare con un canvas già pari o superiore alla risoluzione di consegna, per evitare ricampionamenti dannosi.",
+        "example": "Per una cover da 3000x4500 px lavora già a 3000x4500 e non ingrandire mai a fine lavoro."
+      },
+      {
+        "term": "Studio di materiali (material study)",
+        "definition": "Piccolo dipinto dedicato a un solo materiale per capire come reagisce alla luce, da riutilizzare come riferimento.",
+        "example": "Dipingi sfere in cuoio, ferro, seta e pietra con la stessa luce per confrontarne le risposte."
+      },
+      {
+        "term": "Studio di luce (light study)",
+        "definition": "Dipinto rapido che esplora una situazione di luce con forme semplificate, per risolvere atmosfera e valori.",
+        "example": "In 30 minuti dipingi la stessa scena con sole alto, tramonto e luna e confronta i valori."
+      },
+      {
+        "term": "Studio di colore (colour study)",
+        "definition": "Piccolo dipinto in cui si provano combinazioni di colore e atmosfere prima dell'opera finale.",
+        "example": "Prepara quattro studi di colore a 800 px per scegliere tra una palette calda e una fredda."
+      },
+      {
+        "term": "Dipinto veloce (speedpaint)",
+        "definition": "Dipinto realizzato in tempi brevi, di solito entro 1-2 ore, per esplorare idee, atmosfere e padronanza del gesto.",
+        "example": "Uno speedpaint di 60 minuti usa solo tre pennelli e nessuna rifinitura."
+      },
+      {
+        "term": "Concept art",
+        "definition": "Disegni e dipinti di esplorazione che traducono un'idea in immagini per comunicare design, atmosfera e fattibilità a un team di sviluppo prima della produzione.",
+        "example": "Per un nuovo boss produci dodici concept in silhouette, tre dipinti di colore e una tavola di dettagli."
+      },
+      {
+        "term": "Brief creativo (design brief)",
+        "definition": "Documento che definisce lo scopo, il pubblico, i vincoli tecnici e lo stile di un asset da progettare.",
+        "example": "Il brief indica: personaggio giocabile, 8 teste di altezza, palette fredda, max 4 colori di armatura."
+      },
+      {
+        "term": "Esplorazione di sagome (silhouette exploration)",
+        "definition": "Fase in cui si disegnano molte sagome nere e piccole di un design per scegliere le più riconoscibili prima di aggiungere dettagli.",
+        "example": "Disegna 30 sagome di cavaliere da 3 cm e scegli le tre che si distinguono a colpo d'occhio."
+      },
+      {
+        "term": "Linguaggio delle forme (shape language)",
+        "definition": "Uso consapevole di cerchi, quadrati e triangoli per comunicare personalità: tondo amichevole, quadrato solido, triangolo aggressivo.",
+        "example": "Il mercante è fatto di cerchi, il guardiano di quadrati e il traditore di triangoli e angoli taglienti."
+      },
+      {
+        "term": "Leggibilità a distanza",
+        "definition": "Capacità di un design di restare riconoscibile quando è piccolo o visto da lontano, come accade nelle inquadrature di gioco.",
+        "example": "Controlla l'unità a 64 px di altezza: se non distingui l'arco dalla spada, accentua la sagoma."
+      },
+      {
+        "term": "Design iterativo",
+        "definition": "Processo di creare varianti successive di un design e raffinarle in base al feedback, partendo da molte idee e riducendo.",
+        "example": "Dalla prima ronda di 20 sagome ne passano 5 in colore e poi 1 in modello finale."
+      },
+      {
+        "term": "Round di feedback",
+        "definition": "Ciclo di revisione in cui art director e team commentano i concept e chiedono modifiche; va documentato per evitare incomprensioni.",
+        "example": "Dopo il secondo round l'art director chiede un elmo più basso e uno spallaccio asimmetrico."
+      },
+      {
+        "term": "Scheda di personaggio (model sheet)",
+        "definition": "Tavola con un personaggio in più viste (fronte, lato, retro, tre quarti) e dettagli, che fa da riferimento per modellatori e animatori.",
+        "example": "Il model sheet riporta la vista frontale, laterale e posteriore alla stessa scala, con le misure in teste."
+      },
+      {
+        "term": "Turnaround (giro delle viste)",
+        "definition": "Insieme di viste ortogonali dello stesso personaggio o oggetto, allineate sulle stesse linee guida orizzontali.",
+        "example": "Un turnaround ha quattro viste: fronte, tre quarti anteriore, profilo e retro, con linee a 0, 50 e 100%."
+      },
+      {
+        "term": "Tavola dei dettagli (callout sheet)",
+        "definition": "Pagina che ingrandisce parti importanti di un design (volto, fibbia, arma) con note su materiali, colori e funzione.",
+        "example": "Nel callout sheet segna: «cuoio nero opaco, rivetti in ottone, 4 cinghie»."
+      },
+      {
+        "term": "Tavola dei colori (colour model sheet)",
+        "definition": "Tavola con le colorazioni definitive di un personaggio, con campioni di colore e indicazioni sulle luci e ombre.",
+        "example": "La tavola dei colori riporta i codici esadecimali di pelle, tessuto, metallo e occhi."
+      },
+      {
+        "term": "Scheda delle pose (pose sheet)",
+        "definition": "Tavola con pose caratteristiche del personaggio (riposo, corsa, attacco), per definirne postura e personalità.",
+        "example": "Il pose sheet include sei pose che mostrano che l'eroe è sicuro ma goffo."
+      },
+      {
+        "term": "Scheda di dimensioni",
+        "definition": "Tavola che mette in fila più personaggi o creature a scala per mostrare altezze e proporzioni relative.",
+        "example": "Nella scheda di dimensioni il troll è alto 3 metri e l'eroe 1,8, con una griglia da 50 cm."
+      },
+      {
+        "term": "Design di costume",
+        "definition": "Progettazione dell'abbigliamento di un personaggio: storia, materiali, funzione, culture e stratificazione che raccontano chi è.",
+        "example": "Il costume del cacciatore ha una pelliccia di lupo, bende ai polsi e una borsa per le erbe."
+      },
+      {
+        "term": "Design di armi",
+        "definition": "Progettazione di armi credibili e leggibili, considerando impugnatura, peso, funzione, personalità e riconoscibilità in gioco.",
+        "example": "La spada del paladino ha una lama larga 7 cm, elsa bilanciata e un simbolo che si legge anche da lontano."
+      },
+      {
+        "term": "Design di veicoli",
+        "definition": "Progettazione di mezzi con logica meccanica, funzione, ingombri e stile coerente con il mondo di gioco.",
+        "example": "Un mezzo da esplorazione ha sei ruote alte 1,2 metri e un cockpit per due persone."
+      },
+      {
+        "term": "Design di creature",
+        "definition": "Progettazione di creature credibili basate su anatomia, ecologia e funzione, con silhouette e comportamento riconoscibili.",
+        "example": "Una creatura delle caverne ha occhi minuscoli, orecchie enormi e zampe lunghe per muoversi in cunicoli."
+      },
+      {
+        "term": "Design di ambienti",
+        "definition": "Progettazione di luoghi con struttura, atmosfera, storia e funzione di gioco, che comunicano chi li abita e cosa è accaduto.",
+        "example": "Una miniera abbandonata ha binari arrugginiti, lanterne rotte e un sentiero luminoso verso l'uscita."
+      },
+      {
+        "term": "Design di props (oggetti di scena)",
+        "definition": "Progettazione degli oggetti che popolano la scena e aggiungono carattere e funzionalità: casse, lanterne, mobili.",
+        "example": "Una cassa di rifornimento ha lucchetto, due etichette e un taglio laterale che indica cosa contiene."
+      },
+      {
+        "term": "Design di interfaccia ambientale (diegetica)",
+        "definition": "Progettazione di elementi che appartengono al mondo (terminali, insegne, mappe) e spiegano ruoli o regole senza testo esterno.",
+        "example": "Un santuario con tre candele accese comunica ai giocatori che il checkpoint è attivo."
+      },
+      {
+        "term": "Pilastri di design (design pillars)",
+        "definition": "Pochi principi guida (3-5) che orientano ogni scelta visiva di un progetto e ne mantengono la coerenza.",
+        "example": "I pilastri sono: «mondo antico che resiste», «luce calda come speranza» e «forme grandi e semplici»."
+      },
+      {
+        "term": "Ricerca visiva (visual research)",
+        "definition": "Raccolta di immagini, storia, scienza e riferimenti culturali per fondare un design in realtà credibili.",
+        "example": "Per una città di mare studia porti medievali, costruzioni su palafitte e navi mercantili."
+      },
+      {
+        "term": "Bacheca di riferimenti (moodboard)",
+        "definition": "Collage di immagini che definisce atmosfera, palette, stile e materiali di un progetto; guida le scelte senza imporre soluzioni.",
+        "example": "La moodboard della palude ha 24 immagini: nebbia, legno marcio, luci di lanterna e cibo cotto."
+      },
+      {
+        "term": "Guida allo stile (style guide)",
+        "definition": "Documento che stabilisce regole visive (forme, colori, linee, texture) per mantenere coerenza tra molti artisti.",
+        "example": "La style guide specifica: contorni da 3 px, ombre piatte in due toni e nessun gradiente nei vestiti."
+      },
+      {
+        "term": "Pittura di atmosfera (mood painting)",
+        "definition": "Dipinto di bassa finitura che comunica emozione e luce di una scena senza dettagli di design.",
+        "example": "Un mood painting di 1200 px mostra la valle nella nebbia, con una sola lanterna lontana."
+      },
+      {
+        "term": "Immagine chiave (key art)",
+        "definition": "Illustrazione di punta che rappresenta il gioco per copertine, store e promozione; ha massima rifinitura e un'idea forte.",
+        "example": "La key art mostra l'eroe di spalle davanti al castello con il drago come ombra nel cielo."
+      },
+      {
+        "term": "Illustrazione promozionale",
+        "definition": "Illustrazione per marketing (banner, social, trailer) che adatta l'identità del gioco a formati e ritagli diversi.",
+        "example": "Prepara la stessa scena in 16:9, 1:1 e 9:16 spostando il personaggio fuori dai margini di sicurezza."
+      },
+      {
+        "term": "Splash art",
+        "definition": "Illustrazione grande e di forte impatto di un personaggio, tipica dei giochi online per presentare eroi, skin e stagioni.",
+        "example": "La splash art dell'arciera usa una posa in scorcio, effetti di luce e una diagonale dominante."
+      },
+      {
+        "term": "Illustrazione di carta (card art)",
+        "definition": "Illustrazione per carte collezionabili, in formato fisso con regole di composizione, leggibilità a piccola scala e spazio per testo.",
+        "example": "Per una carta 63x88 mm lascia la fascia bassa libera da dettagli per le regole di testo."
+      },
+      {
+        "term": "Illustrazione di icona",
+        "definition": "Illustrazione piccola e semplificata di un oggetto o abilità, progettata per essere leggibile a 64 px o meno.",
+        "example": "Un'icona di pozione usa tre valori, una sagoma netta e un solo accento di colore."
+      },
+      {
+        "term": "Ritratto per dialoghi",
+        "definition": "Illustrazione busto o volto di un personaggio con varie espressioni, mostrata nei dialoghi e nelle interfacce.",
+        "example": "Ogni personaggio ha sei ritratti da 512x512 px con espressioni neutra, felice, triste, arrabbiata e sorpresa."
+      },
+      {
+        "term": "Illustrazione di livello (level paintover)",
+        "definition": "Dipinto fatto sopra uno screenshot o blockout 3D per mostrare illuminazione, colore e dettagli finali dell'ambiente.",
+        "example": "Sul blockout della sala dipingi torce, polvere e un trono: poi i modellatori lo traducono in asset."
+      },
+      {
+        "term": "Blockout",
+        "definition": "Versione grezza dell'ambiente con forme semplici (scatole, cilindri) per testare scala, percorsi e composizione prima di rifinire.",
+        "example": "Nel blockout la sala è un parallelepipedo di 20x12x8 metri, usato per verificare la visuale."
+      },
+      {
+        "term": "Dipinto di corridoio (route painting)",
+        "definition": "Dipinto che mostra il percorso del giocatore con indizi visivi (luce, colore, linee) che orientano senza testo.",
+        "example": "La luce calda dell'uscita sulla destra e le linee del pavimento guidano il giocatore al ponte."
+      },
+      {
+        "term": "Landmark (punto di riferimento)",
+        "definition": "Elemento riconoscibile e visibile da lontano che aiuta a orientarsi nell'ambiente e funge da obiettivo.",
+        "example": "Una torre rossa su una collina funziona da landmark e si vede da ogni zona della mappa."
+      },
+      {
+        "term": "Biomi e identità di regione",
+        "definition": "Differenze di paesaggio, colori e architettura tra regioni del gioco che aiutano a distinguerle e a ricordare dove si è.",
+        "example": "La regione del deserto usa ocra e ombre viola, quella del bosco verdi saturi con luce fredda."
+      },
+      {
+        "term": "Architettura per cultura",
+        "definition": "Progettazione di edifici che riflettono la storia, la religione e il clima di una cultura fittizia o reale.",
+        "example": "Un popolo di montagna costruisce case con tetti spioventi a 60 gradi per la neve e muri di pietra spessi 70 cm."
+      },
+      {
+        "term": "Storia ambientale (environmental storytelling)",
+        "definition": "Narrazione attraverso dettagli visivi (rovine, oggetti, tracce) che fanno intuire cosa è accaduto senza spiegarlo.",
+        "example": "Un tavolo apparecchiato e coperto di polvere, con tre sedie rovesciate, suggerisce una fuga improvvisa."
+      },
+      {
+        "term": "Ricorrenza di motivi (visual motifs)",
+        "definition": "Elementi grafici ripetuti nel progetto (simbolo, forma, colore) che legano personaggi e luoghi a una fazione o tema.",
+        "example": "Il motivo della mezzaluna ricorre su elmi, bandiere e archi della città lunare."
+      },
+      {
+        "term": "Design di fazioni",
+        "definition": "Progettazione visiva di gruppi con tratti distintivi (colori, forme, materiali, simboli) che li rendono immediatamente riconoscibili.",
+        "example": "La fazione degli artigiani usa ottone e rosso, quella dei nomadi tessuti ocra e simboli a spirale."
+      },
+      {
+        "term": "Evoluzione di design (tier)",
+        "definition": "Variazioni progressive di un design per mostrare livelli di potere o avanzamento, con aggiunte coerenti e crescita visiva.",
+        "example": "L'armatura di livello 1 è di cuoio, il livello 2 aggiunge placche, il livello 3 un mantello e luci dorate."
+      },
+      {
+        "term": "Varianti cromatiche (palette swap)",
+        "definition": "Versioni dello stesso design con colori diversi per squadre, rarità o nemici simili, mantenendo la leggibilità.",
+        "example": "Il guerriero rosso e quello blu usano la stessa sagoma e differiscono per tinta e simbolo."
+      },
+      {
+        "term": "Design modulare",
+        "definition": "Progettazione di elementi componibili (pezzi di armatura, stanze) che consentono molte varianti con meno asset.",
+        "example": "Con 6 elmi, 5 busti e 4 paia di gambe modulari il gioco ottiene 120 combinazioni."
+      },
+      {
+        "term": "Fattibilità di produzione",
+        "definition": "Valutazione di quanto un design sia realizzabile entro tempo, budget e limiti tecnici di modellazione, animazione e motore.",
+        "example": "Un mantello con 200 pieghe animate non è fattibile: semplificalo a 12 pieghe e una fisica leggera."
+      },
+      {
+        "term": "Budget di dettaglio",
+        "definition": "Quantità di dettagli di un design che il team può realizzare e gestire, bilanciata con leggibilità e costo.",
+        "example": "Dai al nemico comune 3 dettagli principali e al boss 12."
+      },
+      {
+        "term": "Revisione con l'art director",
+        "definition": "Incontro in cui l'art director valuta i concept rispetto agli obiettivi, scegliendo cosa proseguire, modificare o scartare.",
+        "example": "Prepara cinque concept e una domanda per ciascuno: ottieni feedback più mirato."
+      },
+      {
+        "term": "Passaggio ai modellatori (handoff)",
+        "definition": "Consegna di concept, riferimenti e annotazioni al team di modellazione, con tutto il necessario per ricostruire il design in 3D.",
+        "example": "Nel pacchetto di consegna includi turnaround, callout, color sheet e una nota sulle dimensioni in metri."
+      },
+      {
+        "term": "Visual development",
+        "definition": "Fase di preproduzione in cui si definisce l'aspetto di un mondo, dei personaggi e dell'atmosfera tramite illustrazioni, studi di colore e ricerca di stile.",
+        "example": "Nella visual development di un platform si decidono forme, palette e luce prima che parta la modellazione."
+      },
+      {
+        "term": "Look development (look dev)",
+        "definition": "Ricerca e definizione dell'aspetto finale di un prodotto: materiali, illuminazione, colore e trattamento, verificati su test prima della produzione.",
+        "example": "Il look dev di un gioco dipinto a mano testa lo stesso corridoio con tre stili di pennello."
+      },
+      {
+        "term": "Dipinto chiave (keyframe)",
+        "definition": "Illustrazione finita di un momento centrale della storia o del gioco che definisce atmosfera, composizione e illuminazione.",
+        "example": "Dipingi un keyframe del boss nell'arena con luce rossa dal basso e pubblico in ombra."
+      },
+      {
+        "term": "Studio di atmosfera",
+        "definition": "Esplorazione rapida delle emozioni della scena attraverso luce, colore e inquadratura, senza risolvere il design.",
+        "example": "Dipingi quattro studi di atmosfera del villaggio: alba, nebbia, tempesta e notte di festa."
+      },
+      {
+        "term": "Colour keys (chiavi di colore)",
+        "definition": "Serie di piccoli dipinti che definiscono il colore e la luce di ciascun momento chiave di un progetto.",
+        "example": "Dieci colour keys da 600 px mostrano come il verde dell'inizio diventa viola e poi rosso."
+      },
+      {
+        "term": "Palette di progetto",
+        "definition": "Insieme di colori scelti per il progetto e usati come riferimento per ambienti, personaggi e interfaccia.",
+        "example": "La palette del progetto ha 12 colori base e 6 accenti, ciascuno con nome e codice."
+      },
+      {
+        "term": "Esplorazione di stile (style exploration)",
+        "definition": "Prove di approcci visivi diversi (realistico, stilizzato, dipinto, cel shading) applicate allo stesso soggetto per scegliere la direzione.",
+        "example": "Prova lo stesso personaggio in tre stili e confronta quanto bene si leggono a 128 px."
+      },
+      {
+        "term": "Stilizzazione",
+        "definition": "Processo di trasformare un soggetto reale in una versione semplificata con regole coerenti di forma, colore e dettaglio.",
+        "example": "Stilizza gli alberi in coni a tre livelli e foglie a cuneo, e applica la stessa regola a tutto il bosco."
+      },
+      {
+        "term": "Sintesi di stile (style distillation)",
+        "definition": "Estrazione dei tratti essenziali di uno stile (linee, forme, trattamento della luce) in regole applicabili da altri artisti.",
+        "example": "Descrivi lo stile in cinque regole: contorni spessi, ombre piatte, luce calda, volumi semplici e niente texture."
+      },
+      {
+        "term": "Coerenza visiva",
+        "definition": "Uniformità di stile, scala, colore e linguaggio in tutti gli asset di un progetto, necessaria per un mondo credibile.",
+        "example": "Un oggetto realistico in un mondo a pennellate pittoriche rompe la coerenza visiva."
+      },
+      {
+        "term": "Identità visiva",
+        "definition": "Insieme di elementi grafici (forme, palette, simboli) che rende un gioco o una serie immediatamente riconoscibile.",
+        "example": "L'identità visiva del gioco è composta da forme circolari, arancio e turchese e un simbolo a occhio."
+      },
+      {
+        "term": "Tono visivo",
+        "definition": "Impressione emotiva complessiva dell'immagine (cupa, giocosa, solenne), determinata da luce, colore, forma e ritmo.",
+        "example": "Un tono giocoso usa linee tonde, colori saturi e luce frontale; uno cupo usa angoli, ombre profonde e basso contrasto."
+      },
+      {
+        "term": "Regole del mondo",
+        "definition": "Principi fisici, culturali e tecnologici di un mondo fittizio che guidano scelte coerenti di design.",
+        "example": "In un mondo senza metallo, armi e armature sono di osso, legno e vetro vulcanico."
+      },
+      {
+        "term": "Pannello di ricerca (research board)",
+        "definition": "Tavola che organizza immagini, note e idee su un tema per condividere la ricerca con il team.",
+        "example": "Il research board sulle navi vichinghe riporta carene, vele e mercanzie con didascalie."
+      },
+      {
+        "term": "Tavola d'ambiente (environment sheet)",
+        "definition": "Pagina con vedute, dettagli, palette e annotazioni che definiscono un luogo del gioco.",
+        "example": "L'environment sheet del porto include tre vedute, la palette e sei oggetti tipici."
+      },
+      {
+        "term": "Pittura di scena (scene painting)",
+        "definition": "Dipinto di una scena completa che mostra personaggi, ambiente e luce in un momento della storia.",
+        "example": "Una scena di 2000x1000 px mostra la squadra che entra nella caverna con una lanterna."
+      },
+      {
+        "term": "Illustrazione narrativa",
+        "definition": "Illustrazione che racconta un momento di una storia, con elementi che suggeriscono prima, durante e dopo.",
+        "example": "Una tavola con una tazza ancora calda e la porta spalancata racconta una partenza improvvisa."
+      },
+      {
+        "term": "Illustrazione editoriale",
+        "definition": "Illustrazione per giornali, riviste e siti che interpreta un testo con una metafora visiva, in tempi rapidi e con formato fisso.",
+        "example": "Per un articolo sulla solitudine disegna una figura su un'isola formata da un cuscino."
+      },
+      {
+        "term": "Illustrazione concettuale",
+        "definition": "Illustrazione che comunica un'idea astratta tramite metafora, simbolo o associazione visiva, più che un racconto letterale.",
+        "example": "Per «fiducia» disegna due mani che reggono un ponte di fili sospeso sopra il vuoto."
+      },
+      {
+        "term": "Illustrazione di copertina",
+        "definition": "Illustrazione per copertine di libri, album o giochi, che deve catturare l'attenzione e funzionare in miniatura e in grande.",
+        "example": "Una copertina fantasy ha un punto focale chiaro e lascia il terzo alto libero per il titolo."
+      },
+      {
+        "term": "Illustrazione per libro per l'infanzia",
+        "definition": "Illustrazione a colori per libri illustrati, con personaggi coerenti da pagina a pagina e ritmo narrativo.",
+        "example": "Un albo di 32 pagine alterna doppie pagine piene e vignette piccole per dare respiro."
+      },
+      {
+        "term": "Doppia pagina (spread)",
+        "definition": "Illustrazione che occupa due pagine affiancate; la piega centrale richiede di evitare volti o dettagli chiave nel centro.",
+        "example": "Nello spread orizzontale lascia il fulcro a un terzo e fai attraversare la piega solo dal cielo."
+      },
+      {
+        "term": "Vignetta",
+        "definition": "Illustrazione incorniciata che racconta un singolo istante, con inquadratura e testo chiari.",
+        "example": "Una vignetta di tre elementi (volto, mano, oggetto) è leggibile in meno di due secondi."
+      },
+      {
+        "term": "Storyboard",
+        "definition": "Sequenza di disegni che pianifica inquadrature, ritmo e azione di una scena narrata, usata per cinema, cutscene e trailer.",
+        "example": "Una cutscene di 40 secondi richiede circa 12 pannelli di storyboard con note di durata."
+      },
+      {
+        "term": "Animatic",
+        "definition": "Storyboard montato in sequenza con tempi, audio e movimenti di camera sommari, per verificare il ritmo prima dell'animazione.",
+        "example": "L'animatic mostra che la scena dura 4 secondi di troppo: tagli due inquadrature."
+      },
+      {
+        "term": "Piani di ripresa (shot types)",
+        "definition": "Classificazione delle inquadrature (campo lungo, piano americano, primo piano, dettaglio) che orienta lo storyboard e le illustrazioni.",
+        "example": "Alterna un campo lungo di 20 metri a un dettaglio dell'occhio per creare ritmo."
+      },
+      {
+        "term": "Regola dei 180 gradi",
+        "definition": "Norma secondo cui la camera resta su un lato dell'asse tra due soggetti per mantenere la direzione dello sguardo e dello spazio.",
+        "example": "In un dialogo, tieni il personaggio A sempre a sinistra e il B a destra in tutte le vignette."
+      },
+      {
+        "term": "Ritmo narrativo",
+        "definition": "Distribuzione di momenti di tensione e di riposo nella sequenza di immagini, per mantenere interesse e comprensione.",
+        "example": "Dopo tre tavole d'azione, inserisci una pausa silenziosa con una sola figura."
+      },
+      {
+        "term": "Posa narrativa",
+        "definition": "Posa pensata per raccontare in un'unica immagine chi è il personaggio e cosa sta facendo, evitando posture generiche.",
+        "example": "Un fabbro stanco è chino sull'incudine con spalle cadenti e martello appoggiato al ginocchio."
+      },
+      {
+        "term": "Gesto riconoscibile",
+        "definition": "Movimento o atteggiamento distintivo che identifica un personaggio, ripetuto in più immagini.",
+        "example": "Il mago si tocca sempre la barba con la mano destra: il gesto lo rende riconoscibile anche in silhouette."
+      },
+      {
+        "term": "Contrasto di personalità",
+        "definition": "Costruzione di coppie o gruppi di personaggi con forme, colori e pose opposte per mettere in evidenza i ruoli.",
+        "example": "Un eroe alto e squadrato accanto a un compagno basso e rotondo si distinguono subito."
+      },
+      {
+        "term": "Gruppo di personaggi (cast design)",
+        "definition": "Progettazione di più personaggi in modo che siano distinguibili per silhouette, colore e ruolo anche in gruppo.",
+        "example": "In una squadra di cinque ogni eroe ha una sagoma diversa e un colore dominante diverso."
+      },
+      {
+        "term": "Arco visivo del personaggio",
+        "definition": "Cambiamento dell'aspetto di un personaggio lungo la storia (costume, postura, colore) che riflette la sua evoluzione.",
+        "example": "L'eroina inizia con abiti sbiaditi e termina con un mantello rosso sul quale spicca una cicatrice."
+      },
+      {
+        "term": "Inquadratura di apertura (establishing shot)",
+        "definition": "Inquadratura ampia che introduce un luogo e ne definisce scala, atmosfera e relazioni spaziali.",
+        "example": "Un'inquadratura iniziale mostra la città sulla scogliera con la nave come unico elemento mobile."
+      },
+      {
+        "term": "Punto di vista soggettivo",
+        "definition": "Immagine vista dagli occhi di un personaggio, che coinvolge lo spettatore nella sua esperienza.",
+        "example": "Il POV del soldato mostra le sue mani, il fucile e il fumo all'altezza di 1,6 m."
+      },
+      {
+        "term": "Silhouette di scena",
+        "definition": "Lettura della scena in soli valori scuri e chiari per verificare chiarezza dell'azione e gerarchia.",
+        "example": "Se la scena a due figure si legge anche in nero, la composizione funziona."
+      },
+      {
+        "term": "Linee di forza e direzione di lettura",
+        "definition": "Orientamento dominante (da sinistra a destra in occidente) che guida lo sguardo e il senso di avanzamento dell'immagine.",
+        "example": "Un personaggio che avanza da sinistra a destra sembra procedere, uno da destra a sinistra tornare."
+      },
+      {
+        "term": "Contrasto narrativo",
+        "definition": "Accostamento di elementi opposti (calma e minaccia, piccolo e grande) che crea tensione e significato nell'immagine.",
+        "example": "Un bambino con un aquilone davanti a una diga che si incrina crea tensione senza azione."
+      },
+      {
+        "term": "Ironia visiva",
+        "definition": "Effetto per cui l'immagine contraddice o sovverte il suo contesto per sorprendere o criticare.",
+        "example": "Un guerriero spaventato da un gattino capovolge l'attesa di forza."
+      },
+      {
+        "term": "Dettaglio rivelatore",
+        "definition": "Particolare piccolo ma significativo che cambia l'interpretazione della scena quando notato.",
+        "example": "Un anello d'argento sul dito del monaco rivela la sua vita precedente."
+      },
+      {
+        "term": "Simbolismo visivo",
+        "definition": "Uso di oggetti, colori o forme con significato convenzionale per comunicare temi senza testo.",
+        "example": "Una candela spenta accanto a una clessidra comunica la fine di un tempo."
+      },
+      {
+        "term": "Narrazione per sequenze (sequential art)",
+        "definition": "Forma d'arte basata su immagini in sequenza (fumetto, storyboard) che crea significato nel passaggio da un'immagine all'altra.",
+        "example": "Tra due vignette il lettore deduce da solo che il personaggio è caduto dal ponte."
+      },
+      {
+        "term": "Interspazio (gutter)",
+        "definition": "Spazio tra le vignette in cui il lettore completa mentalmente l'azione; la sua larghezza influenza il ritmo.",
+        "example": "Un gutter largo 6 mm rallenta il ritmo, uno di 2 mm lo accelera."
+      },
+      {
+        "term": "Impaginazione della tavola (page layout)",
+        "definition": "Disposizione delle vignette su una pagina, con dimensioni, forme e ordine di lettura che regolano il ritmo.",
+        "example": "Una tavola con una vignetta larga in alto e quattro piccole in basso crea un ritmo di apertura e accelerazione."
+      },
+      {
+        "term": "Leggibilità del testo nell'immagine",
+        "definition": "Posizionamento e trattamento di titoli e didascalie sull'illustrazione per garantire contrasto sufficiente e nessuna interferenza con i dettagli.",
+        "example": "Scurisci il cielo del 20% dietro il titolo bianco per ottenere un rapporto di contrasto sopra 4,5."
+      },
+      {
+        "term": "Commissione",
+        "definition": "Incarico retribuito per realizzare un'illustrazione secondo specifiche, tempi e condizioni concordati con un committente.",
+        "example": "Prima di accettare la commissione chiedi formato, usi, scadenza, numero di revisioni e compenso."
+      },
+      {
+        "term": "Preventivo",
+        "definition": "Stima scritta del compenso e dei tempi di un lavoro, in base a complessità, dimensioni, diritti d'uso e revisioni.",
+        "example": "Un preventivo per una copertina include bozzetto, colori, 2 revisioni e licenza editoriale per 24 mesi."
+      },
+      {
+        "term": "Contratto di cessione dei diritti",
+        "definition": "Accordo che stabilisce quali usi dell'opera il committente può fare, per quanto tempo, in quali territori e con quali esclusive.",
+        "example": "Il contratto limita l'uso al packaging in Europa per 3 anni, con possibilità di rinnovo."
+      },
+      {
+        "term": "Diritti d'autore",
+        "definition": "Diritti legali dell'autore sull'opera, in particolare di riproduzione e uso; restano all'artista salvo cessione scritta.",
+        "example": "Un'illustrazione resta tua anche se pagata, a meno che il contratto non preveda la cessione."
+      },
+      {
+        "term": "Lavoro su commissione (work for hire)",
+        "definition": "Regime in cui i diritti sull'opera spettano al committente o datore di lavoro; le regole variano per Paese e vanno lette nel contratto.",
+        "example": "In studio i concept per il gioco sono work for hire: i diritti restano all'azienda."
+      },
+      {
+        "term": "Brief iniziale e domande",
+        "definition": "Fase in cui si chiariscono obiettivi, pubblico, riferimenti e vincoli prima di iniziare; riduce revisioni e malintesi.",
+        "example": "Chiedi: dove sarà usata, in quale formato, con quali colori vietati e chi approva."
+      },
+      {
+        "term": "Fasi di approvazione",
+        "definition": "Sequenza di tappe (schizzo, bozza a colori, finale) in cui il cliente approva prima di procedere, per evitare di rifare lavoro.",
+        "example": "Non passare al colore finché lo schizzo non è approvato per iscritto."
+      },
+      {
+        "term": "Revisione (revision)",
+        "definition": "Modifica richiesta dal cliente su un lavoro già consegnato o in corso; il numero incluso va definito prima.",
+        "example": "Il preventivo include due revisioni: una terza costa il 15% in più."
+      },
+      {
+        "term": "Modifica fuori ambito (scope creep)",
+        "definition": "Aumento progressivo delle richieste oltre quanto concordato, che erode tempo e compenso se non gestito con una nuova stima.",
+        "example": "Se dopo l'approvazione il cliente chiede un secondo personaggio, quantifica il costo aggiuntivo prima di procedere."
+      },
+      {
+        "term": "Scadenza (deadline) e margine",
+        "definition": "Data di consegna e tempo extra pianificato per imprevisti; una buona stima include il 15-20% di margine.",
+        "example": "Per un lavoro stimato in 20 ore pianifica 24 ore e consegna un giorno prima."
+      },
+      {
+        "term": "Tariffa oraria e a progetto",
+        "definition": "Due modi di determinare il compenso: a ore lavorate o a prezzo fisso per un risultato definito.",
+        "example": "A tariffa oraria di 40 euro un lavoro di 15 ore vale 600 euro; a progetto lo definisci anticipatamente."
+      },
+      {
+        "term": "Acconto",
+        "definition": "Parte del compenso pagata in anticipo per confermare l'incarico e coprire il tempo iniziale.",
+        "example": "Richiedi un acconto del 30% prima di iniziare il bozzetto."
+      },
+      {
+        "term": "Fattura e pagamenti",
+        "definition": "Documento che richiede il pagamento e fissa i termini (30 o 60 giorni); va emesso con dati e descrizione del lavoro.",
+        "example": "Indica in fattura numero, descrizione, importo e scadenza a 30 giorni dalla consegna."
+      },
+      {
+        "term": "Portfolio",
+        "definition": "Selezione curata di lavori che dimostra competenze e stile; funziona meglio con pochi pezzi mirati al tipo di incarico cercato.",
+        "example": "Per candidarti come concept artist includi 12 lavori: 4 personaggi, 4 ambienti, 2 creature e 2 props."
+      },
+      {
+        "term": "Pezzo da portfolio (portfolio piece)",
+        "definition": "Lavoro completo e rifinito, spesso autoprodotto, che dimostra una competenza richiesta dal mercato.",
+        "example": "Un portfolio piece di un edificio sci-fi mostra schizzo, blockout, pittura e dettagli."
+      },
+      {
+        "term": "Processo mostrato (process shots)",
+        "definition": "Immagini intermedie (schizzi, valori, fasi) incluse con il lavoro per far capire come si è arrivati al risultato.",
+        "example": "Accanto al dipinto finale mostra thumbnail, grisaglia e colori piatti in una striscia di tre."
+      },
+      {
+        "term": "Struttura dei file di consegna",
+        "definition": "Organizzazione dei file consegnati (finale, layer, riferimenti, versioni) con nomi chiari e cartelle.",
+        "example": "Consegna la cartella con «01_sketch», «02_colore», «03_finale» e un file leggimi."
+      },
+      {
+        "term": "Convenzione di nomi dei file",
+        "definition": "Regole per nominare file e livelli in modo coerente (progetto, asset, versione), indispensabili in team.",
+        "example": "Usa «proj_eroe_turnaround_v03.psd» e non «finale_def_ok2.psd»."
+      },
+      {
+        "term": "Controllo di versione per artisti",
+        "definition": "Pratica di conservare versioni dei file e tracciare modifiche, anche con strumenti dedicati ai file binari di grandi dimensioni.",
+        "example": "Conserva le ultime cinque versioni del PSD e annota cosa è cambiato in ognuna."
+      },
+      {
+        "term": "Consegna per stampa",
+        "definition": "Preparazione di un file per la stampa: risoluzione 300 dpi, profilo CMYK, abbondanza e margini di sicurezza.",
+        "example": "Per una carta 63x88 mm consegna 744x1039 px con 3 mm di abbondanza a ogni lato."
+      },
+      {
+        "term": "Abbondanza (bleed)",
+        "definition": "Estensione dell'immagine oltre il bordo di taglio, di solito 3 mm, per evitare bordi bianchi dopo la rifilatura.",
+        "example": "Estendi lo sfondo di 3 mm oltre il margine della carta prima di esportare."
+      },
+      {
+        "term": "Segni di taglio e margini di sicurezza",
+        "definition": "Indicazioni per la rifilatura e zona interna in cui restano gli elementi importanti, per proteggerli da errori di taglio.",
+        "example": "Tieni il titolo almeno 5 mm all'interno del taglio."
+      },
+      {
+        "term": "Consegna per schermo",
+        "definition": "Preparazione dei file per uso su schermo: sRGB, dimensioni in pixel, compressione adatta e versioni a più risoluzioni.",
+        "example": "Esporta lo sfondo in 3840x2160, 1920x1080 e 1280x720 con PNG per il livello UI."
+      },
+      {
+        "term": "Consegna per motore di gioco",
+        "definition": "Consegna di illustrazioni o asset nelle dimensioni, formati e naming richiesti dalla pipeline del motore (potenza di due, trasparenza).",
+        "example": "Fornisci gli sprite a 1024x1024 in PNG con padding trasparente di 8 px."
+      },
+      {
+        "term": "Livelli separati per sviluppatori",
+        "definition": "Organizzazione del file in livelli (sfondo, mezzo, primo piano, personaggio) per riutilizzo e animazione nel motore.",
+        "example": "Separa il personaggio in 12 parti su livelli per l'animazione cutout."
+      },
+      {
+        "term": "Passaggio tra artista e animatore",
+        "definition": "Preparazione di un'illustrazione affinché sia animabile: parti separate, pulizia dei bordi, pivot indicati e pose di riferimento.",
+        "example": "Indica i punti di rotazione del gomito e della spalla con un cerchio rosso su un livello nascosto."
+      },
+      {
+        "term": "Specifiche tecniche (tech specs)",
+        "definition": "Documento che fissa dimensioni, formati, peso massimo, palette e convenzioni a cui gli asset devono conformarsi.",
+        "example": "Le specifiche tecniche richiedono icone da 256 px, max 40 KB e palette di 16 colori."
+      },
+      {
+        "term": "Pipeline artistica",
+        "definition": "Sequenza di fasi e responsabilità (concept, modello, texture, animazione, integrazione) con cui un asset diventa contenuto di gioco.",
+        "example": "Nella pipeline l'artista concept consegna il turnaround e il modellatore ha due giorni per la prima versione."
+      },
+      {
+        "term": "Art director",
+        "definition": "Responsabile della visione visiva di un progetto: definisce lo stile, guida gli artisti e approva il lavoro in relazione agli obiettivi.",
+        "example": "L'art director chiede di sostituire il verde brillante con un verde oliva per allinearsi alla palette."
+      },
+      {
+        "term": "Lead artist",
+        "definition": "Artista senior che coordina un gruppo o un settore (personaggi, ambienti), controlla la qualità e supporta i colleghi.",
+        "example": "Il lead artist degli ambienti controlla che tutte le stanze rispettino la stessa scala e la stessa palette."
+      },
+      {
+        "term": "Critica costruttiva (crit)",
+        "definition": "Riunione in cui si analizza un'opera con commenti su obiettivi, leggibilità e miglioramenti, senza giudizi personali.",
+        "example": "In una crit parti da ciò che funziona, poi indica tre problemi e una soluzione per ciascuno."
+      },
+      {
+        "term": "Feedback azionabile",
+        "definition": "Commento specifico e verificabile che indica cosa cambiare e perché, invece di un giudizio generico.",
+        "example": "Meglio «schiarisci il volto del 15% per distinguerlo dal mantello» che «non mi convince»."
+      },
+      {
+        "term": "Pratica deliberata",
+        "definition": "Allenamento concentrato su una competenza specifica con obiettivi, feedback e correzione, invece di ripetere senza analisi.",
+        "example": "Dedica due settimane alle mani: 10 studi al giorno, confronta con le foto e annota gli errori."
+      },
+      {
+        "term": "Sfida di disegno (challenge)",
+        "definition": "Iniziativa con tema o regole fisse (ad esempio 30 giorni) che stimola la costanza e la sperimentazione.",
+        "example": "In una challenge di 31 giorni disegna un oggetto al giorno con un tema dato e pubblicalo."
+      },
+      {
+        "term": "Blocco dell'artista",
+        "definition": "Periodo di stallo creativo; si affronta riducendo la dimensione dell'obiettivo, cambiando esercizio o passando a studi senza pressione.",
+        "example": "Se sei bloccato, fai 10 thumbnail da 2 minuti senza giudicarli."
+      },
+      {
+        "term": "Ergonomia del lavoro",
+        "definition": "Organizzazione della postazione per evitare dolori e infortuni: schermo ad altezza occhi, polso neutro, pause regolari.",
+        "example": "Ogni 45 minuti fai cinque minuti di pausa e stira polsi e spalle."
+      },
+      {
+        "term": "Archivio di riferimenti",
+        "definition": "Raccolta organizzata di immagini e materiali per tema (anatomia, architettura, costumi), consultabile rapidamente.",
+        "example": "Crea cartelle per armi, armature, rovine e fauna con tag e fonte di ogni immagine."
+      },
+      {
+        "term": "Fonte e licenza dei riferimenti",
+        "definition": "Verifica di provenienza e diritti d'uso delle immagini usate come riferimento o come base, per evitare violazioni.",
+        "example": "Annota in un file la fonte e la licenza di ogni foto usata nel photobashing."
+      },
+      {
+        "term": "Uso etico degli strumenti generativi",
+        "definition": "Principi per usare o evitare strumenti di generazione di immagini: trasparenza, rispetto dei diritti, dichiarazione al cliente e regole dello studio.",
+        "example": "Prima di usare un generatore per la bozza chiedi al cliente se il contratto lo consente e dichiara l'uso."
+      },
+      {
+        "term": "Tracciabilità del processo",
+        "definition": "Conservazione di file intermedi, schizzi e versioni per dimostrare la propria paternità di un lavoro.",
+        "example": "Salva sempre le versioni numerate e gli schizzi: sono la prova del tuo processo."
+      },
+      {
+        "term": "Firma e metadati",
+        "definition": "Firma sull'opera e informazioni incorporate nel file (autore, anno, contatti) per identificare la paternità e i diritti.",
+        "example": "Aggiungi nel campo copyright dei metadati il tuo nome e l'anno di creazione."
+      },
+      {
+        "term": "Filigrana (watermark)",
+        "definition": "Segno sovrapposto all'immagine per scoraggiare l'uso non autorizzato, specialmente nelle bozze inviate al cliente.",
+        "example": "Invia la bozza con una filigrana a 30% di opacità finché il pagamento non è saldato."
+      },
+      {
+        "term": "Comunicazione con il cliente",
+        "definition": "Pratica di tenere il cliente informato con aggiornamenti chiari e puntuali, confermando per iscritto decisioni e cambiamenti.",
+        "example": "Ogni giorno invia un breve riepilogo: cosa è fatto, cosa segue e cosa serve da loro."
+      },
+      {
+        "term": "Gestione del tempo (time boxing)",
+        "definition": "Metodo che assegna un tempo fisso a ogni fase del lavoro e passa alla successiva allo scadere, evitando il perfezionismo.",
+        "example": "Assegna 2 ore al blocco, 3 ore ai valori, 4 ore al colore e 3 ore alla rifinitura."
+      },
+      {
+        "term": "Stima del tempo di lavoro",
+        "definition": "Valutazione delle ore richieste da un incarico basata su esperienza, complessità e storico di lavori simili.",
+        "example": "Se un ambiente simile ti ha richiesto 14 ore, stima 16 per un lavoro leggermente più complesso."
+      },
+      {
+        "term": "Struttura del team artistico",
+        "definition": "Organizzazione dei ruoli nello sviluppo: art director, lead, concept artist, illustratori, artisti tecnici e così via.",
+        "example": "In un team di 10 artisti ci sono 2 concept artist, 4 modellatori, 2 animatori, 1 tech artist e un art director."
+      },
+      {
+        "term": "Gerarchia delle forme nel design",
+        "definition": "Distribuzione di forme grandi, medie e piccole in un design: poche grandi per la lettura, qualcuna media e molte piccole come dettaglio.",
+        "example": "L'armatura ha tre forme grandi (elmo, petto, spalle), cinque medie e dettagli di rivetti."
+      },
+      {
+        "term": "Asimmetria controllata",
+        "definition": "Scelta di rompere la simmetria con un elemento (spallaccio, mantello) per dare carattere senza perdere la leggibilità.",
+        "example": "Un solo spallaccio grande a destra rende unico il soldato semplice."
+      },
+      {
+        "term": "Punto di interesse del personaggio",
+        "definition": "Zona del design dove si concentrano contrasto e dettaglio, di solito volto, mani o oggetto simbolico.",
+        "example": "Il cavaliere ha un volto in ombra e un grande simbolo sul petto come punto di interesse."
+      },
+      {
+        "term": "Silhouette di nemici in gioco",
+        "definition": "Forma del nemico progettata per riconoscere ruolo e minaccia a prima vista (tank, cecchino, corridore).",
+        "example": "Il tank è largo e basso, il cecchino alto e sottile, il corridore sbilanciato in avanti."
+      },
+      {
+        "term": "Telegrafare la minaccia",
+        "definition": "Uso di forme e dettagli (spuntoni, occhi, bocche, armi grandi) che comunicano pericolo e attacchi imminenti prima che accadano.",
+        "example": "Il boss mostra una bocca di luce rossa pochi secondi prima di sputare fuoco."
+      },
+      {
+        "term": "Punto debole visibile",
+        "definition": "Elemento del design del nemico (cristallo, fessura, zona più chiara) che indica dove colpire e guida il giocatore.",
+        "example": "Il golem ha un nucleo arancio sulla schiena, unico elemento luminoso della sua forma."
+      },
+      {
+        "term": "Design di boss",
+        "definition": "Progettazione di un nemico principale con scala, forma, pattern di attacco e arena che comunicano importanza e sfida.",
+        "example": "Un boss alto 12 metri ha tre fasi visive: integro, con crepe luminose e a nucleo scoperto."
+      },
+      {
+        "term": "Design dei personaggi non giocanti (NPC)",
+        "definition": "Progettazione di personaggi secondari con tratti distintivi, riconoscibili e coerenti con il ruolo e il luogo.",
+        "example": "Il fabbro ha avambracci grossi, un grembiule bruciato e un martello sempre in mano."
+      },
+      {
+        "term": "Varianti di nemici (reskin)",
+        "definition": "Nuovo nemico creato modificando colore, accessori o dettagli di un modello esistente per risparmiare risorse mantenendo varietà.",
+        "example": "Dallo scheletro base ricavi tre varianti: arciere con arco, mago con bastone e capitano con elmo rosso."
+      },
+      {
+        "term": "Anatomia di creatura plausibile",
+        "definition": "Costruzione di creature con struttura credibile: ossa, articolazioni, muscoli e proporzioni coerenti con il movimento previsto.",
+        "example": "Un grifone a sei arti richiede spalle indipendenti per le ali, altrimenti non può volare né correre."
+      },
+      {
+        "term": "Biomimetica nel design",
+        "definition": "Ispirazione a strutture e comportamenti del mondo naturale per progettare forme funzionali e credibili.",
+        "example": "Le placche del drago si ispirano alle squame del pangolino, che si sovrappongono a scalare."
+      },
+      {
+        "term": "Ecologia della creatura",
+        "definition": "Definizione di habitat, dieta, predatori e adattamenti di una creatura per giustificare ogni scelta di design.",
+        "example": "Una creatura delle paludi ha zampe larghe e membrane per non affondare, e occhi sopra la testa."
+      },
+      {
+        "term": "Scala della creatura",
+        "definition": "Dimensione relativa rispetto a esseri umani e ambiente; si comunica con riferimenti, ombre, dettagli piccoli e posizione dell'orizzonte.",
+        "example": "Per un gigante di 10 metri aggiungi alberi al polpaccio e un villaggio ai piedi."
+      },
+      {
+        "term": "Cinematica della creatura",
+        "definition": "Studio di come si muove il corpo di una creatura (arti, colonna, coda) per progettare articolazioni e pose credibili.",
+        "example": "Una creatura con coda lunga si bilancia in avanti: disegna il baricentro vicino alle zampe anteriori."
+      },
+      {
+        "term": "Texture di pelle di creatura",
+        "definition": "Trattamento della superficie di una creatura (squame, peluria, pelle liscia) che comunica habitat e funzione.",
+        "example": "La creatura del deserto ha scaglie larghe sul dorso e pelle liscia sul ventre."
+      },
+      {
+        "term": "Caratterizzazione per colore (creature)",
+        "definition": "Scelta di colori e motivi (mimetismo, avviso, richiamo) che spiegano comportamento e pericolosità.",
+        "example": "Una creatura velenosa ha strisce giallo-nere ben visibili come segnale di avvertimento."
+      },
+      {
+        "term": "Architettura fantastica credibile",
+        "definition": "Progettazione di edifici irreali con logica strutturale (carichi, materiali, accessi) che li rende plausibili.",
+        "example": "Una torre fluttuante ha cavi, contrappesi e punti di attracco visibili."
+      },
+      {
+        "term": "Rovine e invecchiamento (weathering)",
+        "definition": "Rappresentazione di usura, crolli, patine e vegetazione che raccontano il tempo trascorso su un luogo o oggetto.",
+        "example": "Una statua con muschio sul lato nord, crepe e naso spezzato suggerisce secoli di abbandono."
+      },
+      {
+        "term": "Usura e sporco (grime)",
+        "definition": "Dettagli di sporco, graffi, ruggine e polvere che rendono un oggetto credibile e ne raccontano l'uso.",
+        "example": "L'elsa della spada ha cuoio consumato dove la mano stringe e ruggine alla base della lama."
+      },
+      {
+        "term": "Rapporto tra pieni e vuoti",
+        "definition": "Equilibrio tra masse costruite e aperture (finestre, cortili, strade) che determina il ritmo e la leggibilità di un edificio o città.",
+        "example": "La facciata alterna cinque campate piene e quattro aperte, con un portale centrale più grande."
+      },
+      {
+        "term": "Scala architettonica e dettaglio umano",
+        "definition": "Inserimento di elementi di dimensione umana (porte, scale, parapetti) che rendono evidente la grandezza di un edificio.",
+        "example": "Una scalinata di 150 gradini con piccole figure comunica l'enormità della cattedrale."
+      },
+      {
+        "term": "Schema di città",
+        "definition": "Organizzazione di quartieri, strade, piazze e monumenti in una città, in funzione di storia, geografia e gioco.",
+        "example": "La città ha un porto a sud, il mercato al centro e il castello sul colle a nord, con tre strade principali."
+      },
+      {
+        "term": "Mappa illustrata",
+        "definition": "Rappresentazione grafica di un mondo o luogo con simboli, colori e decorazione che ne comunicano geografia, atmosfera e identità.",
+        "example": "Una mappa a pergamena mostra montagne a tratteggio, mari azzurri e un bordo con motivi dei popoli."
+      },
+      {
+        "term": "Veduta panoramica (vista)",
+        "definition": "Immagine ampia di un luogo con più piani di profondità e orizzonte ampio, usata per introdurre un mondo o una regione.",
+        "example": "Una veduta in 3:1 mostra villaggio, fiume, foresta e montagne nevose in quattro piani."
+      },
+      {
+        "term": "Matte painting",
+        "definition": "Dipinto di ambienti molto ampi o irrealizzabili, usato come sfondo statico o come base per estensioni di scena.",
+        "example": "Un matte painting di 8000 px mostra la città sul canyon con livelli separati per cielo e profondità."
+      },
+      {
+        "term": "Paesaggio di sfondo a strati (parallasse)",
+        "definition": "Sfondo composto da più strati dipinti a profondità diverse che scorrono a velocità diverse per creare profondità in 2D.",
+        "example": "Dipingi cinque strati: cielo, montagne, colline, alberi e primo piano, ciascuno con la propria velocità."
+      },
+      {
+        "term": "Piastrellabile (tileable)",
+        "definition": "Illustrazione o texture progettata perché i bordi si ricongiungano senza giunture visibili, per ripetersi all'infinito.",
+        "example": "Per un muro in pietra da 512 px sposta di metà il livello e ritocca la giuntura centrale."
+      },
+      {
+        "term": "Elementi ripetuti e variazione",
+        "definition": "Uso di elementi ricorrenti (case, alberi, rocce) in più varianti per evitare l'effetto copia-incolla.",
+        "example": "Disegna sei tipi di abete diversi per riempire una foresta senza ripetizioni evidenti."
+      },
+      {
+        "term": "Illuminazione di ambiente di gioco",
+        "definition": "Progettazione della luce di un livello per orientare, creare atmosfera e dare priorità a percorsi e obiettivi.",
+        "example": "Una luce calda sul portone e blu nei vicoli laterali guida il giocatore avanti."
+      },
+      {
+        "term": "Colore di gameplay (colour coding)",
+        "definition": "Uso del colore per comunicare funzioni di gioco (interagibile, pericoloso, uscita) in modo costante in tutto il progetto.",
+        "example": "Le superfici scalabili hanno un bordo giallo chiaro in tutti i livelli."
+      },
+      {
+        "term": "Bordo di leggibilità (rim for readability)",
+        "definition": "Bordo luminoso o scuro attorno a personaggi e oggetti importanti per separarli dallo sfondo complesso in azione.",
+        "example": "Una sottile luce azzurra attorno all'eroe lo distingue dallo sfondo ricco di dettagli."
+      },
+      {
+        "term": "Densità di dettaglio degli sfondi",
+        "definition": "Livello di dettaglio dello sfondo, tenuto più basso e meno contrastato del piano di gioco per non competere con esso.",
+        "example": "Lo sfondo a 40% di contrasto e meno texture fa risaltare piattaforme e nemici."
+      },
+      {
+        "term": "Zona giocabile e zona decorativa",
+        "definition": "Distinzione visiva tra l'area su cui si può agire e quella di sfondo, ottenuta con valori, saturazione e nitidezza.",
+        "example": "Le piattaforme hanno bordi netti e colori saturi, le colline lontane sono morbide e desaturate."
+      },
+      {
+        "term": "Progettare per la camera di gioco",
+        "definition": "Progettazione che considera la distanza e l'angolo della camera di gioco (isometrica, laterale, in terza persona) per decidere dettagli e scala.",
+        "example": "Con camera isometrica a 45 gradi, i dettagli sul retro dei personaggi non si vedono mai."
+      },
+      {
+        "term": "Design per giochi isometrici",
+        "definition": "Illustrazione di personaggi e ambienti per visuale isometrica, con angoli costanti, leggibilità dei piani e occlusioni gestite.",
+        "example": "Una stanza isometrica usa rapporto 2:1 per i pixel dei pavimenti e muri bassi per non nascondere il giocatore."
+      },
+      {
+        "term": "Design per giochi a scorrimento laterale",
+        "definition": "Illustrazione di livelli per giochi 2D laterali, con piani chiari, piattaforme leggibili e sfondi in parallasse.",
+        "example": "Un livello laterale ha un piano di gioco largo 2000 px e tre strati di sfondo."
+      },
+      {
+        "term": "Design per giochi dall'alto (top-down)",
+        "definition": "Illustrazione per visuale dall'alto, con leggibilità di forme in pianta e dettagli sui tetti e sulle parti visibili.",
+        "example": "Un nemico top-down si legge dall'elmo e dalle spalle, con le spalle larghe 40 px."
+      },
+      {
+        "term": "Pittura di texture a mano (hand-painted texture)",
+        "definition": "Texture dipinta a mano con luce e ombra incluse nel colore, tipica di stili stilizzati e a basso numero di poligoni.",
+        "example": "Una texture di legno hand-painted da 256x256 px ha venature, nodi e ombre dipinte."
+      },
+      {
+        "term": "Concept di effetti visivi (VFX concept)",
+        "definition": "Disegno che esplora forma, colore e movimento di effetti (magia, esplosioni, scie) prima della realizzazione in motore.",
+        "example": "Per un incantesimo di ghiaccio disegna tre fotogrammi: formazione, impatto e dissolvenza con cristalli."
+      },
+      {
+        "term": "Temporizzazione degli effetti",
+        "definition": "Pianificazione di durata e ritmo di un effetto visivo (anticipazione, picco, dissipazione) per leggibilità e impatto.",
+        "example": "Un'esplosione dura 0,6 secondi: 0,1 di lampo, 0,2 di fiamma e 0,3 di fumo."
+      },
+      {
+        "term": "Interfaccia illustrata (UI art)",
+        "definition": "Illustrazione di elementi di interfaccia (cornici, pulsanti, icone) in coerenza con lo stile visivo del gioco.",
+        "example": "La cornice dell'inventario ha angoli in ottone e fondo di cuoio a 70% di opacità."
+      },
+      {
+        "term": "Design di loghi per giochi",
+        "definition": "Progettazione del logo del gioco, che deve funzionare a grandi e piccole dimensioni, in positivo e negativo e su fondi diversi.",
+        "example": "Il logo deve restare leggibile anche a 120 px di larghezza e in versione monocromatica."
+      },
+      {
+        "term": "Zone di colore di squadra (team colour)",
+        "definition": "Definizione di aree riconoscibili di un personaggio da ricolorare per squadre o giocatori, mantenendo la leggibilità.",
+        "example": "Il mantello e la sciarpa sono le zone team color, mentre armatura e pelle restano fisse."
+      },
+      {
+        "term": "Test in contesto (in-engine check)",
+        "definition": "Verifica di come l'illustrazione o l'asset appare dentro il gioco, con illuminazione, scala e camera reali.",
+        "example": "Metti il concept del cristallo nel livello e guarda a 1080p se i dettagli reggono o vanno semplificati."
+      }
+    ]
+  }
+]
