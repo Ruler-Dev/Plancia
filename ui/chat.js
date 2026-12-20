@@ -35,6 +35,8 @@
   const pendingPrompt = [];
   const views = new Map();         // messaggio -> nodi disegnati
   const opts = { maxTokens: 4096, temperature: 0.7 };
+  let flashMtp = false;
+  const temperatures = { temperature: 0.7, flashTemperature: 0 };
 
   // ---------------------------------------------------------------- utilità
   function h(tag, props, ...kids) {
@@ -889,7 +891,10 @@
     if (!R.maxTokens.value || !Number.isInteger(mt) || mt < 1 || mt > MAX_TOKENS) return `Parameters: the token limit must be a whole number between 1 and ${int(MAX_TOKENS)}.`;
     if (R.temp.value === '' || !Number.isFinite(te) || te < 0 || te > 2) return 'Parameters: temperature must be between 0 and 2.';
     opts.maxTokens = mt; opts.temperature = te;
-    try { localStorage.setItem(OPT_KEY, JSON.stringify(opts)); } catch { /* vale solo per questa sessione */ }
+    temperatures[flashMtp ? 'flashTemperature' : 'temperature'] = te;
+    try {
+      localStorage.setItem(OPT_KEY, JSON.stringify({ maxTokens: mt, ...temperatures }));
+    } catch { /* The preference still applies for this session. */ }
     return null;
   }
   function checkOpts() {
@@ -965,7 +970,10 @@
     try {
       const o = JSON.parse(localStorage.getItem(OPT_KEY) || '{}');
       if (Number.isInteger(o.maxTokens) && o.maxTokens > 0 && o.maxTokens <= MAX_TOKENS) opts.maxTokens = o.maxTokens;
-      if (isNum(o.temperature) && o.temperature >= 0 && o.temperature <= 2) opts.temperature = o.temperature;
+      for (const key of Object.keys(temperatures)) {
+        if (isNum(o[key]) && o[key] >= 0 && o[key] <= 2) temperatures[key] = o[key];
+      }
+      opts.temperature = temperatures.temperature;
     } catch { /* valori predefiniti */ }
     try { chats = readStore(); } catch { chats = []; }
     build(el);
@@ -982,6 +990,15 @@
   function update(state, visible) {
     if (!root) return;
     st = state || st;
+    const useMtp = st?.runner?.modelId === 'mistral-5-flash' &&
+      st.runner.status !== 'external' &&
+      !!st.presets?.find(p => p.id === st.runner.presetId)?.args?.includes('--mtp');
+    if (useMtp !== flashMtp) {
+      flashMtp = useMtp;
+      opts.temperature = flashMtp ? temperatures.flashTemperature : temperatures.temperature;
+      R.temp.value = String(opts.temperature);
+      checkOpts();
+    }
     const entering = visible && !shown;
     shown = !!visible;
     drawEngine();

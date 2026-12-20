@@ -138,6 +138,10 @@ function relay(req, res, target, received = null, capture = null) {
   const wantsRewrite = cfg.settings.rewriteModel && target.modelId && req.method === 'POST'
     && /json/i.test(req.headers['content-type'] || '');
 
+  const flashMtp = target.modelId === 'mistral-5-flash' && runner.state.status === 'ready'
+    && req.method === 'POST' && /^\/(v1\/)?chat\/completions\/?$/.test(rec.path)
+    && /json/i.test(req.headers['content-type'] || '') && runner.activePreset()?.args?.includes('--mtp');
+
   let finished = false, up = null, upEnded = false, meter = null, sentMs = 0;
   // Unico punto di chiusura, una volta sola per richiesta qualunque sia l'esito.
   const finish = (status) => {
@@ -164,6 +168,16 @@ function relay(req, res, target, received = null, capture = null) {
 
   const forward = (body) => {
     if (finished) return;
+    if (flashMtp && body) {
+      try {
+        const payload = JSON.parse(body);
+        if (Array.isArray(payload?.messages) && payload.temperature === undefined &&
+            payload.plancia_mtp !== false && !payload.presence_penalty && !payload.frequency_penalty) {
+          payload.temperature = 0;
+          body = Buffer.from(JSON.stringify(payload));
+        }
+      } catch { /* Leave malformed input for the engine to report. */ }
+    }
     if (body) { headers['content-length'] = Buffer.byteLength(body); delete headers['transfer-encoding']; }
     sentMs = performance.now() - start;
     up = http.request({ host: '127.0.0.1', port: target.port, method: req.method, path: req.url, headers }, (ur) => {
@@ -200,14 +214,14 @@ function relay(req, res, target, received = null, capture = null) {
   res.on('close', () => { finish(499); if (up && !upEnded) up.destroy(); });
 
   req.on('error', () => finish(499));   // il client ha chiuso mentre inviava
-  if (received || !wantsRewrite) return forward(received);
+  if (received || (!wantsRewrite && !flashMtp)) return forward(received);
   const chunks = [];
   req.on('data', (c) => chunks.push(c));
   req.on('end', () => {
     let body = Buffer.concat(chunks);
     try {
       const j = JSON.parse(body.toString('utf8'));
-      if (j && typeof j === 'object' && typeof j.model === 'string' && j.model !== target.modelId) {
+      if (wantsRewrite && j && typeof j === 'object' && typeof j.model === 'string' && j.model !== target.modelId) {
         j.model = target.modelId;
         body = Buffer.from(JSON.stringify(j), 'utf8');
       }

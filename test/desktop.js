@@ -13,6 +13,17 @@ async function test() {
   const {w,snapshot,endpoints,sendState,run,errors}=await require('./demo-window')();
   const tabs = await run('Array.from(document.querySelectorAll("#tabs [data-tab]"), x=>x.dataset.tab)');
   assert.equal(tabs.length,12);
+  await run(`(() => {
+    const temp = document.querySelector('#view-chat input[step="0.1"]');
+    const select = args => PlanciaChat.update({runner:{status:'ready',presetId:'li-flash',modelId:'mistral-5-flash'},presets:[{id:'li-flash',args}]},false);
+    select(['--mtp']);
+    if (temp.value !== '0') throw Error('Flash MTP default');
+    temp.value = '0.5'; temp.dispatchEvent(new Event('input'));
+    select([]);
+    if (temp.value !== '0.7') throw Error('Shared temperature changed');
+    select(['--mtp']);
+    if (temp.value !== '0.5') throw Error('Flash override lost');
+  })()`);
   for(const width of [1366,920]){
     w.setContentSize(width,760);
     for(const tab of tabs) {

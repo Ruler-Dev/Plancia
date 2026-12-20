@@ -51,6 +51,7 @@ const up = (id, status = 'ready') => { const p = presets.find((x) => x.id === id
 const down = () => Object.assign(state, { status: 'stopped', presetId: null, modelId: null, port: null, error: null });
 const fake = {
   get state() { return state; },
+  activePreset: () => presets.find(p => p.id === state.presetId),
   presetView: (p) => ({ ...p, missing: p.missing || [] }),
   active: () => (['ready', 'external'].includes(state.status) ? { port: state.port, modelId: state.modelId, presetId: state.presetId } : null),
   async start(id) {
@@ -82,6 +83,8 @@ const make = (o = {}) => {
 let current;
 for (const k of ['acquire', 'models', 'setInflight']) swapModule[k] = (...a) => (k === 'setInflight' ? (swapModule.inflight = a[0]) : current[k](...a));
 runner.active = fake.active;
+runner.activePreset = fake.activePreset;
+Object.defineProperty(runner, 'state', {get: () => state});
 const proxy = require('../server/proxy');
 const use = (o) => { current = make(o); current.setInflight(swapModule.inflight); return current; };
 
@@ -110,6 +113,21 @@ async function main() {
   const listener = await proxy.listen(0);
   port = listener.address().port;
 
+  const flash = require('../server/defaults.json').presets.find(p => p.id === 'li-flash');
+  assert.equal(flash.args.filter(a => a === '--mtp').length, 1);
+  assert(!flash.args.includes('--fixed-placement'));
+  presets.push({ ...flash, port: server.address().port });
+  up(flash.id);
+  for (const autoSwap of [true, false]) {
+    cfg.settings.autoSwap = autoSwap;
+    cfg.settings.rewriteModel = false;
+    for (const [extra, expected] of [[{}, 0], [{ temperature: 0.6 }, 0.6], [{ plancia_mtp: false }, undefined], [{ presence_penalty: 1 }, undefined]]) {
+      const raw = JSON.stringify({ model: flash.modelId, messages: [{ role: 'user', content: 'hello' }], ...extra });
+      assert.equal((await call(flash.modelId, {raw})).status, 200);
+      assert.equal(JSON.parse(engine.bodies.at(-1).raw).temperature, expected);
+    }
+  }
+  reset(); use();
   // --- legacy
   cfg.settings.autoSwap = false;
   assert.deepStrictEqual(type(await call('B')), [503, 'no_model']);

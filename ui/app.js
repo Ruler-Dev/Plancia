@@ -884,7 +884,7 @@ function closeModal(force) {
 // Etichette dei flag conosciuti: [etichetta, spiegazione, è un percorso].
 // È solo un vocabolario: un flag diventa un campo soltanto se un preset dello stesso motore lo usa già.
 const FLAG_LABELS = {
-  '--mtp': ['MTP for Mistral Flash', 'Verified draft tokens for greedy generation without penalties. Requires about 3.1 GiB of additional pinned RAM.'],
+  '--mtp': ['MTP for Mistral Flash', 'Experimental. Use temperature 0 with no penalties. Requires about 3.1 GiB of additional pinned RAM. Reload the model after changing this setting.'],
   '--placement': ['Expert frequency', 'Optional file for choosing which experts to load first.', true],
   '--max-context': ['Engine context (tokens)', 'linked to the “Context” field above'],
   '--ctx': ['Engine context (tokens)', 'linked to the “Context” field above'],
