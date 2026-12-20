@@ -387,6 +387,11 @@ async function main() {
   ok('coda piena e attesa scaduta');
 
   // --- caricamenti falliti
+  reset(); use(); failWith = 'Insufficient VRAM for the expert cache. private details';
+  const oom = await call('B');
+  assert.deepStrictEqual(type(oom), [503, 'load_failed']);
+  assert.match(oom.body.error.message, /VRAM/);
+  assert(!oom.body.error.message.includes('private details'));
   reset(); use(); failWith = 'The server exited with code 1.';
   const pair = await Promise.all([call('B'), call('B')]);
   for (const x of pair) assert.deepStrictEqual(type(x), [503, 'load_failed']);

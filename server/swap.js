@@ -253,7 +253,10 @@ function createSwap(overrides = {}) {
       if (grantIfActive()) { failures.delete(group.modelId); return; }
       if (state.status === 'external') throw externalError();
       if (interrupted || (done && state.status === 'stopped' && !why)) throw new SwapError(503, 'load_stopped', `Plancia: loading “${group.modelId}” was interrupted.`);
-      error = !done || /timed out/i.test(why || '')
+      // Send a fixed diagnostic only. Engine logs can contain local paths.
+      if (done && why?.startsWith('Insufficient VRAM for the expert cache.')) {
+        error = new SwapError(503, 'load_failed', 'Plancia: insufficient VRAM for the expert cache. Check the primary GPU in Models.');
+      } else error = !done || /timed out/i.test(why || '')
         ? new SwapError(504, 'load_timeout', `Plancia: “${group.modelId}” did not load within the allowed time.`)
         : new SwapError(503, 'load_failed', `Plancia: “${group.modelId}” did not load. Check the engine log in Plancia.`);
     }

@@ -125,8 +125,20 @@ async function start(presetId) {
   child.once('error',clean);
   child.once('exit',clean);
   const me = child;
-  child.stdout.on('data', (d) => log(d, 'out'));
-  child.stderr.on('data', (d) => log(d, 'err'));
+  // Keep the diagnostic local to this launch. A log line can span pipe reads.
+  let expertMemoryError = false;
+  function collect(stream, kind) {
+    let tail = '';
+    stream.on('data', d => {
+      if (preset.engine === 'basalt' && state.status === 'starting') {
+        tail = (tail + d.toString()).slice(-8192);
+        if (/not enough device memory for the expert tier/i.test(tail)) expertMemoryError = true;
+      }
+      log(d, kind);
+    });
+  }
+  collect(child.stdout, 'out');
+  collect(child.stderr, 'err');
   child.on('error', (e) => {
     log(`start failed: ${e.message}`, 'app');
     if (child === me) { child = null; stopHealth(); setState({ status: 'failed', error: e.message, pid: null }); activity.add('motore', 'bad', `“${label}” did not start: ${e.message}`); }
@@ -143,8 +155,11 @@ async function start(presetId) {
       setState({ status: 'stopped', presetId: null, pid: null, port: null, modelId: null, progress: null, message: null, error: null });
       activity.add('motore', why ? 'warn' : 'info', why ? `“${label}” stopped: ${why}` : `“${label}” stopped: memory released.`);
     } else {
-      setState({ status: 'failed', pid: null, progress: null, error: `The server exited with code ${code}. Check the log.` });
-      activity.add('motore', 'bad', `“${label}” exited unexpectedly (code ${code}). Check the engine log.`);
+      const error = expertMemoryError && state.status === 'starting'
+        ? 'Insufficient VRAM for the expert cache. Free GPU memory or select the GPU with more free memory first.'
+        : `The server exited with code ${code}. Check the log.`;
+      setState({ status: 'failed', pid: null, progress: null, error });
+      activity.add('motore', 'bad', `“${label}” · ${error}`);
     }
   });
 
