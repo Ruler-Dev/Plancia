@@ -60,15 +60,61 @@
     const points=a.map((v,i)=>(i*78/(a.length-1)+1).toFixed(1)+','+(span?25-22*(v-min)/span:14).toFixed(1));
     return '<svg class="pulse-line" viewBox="0 0 80 28" aria-hidden="true"><polyline points="'+points.join(' ')+'"/></svg>';
   }
+  function requestInsights(s) {
+    const runner=s.runner;
+    if(!['ready','external'].includes(runner.status)) return '';
+    const ctx=s.presets.find(p=>p.id===runner.presetId)?.ctx;
+    const requests=(s.proxy?.requests||[]).filter(r=>
+      r.model===runner.modelId && (!runner.startedAt||r.t>=runner.startedAt) &&
+      r.method==='POST' && /^\/(?:v1\/)?(?:chat\/completions|completions?|responses|messages|infill)\/?$/.test(r.path) &&
+      !r.aborted&&!r.failed);
+    const active=requests.filter(r=>!r.done);
+    const end=r=>r.t+(r.ms||0);
+    const last=requests.filter(r=>r.done&&r.status>=200&&r.status<300)
+      .sort((a,b)=>end(b)-end(a))[0];
+    const label=r=>'#'+esc(r.n)+' · '+esc(r.client||'API');
+    const generating=active.filter(r=>valid(r.firstTokMs)||r.liveTokens>0).length;
+    const live=active.length===1
+      ? label(active[0])+' · '+(generating?'Streaming':'Waiting for first token')
+      : active.length?int(active.length)+' in progress · '+int(generating)+' streaming':'';
+    const capacity=valid(ctx)&&ctx>0;
+    const header='<header><b>Context window</b><span>'+
+      (last?'Last completed · '+label(last)+' · '+clock(end(last)):'Waiting for a completed request')+
+      '</span>'+(live?'<em>'+live+'</em>':'')+'</header>';
+    if(!last)return header+'<div class="window-wait">'+(capacity?int(ctx)+' tokens available per request. ':'')+
+      'Usage appears when the engine reports token counts.</div>';
+
+    // Cached tokens are already part of the prompt. Concurrent requests have separate windows.
+    const {promptTokens:input,outputTokens:output,cachedTokens:cached}=last;
+    const count=x=>valid(x)&&x>=0;
+    const reuse=count(cached)&&count(input)&&cached<=input;
+    const used=count(input)&&count(output)?input+output:null;
+    const known=capacity&&valid(used);
+    const pct=known?100*used/ctx:null;
+    const parts=[['cached',reuse?cached:null,'Cached'],['fresh',reuse?input-cached:input,reuse?'New input':'Input'],['generated',output,'Output']];
+    const track=known?'<div class="window-track" aria-hidden="true">'+parts.map(([key,n])=>
+      count(n)?'<i class="'+key+'" style="width:'+100*n/ctx+'%"></i>':'').join('')+'</div>':'';
+    const legend=parts.map(([key,n,title])=>count(n)?'<span class="'+key+'">'+title+' <b>'+int(n)+'</b></span>':'').join('');
+    const rate=(v,source)=>count(v)?(source==='proxy'?'≈':'')+num(v,1)+' <small>tok/s</small>':'—';
+    const metrics=[['Prefill',rate(last.prefillTokS,last.prefillSource)],['Decode',rate(last.tokS,last.tokSSource)],
+      ['First token',count(last.firstTokMs)?dur(last.firstTokMs):'—'],['Total time',count(last.ms)?dur(last.ms):'—']];
+    return header+'<div class="window-body"><div><div class="window-count">'+
+      (known?'<strong>'+num(pct,1)+'%</strong> ':'')+(valid(used)?int(used):'—')+
+      (capacity?' / '+int(ctx):'')+' tokens'+(known?' · '+int(Math.max(0,ctx-used))+' left':'')+'</div>'+
+      track+'<div class="window-key">'+legend+'</div></div><dl>'+
+      metrics.map(([name,value])=>'<div><dt>'+name+'</dt><dd>'+value+'</dd></div>').join('')+
+      '</dl></div>';
+  }
   function update(s,visible) {
     if(!visible||!s) return;
+    draw('#request-insights',requestInsights(s));
     const t=s.proxy?.totals||{},rows=(s.proxy?.requests||[]).filter(r=>r.done&&!r.aborted&&!r.failed&&r.status<400);
     const rates=rows.map(r=>r.tokS).filter(valid);
     const prefill=rows.map(r=>r.prefillTokS).filter(valid);
     const mean=a=>a.length?num(a.reduce((x,y)=>x+y,0)/a.length,1):'—';
     const estimated=(key)=>rows.some(r=>r[key]==='proxy')?' · includes estimates':'';
     const items=[
-      ['Requests',valid(t.count)?int(t.count):'—','',valid(t.active)?int(t.active)+' in progress':'Current session',[]],
+      ['Requests · all models',valid(t.count)?int(t.count):'—','',valid(t.active)?int(t.active)+' in progress':'Current session',[]],
       ['Average prefill',mean(prefill),'tok/s',prefill.length?int(prefill.length)+(prefill.length===1?' sample':' samples')+estimated('prefillSource'):'Waiting for data',prefill],
       ['Average decode',mean(rates),'tok/s',rates.length?int(rates.length)+(rates.length===1?' sample':' samples')+estimated('tokSSource'):'Waiting for data',rates],
       ['Peak decode',rates.length?num(Math.max(...rates),1):'—','tok/s',rates.length?'Recent answers'+estimated('tokSSource'):'Waiting for data',[]]

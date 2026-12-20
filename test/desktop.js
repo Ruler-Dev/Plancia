@@ -50,6 +50,20 @@ async function test() {
         assert.equal(await run('document.querySelectorAll("#pulse .pulse-line").length'),2);
         assert(await run('!!document.querySelector("#hero [data-action=stop]")'));
         if(process.env.PLANCIA_SNAPSHOTS)fs.writeFileSync(path.join(process.env.PLANCIA_SNAPSHOTS,'live'+width+'.png'),(await w.webContents.capturePage()).toPNG());
+        const req={n:27,t:Date.now()-20000,method:'POST',path:'/v1/chat/completions',client:'opencode',
+          model:live.runner.modelId,status:200,ms:15000,firstTokMs:1100,promptTokens:17127,outputTokens:1007,
+          cachedTokens:13803,prefillTokS:304,tokS:13,done:true};
+        const usage={...live,runner:{...live.runner,presetId:'sample'},presets:[{id:'sample',name:'Sample',ctx:262144}],
+          proxy:{...live.proxy,requests:[{...req,n:28,done:false,liveTokens:400},{...req,n:29,failed:true},
+            {...req,n:30,model:'other'},{...req,n:31,t:Date.now()-60000,ms:60000},req]}};
+        await sendState(usage);
+        await wait(340);
+        const info=await run('document.querySelector("#request-insights").innerText');
+        for(const text of ['#27','#28','18,134 / 262,144','244,010 left','13,803','3,324','1,007','304','1.1 s'])assert(info.includes(text),info);
+        assert(await run('document.querySelector("#request-insights").scrollWidth<=document.querySelector("#request-insights").clientWidth'));
+        await sendState({...usage,runner:{...usage.runner,startedAt:Date.now()}});
+        await wait(340);
+        assert(await run('!document.querySelector(".window-count")'));
         await sendState(snapshot);
       }
       if(tab==='atlante'){
