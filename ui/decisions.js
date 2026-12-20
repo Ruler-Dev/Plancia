@@ -2,7 +2,7 @@
    Legge dai messaggi del modello i blocchi ```glossary e ```adr e li propone: entra nel
    glossario o nell'elenco delle decisioni solo ciò che la persona approva.
    Tutto resta in localStorage, una chiave per conversazione. I file si ottengono solo con
-   «Esporta»: qui non si scrive in nessun progetto e il testo del modello è sempre testo semplice.
+   «Export»: qui non si scrive in nessun progetto e il testo del modello è sempre testo semplice.
 
    window.PlanciaDecisions = { mount(el), update(conversationId, messages, skillIds), forget(conversationId) } */
 (() => {
@@ -11,7 +11,7 @@
   const PREFIX = 'plancia.decisions.';
   const SKILLS = ['grill-with-docs', 'domain-modeling'];
   const MAX = { items: 400, decided: 1000, proposals: 100, name: 160, avoid: 400, definition: 4000, body: 30000 };
-  const GATES = 'Una ADR serve solo se la decisione è difficile da annullare, sorprende chi non conosce il contesto e nasce da un vero compromesso. Se manca una delle tre, scartala.';
+  const GATES = 'An ADR is only worthwhile if the decision is hard to reverse, would surprise someone without the context, and involves a real trade-off. If any of the three is missing, dismiss it.';
 
   /* ------------------------------------------------------------ lettura dei blocchi */
 
@@ -108,7 +108,7 @@
     return (b >>> 0).toString(36) + (a >>> 0).toString(36);
   }
 
-  const nameKey = (it) => clean(it.name).toLocaleLowerCase('it');
+  const nameKey = (it) => clean(it.name).toLocaleLowerCase('en');
   const sameName = (a, b) => a.kind === b.kind && nameKey(a) === nameKey(b);
   const contentOf = (it) => JSON.stringify(it.kind === 'adr' ? [it.kind, it.name, it.body] : [it.kind, it.name, it.definition, it.avoid]);
 
@@ -139,7 +139,7 @@
     const keys = Object.keys(st.decided);
     for (const k of keys.slice(0, Math.max(0, keys.length - MAX.decided))) delete st.decided[k];
     try { localStorage.setItem(PREFIX + id, JSON.stringify(st)); } catch {
-      say('Spazio di archiviazione esaurito: la modifica non è stata salvata. Esporta i file o elimina qualche chat.', true);
+      say('Storage is full: the change was not saved. Export the files or delete some chats.', true);
       return false;
     }
     if (id === conv) { state = st; render(); }
@@ -188,16 +188,16 @@
 
   function check(it) {
     const adr = it.kind === 'adr';
-    if (!it.name) return ['name', adr ? 'Scrivi il titolo della decisione.' : 'Scrivi il termine.'];
-    if (it.name.length > MAX.name) return ['name', `Troppo lungo: al massimo ${MAX.name} caratteri.`];
+    if (!it.name) return ['name', adr ? 'Enter a title for the decision.' : 'Enter the term.'];
+    if (it.name.length > MAX.name) return ['name', `Too long: maximum ${MAX.name.toLocaleString('en-US')} characters.`];
     if (adr) {
-      if (!it.body) return ['body', 'Scrivi che cosa è stato deciso e perché.'];
-      if (it.body.length > MAX.body) return ['body', `Testo troppo lungo: al massimo ${MAX.body} caratteri.`];
+      if (!it.body) return ['body', 'Describe what was decided and why.'];
+      if (it.body.length > MAX.body) return ['body', `Text too long: maximum ${MAX.body.toLocaleString('en-US')} characters.`];
       return null;
     }
-    if (!it.definition) return ['definition', 'Scrivi la definizione.'];
-    if (it.definition.length > MAX.definition) return ['definition', `Definizione troppo lunga: al massimo ${MAX.definition} caratteri.`];
-    if (it.avoid.length > MAX.avoid) return ['avoid', `Troppo lungo: al massimo ${MAX.avoid} caratteri.`];
+    if (!it.definition) return ['definition', 'Enter the definition.'];
+    if (it.definition.length > MAX.definition) return ['definition', `Definition too long: maximum ${MAX.definition.toLocaleString('en-US')} characters.`];
+    if (it.avoid.length > MAX.avoid) return ['avoid', `Too long: maximum ${MAX.avoid.toLocaleString('en-US')} characters.`];
     return null;
   }
 
@@ -205,7 +205,7 @@
   function store(id, it, { itemId, sig } = {}) {
     const before = load(id);
     if (!twin(it, before) && !before.items.some((x) => x.id === itemId) && before.items.length >= MAX.items) {
-      say(`Questa chat ha già ${MAX.items} voci: eliminane qualcuna.`, true);
+      say(`This chat already has ${MAX.items} entries. Delete some first.`, true);
       return false;
     }
     return commit(id, (st) => {
@@ -224,13 +224,13 @@
   /* ------------------------------------------------------------------- esportazione */
 
   const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '') || 'decisione';
+    .replace(/[^a-z0-9]+/g, '-').slice(0, 60).replace(/^-+|-+$/g, '') || 'decision';
   const adrFile = (it) => `${String(it.number).padStart(4, '0')}-${slug(it.name)}.md`;
   const byKind = (kind) => state.items.filter((x) => x.kind === kind)
-    .sort((a, b) => (kind === 'adr' ? a.number - b.number : a.name.localeCompare(b.name, 'it')));
+    .sort((a, b) => (kind === 'adr' ? a.number - b.number : a.name.localeCompare(b.name, 'en')));
 
-  const glossaryMd = () => '# Glossario\n\n' + byKind('glossary')
-    .map((t) => `**${t.name}**:\n${t.definition}\n${t.avoid ? `_Evitare_: ${t.avoid}\n` : ''}`).join('\n');
+  const glossaryMd = () => '# Glossary\n\n' + byKind('glossary')
+    .map((t) => `**${t.name}**:\n${t.definition}\n${t.avoid ? `_Avoid_: ${t.avoid}\n` : ''}`).join('\n');
   const adrMd = (it) => `# ${it.name}\n\n${it.body}\n`;
 
   function download(name, text) {
@@ -263,21 +263,21 @@
   function build() {
     const count = h('span', 'pdec-count');
     const total = h('span', 'pdec-total');
-    const toggle = h('button', 'pdec-toggle', h('span', 'pdec-chev'), h('span', 'pdec-title', 'Glossario e decisioni'), total, count);
+    const toggle = h('button', 'pdec-toggle', h('span', 'pdec-chev'), h('span', 'pdec-title', 'Glossary and decisions'), total, count);
     toggle.type = 'button';
     toggle.setAttribute('aria-controls', 'pdec-body');
     toggle.addEventListener('click', () => { expanded = !expanded; showBody(); });
     const live = h('span', 'pdec-sr');
     live.setAttribute('role', 'status');
     const add = h('div', 'pdec-add',
-      btn('Aggiungi termine', '', () => openForm({ kind: 'glossary' }), 'add-glossary'),
-      btn('Aggiungi decisione', '', () => openForm({ kind: 'adr' }), 'add-adr'));
+      btn('Add term', '', () => openForm({ kind: 'glossary' }), 'add-glossary'),
+      btn('Add decision', '', () => openForm({ kind: 'adr' }), 'add-adr'));
     const slot = h('div', 'pdec-slot');
     const list = h('div', 'pdec-lists');
     const body = h('div', 'pdec-body', add, slot, list);
     body.id = 'pdec-body';
     root = h('section', 'pdec', toggle, live, body);
-    root.setAttribute('aria-label', 'Glossario e decisioni della conversazione');
+    root.setAttribute('aria-label', 'Conversation glossary and decisions');
     ui = { toggle, count, total, live, slot, list, body };
     showBody();
   }
@@ -303,46 +303,46 @@
     const t = twin(p);
     const adr = p.kind === 'adr';
     const bad = check(p);
-    const what = p.name || (adr ? 'decisione senza titolo' : 'termine da completare');
+    const what = p.name || (adr ? 'untitled decision' : 'incomplete term');
     const named = (label) => `${label}: ${what}`;
     const review = () => openForm(p, { sig: p.sig });
-    const yes = t ? 'Approva e sostituisci' : 'Approva';
+    const yes = t ? 'Approve and replace' : 'Approve';
     const approve = bad
-      ? btn('Completa e approva', 'primary', review, 'ok-' + p.sig, named('Completa e approva'))
+      ? btn('Complete and approve', 'primary', review, 'ok-' + p.sig, named('Complete and approve'))
       : btn(yes, 'primary', () => {
         const { sig, ...it } = p;
         if (store(conv, it, { sig })) { dropForm('sig', sig); focusNext(i); }
       }, 'ok-' + p.sig, named(yes));
-    const no = btn('Scarta', 'ghost', () => {
+    const no = btn('Dismiss', 'ghost', () => {
       if (commit(conv, (st) => { delete st.decided[p.sig]; st.decided[p.sig] = 'no'; })) { dropForm('sig', p.sig); focusNext(i); }
-    }, 'no-' + p.sig, named('Scarta'));
+    }, 'no-' + p.sig, named('Dismiss'));
     return h('li', 'pdec-item pdec-new',
-      h('div', 'pdec-head', h('span', 'pdec-kind pdec-' + p.kind, adr ? 'Decisione' : 'Termine'), h('b', 'pdec-name', p.name || 'Senza nome')),
+      h('div', 'pdec-head', h('span', 'pdec-kind pdec-' + p.kind, adr ? 'Decision' : 'Term'), h('b', 'pdec-name', p.name || 'Untitled')),
       h('div', 'pdec-text', adr ? p.body : p.definition),
-      p.avoid && h('div', 'pdec-note', 'Da evitare: ' + p.avoid),
-      t && h('div', 'pdec-was', h('b', '', 'Ora approvato: '), adr ? t.body : t.definition + (t.avoid ? `\nDa evitare: ${t.avoid}` : '')),
+      p.avoid && h('div', 'pdec-note', 'Avoid: ' + p.avoid),
+      t && h('div', 'pdec-was', h('b', '', 'Currently approved: '), adr ? t.body : t.definition + (t.avoid ? `\nAvoid: ${t.avoid}` : '')),
       bad && h('div', 'pdec-note', bad[1]),
-      h('div', 'pdec-acts', approve, !bad && btn('Modifica', '', review, 'edit-' + p.sig, named('Modifica')), no));
+      h('div', 'pdec-acts', approve, !bad && btn('Edit', '', review, 'edit-' + p.sig, named('Edit')), no));
   }
 
   function itemRow(it) {
     const adr = it.kind === 'adr';
     const acts = h('div', 'pdec-acts',
-      adr && btn('Esporta', 'ghost', () => download(adrFile(it), adrMd(it)), 'exp-' + it.id, `Esporta ${adrFile(it)}`),
-      btn('Modifica', 'ghost', () => openForm(it, { itemId: it.id }), 'edit-' + it.id, `Modifica: ${it.name}`),
-      btn('Elimina', 'ghost', () => {
-        if (!confirm(`Eliminare «${it.name}» da questa conversazione?`)) return;
+      adr && btn('Export', 'ghost', () => download(adrFile(it), adrMd(it)), 'exp-' + it.id, `Export ${adrFile(it)}`),
+      btn('Edit', 'ghost', () => openForm(it, { itemId: it.id }), 'edit-' + it.id, `Edit: ${it.name}`),
+      btn('Delete', 'ghost', () => {
+        if (!confirm(`Delete “${it.name}” from this conversation?`)) return;
         const ok = commit(conv, (st) => {
           st.items = st.items.filter((x) => x.id !== it.id);
           if (it.sig) st.decided[it.sig] = 'no';
         });
         if (ok) { dropForm('itemId', it.id); ui.toggle.focus(); }
-      }, 'del-' + it.id, `Elimina: ${it.name}`));
+      }, 'del-' + it.id, `Delete: ${it.name}`));
     if (!adr) {
       return h('li', 'pdec-item', h('div', 'pdec-head', h('b', 'pdec-name', it.name), acts),
-        h('div', 'pdec-text', it.definition), it.avoid && h('div', 'pdec-note', 'Da evitare: ' + it.avoid));
+        h('div', 'pdec-text', it.definition), it.avoid && h('div', 'pdec-note', 'Avoid: ' + it.avoid));
     }
-    const sum = h('summary', '', 'Leggi la decisione');
+    const sum = h('summary', '', 'Read the decision');
     sum.dataset.pdecKey = 'sum-' + it.id;
     const det = h('details', '', sum, h('div', 'pdec-text', it.body));
     det.open = openAdr.has(it.id);
@@ -370,22 +370,22 @@
     drawn = now; drawnConv = conv;
 
     const terms = byKind('glossary'), adrs = byKind('adr');
-    ui.count.textContent = props.length ? `${props.length} da rivedere` : '';
+    ui.count.textContent = props.length ? `${props.length} to review` : '';
     ui.count.hidden = !props.length;
-    ui.total.textContent = [terms.length && plural(terms.length, 'termine', 'termini'), adrs.length && plural(adrs.length, 'decisione', 'decisioni')].filter(Boolean).join(', ');
+    ui.total.textContent = [terms.length && plural(terms.length, 'term', 'terms'), adrs.length && plural(adrs.length, 'decision', 'decisions')].filter(Boolean).join(', ');
     // Si annuncia solo l'arrivo di proposte nella chat aperta.
     if (!sameChat) ui.live.textContent = '';
-    else if (props.length > lastCount) ui.live.textContent = `Glossario e decisioni: ${plural(props.length, 'proposta', 'proposte')} da rivedere.`;
+    else if (props.length > lastCount) ui.live.textContent = `Glossary and decisions: ${plural(props.length, 'proposal', 'proposals')} to review.`;
     lastCount = props.length;
 
     const active = ui.list.contains(document.activeElement) ? document.activeElement.dataset.pdecKey : null;
     const groups = [];
-    if (props.length) groups.push(group('Da rivedere', props.map(proposalCard), null, props.some((p) => p.kind === 'adr') && GATES));
-    if (terms.length) groups.push(group('Glossario', terms.map(itemRow), btn('Esporta GLOSSARY.md', '', () => download('GLOSSARY.md', glossaryMd()), 'exp-glossary')));
-    if (adrs.length) groups.push(group('Decisioni (ADR)', adrs.map(itemRow)));
-    if (!groups.length) groups.push(h('p', 'pdec-hint', 'Quando il modello propone un termine o una decisione, lo trovi qui da approvare, correggere o scartare. Puoi anche aggiungerli a mano.'));
+    if (props.length) groups.push(group('To review', props.map(proposalCard), null, props.some((p) => p.kind === 'adr') && GATES));
+    if (terms.length) groups.push(group('Glossary', terms.map(itemRow), btn('Export GLOSSARY.md', '', () => download('GLOSSARY.md', glossaryMd()), 'exp-glossary')));
+    if (adrs.length) groups.push(group('Decisions (ADR)', adrs.map(itemRow)));
+    if (!groups.length) groups.push(h('p', 'pdec-hint', 'When the model proposes a term or decision, it appears here for you to approve, edit, or dismiss. You can also add them manually.'));
     if (back.length) {
-      groups.push(btn(`Ripristina le proposte scartate (${back.length})`, 'ghost', () => {
+      groups.push(btn(`Restore dismissed proposals (${back.length})`, 'ghost', () => {
         if (commit(conv, (st) => { for (const p of back) delete st.decided[p.sig]; })) focusNext();
       }, 'restore'));
     }
@@ -407,7 +407,7 @@
     const id = conv;
     if (id == null) return;
     const current = forms.get(id);
-    if (current && current.dirty() && !confirm('C\'è già un modulo aperto con modifiche non salvate. Vuoi abbandonarle?')) { current.focus(); return; }
+    if (current && current.dirty() && !confirm('A form with unsaved changes is already open. Discard those changes?')) { current.focus(); return; }
 
     const adr = values.kind === 'adr';
     const fields = {};
@@ -431,17 +431,17 @@
     };
 
     const t = !ctx.itemId && twin(values);
-    const rows = [field('name', adr ? 'Titolo' : 'Termine', values.name || '')];
+    const rows = [field('name', adr ? 'Title' : 'Term', values.name || '')];
     if (adr) {
-      rows.push(field('number', 'Numero', String(values.number || (t ? t.number : Math.min(nextNumber(state), 9999))), { type: 'number', hint: 'Cambialo se nel progetto ci sono già altre ADR.' }));
-      rows.push(field('body', 'Contesto, scelta e motivo', values.body || '', { rows: 6, hint: GATES }));
+      rows.push(field('number', 'Number', String(values.number || (t ? t.number : Math.min(nextNumber(state), 9999))), { type: 'number', hint: 'Change it if the project already has other ADRs.' }));
+      rows.push(field('body', 'Context, choice, and rationale', values.body || '', { rows: 6, hint: GATES }));
     } else {
-      rows.push(field('definition', 'Definizione', values.definition || '', { rows: 3, hint: 'Una o due frasi su che cosa è, senza dettagli tecnici.' }));
-      rows.push(field('avoid', 'Parole da evitare (facoltativo)', values.avoid || '', { hint: 'Sinonimi da non usare, separati da virgole.' }));
+      rows.push(field('definition', 'Definition', values.definition || '', { rows: 3, hint: 'One or two sentences on what it is, without technical details.' }));
+      rows.push(field('avoid', 'Words to avoid (optional)', values.avoid || '', { hint: 'Synonyms not to use, separated by commas.' }));
     }
     const snapshot = () => JSON.stringify(Object.values(fields).map((f) => f.value));
 
-    const verb = ctx.sig ? 'Approva' : ctx.itemId ? 'Salva' : 'Aggiungi';
+    const verb = ctx.sig ? 'Approve' : ctx.itemId ? 'Save' : 'Add';
     let replacing = null;
     const fail = (key, text) => {
       for (const f of Object.values(fields)) f.removeAttribute('aria-invalid');
@@ -462,21 +462,21 @@
       const st = load(id);
       const same = st.items.find((x) => x.id !== ctx.itemId && sameName(x, it));
       if (adr) {
-        if (!isNum(it.number)) return fail('number', 'Il numero va da 1 a 9999.');
+        if (!isNum(it.number)) return fail('number', 'The number must be a whole number from 1 to 9,999.');
         const clash = st.items.find((x) => x.kind === 'adr' && x.number === it.number && x.id !== ctx.itemId && x !== same);
-        if (clash) return fail('number', `Il numero ${it.number} è già usato da «${clash.name}».`);
+        if (clash) return fail('number', `Number ${it.number} is already used by “${clash.name}”.`);
       }
       if (same && replacing !== nameKey(it)) {
         replacing = nameKey(it);
-        ok.textContent = verb + ' e sostituisci';
-        return fail(null, `«${same.name}» è già tra le voci approvate. Premi di nuovo per sostituirla, oppure cambia nome.`);
+        ok.textContent = verb + ' and replace';
+        return fail(null, `“${same.name}” is already an approved entry. Press again to replace it, or change the name.`);
       }
       if (store(id, it, ctx)) close();
     };
 
     const ok = btn(verb, 'primary', submit);
-    const title = (ctx.sig ? 'Rivedi ' : ctx.itemId ? 'Modifica ' : 'Aggiungi ') + (adr ? 'decisione' : 'termine');
-    const el = h('div', 'pdec-form', h('h3', '', title), ...rows, error, h('div', 'pdec-acts', ok, btn('Annulla', 'ghost', close)));
+    const title = (ctx.sig ? 'Review ' : ctx.itemId ? 'Edit ' : 'Add ') + (adr ? 'decision' : 'term');
+    const el = h('div', 'pdec-form', h('h3', '', title), ...rows, error, h('div', 'pdec-acts', ok, btn('Cancel', 'ghost', close)));
     el.setAttribute('role', 'group');
     el.setAttribute('aria-label', title);
     const initial = snapshot();

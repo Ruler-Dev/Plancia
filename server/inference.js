@@ -10,15 +10,15 @@ const { createMeter, summarize } = require('./metrics');
 
 function prepare({ messages, skillIds = [], maxTokens = 4096, temperature = 0.7 }) {
   if (!Array.isArray(messages) || !messages.length || messages.length > 4096 ||
-      messages.at(-1)?.role !== 'user') throw Error('Inserisci un messaggio per il modello.');
+      messages.at(-1)?.role !== 'user') throw Error('Enter a message for the model.');
   if (!Number.isInteger(maxTokens) || maxTokens < 1 || maxTokens > 1048576 ||
       !Number.isFinite(temperature) || temperature < 0 || temperature > 2)
-    throw Error('Limite di token o temperatura non validi.');
+    throw Error('Invalid token limit or temperature.');
   if (!Array.isArray(skillIds) || skillIds.length > 64 || skillIds.some(id => typeof id !== 'string'))
-    throw Error('Elenco delle skill non valido.');
+    throw Error('Invalid skill list.');
   const turns = messages.map(m => {
     if (!m || !['user', 'assistant'].includes(m.role) || typeof m.content !== 'string' || !m.content.trim())
-      throw Error('Messaggio vuoto o non valido.');
+      throw Error('Empty or invalid message.');
     return { role: m.role, content: m.content };
   });
   const selected = expand(skillIds);
@@ -26,20 +26,20 @@ function prepare({ messages, skillIds = [], maxTokens = 4096, temperature = 0.7 
     const { skills } = library.get();
     const instructions = selected.map(id => {
       const skill = skills.find(s => s.id === id);
-      if (!skill) throw Error('Skill non disponibile. Ricarica la libreria e controlla le dipendenze.');
+      if (!skill) throw Error('Skill unavailable. Reload the library and check its dependencies.');
       return skill.name + '\n' + skill.text;
     }).join('\n\n');
     turns.unshift({ role: 'system', content: instructions });
   }
   const model = runner.active()?.modelId;
-  if (!model) throw Error('Avvia un modello dalla scheda Modelli prima di inviare.');
+  if (!model) throw Error('Start a model from the Models tab before sending.');
   return { model, messages: turns, stream: true, stream_options: { include_usage: true }, max_tokens: maxTokens, temperature };
 }
 
 async function generate({ signal, onDelta, client = 'Plancia Chat', ...params }) {
   const request = prepare(params);
   const bytes = Buffer.from(JSON.stringify(request));
-  if (bytes.length > 8 * 1024 * 1024) throw Error('Riduci la conversazione o le skill selezionate.');
+  if (bytes.length > 8 * 1024 * 1024) throw Error('Shorten the conversation or select fewer skills.');
   const started = performance.now();
   const response = await new Promise((resolve, reject) => {
     const req = http.request({
@@ -68,15 +68,15 @@ async function generate({ signal, onDelta, client = 'Plancia Chat', ...params })
   }});
   for await (const chunk of response) {
     size += chunk.length;
-    if (size > 32 * 1024 * 1024) throw Error('Risposta troppo grande per Plancia.');
+    if (size > 32 * 1024 * 1024) throw Error('The response is too large for Plancia.');
     meter.push(chunk, performance.now());
   }
   const end = performance.now();
   meter.end(end);
   if (error || response.statusCode >= 400 || meter.failed)
-    throw Error(error || 'Il motore ha rifiutato la richiesta (HTTP ' + response.statusCode + ').');
-  if (stream && !finished && !meter.terminal) throw Error('La risposta del motore si è interrotta.');
-  if (!text && !reasoning) throw Error('Nessun testo restituito dal motore.');
+    throw Error(error || 'The engine rejected the request (HTTP ' + response.statusCode + ').');
+  if (stream && !finished && !meter.terminal) throw Error('The engine\'s response was interrupted.');
+  if (!text && !reasoning) throw Error('The engine returned no text.');
   const ms = Math.round(end - started);
   return { model: request.model, text, reasoning, ms,
     firstTokMs: meter.firstAt == null ? null : Math.round(meter.firstAt - started),
@@ -95,9 +95,9 @@ async function handle(req, res) {
       if (buf.length + s.length > 2000000) tooBig = true;
       if (!tooBig) buf += s;
     }
-    if (tooBig) throw Error('La conversazione supera il limite di due milioni di caratteri.');
+    if (tooBig) throw Error('The conversation exceeds the two-million-character limit.');
     let body;
-    try { body = JSON.parse(buf); } catch { throw Error('JSON non valido.'); }
+    try { body = JSON.parse(buf); } catch { throw Error('Invalid JSON.'); }
     const { messages, skillIds, maxTokens, temperature } = body || {};
     const line = obj => {
       if (res.destroyed) return;

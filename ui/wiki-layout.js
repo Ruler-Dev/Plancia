@@ -76,7 +76,7 @@
     function link(a,b){
       if(!a||!b||a===b||a.adj.has(b))return;
       const member=a.node.parent===b.node||b.node.parent===a.node;
-      const reason=member?'Appartenenza':a.node.links.get(b.node);
+      const reason=member?'Membership':a.node.links.get(b.node);
       if(!reason)return;
       a.adj.set(b,reason);b.adj.set(a,member?reason:b.node.links.get(a.node));
       edges.push({a,b,member});

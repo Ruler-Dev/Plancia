@@ -60,15 +60,15 @@ class Fatal extends Error {}
 
 function ids(value, what, max) {
   if (value == null) return [];
-  if (!Array.isArray(value) || value.some((v) => typeof v !== 'string' || !v)) throw new Error(`${what}: serve un elenco di identificativi.`);
+  if (!Array.isArray(value) || value.some((v) => typeof v !== 'string' || !v)) throw new Error(`${what}: a list of identifiers is required.`);
   const list = [...new Set(value)];
-  if (list.length > max) throw new Error(`${what}: al massimo ${max}.`);
+  if (list.length > max) throw new Error(`${what}: at most ${max} allowed.`);
   return list;
 }
 
 function number(value, what, min, max, integer) {
   if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max || (integer && !Number.isInteger(value))) {
-    throw new Error(`${what}: serve un numero ${integer ? 'intero ' : ''}fra ${min} e ${max}.`);
+    throw new Error(`${what}: must be ${integer ? 'an integer' : 'a number'} between ${min} and ${max}.`);
   }
   return value;
 }
@@ -92,19 +92,19 @@ function createBenchmark(overrides = {}) {
     try { raw = fs.readFileSync(deps.file, 'utf8'); }
     catch (e) {
       // File presente ma illeggibile: non si parte da vuoto, altrimenti verrebbe sovrascritto.
-      if (e.code !== 'ENOENT') { results = null; throw new Error(`Storico dei benchmark non leggibile: ${e.message}`); }
+      if (e.code !== 'ENOENT') { results = null; throw new Error(`Benchmark history cannot be read: ${e.message}`); }
       return results;
     }
     try {
       const list = JSON.parse(raw).results;
-      if (!Array.isArray(list)) throw new Error('formato inatteso');
+      if (!Array.isArray(list)) throw new Error('unexpected format');
       results = list.filter((r) => r && typeof r === 'object' && typeof r.id === 'string');
       prune();
     } catch (e) {
-      const aside = `${deps.file}.rovinato-${Date.now()}`;
-      console.error(`[benchmark] storico non valido (${e.message}), conservato in ${aside}`);
+      const aside = `${deps.file}.damaged-${Date.now()}`;
+      console.error(`[benchmark] invalid history (${e.message}), kept in ${aside}`);
       try { fs.renameSync(deps.file, aside); }
-      catch (err) { results = null; throw new Error(`Storico dei benchmark rovinato e non spostabile: ${err.message}`); }
+      catch (err) { results = null; throw new Error(`Benchmark history is damaged and cannot be moved: ${err.message}`); }
     }
     return results;
   }
@@ -132,7 +132,7 @@ function createBenchmark(overrides = {}) {
       catch (e) {
         // Su Windows un antivirus può tenere il file aperto per un attimo.
         if (attempt < 4 && ['EPERM', 'EBUSY', 'EACCES'].includes(e.code)) { await pause(50 * (attempt + 1)); continue; }
-        throw new Fatal(`Risultati non salvati su disco: ${e.message}`);
+        throw new Fatal(`Results not saved to disk: ${e.message}`);
       }
     }
   }
@@ -162,12 +162,12 @@ function createBenchmark(overrides = {}) {
 
   const requestsActive = () => deps.proxy.totals.active > 0;
   function checkLock() {
-    if (deps.gpuLocked()) throw new Fatal('La GPU è riservata a un altro lavoro (gpu.lock presente): riprova quando ha finito.');
+    if (deps.gpuLocked()) throw new Fatal('The GPU is reserved for another job (gpu.lock present): try again when it has finished.');
   }
 
   async function waitIdle(signal) {
-    if (requestsActive()) label('In attesa che finiscano le richieste in corso');
-    if (!await until(() => !requestsActive(), T.idle, signal)) throw new Fatal('Ci sono ancora richieste di altri client in corso: benchmark fermato senza interromperle.');
+    if (requestsActive()) label('Waiting for active requests to finish');
+    if (!await until(() => !requestsActive(), T.idle, signal)) throw new Fatal('Requests from other clients are still active: benchmark stopped without interrupting them.');
   }
 
   // Un motore in ascolto che non è quello di Plancia può occupare VRAM anche se la sonda
@@ -176,7 +176,7 @@ function createBenchmark(overrides = {}) {
     const ports = [...new Set(deps.loadPresets().map((p) => p.port).filter((p) => p && p !== exceptPort))];
     const open = await Promise.all(ports.map((p) => deps.portOpen(p)));
     const busy = ports.filter((_, i) => open[i]);
-    if (busy.length) throw new Fatal(`Un altro server è acceso sulla porta ${busy.join(', ')}: non viene fermato, quindi il modello non si può cambiare.`);
+    if (busy.length) throw new Fatal(`Another server is running on port ${busy.join(', ')}: it will not be stopped, so the model cannot be changed.`);
   }
 
   // ------------------------------------------------------------------ motore
@@ -189,16 +189,16 @@ function createBenchmark(overrides = {}) {
       await waitIdle(signal);
       checkLock();
       check(signal);
-      if (runner.state.status !== 'ready' || identity(runner.state) !== expected) throw new Fatal('Il modello attivo è cambiato durante il benchmark.');
+      if (runner.state.status !== 'ready' || identity(runner.state) !== expected) throw new Fatal('The active model changed during the benchmark.');
       if (!requestsActive()) break;
     }
     // Nessun await fra l'ultimo controllo e qui: stop() passa subito a "stopping" e il
     // proxy da quel momento rifiuta le richieste nuove, quindi non se ne tronca nessuna.
-    label('Scaricamento dalla memoria di ' + (runner.state.modelId || runner.state.presetId));
+    label('Unloading from memory: ' + (runner.state.modelId || runner.state.presetId));
     const stopping = runner.stop();
     await stopping;
     // L'arresto, una volta chiesto, si attende sempre fino in fondo.
-    if (!await until(() => !['stopping', 'ready'].includes(runner.state.status), T.stop)) throw new Fatal('Il modello precedente non si è chiuso in tempo.');
+    if (!await until(() => !['stopping', 'ready'].includes(runner.state.status), T.stop)) throw new Fatal('The previous model did not shut down in time.');
     check(signal);
   }
 
@@ -208,14 +208,14 @@ function createBenchmark(overrides = {}) {
     const state = runner.state;
     checkLock();
     if (target.identity) {       // "solo il modello attivo": nessun cambio di motore
-      if (!serving(state) || identity(state) !== target.identity) throw new Fatal('Il modello attivo è cambiato prima dell\'inizio del benchmark.');
+      if (!serving(state) || identity(state) !== target.identity) throw new Fatal('The active model changed before the benchmark started.');
       return target.identity;
     }
     if (serving(state) && state.presetId === target.id) return identity(state);
-    if (state.status === 'external') throw new Fatal('C\'è un modello acceso fuori da Plancia: non viene fermato, quindi non si può passare a un altro preset.');
-    if (['starting', 'stopping'].includes(state.status)) throw new Fatal('Il motore sta già cambiando stato: riprova fra poco.');
+    if (state.status === 'external') throw new Fatal('A model is running outside Plancia: it will not be stopped, so switching to another preset is not possible.');
+    if (['starting', 'stopping'].includes(state.status)) throw new Fatal('The engine is already changing state: try again shortly.');
 
-    label(`Preparazione di ${target.name}`);
+    label(`Preparing ${target.name}`);
     if (state.status === 'ready') {
       const before = identity(state);
       await checkPorts(state.port);
@@ -224,9 +224,9 @@ function createBenchmark(overrides = {}) {
     await checkPorts(null);
     check(signal);
     checkLock();
-    if (!['stopped', 'failed'].includes(state.status)) throw new Fatal('Un altro modello si è acceso nel frattempo: benchmark fermato.');
+    if (!['stopped', 'failed'].includes(state.status)) throw new Fatal('Another model started in the meantime: benchmark stopped.');
 
-    label(`Caricamento di ${target.name}`);
+    label(`Loading ${target.name}`);
     const loadStart = Date.now();
     await runner.start(target.id);
     const mine = identity(state);
@@ -240,9 +240,9 @@ function createBenchmark(overrides = {}) {
       let why = null;
       // La scadenza del caricamento è quella del preset, gestita da runner.js.
       await until(() => { if (state.error) why = state.error; return !['starting', 'stopping'].includes(state.status); }, Infinity, signal);
-      if (state.status === 'external') throw new Fatal('Un modello esterno ha preso il posto di quello in caricamento: benchmark fermato.');
-      if (state.status !== 'ready') throw new Error(`«${target.name}» non si è caricato: ${why || state.error || 'il motore si è chiuso.'}`);
-      if (state.presetId !== target.id) throw new Fatal('Il modello attivo è cambiato durante il benchmark.');
+      if (state.status === 'external') throw new Fatal('An external model replaced the one being loaded: benchmark stopped.');
+      if (state.status !== 'ready') throw new Error(`"${target.name}" did not load: ${why || state.error || 'the engine exited.'}`);
+      if (state.presetId !== target.id) throw new Fatal('The active model changed during the benchmark.');
     } catch (e) {
       if (e instanceof Cancelled) await abandon();
       throw e;
@@ -258,9 +258,9 @@ function createBenchmark(overrides = {}) {
     checkLock();
     // Un motore esterno molto occupato può saltare una sonda e risultare spento per qualche secondo.
     if (external && state.status === 'stopped') await until(() => state.status !== 'stopped', T.externalBack, signal);
-    if (serving(state) && identity(state) !== expected) throw new Fatal('Il modello attivo è cambiato durante il benchmark.');
-    if (['starting', 'stopping'].includes(state.status)) throw new Fatal('Il motore è stato avviato o fermato da altri durante il benchmark.');
-    if (!serving(state)) throw new Error(state.error || 'Il modello si è spento.');
+    if (serving(state) && identity(state) !== expected) throw new Fatal('The active model changed during the benchmark.');
+    if (['starting', 'stopping'].includes(state.status)) throw new Fatal('The engine was started or stopped by something else during the benchmark.');
+    if (!serving(state)) throw new Error(state.error || 'The model shut down.');
   }
 
   // ------------------------------------------------------------------- prove
@@ -281,7 +281,7 @@ function createBenchmark(overrides = {}) {
     });
     try {
       const out = await Promise.race([work, aborted]);
-      if (!out || typeof out.text !== 'string') throw new Error('Il modello non ha restituito una risposta valida.');
+      if (!out || typeof out.text !== 'string') throw new Error('The model did not return a valid response.');
       return { out, error: null };
     } catch (e) {
       check(signal);
@@ -325,11 +325,11 @@ function createBenchmark(overrides = {}) {
         for (job of run.jobs) {
           await ready(expected, external, signal);
           check(signal);
-          label(`${target.name}: ${job.prompt.name}${run.repeats > 1 ? ` (${job.iteration} di ${run.repeats})` : ''}`);
+          label(`${target.name}: ${job.prompt.name}${run.repeats > 1 ? ` (${job.iteration} of ${run.repeats})` : ''}`);
           const r = await generate(run, job, signal);
           check(signal);
           const now = deps.runner.state;
-          if (!r.error && serving(now) && identity(now) !== expected) r.error = 'Il modello attivo è cambiato durante la risposta: misura non valida.';
+          if (!r.error && serving(now) && identity(now) !== expected) r.error = 'The active model changed during the response: invalid measurement.';
           if (r.error) failed++;
           await save(makeResult(run, target, job, r.out, r.error));
           bench.progress.done++;
@@ -343,7 +343,7 @@ function createBenchmark(overrides = {}) {
         bench.progress.done = endOfTarget;
       }
     }
-    if (failed) problems.push(failed === 1 ? 'Una prova non è riuscita.' : `${failed} prove non sono riuscite.`);
+    if (failed) problems.push(failed === 1 ? 'One run failed.' : `${failed} runs failed.`);
     return problems;
   }
 
@@ -351,16 +351,16 @@ function createBenchmark(overrides = {}) {
     try {
       const problems = await execute(run, signal);
       bench.error = problems.length ? problems.join('\n') : null;
-      label(problems.length ? 'Terminato con errori' : 'Completato');
-      note(problems.length ? 'warn' : 'ok', `Benchmark terminato: ${bench.progress.done} prove su ${bench.progress.total}${problems.length ? ', con errori' : ''}.`);
+      label(problems.length ? 'Finished with errors' : 'Completed');
+      note(problems.length ? 'warn' : 'ok', `Benchmark finished: ${bench.progress.done} of ${bench.progress.total} runs${problems.length ? ', with errors' : ''}.`);
     } catch (e) {
       if (e instanceof Cancelled) {
-        label('Interrotto');
-        note('info', `Benchmark interrotto: ${bench.progress.done} prove su ${bench.progress.total}.`);
+        label('Stopped');
+        note('info', `Benchmark stopped: ${bench.progress.done} of ${bench.progress.total} runs.`);
       } else {
         bench.error = e.message;
-        label('Fermato per un errore');
-        note('warn', `Benchmark fermato: ${e.message}`);
+        label('Stopped by an error');
+        note('warn', `Benchmark stopped by an error: ${e.message}`);
       }
     } finally { controller = null; bench.running = false; }
   }
@@ -368,43 +368,43 @@ function createBenchmark(overrides = {}) {
   // ------------------------------------------------------------------- comandi
   function prepare(body) {
     const b = body && typeof body === 'object' ? body : {};
-    const presetIds = ids(b.presetIds, 'Preset', L.presets);
-    const promptIds = ids(b.promptIds, 'Prompt', L.prompts);
-    const skillIds = ids(b.skillIds, 'Skill', L.skills);
-    if (!promptIds.length) throw new Error('Scegli almeno un prompt.');
-    const repeats = b.repeats == null ? 1 : number(b.repeats, 'Ripetizioni', 1, L.repeats, true);
-    const maxTokens = b.maxTokens == null ? undefined : number(b.maxTokens, 'Token massimi', 1, L.maxTokens, true);
-    const temperature = b.temperature == null ? undefined : number(b.temperature, 'Temperatura', 0, 2, false);
+    const presetIds = ids(b.presetIds, 'Presets', L.presets);
+    const promptIds = ids(b.promptIds, 'Prompts', L.prompts);
+    const skillIds = ids(b.skillIds, 'Skills', L.skills);
+    if (!promptIds.length) throw new Error('Choose at least one prompt.');
+    const repeats = b.repeats == null ? 1 : number(b.repeats, 'Repeats', 1, L.repeats, true);
+    const maxTokens = b.maxTokens == null ? undefined : number(b.maxTokens, 'Maximum tokens', 1, L.maxTokens, true);
+    const temperature = b.temperature == null ? undefined : number(b.temperature, 'Temperature', 0, 2, false);
 
     const library = deps.library.get();
     const prompts = promptIds.map((id) => {
       const p = library.prompts.find((x) => x.id === id);
-      if (!p || typeof p.text !== 'string' || !p.text.trim()) throw new Error(`Prompt sconosciuto o vuoto: ${id}`);
+      if (!p || typeof p.text !== 'string' || !p.text.trim()) throw new Error(`Unknown or empty prompt: ${id}`);
       return { id: p.id, name: p.name || p.id, text: p.text, category: p.category };
     });
-    for (const id of skillIds) if (!library.skills.some((s) => s.id === id)) throw new Error(`Skill sconosciuta: ${id}`);
+    for (const id of skillIds) if (!library.skills.some((s) => s.id === id)) throw new Error(`Unknown skill: ${id}`);
 
     const { runner } = deps;
     const { state } = runner;
-    if (deps.gpuLocked()) throw new Error('La GPU è riservata a un altro lavoro (gpu.lock presente): riprova quando ha finito.');
-    if (['starting', 'stopping'].includes(state.status)) throw new Error('Il motore si sta avviando o fermando: riprova quando ha finito.');
-    if (requestsActive()) throw new Error('Ci sono richieste in corso: aspetta che finiscano prima di avviare il benchmark.');
+    if (deps.gpuLocked()) throw new Error('The GPU is reserved for another job (gpu.lock present): try again when it has finished.');
+    if (['starting', 'stopping'].includes(state.status)) throw new Error('The engine is starting or stopping: try again when it has finished.');
+    if (requestsActive()) throw new Error('Requests are active: wait for them to finish before starting the benchmark.');
 
     const presets = deps.loadPresets();
     let targets;
     if (!presetIds.length) {
-      if (!serving(state)) throw new Error('Nessun modello acceso: avviane uno o scegli i preset da provare.');
+      if (!serving(state)) throw new Error('No model is running: start one or choose the presets to test.');
       const p = presets.find((x) => x.id === state.presetId);
-      targets = [{ id: state.presetId, name: p ? p.name : state.modelId || 'Modello attivo', identity: identity(state) }];
+      targets = [{ id: state.presetId, name: p ? p.name : state.modelId || 'Active model', identity: identity(state) }];
     } else {
       targets = presetIds.map((id) => {
         const p = presets.find((x) => x.id === id);
-        if (!p) throw new Error(`Preset sconosciuto: ${id}`);
+        if (!p) throw new Error(`Unknown preset: ${id}`);
         if (!(serving(state) && state.presetId === id)) {
-          if (state.status === 'external') throw new Error('C\'è un modello acceso fuori da Plancia: non viene fermato, quindi puoi provare solo quello.');
-          if (p.disabled) throw new Error(`«${p.name}»: ${p.disabled}`);
+          if (state.status === 'external') throw new Error('A model is running outside Plancia: it will not be stopped, so you can only test that one.');
+          if (p.disabled) throw new Error(`"${p.name}": ${p.disabled}`);
           const missing = runner.presetView(p).missing;
-          if (missing.length) throw new Error(`«${p.name}»: file mancanti:\n${missing.join('\n')}`);
+          if (missing.length) throw new Error(`"${p.name}": missing files:\n${missing.join('\n')}`);
         }
         return { id, name: p.name || id };
       });
@@ -416,27 +416,27 @@ function createBenchmark(overrides = {}) {
     const jobs = [];
     for (let i = 1; i <= repeats; i++) for (const prompt of prompts) jobs.push({ prompt, iteration: i });
     const total = targets.length * jobs.length;
-    if (total > L.jobs) throw new Error(`Troppe prove in una volta: ${total}, il massimo è ${L.jobs}.`);
+    if (total > L.jobs) throw new Error(`Too many runs at once: ${total}, the maximum is ${L.jobs}.`);
     return { id: crypto.randomUUID(), targets, jobs, skillIds, repeats, maxTokens, temperature, total };
   }
 
   // Tutta sincrona fino a "running = true": due richieste vicine non avviano due code.
   function start(body) {
-    if (bench.running) throw new Error('Un benchmark è già in corso.');
+    if (bench.running) throw new Error('A benchmark is already running.');
     const run = prepare(body);
     load();
     bench.running = true;
     bench.error = null;
-    bench.progress = { done: 0, total: run.total, label: 'In partenza' };
+    bench.progress = { done: 0, total: run.total, label: 'Starting' };
     controller = new AbortController();
-    note('info', `Benchmark avviato: ${run.total} prove.`);
+    note('info', `Benchmark started: ${run.total} runs.`);
     finished = runQueue(run, controller.signal);
     return { ok: true, runId: run.id, total: run.total };
   }
 
   function stop() {
     if (controller && !controller.signal.aborted) {
-      label('Interruzione in corso');
+      label('Stopping');
       controller.abort();
     }
     return { ok: true, running: bench.running };

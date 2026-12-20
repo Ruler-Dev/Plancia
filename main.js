@@ -6,6 +6,13 @@ const { app, BrowserWindow, Menu, Tray, shell, dialog, nativeImage } = require('
 
 if (!app.requestSingleInstanceLock()) { app.quit(); return; }
 
+// Packaged apps must keep writable state outside app.asar, including on upgrade.
+if (app.isPackaged) {
+  process.env.PLANCIA_DATA ||= path.join(app.getPath('userData'), 'data');
+  process.env.PLANCIA_AI_ROOT ||= 'C:\\AI';
+  app.setAppUserModelId('dev.ruler.plancia');
+}
+
 const { startServer, shutdown } = require('./server/index');
 const runner = require('./server/runner');
 const cfg = require('./server/config');
@@ -39,9 +46,9 @@ function createWindow(url) {
     const live = ['starting', 'ready'].includes(runner.state.status);
     if (live && !cfg.settings.keepOnExit) {
       const choice = dialog.showMessageBoxSync(win, {
-        type: 'question', title: 'Plancia', message: 'Un modello è acceso.',
-        detail: 'Chiudendo Plancia il server viene fermato e il modello scaricato dalla memoria.',
-        buttons: ['Riduci a icona nella tray', 'Ferma e chiudi', 'Annulla'], defaultId: 0, cancelId: 2,
+        type: 'question', title: 'Plancia', message: 'A model is running.',
+        detail: 'Exiting Plancia stops the server and unloads the model from memory.',
+        buttons: ['Minimize to tray', 'Stop and exit', 'Cancel'], defaultId: 0, cancelId: 2,
       });
       if (choice === 2) return ev.preventDefault();
       if (choice === 0) { ev.preventDefault(); win.hide(); return; }
@@ -63,7 +70,7 @@ app.whenReady().then(async () => {
   try { ({ url } = await startServer()); }
   catch (e) {
     dialog.showErrorBox('Plancia', e.code === 'EADDRINUSE'
-      ? `La porta ${e.port} è già in uso: Plancia è già aperta, oppure cambia uiPort/proxyPort in data\\settings.json.`
+      ? `Port ${e.port} is busy. Check for another instance of Plancia or change uiPort and proxyPort in your data folder.`
       : e.message);
     return app.quit();
   }
@@ -72,9 +79,9 @@ app.whenReady().then(async () => {
   tray.setToolTip('Plancia');
   tray.on('click', show);
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Apri Plancia', click: show },
-    { label: 'Ferma il modello', click: () => { if (require('./server/benchmark').busy()) { show(); return; } runner.stop(); } },
+    { label: 'Open Plancia', click: show },
+    { label: 'Stop model', click: () => { if (require('./server/benchmark').busy()) { show(); return; } runner.stop(); } },
     { type: 'separator' },
-    { label: 'Esci', click: () => { quitting = true; app.quit(); } },
+    { label: 'Exit', click: () => { quitting = true; app.quit(); } },
   ]));
 });

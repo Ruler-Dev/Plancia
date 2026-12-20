@@ -28,7 +28,7 @@ assert.deepEqual(p.requires, [model, path.win32.join(p.cwd, 'serve', 'models', '
 for (const f of ['--kv', '--gpu', '--max-context']) assert.equal(val(p.args, f), val(p.plan.args, f), f);
 assert.equal(val(p.args, '--max-context'), String(p.ctx));
 assert.equal(val(p.args, '--alias'), p.modelId);
-assert.ok(!p.args.includes('peer'), 'un modello denso non gira in peer');
+assert.ok(!p.args.includes('peer'), 'a dense model does not run in peer mode');
 assert.match(c.sha256, /^[0-9a-f]{64}$/);
 assert.match(c.revision, /^[0-9a-f]{40}$/);
 

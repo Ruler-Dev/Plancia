@@ -75,12 +75,12 @@ function routeByModel(req, res) {
   const stop = (status, type, message, retryAfter) => { req.resume(); reject({ status, type, message, retryAfter, close: true }); };
   res.on('close', () => { over = true; release(); if (cancel) cancel(); });
   req.on('error', () => {});               // segue sempre "close" sulla risposta
-  if (!/^(identity)?$/i.test(req.headers['content-encoding'] || '')) return stop(415, 'unsupported_encoding', 'Plancia: con il cambio automatico il corpo della richiesta va inviato non compresso.');
+  if (!/^(identity)?$/i.test(req.headers['content-encoding'] || '')) return stop(415, 'unsupported_encoding', 'Plancia: with automatic model switching, the request body must be sent uncompressed.');
   req.on('data', (c) => {
     if (over) return;
     size += c.length; held += c.length;
-    if (size > BODY_MAX) return stop(413, 'request_too_large', 'Plancia: richiesta oltre 64 MiB.');
-    if (held > HELD_MAX) return stop(429, 'queue_full', 'Plancia: troppi dati in attesa di un modello. Riprova più tardi.', 30);
+    if (size > BODY_MAX) return stop(413, 'request_too_large', 'Plancia: the request exceeds 64 MiB.');
+    if (held > HELD_MAX) return stop(429, 'queue_full', 'Plancia: too much data is waiting for a model. Try again later.', 30);
     chunks.push(c);
   });
   req.on('end', () => {
@@ -90,7 +90,7 @@ function routeByModel(req, res) {
     let model;
     let payload;
     try { payload=JSON.parse(body.toString('utf8'));model=payload?.model; }
-    catch { return reject({ status: 400, type: 'invalid_json', message: 'Plancia: il corpo della richiesta non è JSON valido.' }); }
+    catch { return reject({ status: 400, type: 'invalid_json', message: 'Plancia: the request body is not valid JSON.' }); }
     const previous=runner.active()?.modelId;
     const go = (target) => {
       over=true;release();
@@ -105,7 +105,7 @@ function routeByModel(req, res) {
     const local=['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
     const remote=process.env.PLANCIA_SWAP_KEY;
     if(!local&&model!==previous&&(!remote||req.headers.authorization!=='Bearer '+remote))
-      return reject({status:403,type:'remote_swap_denied',message:'Cambio remoto disabilitato o chiave mancante.'});
+      return reject({status:403,type:'remote_swap_denied',message:'Remote model switching is disabled or the key is missing.'});
     cancel = swap.acquire(model, { client: clientName(req.headers['user-agent']), allowSwap: localOrigin(req.headers.origin), onGrant: go, onError: reject });
   });
 }
@@ -114,7 +114,7 @@ function routeByModel(req, res) {
 function relay(req, res, target, received = null, capture = null) {
   if (!target) {
     res.writeHead(503, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ error: { message: 'Plancia: nessun modello attivo. Avviane uno dall\'app.', type: 'no_model' } }));
+    res.end(JSON.stringify({ error: { message: 'Plancia: no active model. Start one from the app.', type: 'no_model' } }));
     req.resume();
     totals.rejected++;
     return;
@@ -192,7 +192,7 @@ function relay(req, res, target, received = null, capture = null) {
       finish(502);
       if (!res.headersSent) {
         res.writeHead(502, { 'content-type': 'application/json' });
-        res.end(JSON.stringify({ error: { message: `Plancia: il server del modello non risponde (${e.code || e.message}).`, type: 'upstream' } }));
+        res.end(JSON.stringify({ error: { message: `Plancia: the model server is not responding (${e.code || e.message}).`, type: 'upstream' } }));
       } else res.destroy();
     });
     if (body) up.end(body); else req.pipe(up);
@@ -239,11 +239,11 @@ let tsBusy = false;
 function tailscaleIp() {
   if (process.env.PLANCIA_TAILSCALE_IP) return Promise.resolve({ ip: process.env.PLANCIA_TAILSCALE_IP });
   const exe = path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Tailscale', 'tailscale.exe');
-  if (!fs.existsSync(exe)) return Promise.resolve({ error: 'Tailscale non è installato.' });
+  if (!fs.existsSync(exe)) return Promise.resolve({ error: 'Tailscale is not installed.' });
   return new Promise((resolve) => {
     execFile(exe, ['ip', '-4'], { windowsHide: true, timeout: 5000 }, (err, out) => {
       const ip = String(out || '').split(/\r?\n/).map((s) => s.trim()).find((s) => /^100\.\d+\.\d+\.\d+$/.test(s));
-      resolve(ip ? { ip } : { error: 'Tailscale non è connesso.' });
+      resolve(ip ? { ip } : { error: 'Tailscale is not connected.' });
     });
   });
 }
@@ -270,7 +270,7 @@ async function syncTailscale() {
       tsServer.on('error', () => {});
       tailscale.ip = r.ip; tailscale.url = `http://${r.ip}:${cfg.settings.proxyPort}/v1`; tailscale.error = null;
     } catch (e) {
-      tailscale.error = e.code === 'EADDRINUSE' ? `${r.ip}:${cfg.settings.proxyPort} è già occupata (un altro proxy, per esempio qwen --tailscale?).` : e.message;
+      tailscale.error = e.code === 'EADDRINUSE' ? `${r.ip}:${cfg.settings.proxyPort} is already in use (by another proxy, such as qwen --tailscale?).` : e.message;
     }
   } finally { tsBusy = false; }
 }

@@ -17,7 +17,7 @@ function Get-NinjaBlock([string[]]$Lines, [string]$Output) {
   for ($i = 0; $i -lt $Lines.Count; $i++) {
     if ($Lines[$i].StartsWith("build ${Output}: ", [StringComparison]::OrdinalIgnoreCase)) { $start = $i; break }
   }
-  if ($start -lt 0) { throw "build.ninja non contiene $Output" }
+  if ($start -lt 0) { throw "build.ninja does not contain $Output" }
   $block = @{}
   # Dopo la regola: ingressi espliciti fino al primo "|". "$:" e "$ " sono gli escape di ninja.
   $rest = $Lines[$start].Substring("build ${Output}: ".Length) -replace '\s\|.*$', ''
@@ -35,16 +35,16 @@ $runObj  = "$target\models\mistral5\run.cpp.obj"
 $ninja   = [IO.File]::ReadAllLines((Join-Path $BuildDir 'build.ninja'))
 $compile = Get-NinjaBlock $ninja $runObj
 $link    = Get-NinjaBlock $ninja 'tests\infernix_mistral5_run.exe'
-foreach ($name in 'DEFINES', 'FLAGS', 'INCLUDES') { if (-not $compile[$name]) { throw "build.ninja: manca $name per $runObj" } }
-foreach ($name in 'LINK_FLAGS', 'LINK_PATH', 'LINK_LIBRARIES') { if (-not $link[$name]) { throw "build.ninja: manca $name per il target" } }
+foreach ($name in 'DEFINES', 'FLAGS', 'INCLUDES') { if (-not $compile[$name]) { throw "build.ninja: missing $name for $runObj" } }
+foreach ($name in 'LINK_FLAGS', 'LINK_PATH', 'LINK_LIBRARIES') { if (-not $link[$name]) { throw "build.ninja: missing $name for the target" } }
 
 # Frontend: gli oggetti del target tranne run.cpp, che ha il proprio main.
 $objects = @($link['in'] | Where-Object { $_ -like '*.obj' -and $_ -ne $runObj })
-if ($objects.Count -lt 2) { throw 'build.ninja: oggetti del frontend non trovati' }
+if ($objects.Count -lt 2) { throw 'build.ninja: frontend objects missing' }
 $libs  = @([regex]::Matches($link['LINK_LIBRARIES'], '(?<!\S)src\\\S+\.lib') | ForEach-Object { $_.Value })
-if ($libs.Count -eq 0) { throw 'build.ninja: librerie infernix non trovate' }
+if ($libs.Count -eq 0) { throw 'build.ninja: infernix libraries missing' }
 $missing = @($objects + $libs | Where-Object { -not (Test-Path -LiteralPath (Join-Path $BuildDir $_)) })
-if ($missing.Count) { throw "Mancano (compila prima infernix_mistral5_run): $($missing -join ', ')" }
+if ($missing.Count) { throw "Missing files (build infernix_mistral5_run first): $($missing -join ', ')" }
 
 # Un header cambiato dopo la libreria puo' spostare i campi di ProgramOptions: il collegamento
 # riuscirebbe comunque, e il server leggerebbe opzioni sbagliate.
@@ -60,8 +60,8 @@ $stale = @(foreach ($pair in $pairs) {
     ForEach-Object { "$($_.Name) e' piu' recente di $($pair.Built)" }
 })
 if ($stale.Count) {
-  $text = "Librerie da ricompilare prima: $($stale -join '; ')"
-  if ($AllowStale) { Write-Warning $text } else { throw "$text. Con -AllowStale si prosegue comunque." }
+  $text = "Rebuild these libraries first: $($stale -join '; ')"
+  if ($AllowStale) { Write-Warning $text } else { throw "$text. Use -AllowStale to continue with stale objects." }
 }
 
 # L'ambiente di Visual Studio stampa a volte un errore innocuo su un file batch.
@@ -83,6 +83,13 @@ $clRsp = Join-Path $Work 'compile.rsp'
 [IO.File]::WriteAllLines($clRsp, [string[]]@(
   '/nologo /TP /c /bigobj', $compile['DEFINES'], $compile['INCLUDES'], $compile['FLAGS'],
   "/Fo`"$obj`"", "`"$cpp`""), $ansi)
+$mtpCpp = Join-Path $Source 'src\models\mistral5\mtp.cpp'
+$mtpObj = Join-Path $Work 'flash-mtp.obj'
+$mtpRsp = Join-Path $Work 'mtp.rsp'
+[IO.File]::WriteAllLines($mtpRsp, [string[]]@(
+  '/nologo /TP /c /bigobj', $compile['DEFINES'], $compile['INCLUDES'], $compile['FLAGS'],
+  "/Fo`"$mtpObj`"", "`"$mtpCpp`""), $ansi)
+$objects += $mtpObj
 $linkRsp = Join-Path $Work 'link.rsp'
 [IO.File]::WriteAllLines($linkRsp, [string[]](@(
   '/nologo', "`"$obj`"") + @($objects | ForEach-Object { "`"$_`"" }) + @(
@@ -92,10 +99,12 @@ $linkRsp = Join-Path $Work 'link.rsp'
 # I percorsi delle librerie sono relativi alla cartella di build, usata in sola lettura.
 Push-Location $BuildDir
 try {
+  & $cl "@$mtpRsp"
+  if ($LASTEXITCODE -ne 0) { throw "MTP compilation failed ($LASTEXITCODE)" }
   & $cl "@$clRsp"
-  if ($LASTEXITCODE -ne 0) { throw "compilazione fallita ($LASTEXITCODE)" }
+  if ($LASTEXITCODE -ne 0) { throw "Compilation failed ($LASTEXITCODE)" }
   & $linker "@$linkRsp"
-  if ($LASTEXITCODE -ne 0) { throw "collegamento fallito ($LASTEXITCODE)" }
+  if ($LASTEXITCODE -ne 0) { throw "Link failed ($LASTEXITCODE)" }
 } finally { Pop-Location }
 
 # Copia solo a collegamento riuscito; fallisce, senza toccarlo, se il server e' acceso.

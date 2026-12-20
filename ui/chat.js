@@ -11,15 +11,15 @@
   const MAX_TOKENS = 131072;
   // Comandi: /nome all'inizio del messaggio attiva la skill con lo stesso identificativo.
   const COMMANDS = {
-    'grill-with-docs': 'Intervista di progetto con glossario e decisioni',
-    grilling: 'Intervista mirata per chiarire un\'idea',
-    'domain-modeling': 'Termini e regole del dominio',
-    'to-spec': 'Scrive la specifica',
-    'to-tickets': 'Divide il lavoro in attività',
-    implement: 'Realizza un\'attività',
-    tdd: 'Sviluppo guidato dai test',
-    'code-review': 'Revisione di una modifica',
-    retro: 'Retrospettiva del progetto',
+    'grill-with-docs': 'Project interview with a glossary and decisions',
+    grilling: 'Focused interview to clarify an idea',
+    'domain-modeling': 'Domain terms and rules',
+    'to-spec': 'Write the specification',
+    'to-tickets': 'Break the work into tickets',
+    implement: 'Implement a ticket',
+    tdd: 'Test-driven development',
+    'code-review': 'Review a change',
+    retro: 'Project retrospective',
   };
 
   let root = null;                 // radice della scheda
@@ -80,8 +80,8 @@
 
   function dateLabel(t) {
     const d = new Date(t);
-    const time = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-    return d.toDateString() === new Date().toDateString() ? 'oggi, ' + time : d.toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + time;
+    const time = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    return d.toDateString() === new Date().toDateString() ? 'today, ' + time : d.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + time;
   }
 
   async function copy(text, button) {
@@ -96,10 +96,10 @@
       t.remove();
       button.focus();
     }
-    if (!ok) { toast('Copia non riuscita: seleziona il testo e usa Ctrl+C.', true); return; }
+    if (!ok) { toast('Copy failed. Select the text and press Ctrl+C.', true); return; }
     const el = button.querySelector('.pc-lbl') || button;
     const label = button.dataset.label || (button.dataset.label = el.textContent);
-    el.textContent = 'Copiato';
+    el.textContent = 'Copied';
     clearTimeout(button.copyTimer);
     button.copyTimer = setTimeout(() => { el.textContent = label; }, 1600);
   }
@@ -133,7 +133,7 @@
       if (!c || typeof c.id !== 'string' || seen.has(c.id) || !Array.isArray(c.messages)) return null;
       seen.add(c.id);
       const messages = c.messages.map(cleanMessage).filter(Boolean);
-      return messages.length ? { id: c.id, title: str(c.title) || 'Conversazione', updated: isNum(c.updated) ? c.updated : 0, skillIds: strings(c.skillIds), messages } : null;
+      return messages.length ? { id: c.id, title: str(c.title) || 'Conversation', updated: isNum(c.updated) ? c.updated : 0, skillIds: strings(c.skillIds), messages } : null;
     }).filter(Boolean).sort((a, b) => b.updated - a.updated);
   }
 
@@ -163,10 +163,10 @@
       localStorage.setItem(KEY, `{"v":1,"chats":[${packed.map((p) => p.s).join(',')}]}`);
       saveFailed = false;
     } catch {
-      if (!saveFailed) toast('La cronologia non si può salvare: le modifiche restano solo finché la pagina è aperta.', true);
+      if (!saveFailed) toast('Chat history could not be saved. Changes will last only while this page is open.', true);
       saveFailed = true;
     }
-    if (dropped.length) toast(`Cronologia piena: ${dropped.length === 1 ? `eliminata la conversazione più vecchia, «${dropped[0]}»` : `eliminate le ${dropped.length} conversazioni più vecchie`}.`);
+    if (dropped.length) toast(`Chat history is full: deleted ${dropped.length === 1 ? `the oldest conversation, “${dropped[0]}”` : `the ${dropped.length} oldest conversations`}.`);
   }
 
   function persist(c) {
@@ -176,7 +176,7 @@
   }
 
   // ------------------------------------------------------------ conversazioni
-  const blank = () => ({ id: uid(), title: 'Nuova conversazione', updated: Date.now(), skillIds: [], messages: [] });
+  const blank = () => ({ id: uid(), title: 'New conversation', updated: Date.now(), skillIds: [], messages: [] });
   const readPre = () => { try { return localStorage.getItem(SKILL_KEY) || '[]'; } catch { return '[]'; } };
   const parseIds = (raw) => { try { return [...new Set(strings(JSON.parse(raw)))]; } catch { return []; } };
 
@@ -224,19 +224,19 @@
 
   function dayGroup(t) {
     const n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 86400000);
-    return n <= 0 ? 'Oggi' : n === 1 ? 'Ieri' : n < 7 ? 'Ultimi 7 giorni' : n < 30 ? 'Ultimi 30 giorni' : 'Meno recenti';
+    return n <= 0 ? 'Today' : n === 1 ? 'Yesterday' : n < 7 ? 'Last 7 days' : n < 30 ? 'Last 30 days' : 'Older';
   }
   function shortDate(t) {
     const d = new Date(t), now = new Date();
-    if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-    return d.toLocaleDateString('it-IT', d.getFullYear() === now.getFullYear() ? { day: 'numeric', month: 'short' } : { month: 'short', year: 'numeric' });
+    if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    return d.toLocaleDateString('en-US', d.getFullYear() === now.getFullYear() ? { day: 'numeric', month: 'short' } : { month: 'short', year: 'numeric' });
   }
 
   function drawHistory() {
     clear(R.list);
     const q = R.find.value.trim().toLowerCase();
     const found = q ? chats.filter((c) => c.title.toLowerCase().includes(q) || c.messages.some((m) => m.content.toLowerCase().includes(q))) : chats;
-    if (!found.length) R.list.append(h('li', { class: 'pc-none' }, q ? 'Nessuna conversazione contiene questo testo.' : 'Le conversazioni compaiono qui dopo il primo messaggio.'));
+    if (!found.length) R.list.append(h('li', { class: 'pc-none' }, q ? 'No conversations contain this text.' : 'Conversations appear here after the first message.'));
     let group = null;
     for (const c of found) {
       const on = c.id === chat.id;
@@ -244,10 +244,10 @@
       const g = dayGroup(c.updated);
       if (g !== group) R.list.append(h('li', { class: 'pc-day' }, group = g));
       R.list.append(h('li', { class: 'pc-item' + (on ? ' on' : '') },
-        h('button', { type: 'button', class: 'pc-open', title: `${c.title}\n${dateLabel(c.updated)} · ${plural(c.messages.length, 'messaggio', 'messaggi')}`, 'aria-current': on ? 'true' : null, on: { click: () => { if (c.id !== chat.id) openChat(c); else setHistory(false); } } },
+        h('button', { type: 'button', class: 'pc-open', title: `${c.title}\n${dateLabel(c.updated)} · ${plural(c.messages.length, 'message', 'messages')}`, 'aria-current': on ? 'true' : null, on: { click: () => { if (c.id !== chat.id) openChat(c); else setHistory(false); } } },
           h('span', { class: 'pc-title' }, c.title),
-          live ? h('span', { class: 'pc-live' }, h('span', { class: 'pc-pulse', 'aria-hidden': 'true' }), 'in corso') : h('span', { class: 'pc-when' }, shortDate(c.updated))),
-        armed(() => icon('trash'), 'Elimina?', 'ghost sm', () => removeChats([c.id]), { title: 'Elimina la conversazione (chiede conferma)', 'aria-label': `Elimina «${c.title}»` })));
+          live ? h('span', { class: 'pc-live' }, h('span', { class: 'pc-pulse', 'aria-hidden': 'true' }), 'in progress') : h('span', { class: 'pc-when' }, shortDate(c.updated))),
+        armed(() => icon('trash'), 'Delete?', 'ghost sm', () => removeChats([c.id]), { title: 'Delete conversation (asks for confirmation)', 'aria-label': `Delete “${c.title}”` })));
     }
     R.wipe.hidden = !chats.length;
     R.find.hidden = !chats.length && !q;
@@ -353,13 +353,13 @@
   function codeNode(b, live) {
     let cur = b;
     const code = h('code', {}, b.text);
-    const view = btn(face('view', 'Apri nel Visore'), 'ghost sm', () => {
-      if (!window.PlanciaViewer || typeof window.PlanciaViewer.open !== 'function') { toast('Il Visore non è disponibile.', true); return; }
-      try { window.PlanciaViewer.open(cur.text, `${chat.title} (${cur.lang || 'codice'})`); } catch (e) { toast('Il Visore non ha aperto il codice: ' + e.message, true); }
+    const view = btn(face('view', 'Open in Viewer'), 'ghost sm', () => {
+      if (!window.PlanciaViewer || typeof window.PlanciaViewer.open !== 'function') { toast('The Viewer is unavailable.', true); return; }
+      try { window.PlanciaViewer.open(cur.text, `${chat.title} (${cur.lang || 'code'})`); } catch (e) { toast('The Viewer could not open the code: ' + e.message, true); }
     });
-    const cp = btn(face('copy', 'Copia'), 'ghost sm', () => copy(cur.text, cp), { title: 'Copia il codice' });
+    const cp = btn(face('copy', 'Copy'), 'ghost sm', () => copy(cur.text, cp), { title: 'Copy code' });
     const el = h('div', { class: 'pc-code' },
-      h('div', { class: 'pc-codebar' }, h('span', { class: 'pc-lang' }, b.lang || 'codice'), view, cp),
+      h('div', { class: 'pc-codebar' }, h('span', { class: 'pc-lang' }, b.lang || 'code'), view, cp),
       h('pre', { tabindex: '0' }, code));
     const set = (nb, isLive) => {
       if (nb.text !== cur.text) code.textContent = nb.text;
@@ -404,12 +404,12 @@
   function metricList(m) {
     const x = m.metrics || {}, out = [];
     const add = (label, value, title) => out.push(h('div', { title }, h('dt', {}, label), h('dd', {}, value)));
-    if (isNum(x.tokS)) add('Velocità', num(x.tokS, 1) + ' token/s', 'Velocità di scrittura misurata');
-    if (isNum(x.firstTokMs)) add('Primo token', secs(x.firstTokMs), 'Attesa prima che il modello iniziasse a scrivere');
-    if (isNum(x.ms)) add('Durata', secs(x.ms), 'Tempo totale della risposta');
-    if (isNum(x.outputTokens)) add('Scritti', int(x.outputTokens) + ' token', 'Token generati');
-    if (isNum(x.promptTokens)) add('Letti', int(x.promptTokens) + ' token', 'Token della conversazione letti dal modello');
-    if (isNum(x.prefillTokS)) add('Lettura', num(x.prefillTokS, 0) + ' token/s', 'Velocità di lettura della conversazione');
+    if (isNum(x.tokS)) add('Speed', num(x.tokS, 1) + ' tokens/s', 'Measured generation speed');
+    if (isNum(x.firstTokMs)) add('First token', secs(x.firstTokMs), 'Wait before the model started writing');
+    if (isNum(x.ms)) add('Duration', secs(x.ms), 'Total response time');
+    if (isNum(x.outputTokens)) add('Output', plural(x.outputTokens, 'token', 'tokens'), 'Tokens generated');
+    if (isNum(x.promptTokens)) add('Input', plural(x.promptTokens, 'token', 'tokens'), 'Conversation tokens read by the model');
+    if (isNum(x.prefillTokS)) add('Prefill', num(x.prefillTokS, 0) + ' tokens/s', 'Conversation processing speed');
     return out.length ? h('dl', { class: 'pc-metrics' }, out) : null;
   }
 
@@ -419,23 +419,23 @@
     const list = (st && st.presets) || [], exact = list.find((x) => x.id === id || x.name === id);
     if (exact) return exact.name;
     const p = list.find((x) => x.modelId === id);
-    return (p && models() ? models().title(p) : p && p.name) || id || 'Modello';
+    return (p && models() ? models().title(p) : p && p.name) || id || 'Model';
   };
 
   function messageNode(m, last) {
     const v = { blocks: [] };
     if (m.role === 'user') {
-      const cp = btn(face('copy', 'Copia'), 'ghost sm', () => copy(m.content, cp), { title: 'Copia il messaggio' });
-      v.el = h('article', { class: 'pc-msg user', 'aria-label': 'Il tuo messaggio' },
+      const cp = btn(face('copy', 'Copy'), 'ghost sm', () => copy(m.content, cp), { title: 'Copy message' });
+      v.el = h('article', { class: 'pc-msg user', 'aria-label': 'Your message' },
         h('div', { class: 'pc-bubble' }, m.content),
-        h('div', { class: 'pc-foot' }, m.skills && m.skills.length ? h('span', { class: 'pc-note' }, 'Skill: ' + m.skills.join(', ')) : null, cp));
+        h('div', { class: 'pc-foot' }, m.skills && m.skills.length ? h('span', { class: 'pc-note' }, 'Skills: ' + m.skills.join(', ')) : null, cp));
       return v;
     }
     const live = m.state === 'streaming';
     v.text = h('div', { class: 'pc-text' });
     v.statusText = live ? h('span') : null;
-    v.el = h('article', { class: 'pc-msg bot', 'aria-label': 'Risposta di ' + modelName(m.model) },
-      m.reasoning ? h('details', { class: 'pc-reason' }, h('summary', {}, 'Ragionamento del modello'), h('div', {}, m.reasoning)) : null,
+    v.el = h('article', { class: 'pc-msg bot', 'aria-label': 'Response from ' + modelName(m.model) },
+      m.reasoning ? h('details', { class: 'pc-reason' }, h('summary', {}, 'Model reasoning'), h('div', {}, m.reasoning)) : null,
       v.text,
       live ? h('div', { class: 'pc-wait' }, h('span', { class: 'pc-pulse', 'aria-hidden': 'true' }), v.statusText) : null);
     paintText(v, m.content, live);
@@ -444,17 +444,17 @@
     const x = m.metrics || {};
     const cut = m.limit && isNum(x.outputTokens) && x.outputTokens >= m.limit;
     const note = (text, cls) => v.el.append(h('div', { class: 'pc-note' + (cls || '') }, text));
-    if (m.state === 'error') v.el.append(h('div', { class: 'pc-error' }, h('b', {}, m.content ? 'Risposta interrotta da un errore' : 'Risposta non riuscita'), h('span', {}, m.error || 'Errore sconosciuto.')));
-    else if (m.state === 'stopped') note(m.content ? 'Interrotta da te: il testo qui sopra è parziale.' : 'Interrotta prima che il modello scrivesse qualcosa.');
-    else if (m.state === 'interrupted') note('La pagina è stata chiusa prima della fine: la risposta è parziale.');
-    else if (cut) note(`Raggiunto il limite di ${int(m.limit)} token: la risposta può essere tronca. Puoi alzarlo in Parametri.`, ' warn');
-    else if (!m.content) note('Il modello ha chiuso la risposta senza scrivere testo.');
+    if (m.state === 'error') v.el.append(h('div', { class: 'pc-error' }, h('b', {}, m.content ? 'Response interrupted by an error' : 'Response failed'), h('span', {}, m.error || 'Unknown error.')));
+    else if (m.state === 'stopped') note(m.content ? 'Stopped by you. The text above is incomplete.' : 'Stopped before the model wrote anything.');
+    else if (m.state === 'interrupted') note('The page was closed before the response finished, so it is incomplete.');
+    else if (cut) note(`Reached the ${int(m.limit)}-token limit, so the response may be cut off. You can raise the limit in Parameters.`, ' warn');
+    else if (!m.content) note('The model ended its response without writing any text.');
     const foot = h('div', { class: 'pc-foot' });
-    if (m.content) { const b = btn(face('copy', 'Copia'), 'ghost sm', () => copy(m.content, b), { title: 'Copia la risposta' }); foot.append(b); }
-    if (last) foot.append(btn(face('redo', m.state === 'done' ? 'Rigenera' : 'Riprova'), 'ghost sm', regenerate));
-    const brief = [modelName(m.model), isNum(x.tokS) && num(x.tokS, 1) + ' token/s', isNum(x.ms) && secs(x.ms)].filter(Boolean).join(' · ');
+    if (m.content) { const b = btn(face('copy', 'Copy'), 'ghost sm', () => copy(m.content, b), { title: 'Copy response' }); foot.append(b); }
+    if (last) foot.append(btn(face('redo', m.state === 'done' ? 'Regenerate' : 'Retry'), 'ghost sm', regenerate));
+    const brief = [modelName(m.model), isNum(x.tokS) && num(x.tokS, 1) + ' tokens/s', isNum(x.ms) && secs(x.ms)].filter(Boolean).join(' · ');
     const ml = metricList(m);
-    foot.append(ml ? h('details', { class: 'pc-more' }, h('summary', { title: 'Mostra tutte le misure' }, brief), ml) : h('span', { class: 'pc-brief' }, brief));
+    foot.append(ml ? h('details', { class: 'pc-more' }, h('summary', { title: 'Show all metrics' }, brief), ml) : h('span', { class: 'pc-brief' }, brief));
     v.el.append(foot);
     return v;
   }
@@ -479,11 +479,11 @@
     });
     if (!chat.messages.length) {
       R.msgs.append(h('div', { class: 'pc-empty' },
-        h('h3', {}, 'Su cosa lavoriamo?'),
-        h('p', {}, 'Scrivi qui sotto, oppure digita / per iniziare da un comando.'),
+        h('h3', {}, 'What are we working on?'),
+        h('p', {}, 'Write below, or type / to start with a command.'),
         h('div', { class: 'row wrap' },
-          btn(face('prompt', 'Usa un prompt salvato'), '', () => setPanel('prompt', true)),
-          btn(face('skill', 'Scegli le skill'), '', () => setPanel('skill', true)))));
+          btn(face('prompt', 'Use a saved prompt'), '', () => setPanel('prompt', true)),
+          btn(face('skill', 'Choose skills'), '', () => setPanel('skill', true)))));
     }
     drawSummary();
   }
@@ -493,27 +493,27 @@
     const done = chat.messages.filter((m) => m.role === 'assistant' && m.metrics);
     const out = done.map((m) => m.metrics.outputTokens).filter(isNum), sp = done.map((m) => m.metrics.tokS).filter(isNum);
     const parts = [];
-    if (out.length) parts.push(int(out.reduce((a, b) => a + b, 0)) + ' token scritti');
-    if (sp.length) parts.push('media ' + num(sp.reduce((a, b) => a + b, 0) / sp.length, 1) + ' token/s');
+    if (out.length) parts.push(plural(out.reduce((a, b) => a + b, 0), 'token', 'tokens') + ' written');
+    if (sp.length) parts.push('average ' + num(sp.reduce((a, b) => a + b, 0) / sp.length, 1) + ' tokens/s');
     const p = st && (st.presets || []).find((x) => x.id === st.runner.presetId), end = done.length && done[done.length - 1].metrics;
-    if (p && p.ctx && end && isNum(end.promptTokens) && isNum(end.outputTokens)) parts.push(`contesto ${num(100 * (end.promptTokens + end.outputTokens) / p.ctx, 1)} %`);
+    if (p && p.ctx && end && isNum(end.promptTokens) && isNum(end.outputTokens)) parts.push(`${num(100 * (end.promptTokens + end.outputTokens) / p.ctx, 1)}% context used`);
     R.summary.textContent = parts.join(' · ');
-    R.summary.title = parts.length ? 'Token scritti in questa conversazione, velocità media e contesto occupato dopo l\'ultima risposta' : '';
+    R.summary.title = parts.length ? 'Tokens written in this conversation, average speed and context used after the latest response' : '';
   }
 
   // ------------------------------------------------------------------ motore
   function engine() {
     const r = st && st.runner;
-    if (!r) return { ok: false, cls: 'stopped', name: 'Modello', word: 'In attesa', why: 'Attendo lo stato di Plancia.' };
+    if (!r) return { ok: false, cls: 'stopped', name: 'Model', word: 'Waiting', why: 'Waiting for Plancia status.' };
     const p = (st.presets || []).find((x) => x.id === r.presetId);
-    const name = (p && p.name) || r.modelId || 'Modello';
-    if (r.status === 'ready') return { ok: true, cls: 'ready', name, word: 'Pronto' };
+    const name = (p && p.name) || r.modelId || 'Model';
+    if (r.status === 'ready') return { ok: true, cls: 'ready', name, word: 'Ready' };
     // Acceso da altri: il modello è certo, la configurazione no.
-    if (r.status === 'external') return { ok: true, cls: 'external', name: p && models() ? models().title(p) : name, word: 'Acceso fuori da Plancia' };
-    if (r.status === 'starting') return { ok: false, cls: 'starting', name, word: 'In caricamento', pct: isNum(r.progress) ? Math.round(r.progress * 100) : null, why: `«${name}» si sta caricando. Puoi già scrivere: invierai appena è pronto.` };
-    if (r.status === 'stopping') return { ok: false, cls: 'stopping', name, word: 'In arresto', why: 'Il modello si sta spegnendo.' };
-    if (r.status === 'failed') return { ok: false, cls: 'failed', name, word: 'Errore', why: `«${name}» non è partito.${r.error ? ' ' + r.error : ''}`, go: true, log: true };
-    return { ok: false, cls: 'stopped', name: 'Scegli un modello', word: 'Spento', why: 'Nessun modello acceso. Scegline uno per iniziare.', go: true };
+    if (r.status === 'external') return { ok: true, cls: 'external', name: p && models() ? models().title(p) : name, word: 'Running outside Plancia' };
+    if (r.status === 'starting') return { ok: false, cls: 'starting', name, word: 'Loading', pct: isNum(r.progress) ? Math.round(r.progress * 100) : null, why: `“${name}” is loading. You can start writing now and send your message once it is ready.` };
+    if (r.status === 'stopping') return { ok: false, cls: 'stopping', name, word: 'Stopping', why: 'The model is shutting down.' };
+    if (r.status === 'failed') return { ok: false, cls: 'failed', name, word: 'Error', why: `“${name}” did not start.${r.error ? ' ' + r.error : ''}`, go: true, log: true };
+    return { ok: false, cls: 'stopped', name: 'Choose a model', word: 'Off', why: 'No model is running. Choose one to get started.', go: true };
   }
 
   function drawEngine() {
@@ -525,25 +525,25 @@
     engineSig = sig;
     R.model.textContent = e.name;
     R.state.className = 'pc-state ' + e.cls;
-    R.word.textContent = e.ok || e.cls === 'stopped' ? '' : e.word + (e.pct != null ? ` ${e.pct} %` : '');
-    R.modelBtn.title = `${e.name} · ${e.word}\nCambia modello`;
-    R.modelBtn.setAttribute('aria-label', `Modello: ${e.name}, ${e.word}. Cambia modello`);
+    R.word.textContent = e.ok || e.cls === 'stopped' ? '' : e.word + (e.pct != null ? ` ${e.pct}%` : '');
+    R.modelBtn.title = `${e.name} · ${e.word}\nChange model`;
+    R.modelBtn.setAttribute('aria-label', `Model: ${e.name}, ${e.word}. Change model`);
     R.send.disabled = !!run || !e.ok;
     R.send.hidden = !!run;
-    R.send.title = e.why || 'Invia il messaggio (Invio)';
+    R.send.title = e.why || 'Send message (Enter)';
     R.stop.hidden = !run;
     R.why.hidden = !other && (!!run || e.ok);
     R.why.className = 'pc-why' + (!other && e.cls === 'failed' ? ' bad' : '');
     clear(R.why);
-    if (other) R.why.append(h('span', {}, 'C\'è una risposta in corso in un\'altra conversazione.'), btn('Vai a quella conversazione', 'sm', () => { if (run) openChat(run.chat); }));
+    if (other) R.why.append(h('span', {}, 'A response is in progress in another conversation.'), btn('Go to that conversation', 'sm', () => { if (run) openChat(run.chat); }));
     else if (!run && !e.ok) {
       R.why.append(h('span', {}, e.why));
-      if (e.log) R.why.append(btn('Messaggi del motore', 'ghost sm', () => go('attivita')));
-      if (e.go) R.why.append(btn('Scegli un modello', 'sm', () => setPanel('model', true)));
+      if (e.log) R.why.append(btn('Engine messages', 'ghost sm', () => go('attivita')));
+      if (e.go) R.why.append(btn('Choose a model', 'sm', () => setPanel('model', true)));
       if (e.cls === 'starting') {
         const bar = h('i');
         if (e.pct != null) bar.style.width = e.pct + '%';
-        R.why.append(h('div', { class: 'pc-load' + (e.pct == null ? ' indet' : ''), role: 'progressbar', 'aria-label': 'Caricamento del modello', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': e.pct }, bar));
+        R.why.append(h('div', { class: 'pc-load' + (e.pct == null ? ' indet' : ''), role: 'progressbar', 'aria-label': 'Loading model', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': e.pct }, bar));
       }
     }
     drawSummary();
@@ -553,7 +553,7 @@
   // I clic passano da data-action, gestito in app.js (start, stop, model-switch).
   function drawModels(force) {
     const src = models();
-    if (!st || !src) { R.models.replaceChildren(h('div', { class: 'pc-none' }, 'Attendo lo stato di Plancia.')); return; }
+    if (!st || !src) { R.models.replaceChildren(h('div', { class: 'pc-none' }, 'Waiting for Plancia status.')); return; }
     const words = R.modelFind.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const list = src.families().map((f) => ({ name: f.name, items: f.items
       .filter((p) => words.every((w) => `${p.name} ${f.name} ${f.group} ${p.engine} ${p.modelId}`.toLowerCase().includes(w)))
@@ -563,16 +563,16 @@
     modelSig = sig;
     const had = R.models.contains(document.activeElement) && document.activeElement.dataset.id;
     clear(R.models);
-    if (!list.length) R.models.append(h('div', { class: 'pc-none' }, words.length ? 'Nessun modello corrisponde alla ricerca.' : 'Non ci sono ancora configurazioni.'));
+    if (!list.length) R.models.append(h('div', { class: 'pc-none' }, words.length ? 'No models match your search.' : 'There are no configurations yet.'));
     for (const f of list) {
       R.models.append(h('div', { class: 'pc-fam' }, f.name));
       for (const x of f.items) {
         const on = x.s.k === 'active', act = on ? '' : x.a.action;
-        const about = [x.engine, x.ctx ? ctxLabel(x.ctx) + ' di contesto' : ''].filter(Boolean).join(' · ');
+        const about = [x.engine, x.ctx ? ctxLabel(x.ctx) + ' context' : ''].filter(Boolean).join(' · ');
         const row = h('button', { type: 'button', class: 'pc-pick' + (on ? ' on' : ''), disabled: !act, title: x.s.why || x.a.why, 'data-action': act || null, 'data-id': x.id, 'aria-current': on ? 'true' : null, on: { click: () => setTimeout(() => { setPanel(null); R.input.focus(); }, 0) } },
           h('span', { class: 'pc-state ' + x.s.cls, 'aria-hidden': 'true' }), h('b', {}, x.label), h('small', {}, about),
           h('span', { class: 'pc-do' }, act ? x.a.label : x.s.word));
-        R.models.append(on && x.a.action === 'stop' ? h('div', { class: 'pc-pickrow' }, row, btn('Ferma', 'danger sm', null, { 'data-action': 'stop', 'data-id': x.id })) : row);
+        R.models.append(on && x.a.action === 'stop' ? h('div', { class: 'pc-pickrow' }, row, btn('Stop', 'danger sm', null, { 'data-action': 'stop', 'data-id': x.id })) : row);
       }
     }
     if (had) R.models.querySelector(`[data-id="${CSS.escape(had)}"]:not(:disabled)`)?.focus({ preventScroll: true });
@@ -625,9 +625,9 @@
   // Motivo per cui non si può inviare adesso, oppure null.
   function blocked(extra) {
     const e = engine();
-    if (run) return 'C\'è già una risposta in corso.';
+    if (run) return 'A response is already in progress.';
     if (!e.ok) return e.why;
-    if (chars(chat) + extra > MAX_CHAT) return 'Testo troppo lungo per una sola conversazione: accorcialo o aprine una nuova.';
+    if (chars(chat) + extra > MAX_CHAT) return 'This text is too long for a single conversation. Shorten it or start a new conversation.';
     return readOpts();
   }
 
@@ -636,7 +636,7 @@
     if (!text.trim()) { R.input.focus(); return; }
     const command = /^\/([a-z-]+)(?:\s|$)/.exec(text.trim());
     if (command && Object.hasOwn(COMMANDS, command[1])) {
-      if (!lib?.skills.some(s => s.id === command[1])) return toast('Skill non disponibile. Controlla la Libreria.', true);
+      if (!lib?.skills.some(s => s.id === command[1])) return toast('Skill unavailable. Check the Library.', true);
       skillIds = [...new Set([...skillIds, command[1]])];
       drawSkills();
     }
@@ -675,7 +675,7 @@
     if (!prev || !prev.content) persist(chat);
     drawAll();
     follow(true);
-    R.live.textContent = 'Il modello sta preparando la risposta.';
+    R.live.textContent = 'The model is preparing a response.';
     stream(run, body);
   }
 
@@ -690,23 +690,23 @@
       });
       if (!res.ok || !res.body) {
         const j = await res.json().catch(() => null);
-        throw new Error(str(j && j.error) || `Plancia ha risposto con l'errore ${res.status}.`);
+        throw new Error(str(j && j.error) || `Plancia responded with error ${res.status}.`);
       }
       await readLines(res.body, (line, tail) => {
         if (r.stopped) return false;
         let o;
         try { o = JSON.parse(line); } catch {
-          if (!tail) error = 'Plancia ha inviato dati non leggibili.';
+          if (!tail) error = 'Plancia sent unreadable data.';
           return false;
         }
-        if (o && o.error != null) { error = str(o.error) || str(o.error.message) || 'Errore del motore.'; return false; }
+        if (o && o.error != null) { error = str(o.error) || str(o.error.message) || 'Engine error.'; return false; }
         if (o && typeof o.delta === 'string') { m.content += o.delta; schedule(r); }
         if (o && o.result) { result = o.result; return false; }
         return true;
       });
-      if (!result && !error) error = 'Il collegamento si è chiuso prima della fine della risposta.';
+      if (!result && !error) error = 'The connection closed before the response finished.';
     } catch (e) {
-      error = e instanceof TypeError ? 'Collegamento con Plancia interrotto. Controlla che sia ancora aperta e riprova.' : e.message;
+      error = e instanceof TypeError ? 'Lost connection to Plancia. Check that it is still open, then try again.' : e.message;
     }
     finish(r, result, error);
   }
@@ -720,7 +720,7 @@
       m.state = 'done';
       if (str(result.text)) m.content = result.text;
       m.reasoning = str(result.reasoning);
-      if (m.reasoning.length > MAX_REASONING) m.reasoning = m.reasoning.slice(0, MAX_REASONING) + '\n[ragionamento accorciato]';
+      if (m.reasoning.length > MAX_REASONING) m.reasoning = m.reasoning.slice(0, MAX_REASONING) + '\n[reasoning truncated]';
       m.metrics = pickMetrics(result);
       // Il motore dichiara solo il modello: se è quello acceso si tiene il nome della configurazione, più preciso.
       const p = st && (st.presets || []).find((x) => x.name === m.model);
@@ -733,13 +733,13 @@
       if (!m.content && m.state !== 'done' && r.prev && r.prev.content) {
         // La nuova versione non ha prodotto nulla: si tiene la risposta che c'era.
         r.chat.messages[r.chat.messages.length - 1] = r.prev;
-        toast(failed ? `Rigenerazione non riuscita: ${m.error}\nHo tenuto la risposta precedente.` : 'Rigenerazione interrotta: ho tenuto la risposta precedente.', failed);
+        toast(failed ? `Regeneration failed: ${m.error}\nThe previous response was kept.` : 'Regeneration stopped. The previous response was kept.', failed);
       } else if (r.chat !== chat || !shown) {
-        toast(failed ? `Errore nella chat «${r.chat.title}»: ${m.error}` : `Risposta ${m.state === 'done' ? 'pronta' : 'interrotta'} in «${r.chat.title}»`, failed);
+        toast(failed ? `Error in chat “${r.chat.title}”: ${m.error}` : `Response ${m.state === 'done' ? 'ready' : 'stopped'} in “${r.chat.title}”`, failed);
       }
       r.chat.updated = Date.now();
       persist(r.chat);
-      R.live.textContent = m.state === 'done' ? 'Risposta completata.' : failed ? 'Risposta non riuscita. ' + m.error : 'Risposta interrotta.';
+      R.live.textContent = m.state === 'done' ? 'Response complete.' : failed ? 'Response failed. ' + m.error : 'Response stopped.';
     }
     if (r.chat === chat) { drawThread(); follow(stick); }
     drawHistory();
@@ -767,7 +767,7 @@
 
   function tick() {
     const v = run && views.get(run.msg);
-    if (v && v.statusText) v.statusText.textContent = `${run.msg.content ? 'Sta scrivendo' : 'Legge la richiesta e prepara la risposta'} · ${Math.floor((Date.now() - run.t0) / 1000)} s`;
+    if (v && v.statusText) v.statusText.textContent = `${run.msg.content ? 'Writing' : 'Reading your request and preparing a response'} · ${Math.floor((Date.now() - run.t0) / 1000)} s`;
   }
 
   // ---------------------------------------------- skill, prompt e parametri
@@ -776,7 +776,7 @@
     try {
       const r = await api('/api/library');
       if (seq !== libSeq) return;
-      const ok = (a) => (Array.isArray(a) ? a : []).filter((x) => x && typeof x.id === 'string' && typeof x.text === 'string').map((x) => ({ id: x.id, name: str(x.name) || 'Senza nome', text: x.text, category: str(x.category) }));
+      const ok = (a) => (Array.isArray(a) ? a : []).filter((x) => x && typeof x.id === 'string' && typeof x.text === 'string').map((x) => ({ id: x.id, name: str(x.name) || 'Untitled', text: x.text, category: str(x.category) }));
       lib = { prompts: ok(r.prompts), skills: ok(r.skills) };
       libError = null;
     } catch (e) {
@@ -787,42 +787,42 @@
   }
 
   function libNotice(empty) {
-    if (lib) return h('div', { class: 'pc-none' }, empty + ' ', btn('Apri la Libreria', 'sm', () => go('libreria')));
-    if (libError) return h('div', { class: 'pc-none' }, `Libreria non disponibile: ${libError} `, btn('Riprova', 'sm', loadLib));
-    return h('div', { class: 'pc-none' }, 'Carico la libreria…');
+    if (lib) return h('div', { class: 'pc-none' }, empty + ' ', btn('Open Library', 'sm', () => go('libreria')));
+    if (libError) return h('div', { class: 'pc-none' }, `Library unavailable: ${libError} `, btn('Retry', 'sm', loadLib));
+    return h('div', { class: 'pc-none' }, 'Loading library…');
   }
 
   function drawSkills() {
     clear(R.skills);
-    if (!lib || !lib.skills.length) R.skills.append(libNotice('Non ci sono ancora skill.'));
+    if (!lib || !lib.skills.length) R.skills.append(libNotice('There are no skills yet.'));
     else for (const s of lib.skills) {
       const box = h('input', { type: 'checkbox', on: { change: () => {
         skillIds = box.checked ? [...new Set([...skillIds, s.id])] : skillIds.filter((x) => x !== s.id);
         skillCount();
       } } });
       box.checked = skillIds.includes(s.id);
-      R.skills.append(h('label', { class: 'pc-skill', title: s.text.slice(0, 600) }, box, h('span', {}, h('b', {}, s.name), h('small', {}, s.category || 'Senza categoria'))));
+      R.skills.append(h('label', { class: 'pc-skill', title: s.text.slice(0, 600) }, box, h('span', {}, h('b', {}, s.name), h('small', {}, s.category || 'Uncategorized'))));
     }
     skillCount();
   }
   function skillCount() {
     decisions();
     const a = activeSkills();
-    R.skillBtn.querySelector('.pc-lbl').textContent = a.length ? `Skill ${a.length}` : 'Skill';
-    R.skillBtn.setAttribute('aria-label', a.length ? `Skill, ${a.length} attive` : 'Skill');
-    R.skillBtn.title = a.length ? 'Attive: ' + a.map((s) => s.name).join(', ') : 'Istruzioni aggiuntive per il modello';
+    R.skillBtn.querySelector('.pc-lbl').textContent = a.length ? `Skills ${a.length}` : 'Skills';
+    R.skillBtn.setAttribute('aria-label', a.length ? `Skills, ${a.length} active` : 'Skills');
+    R.skillBtn.title = a.length ? 'Active: ' + a.map((s) => s.name).join(', ') : 'Additional instructions for the model';
     R.skillBtn.classList.toggle('has', a.length > 0);
   }
 
   function drawPrompts() {
     clear(R.prompts);
     R.search.hidden = !lib || !lib.prompts.length;
-    if (R.search.hidden) { R.prompts.append(libNotice('Non ci sono ancora prompt salvati.')); return; }
+    if (R.search.hidden) { R.prompts.append(libNotice('There are no saved prompts yet.')); return; }
     const q = R.search.value.trim().toLowerCase();
     const found = lib.prompts.filter((p) => !q || `${p.name} ${p.category} ${p.text}`.toLowerCase().includes(q));
-    if (!found.length) R.prompts.append(h('div', { class: 'pc-none' }, 'Nessun prompt corrisponde alla ricerca.'));
+    if (!found.length) R.prompts.append(h('div', { class: 'pc-none' }, 'No prompts match your search.'));
     for (const p of found) {
-      R.prompts.append(h('button', { type: 'button', class: 'pc-prompt', title: 'Inserisci nel messaggio', on: { click: () => { setPanel(null); insert(p.text); } } },
+      R.prompts.append(h('button', { type: 'button', class: 'pc-prompt', title: 'Insert into message', on: { click: () => { setPanel(null); insert(p.text); } } },
         h('b', {}, p.name), p.category ? h('small', {}, p.category) : null, h('span', {}, p.text.slice(0, 400).replace(/\s+/g, ' '))));
     }
   }
@@ -886,8 +886,8 @@
   // Torna il motivo se un valore non va bene, altrimenti null.
   function readOpts() {
     const mt = Number(R.maxTokens.value), te = Number(R.temp.value);
-    if (!R.maxTokens.value || !Number.isInteger(mt) || mt < 1 || mt > MAX_TOKENS) return `Parametri: il limite di token deve essere un numero intero tra 1 e ${int(MAX_TOKENS)}.`;
-    if (R.temp.value === '' || !Number.isFinite(te) || te < 0 || te > 2) return 'Parametri: la temperatura deve essere tra 0 e 2.';
+    if (!R.maxTokens.value || !Number.isInteger(mt) || mt < 1 || mt > MAX_TOKENS) return `Parameters: the token limit must be a whole number between 1 and ${int(MAX_TOKENS)}.`;
+    if (R.temp.value === '' || !Number.isFinite(te) || te < 0 || te > 2) return 'Parameters: temperature must be between 0 and 2.';
     opts.maxTokens = mt; opts.temperature = te;
     try { localStorage.setItem(OPT_KEY, JSON.stringify(opts)); } catch { /* vale solo per questa sessione */ }
     return null;
@@ -907,47 +907,47 @@
     const pane = (k, id, label, ...kids) => ref(k, h('div', { class: 'pc-panel ' + id, id: 'pc-panel-' + id, role: 'group', 'aria-label': label, hidden: true }, kids));
     const only = (name, label, cls, fn, props) => btn(icon(name), cls, fn, { 'aria-label': label, title: label, ...props });   // solo icona
     root = h('div', { class: 'pchat' },
-      h('aside', { class: 'pc-side', id: 'pc-history', 'aria-label': 'Cronologia delle conversazioni' },
+      h('aside', { class: 'pc-side', id: 'pc-history', 'aria-label': 'Conversation history' },
         h('div', { class: 'pc-sidehead' },
-          ref('newBtn', btn(face('plus', 'Nuova conversazione'), 'pc-new', newChat)),
-          ref('find', h('input', { type: 'search', placeholder: 'Cerca nelle conversazioni', 'aria-label': 'Cerca nelle conversazioni', on: { input: drawHistory } }))),
+          ref('newBtn', btn(face('plus', 'New conversation'), 'pc-new', newChat)),
+          ref('find', h('input', { type: 'search', placeholder: 'Search conversations', 'aria-label': 'Search conversations', on: { input: drawHistory } }))),
         ref('list', h('ul', { class: 'pc-list' })),
         h('div', { class: 'pc-sidefoot' },
-          h('span', { title: `Le conversazioni restano su questo PC, fino a ${MAX_CHATS}.` }, 'Salvate su questo PC'),
-          ref('wipe', armed('Elimina tutte', 'Confermi?', 'ghost sm', () => removeChats(currentList().concat(chat, run ? run.chat : []).map((c) => c.id)), { title: 'Elimina tutte le conversazioni (chiede conferma)' })))),
-      h('button', { type: 'button', class: 'pc-scrim', tabindex: '-1', 'aria-label': 'Chiudi la cronologia', on: { click: () => setHistory(false) } }),
-      h('section', { class: 'pc-main', 'aria-label': 'Conversazione' },
+          h('span', { title: `Up to ${MAX_CHATS} conversations are kept on this PC.` }, 'Saved on this PC'),
+          ref('wipe', armed('Delete all', 'Confirm?', 'ghost sm', () => removeChats(currentList().concat(chat, run ? run.chat : []).map((c) => c.id)), { title: 'Delete all conversations (asks for confirmation)' })))),
+      h('button', { type: 'button', class: 'pc-scrim', tabindex: '-1', 'aria-label': 'Close history', on: { click: () => setHistory(false) } }),
+      h('section', { class: 'pc-main', 'aria-label': 'Conversation' },
         h('header', { class: 'pc-head' },
-          ref('histBtn', only('side', 'Mostra o nascondi la cronologia', 'ghost sm', toggleHistory, { 'aria-expanded': 'false', 'aria-controls': 'pc-history' })),
+          ref('histBtn', only('side', 'Show or hide history', 'ghost sm', toggleHistory, { 'aria-expanded': 'false', 'aria-controls': 'pc-history' })),
           ref('title', h('h3')), ref('summary', h('span', { class: 'pc-sub' })),
-          only('plus', 'Nuova conversazione', 'ghost sm pc-newtop', newChat)),
+          only('plus', 'New conversation', 'ghost sm pc-newtop', newChat)),
         h('div', { class: 'pc-body' },
-          ref('thread', h('div', { class: 'pc-thread', tabindex: '0', role: 'region', 'aria-label': 'Messaggi', on: { scroll: () => { R.down.hidden = atBottom(); } } }, ref('msgs', h('div', { class: 'pc-msgs' })))),
-          ref('down', btn(face('down', 'Vai in fondo'), 'sm pc-down', () => { follow(true); R.thread.focus(); }, { hidden: true }))),
+          ref('thread', h('div', { class: 'pc-thread', tabindex: '0', role: 'region', 'aria-label': 'Messages', on: { scroll: () => { R.down.hidden = atBottom(); } } }, ref('msgs', h('div', { class: 'pc-msgs' })))),
+          ref('down', btn(face('down', 'Jump to bottom'), 'sm pc-down', () => { follow(true); R.thread.focus(); }, { hidden: true }))),
         ref('composer', h('div', { class: 'pc-composer' },
           ref('docs', h('div', { class: 'pc-docs' })),
           ref('why', h('div', { class: 'pc-why', hidden: true })),
           h('div', { class: 'pc-card' },
-            pane('modelPanel', 'model', 'Scelta del modello',
-              h('div', { class: 'pc-panehead' }, ref('modelFind', h('input', { type: 'search', placeholder: 'Cerca un modello', 'aria-label': 'Cerca un modello', on: { input: () => drawModels() } })), btn('Pagina Modelli', 'ghost sm', () => { setPanel(null); go('modelli'); })),
+            pane('modelPanel', 'model', 'Model selection',
+              h('div', { class: 'pc-panehead' }, ref('modelFind', h('input', { type: 'search', placeholder: 'Search models', 'aria-label': 'Search models', on: { input: () => drawModels() } })), btn('Models page', 'ghost sm', () => { setPanel(null); go('modelli'); })),
               ref('models', h('div', { class: 'pc-models' }))),
-            pane('skillPanel', 'skill', 'Skill per questa conversazione', h('p', { class: 'hint' }, 'Le skill scelte si aggiungono alle istruzioni dal prossimo invio.'), ref('skills', h('div', { class: 'pc-skills' }))),
-            pane('promptPanel', 'prompt', 'Prompt salvati', ref('search', h('input', { type: 'search', placeholder: 'Cerca tra i prompt', 'aria-label': 'Cerca tra i prompt', on: { input: drawPrompts } })), ref('prompts', h('div', { class: 'pc-prompts' }))),
-            pane('paramPanel', 'param', 'Parametri della risposta',
+            pane('skillPanel', 'skill', 'Skills for this conversation', h('p', { class: 'hint' }, 'Selected skills are added to the instructions from your next message.'), ref('skills', h('div', { class: 'pc-skills' }))),
+            pane('promptPanel', 'prompt', 'Saved prompts', ref('search', h('input', { type: 'search', placeholder: 'Search prompts', 'aria-label': 'Search prompts', on: { input: drawPrompts } })), ref('prompts', h('div', { class: 'pc-prompts' }))),
+            pane('paramPanel', 'param', 'Response parameters',
               h('div', { class: 'pc-params' },
-                h('label', {}, h('b', {}, 'Limite di token'), ref('maxTokens', h('input', { type: 'number', min: 1, max: MAX_TOKENS, step: 1, on: { input: checkOpts } })), h('small', {}, 'Lunghezza massima della risposta.')),
-                h('label', {}, h('b', {}, 'Temperatura'), ref('temp', h('input', { type: 'number', min: 0, max: 2, step: 0.1, on: { input: checkOpts } })), h('small', {}, 'Bassa per risposte più prevedibili, alta per risposte più varie.'))),
+                h('label', {}, h('b', {}, 'Token limit'), ref('maxTokens', h('input', { type: 'number', min: 1, max: MAX_TOKENS, step: 1, on: { input: checkOpts } })), h('small', {}, 'Maximum response length.')),
+                h('label', {}, h('b', {}, 'Temperature'), ref('temp', h('input', { type: 'number', min: 0, max: 2, step: 0.1, on: { input: checkOpts } })), h('small', {}, 'Lower for more predictable responses, higher for more variety.'))),
               ref('paramErr', h('div', { class: 'badline', role: 'alert', hidden: true }))),
-            pane('slashPanel', 'slash', 'Comandi', ref('slash', h('div', { role: 'listbox', id: 'pc-slash', 'aria-label': 'Comandi' }))),
-            ref('input', h('textarea', { rows: 1, class: 'pc-input', placeholder: 'Scrivi un messaggio, oppure / per i comandi', 'aria-label': 'Messaggio', role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': 'pc-slash', on: { keydown: onKey, input: onInput } })),
+            pane('slashPanel', 'slash', 'Commands', ref('slash', h('div', { role: 'listbox', id: 'pc-slash', 'aria-label': 'Commands' }))),
+            ref('input', h('textarea', { rows: 1, class: 'pc-input', placeholder: 'Write a message, or / for commands', 'aria-label': 'Message', role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': 'pc-slash', on: { keydown: onKey, input: onInput } })),
             h('div', { class: 'pc-bar' },
               ref('modelBtn', h('button', { type: 'button', class: 'btn ghost sm pc-tool pc-modelbtn', 'aria-expanded': 'false', 'aria-controls': 'pc-panel-model', on: { click: toggle('model') } },
                 ref('state', h('span', { class: 'pc-state', 'aria-hidden': 'true' })), ref('model', h('span', { class: 'pc-model' })), ref('word', h('span', { class: 'pc-word' })), icon('chev'))),
               h('span', { class: 'pc-sep', 'aria-hidden': 'true' }),
-              panelBtn('skillBtn', 'skill', 'Skill', 'Istruzioni aggiuntive per il modello'), panelBtn('promptBtn', 'prompt', 'Prompt', 'Inserisci un prompt salvato'), panelBtn('paramBtn', 'param', 'Parametri', 'Lunghezza e temperatura della risposta'),
-              ref('stop', btn(h('i', { 'aria-hidden': 'true' }), 'pc-stop', stop, { hidden: true, title: 'Interrompi la risposta', 'aria-label': 'Interrompi la risposta' })),
-              ref('send', only('send', 'Invia', 'primary pc-send idle', send)))),
-          h('p', { class: 'pc-keys' }, h('kbd', {}, 'Invio'), ' invia, ', h('kbd', {}, 'Maiusc+Invio'), ' va a capo'))),
+              panelBtn('skillBtn', 'skill', 'Skills', 'Additional instructions for the model'), panelBtn('promptBtn', 'prompt', 'Prompts', 'Insert a saved prompt'), panelBtn('paramBtn', 'param', 'Parameters', 'Response length and temperature'),
+              ref('stop', btn(h('i', { 'aria-hidden': 'true' }), 'pc-stop', stop, { hidden: true, title: 'Stop response', 'aria-label': 'Stop response' })),
+              ref('send', only('send', 'Send', 'primary pc-send idle', send)))),
+          h('p', { class: 'pc-keys' }, h('kbd', {}, 'Enter'), ' to send, ', h('kbd', {}, 'Shift+Enter'), ' for a new line'))),
         ref('live', h('div', { class: 'pc-offscreen', role: 'status', 'aria-live': 'polite' }))));
     root.addEventListener('keydown', (ev) => {
       if (ev.key !== 'Escape') return;

@@ -11,7 +11,7 @@ const { spawn, execFile } = require('child_process');
 const cfg = require('./config');
 const activity = require('./activity');
 
-const gbTxt = (b) => (b / 1e9).toLocaleString('it-IT', { maximumFractionDigits: 1 });   // per i messaggi degli eventi
+const gbTxt = (b) => (b / 1e9).toLocaleString('en-US', { maximumFractionDigits: 1 });   // per i messaggi degli eventi
 const jobs = {};   // id -> { status, bytes, speed, error, pid, timer }
 
 // Un download alla volta: gli altri aspettano in coda (data/queue.json) e partono
@@ -73,25 +73,25 @@ function follow(item, job, pid) {
     clearInterval(job.timer); job.timer = null; job.pid = null; job.speed = 0;
     if (job.restart) { delete jobs[item.id]; try { start(item.id); } catch (e) { jobs[item.id] = { status: 'error', error: e.message }; } return; }
     rm(pidPath(item));
-    if (job.wantStop) { job.status = 'paused'; activity.add('download', 'info', `Download di «${item.name}» messo in pausa a ${gbTxt(job.bytes)} GB.`); return; }
+    if (job.wantStop) { job.status = 'paused'; activity.add('download', 'info', `Download of “${item.name}” paused at ${gbTxt(job.bytes)} GB.`); return; }
     if (job.bytes >= item.size) return verify(item, job);
     let why = '';
     try { why = fs.readFileSync(errPath(item), 'utf8').trim().split(/\r?\n/).pop() || ''; } catch { /* nessun messaggio */ }
     job.status = 'error';
-    job.error = `Il download si è fermato prima della fine. ${why}`.trim();
-    activity.add('download', 'bad', `Download di «${item.name}» interrotto a ${gbTxt(job.bytes)} GB di ${gbTxt(item.size)}. ${why}`.trim());
+    job.error = `The download stopped before it was complete. ${why}`.trim();
+    activity.add('download', 'bad', `Download of “${item.name}” interrupted at ${gbTxt(job.bytes)} GB of ${gbTxt(item.size)}. ${why}`.trim());
   }, 2000);
 }
 
 function start(id) {
   const item = cfg.loadCatalog().find((i) => i.id === id);
-  if (!item) throw new Error('Voce di catalogo sconosciuta.');
-  if (fs.existsSync(finalPath(item))) throw new Error('Già scaricato.');
+  if (!item) throw new Error('Unknown catalog entry.');
+  if (fs.existsSync(finalPath(item))) throw new Error('Already downloaded.');
   if (jobs[id] && (jobs[id].pid || jobs[id].status === 'verifying')) return;
   const old0 = savedPid(item);
   const other = busyId();
   if (other && other !== id && !(old0 && alive(old0))) {
-    if (!queue.includes(id)) { queue.push(id); saveQueue(); activity.add('download', 'info', `«${item.name}» messo in coda (posizione ${queue.length}): parte quando finisce il download in corso.`); }
+    if (!queue.includes(id)) { queue.push(id); saveQueue(); activity.add('download', 'info', `“${item.name}” added to the queue (position ${queue.length}): it starts when the current download finishes.`); }
     return;
   }
   unqueue(id);
@@ -99,7 +99,7 @@ function start(id) {
 
   // Un curl di una sessione precedente sta ancora scrivendo questo file: lo si segue.
   const old = savedPid(item);
-  if (old && alive(old)) { activity.add('download', 'info', `Ritrovato il download in corso di «${item.name}» (${gbTxt(job.bytes)} GB di ${gbTxt(item.size)}).`); return follow(item, job, old); }
+  if (old && alive(old)) { activity.add('download', 'info', `Reconnected to the running download of “${item.name}” (${gbTxt(job.bytes)} GB of ${gbTxt(item.size)}).`); return follow(item, job, old); }
 
   fs.mkdirSync(path.dirname(partPath(item)), { recursive: true });
   let free = null;
@@ -107,7 +107,7 @@ function start(id) {
   const need = item.size - job.bytes;
   if (free != null && free < need + 20 * 2 ** 30) {
     delete jobs[id];
-    throw new Error(`Spazio insufficiente: servono ${(need / 1e9).toFixed(0)} GB più 20 GB di margine, liberi ${(free / 1e9).toFixed(0)} GB.`);
+    throw new Error(`Not enough disk space: ${(need / 1e9).toFixed(0)} GB plus a 20 GB margin required, ${(free / 1e9).toFixed(0)} GB free.`);
   }
   if (job.bytes >= item.size) return verify(item, job);
 
@@ -121,7 +121,7 @@ function start(id) {
   proc.unref();
   fs.writeFileSync(pidPath(item), String(proc.pid));
   lowPriority(proc.pid);
-  activity.add('download', 'info', `Download di «${item.name}» ${job.bytes > 0 ? `ripreso da ${gbTxt(job.bytes)} GB` : 'avviato'} (${gbTxt(item.size)} GB in tutto${rate > 0 ? `, limite ${rate} MB/s` : ''}).`);
+  activity.add('download', 'info', `Download of “${item.name}” ${job.bytes > 0 ? `resumed from ${gbTxt(job.bytes)} GB` : 'started'} (${gbTxt(item.size)} GB in total${rate > 0 ? `, limit ${rate} MB/s` : ''}).`);
   follow(item, job, proc.pid);
 }
 
@@ -130,17 +130,17 @@ function verify(item, job) {
   if (!item.sha256) return finish(item, job);
   job.status = 'verifying';
   const p = execFile('certutil', ['-hashfile', partPath(item), 'SHA256'], { windowsHide: true, maxBuffer: 1 << 20 }, (err, out) => {
-    if (err) { job.status = 'error'; job.error = 'Verifica SHA-256 fallita: ' + err.message; activity.add('download', 'bad', `«${item.name}»: controllo di integrità non eseguito (${err.message}).`); return; }
+    if (err) { job.status = 'error'; job.error = 'SHA-256 verification failed: ' + err.message; activity.add('download', 'bad', `“${item.name}”: integrity check could not be completed (${err.message}).`); return; }
     const hex = (out.split(/\r?\n/)[1] || '').replace(/\s/g, '').toLowerCase();
-    if (hex !== item.sha256.toLowerCase()) { job.status = 'error'; job.error = `SHA-256 diverso dall'atteso (${hex.slice(0, 12)}…): file corrotto, cancella il .part e riscarica.`; activity.add('download', 'bad', `«${item.name}»: il file scaricato è corrotto (SHA-256 diverso dall'atteso).`); return; }
+    if (hex !== item.sha256.toLowerCase()) { job.status = 'error'; job.error = `SHA-256 does not match the expected value (${hex.slice(0, 12)}…): the file is corrupted. Delete the .part file and download it again.`; activity.add('download', 'bad', `“${item.name}”: the downloaded file is corrupted (SHA-256 does not match the expected value).`); return; }
     finish(item, job);
   });
   lowPriority(p.pid);
 }
 
 function finish(item, job) {
-  try { fs.renameSync(partPath(item), finalPath(item)); job.status = 'done'; activity.add('download', 'ok', `«${item.name}» scaricato${item.sha256 ? ' e verificato' : ''}: ${finalPath(item)}`); }
-  catch (e) { job.status = 'error'; job.error = e.message; activity.add('download', 'bad', `«${item.name}»: impossibile mettere il file al suo posto (${e.message}).`); }
+  try { fs.renameSync(partPath(item), finalPath(item)); job.status = 'done'; activity.add('download', 'ok', `“${item.name}” downloaded${item.sha256 ? ' and verified' : ''}: ${finalPath(item)}`); }
+  catch (e) { job.status = 'error'; job.error = e.message; activity.add('download', 'bad', `“${item.name}”: could not move the file into place (${e.message}).`); }
 }
 
 function stopPid(pid) { try { process.kill(pid); } catch { /* già uscito */ } }
@@ -167,13 +167,13 @@ function resume() {
 
 function hfFiles(repo) {
   return new Promise((resolve, reject) => {
-    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return reject(new Error('Scrivi il repository come autore/nome.'));
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return reject(new Error('Enter the repository as author/name.'));
     https.get(`https://huggingface.co/api/models/${repo}?blobs=true`, { timeout: 20000 }, (res) => {
       let body = '';
       res.setEncoding('utf8');
       res.on('data', (c) => { body += c; });
       res.on('end', () => {
-        if (res.statusCode !== 200) return reject(new Error(`Hugging Face ha risposto ${res.statusCode} per ${repo}.`));
+        if (res.statusCode !== 200) return reject(new Error(`Hugging Face responded with ${res.statusCode} for ${repo}.`));
         try {
           const j = JSON.parse(body);
           resolve({ repo: j.id, revision: j.sha, files: (j.siblings || []).filter((s) => s.lfs).map((s) => ({ file: s.rfilename, size: s.lfs.size, sha256: s.lfs.sha256 })) });
@@ -186,8 +186,8 @@ function hfFiles(repo) {
 function addToCatalog({ repo, revision, file, size, sha256, dest }) {
   const items = cfg.loadCatalog();
   const id = (repo + '/' + file).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  if (items.some((i) => i.id === id)) throw new Error('È già nel catalogo.');
-  if (!dest || !path.isAbsolute(dest)) throw new Error('La cartella di destinazione deve essere un percorso assoluto.');
+  if (items.some((i) => i.id === id)) throw new Error('Already in the catalog.');
+  if (!dest || !path.isAbsolute(dest)) throw new Error('The destination folder must be an absolute path.');
   items.push({ id, name: path.basename(file), repo, revision, file, size, sha256, dest });
   cfg.saveCatalog(items);
   return id;

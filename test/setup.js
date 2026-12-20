@@ -16,7 +16,7 @@ for(const target of ['opencode','pi']){
  const file=path.join(installed.folder,'grilling','SKILL.md');
  assert(fs.readFileSync(file,'utf8').startsWith('---\nname: grilling\n'));
  fs.writeFileSync(file,'my edit');
- assert.throws(()=>setup.installSkills('@flow',target),/sovrascrittura/);
+ assert.throws(()=>setup.installSkills('@flow',target),/Nothing was overwritten/);
  assert.equal(fs.readFileSync(file,'utf8'),'my edit');
 }
 assert.throws(()=>setup.installSkills('grilling','../'));

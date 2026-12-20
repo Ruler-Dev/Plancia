@@ -28,8 +28,8 @@ async function test() {
     if (p === 'api/setup/skills') {
       const body = await req.json();
       calls.push([req.method, body]);
-      if (refuse) return Response.json({ error: 'Skill diversa già esistente. Nessuna sovrascrittura' }, { status: 400 });
-      return Response.json({ installed: expand(body.id === '@flow' ? FLOW : [body.id]), folder: 'C:\\finta\\skills' });
+      if (refuse) return Response.json({ error: 'A different skill already exists. Nothing was overwritten' }, { status: 400 });
+      return Response.json({ installed: expand(body.id === '@flow' ? FLOW : [body.id]), folder: 'C:\\fake\\skills' });
     }
     if (p.startsWith('api/')) return Response.json({ 'api/history': { points: [], stepMs: 2000 }, 'api/logs': { lines: [] }, 'api/metrics': { requests: [] }, 'api/bench': { running: false, results: [], progress: {} }, 'api/glossaries': { glossaries: [], warnings: [], dependencies: {} } }[p] || {});
     const file = p.startsWith('vendor/') ? path.join(root, 'node_modules/three/build', path.basename(p)) : path.join(root, 'ui', path.basename(p) || 'index.html');
@@ -58,7 +58,7 @@ async function test() {
   // Apertura sul percorso e nessun taglio orizzontale, in ogni passo e larghezza.
   await run('planciaGo("libreria")');
   await wait(250);
-  assert.match(await detail(), /Dall'idea al lavoro finito/);
+  assert.match(await detail(), /From idea to finished work/);
   assert.equal(await run('document.querySelectorAll("[data-lib-step]").length'), 10);
   for (const width of [1366, 920, 520]) {
     w.setContentSize(width, 900);
@@ -79,13 +79,13 @@ async function test() {
   await click('[data-lib-sample="pi"]');
   assert.equal(await sample(), '/skill:to-spec ' + plain);
   await click('[data-lib-sample="opencode"]');
-  assert.equal(await sample(), 'Usa la skill to-spec per questa richiesta.\n\n' + plain);
+  assert.equal(await sample(), 'Use the to-spec skill for this request.\n\n' + plain);
   await click('[data-lib-sample="chat"]');
 
   // Una fase alla volta, senza perdere le skill di altro tipo.
   await run('localStorage.setItem("plancia.skillIds",JSON.stringify(["es-skill-italiano","grill-with-docs"]))');
   await open('to-spec');
-  await label('Attiva e prova in chat');
+  await label('Activate and try in chat');
   assert.deepEqual(await ids(), ['es-skill-italiano', 'to-spec']);
   assert.equal(await run('document.querySelector("#view-chat.on textarea").value'), plain);
   await wait(50);
@@ -101,38 +101,38 @@ async function test() {
   await click('[data-lib-activate]');
   assert.deepEqual(await ids(), ['es-skill-italiano', 'code-review']);
   await open('code-review');
-  await label('Disattiva');
+  await label('Deactivate');
   assert.deepEqual(await ids(), ['es-skill-italiano']);
 
   // Installazione: una skill, tutto il percorso, rifiuto del server.
   await open('implement');
   await click('[data-lib-install="pi"]');
   await wait(100);
-  assert.match(await detail(), /Pronte in Pi: implement, tdd, code-review[\s\S]*\/skill:implement/);
+  assert.match(await detail(), /Ready in Pi: implement, tdd, code-review[\s\S]*\/skill:implement/);
   await open('');
   await click('[data-lib-install="opencode"]');
   await wait(100);
-  assert.match(await detail(), /Pronte in OpenCode: grill-with-docs/);
+  assert.match(await detail(), /Ready in OpenCode: grill-with-docs/);
   refuse = true;
   await click('[data-lib-install="pi"]');
   await wait(100);
-  assert.match(await detail(), /Pi: Skill diversa già esistente/);
+  assert.match(await detail(), /Pi: A different skill already exists/);
   assert.equal(await run('document.querySelector("[data-lib-install=pi]").disabled'), false);
   assert.deepEqual(calls, [['POST', { id: 'implement', target: 'pi' }], ['POST', { id: '@flow', target: 'opencode' }], ['POST', { id: '@flow', target: 'pi' }]]);
 
   // Dal percorso alle istruzioni e ritorno; l'elenco normale funziona ancora.
   await open('tdd');
-  await label('Vedi le istruzioni');
+  await label('View instructions');
   assert((await detail()).includes('Observe the expected failure'));
-  await label('Vedi nel percorso');
-  assert.match(await detail(), /Sviluppo guidato dalle prove/);
+  await label('View in guide');
+  assert.match(await detail(), /Test-driven development/);
 
   // Skill eliminata: la fase lo dice e non si attiva.
   served = { ...library, skills: library.skills.filter(s => s.id !== 'tdd') };
   await run('planciaGo("chat")');
   await open('implement');
   await wait(100);
-  assert.match(await detail(), /Nella Libreria manca: tdd/);
+  assert.match(await detail(), /Missing from the Library: tdd/);
   assert.equal(await run('document.querySelector("[data-lib-activate]").disabled'), true);
 
   assert.deepEqual(errors.filter(e => !/status of 400/.test(e)), []);

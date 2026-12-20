@@ -10,12 +10,12 @@
 }
 :where(main) button{font-family:inherit}
 body{font-family:var(--sans);font-variant-numeric:tabular-nums}
-.brand-sign{width:28px;height:26px;color:var(--accent)}
+.brand-sign{width:32px;height:32px;object-fit:contain;flex-shrink:0}
 .nav-group{display:none}
 .tabs button.on{color:#fff;background:#202021;box-shadow:none}
 .tabs button.on svg{color:var(--accent)}
 .tabs button{font-weight:450}
-.brand{font-weight:620;font-size:21px;letter-spacing:-.7px}
+.brand{font-weight:650;font-size:22px;letter-spacing:-.8px;gap:10px}
 @media(min-width:1121px){
  :root{--side:214px;--pad:28px}
  .brand{padding:24px 23px 20px}
@@ -32,7 +32,7 @@ body{font-family:var(--sans);font-variant-numeric:tabular-nums}
  .brand{font-size:13px;letter-spacing:0;padding:10px 0 7px}
  .tabs button{min-height:42px;padding-block:3px}
 }
-@media(max-width:680px){.brand{font-size:0}.brand-sign{width:22px}}
+@media(max-width:680px){.brand{font-size:0}.brand-sign{width:24px;height:24px}}
 .meters .meter .bar,.level{background:#29292c;border-radius:0;height:6px;mask-image:repeating-linear-gradient(90deg,black 0 4px,transparent 4px 6px)}
 .meters .meter .bar:after{display:none}
 .meters .meter .bar i{border-radius:0}

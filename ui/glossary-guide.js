@@ -992,6 +992,14 @@ Mostralo a una persona per cinque secondi e chiedi quale conclusione ne trae.|Sh
     return out;
   }
 
+  // Affinity is measured on the source text: in English, name the words the two English entries share.
+  function common(entry,y,lang){
+    if(lang!=='en'||!entry.en||!y.entry.en)return (lang==='en'?'shared: ':'in comune: ')+y.words.join(', ');
+    const bag=x=>new Map(meaningful(x.en.term+' '+x.en.definition+' '+x.en.example).map(w=>[root(w),w]));
+    const other=bag(y.entry),found=[...bag(entry)].filter(([r,w])=>w.length>3&&!/^\d+$/.test(w)&&other.has(r)).map(a=>a[1]);
+    return found.length?'shared: '+found.slice(0,3).join(', '):'related meaning';
+  }
+
   // Tutto ciò che l'interfaccia, l'esportazione e la chat mostrano di una voce.
   function explain(entry,group,data=[group],lang='it'){
     const l=links(entry,group,data),k=kind(entry),say=v=>pick(v,lang);
@@ -1000,7 +1008,7 @@ Mostralo a una persona per cinque secondi e chiedi quale conclusione ne trae.|Sh
     if(t.known&&t.score<1)for(const y of l.similar){const other=theme(y.entry,group.id);if(other.score>=1.5){t=other;break;}}
     const reason={declared:bi('collegata nella fonte|linked in the source'),before:bi('citata in questa voce|mentioned in this entry'),after:bi('usa questa voce|builds on this entry')};
     const wrap=(y,why)=>({entry:y,term:view(y,lang).term,definition:view(y,lang).definition,example:view(y,lang).example,why});
-    const similar=l.similar.map(y=>wrap(y.entry,(lang==='en'?'shared: ':'in comune: ')+y.words.join(', ')));
+    const similar=l.similar.map(y=>wrap(y.entry,common(entry,y,lang)));
     const declared=l.declared.map(y=>wrap(y,say(reason.declared))),before=l.before.map(y=>wrap(y,say(reason.before))),after=l.after.map(y=>wrap(y,say(reason.after)));
     return {kind:say(k.label),ask:say(k.ask),theme:say(t.title),known:t.known,why:say(t.why),how:say(t.how),pitfall:say(t.pitfall),check:say(t.check),
       before:[...declared,...before],after,similar,contrast:similar[0]||before[0]||declared[0]||null,
@@ -1010,7 +1018,7 @@ Mostralo a una persona per cinque secondi e chiedi quale conclusione ne trae.|Sh
   function markdown(entry,group,data,lang){
     const d=explain(entry,group,data,lang),en=lang==='en',row=(a,b)=>'- **'+a+'** '+b;
     return [en?'### Going deeper':'### Approfondimento',
-      '*'+(en?'Guide for the theme':'Guida del tema')+' «'+d.theme+'» · '+d.kind+'*',
+      '*'+(en?'Theme guide: “'+d.theme+'”':'Guida del tema «'+d.theme+'»')+' · '+d.kind+'*',
       [row(en?'Why it matters.':'Perché conta.',d.why),row(en?'How to apply it.':'Come si applica.',d.how),row(en?'Common mistake.':'Errore comune.',d.pitfall),row(en?'How to check.':'Come verificare.',d.check),row(en?'Ask yourself.':'Domanda guida.',d.ask)].join('\n'),
       ...(d.examples.length?[(en?'#### Linked examples':'#### Esempi collegati')+'\n\n'+d.examples.map(y=>row(y.term+'.',y.example)).join('\n')]:[]),
       ...(d.contrast?[(en?'#### Compare with ':'#### Confronta con ')+d.contrast.term+'\n\n'+d.contrast.definition]:[])].join('\n\n');

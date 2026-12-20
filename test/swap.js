@@ -57,7 +57,7 @@ const fake = {
     assert.ok(['stopped', 'failed'].includes(state.status), 'start con un motore acceso');
     log.push('start ' + id);
     await sleep(2);
-    if (failWith === 'throw') throw new Error('File mancanti:\nC:\\segreto\\x.gguf');
+    if (failWith === 'throw') throw new Error('Missing files:\nC:\\segreto\\x.gguf');
     up(id, 'starting');
     setTimeout(() => { if (state.status === 'starting') { if (failWith) Object.assign(state, { status: 'failed', error: failWith }); else state.status = 'ready'; } }, loadMs);
   },
@@ -283,7 +283,7 @@ async function main() {
   ok('coda piena e attesa scaduta');
 
   // --- caricamenti falliti
-  reset(); use(); failWith = 'Il server è uscito con codice 1.';
+  reset(); use(); failWith = 'The server exited with code 1.';
   const pair = await Promise.all([call('B'), call('B')]);
   for (const x of pair) assert.deepStrictEqual(type(x), [503, 'load_failed']);
   assert.deepStrictEqual(type(await call('B')), [503, 'load_failed']);

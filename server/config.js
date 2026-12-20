@@ -45,9 +45,9 @@ if (process.env.PLANCIA_UI_PORT) settings.uiPort = +process.env.PLANCIA_UI_PORT;
 if (process.env.PLANCIA_PROXY_PORT) settings.proxyPort = +process.env.PLANCIA_PROXY_PORT;
 
 function saveSettings(patch) {
-  if ('handoff' in patch && typeof patch.handoff!=='boolean') throw Error('Riepilogo non valido.');
-  if ('autoSwap' in patch && typeof patch.autoSwap!=='boolean') throw Error('Selettore automatico non valido.');
-  if ('followClients' in patch && (!Array.isArray(patch.followClients)||patch.followClients.some(id=>!['pi','opencode','deepseek'].includes(id)))) throw Error('Client non valido.');
+  if ('handoff' in patch && typeof patch.handoff!=='boolean') throw Error('Invalid summary setting.');
+  if ('autoSwap' in patch && typeof patch.autoSwap!=='boolean') throw Error('Invalid automatic model switching setting.');
+  if ('followClients' in patch && (!Array.isArray(patch.followClients)||patch.followClients.some(id=>!['pi','opencode','deepseek'].includes(id)))) throw Error('Invalid client.');
   const allowed = ['handoff','autoSwap','followClients','rewriteModel', 'keepOnExit', 'tailscale','downloadRateMB', 'downloadLowPriority', 'workdirs'];
   for (const k of allowed) if (k in patch) settings[k] = patch[k];
   const onDisk = readJson(files.settings, {});

@@ -5,9 +5,9 @@
       "name": "Mistral 5 Nano",
       "group": "Mistral 5",
       "engine": "basalt",
-      "summary": "95B, ~7B attivi · MXFP4 · PRO 4000 principale + RTX 5080 peer (esperti) · drafter MTP · visione",
+      "summary": "95B, ~7B active · MXFP4 · PRO 4000 primary + RTX 5080 peer (experts) · MTP drafter · vision",
       "modelId": "mistral-5-nano",
-      "modelLabel": "Mistral 5 Nano (locale)",
+      "modelLabel": "Mistral 5 Nano (local)",
       "ctx": 262144,
       "maxTokens": 65536,
       "efforts": [
@@ -78,9 +78,9 @@
       "name": "Mistral 5 Flash · IQ2_XXS+Q2_K",
       "group": "Mistral 5",
       "engine": "lightning-infer",
-      "summary": "Lightning Infer · 422B · testo e strumenti · 2 GPU e circa 96 GiB di RAM. Richiede il server dedicato e la tabella degli esperti.",
+      "summary": "Lightning Infer · 422B · text and tools · 2 GPUs and about 96 GiB of RAM. Requires the dedicated server.",
       "modelId": "mistral-5-flash",
-      "modelLabel": "Mistral 5 Flash (locale)",
+      "modelLabel": "Mistral 5 Flash (local)",
       "ctx": 262144,
       "maxTokens": 65536,
       "caps": {
@@ -100,17 +100,14 @@
         "--host",
         "127.0.0.1",
         "--port",
-        "{port}",
-        "--placement",
-        "C:/AI/models/mistral-5-flash-gguf/flash.routes"
+        "{port}"
       ],
       "env": {
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
       },
       "requires": [
         "C:\\AI\\models\\mistral-5-flash-gguf\\flash.infernix",
-        "C:\\AI\\models\\mistral-5-flash-gguf\\NemoChonk-Flash-422B-A24B-Preview-Q8_0-IQ2_XXS-Q2_K.gguf",
-        "C:/AI/models/mistral-5-flash-gguf/flash.routes"
+        "C:\\AI\\models\\mistral-5-flash-gguf\\NemoChonk-Flash-422B-A24B-Preview-Q8_0-IQ2_XXS-Q2_K.gguf"
       ]
     },
     {
@@ -118,9 +115,9 @@
       "name": "Qwen4 35B-A3B",
       "group": "Qwen",
       "engine": "qwengine",
-      "summary": "NVFP4 tutto in VRAM sulla PRO 4000 · drafter DFlash2 e visione sulla 5080 · ctx 344064 (kv k8v4)",
+      "summary": "NVFP4 entirely in VRAM on the PRO 4000 · DFlash2 drafter and vision on the 5080 · ctx 344064 (kv k8v4)",
       "modelId": "qwen4-35b-a3b",
-      "modelLabel": "Qwen4 35B-A3B (locale)",
+      "modelLabel": "Qwen4 35B-A3B (local)",
       "ctx": 344064,
       "maxTokens": 131072,
       "efforts": [
@@ -165,7 +162,9 @@
         "--host",
         "127.0.0.1",
         "--port",
-        "{port}"
+        "{port}",
+        "--max-pending",
+        "16"
       ],
       "env": {
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
@@ -180,9 +179,9 @@
       "name": "Qwen3.8 Flash Next · Dense8",
       "group": "Qwen",
       "engine": "infernix",
-      "summary": "NVFP4 Dense8 di NVIDIA · 28 strati sulla PRO 4000, resto + DFlash2 sulla 5080 · ctx 262144 kv int8 · visione",
+      "summary": "NVIDIA NVFP4 Dense8 · 28 layers on the PRO 4000, the rest + DFlash2 on the 5080 · ctx 262144 kv int8 · vision",
       "modelId": "qwen3.8-flash-next",
-      "modelLabel": "Qwen3.8 Flash Next (locale)",
+      "modelLabel": "Qwen3.8 Flash Next (local)",
       "ctx": 262144,
       "maxTokens": 131072,
       "caps": {
@@ -249,12 +248,12 @@
     },
     {
       "id": "strata-ds41",
-      "name": "DeepSeek V4.1 Flash · 2 bit",
+      "name": "DeepSeek V4.1 Flash · 2-bit",
       "group": "DeepSeek",
       "engine": "strata",
-      "summary": "Strata 0.2 · IQ2_XXS 2.00 bpw · esperti in RAM, n-gram Engram su SSD · drafter DSpark · ctx 131072",
+      "summary": "Strata 0.2 · IQ2_XXS 2.00 bpw · experts in RAM, Engram n-grams on SSD · DSpark drafter · ctx 131072",
       "modelId": "deepseek-v4.1-flash",
-      "modelLabel": "DeepSeek V4.1 Flash (locale)",
+      "modelLabel": "DeepSeek V4.1 Flash (local)",
       "ctx": 131072,
       "maxTokens": 32768,
       "caps": {
@@ -291,9 +290,9 @@
       "name": "Muse Glimmer 1.5",
       "group": "Muse Glimmer",
       "engine": "basalt",
-      "summary": "30B denso · NVFP4 · una scheda (GPU 0) · drafter DFlash 2 · visione",
+      "summary": "30B dense · NVFP4 · single GPU (GPU 0) · DFlash 2 drafter · vision",
       "modelId": "muse-glimmer-1.5",
-      "modelLabel": "Muse Glimmer 1.5 (locale)",
+      "modelLabel": "Muse Glimmer 1.5 (local)",
       "ctx": 262144,
       "maxTokens": 65536,
       "efforts": [
@@ -332,7 +331,9 @@
         "--host",
         "127.0.0.1",
         "--port",
-        "{port}"
+        "{port}",
+        "--max-running",
+        "10"
       ],
       "env": {
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"

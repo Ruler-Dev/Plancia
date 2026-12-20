@@ -28,9 +28,9 @@ function preset(env = process.env) {
     name: 'Muse Glimmer 1.5',
     group: 'Muse Glimmer',
     engine: 'basalt',
-    summary: '30B denso · NVFP4 · una scheda (GPU 0) · drafter DFlash 2 · visione',
+    summary: '30B dense · NVFP4 · single GPU (GPU 0) · DFlash 2 drafter · vision',
     modelId: 'muse-glimmer-1.5',
-    modelLabel: 'Muse Glimmer 1.5 (locale)',
+    modelLabel: 'Muse Glimmer 1.5 (local)',
     ctx: CTX,
     maxTokens: 65536,
     efforts: ['low', 'medium', 'high', 'xhigh'],
@@ -41,7 +41,7 @@ function preset(env = process.env) {
     exe,
     cwd,
     args: ['serve', '--model', model, '--alias', 'muse-glimmer-1.5', ...common, '--vision', 'dynamic',
-      '--health-loading', '503', '--fit-max-tokens', '--host', '127.0.0.1', '--port', '{port}'],
+      '--max-running', '10', '--health-loading', '503', '--fit-max-tokens', '--host', '127.0.0.1', '--port', '{port}'],
     env: { CUDA_DEVICE_ORDER: 'PCI_BUS_ID' },
     // Il dialetto manca nelle versioni senza Glimmer: con una di quelle il preset risulta «non avviabile».
     requires: [model, path.join(cwd, 'serve', 'models', 'museglimmer.py')],
@@ -62,7 +62,7 @@ function catalog(env = process.env) {
     size: 19307681408,
     sha256: '81e22de281e86879333edc91f5a0b1c9e0bbd98c58f9a6da013921260cab385e',
     dest,
-    note: `Motore: Basalt ${VERSION} o successivo. La 0.9.0 non lo supporta.`,
+    note: `Engine: Basalt ${VERSION} or later. Version 0.9.0 does not support it.`,
   };
 }
 

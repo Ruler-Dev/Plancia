@@ -132,7 +132,7 @@ async function presetEditing(H) {
   assert.strictEqual(r.status, 200); assert.strictEqual(r.preset.id, 'assente-copia'); assert.strictEqual(r.user, true);
   assert.deepStrictEqual(disk().map((x) => x.id), ['mock', 'assente', 'assente-copia']);
   p = one('assente-copia');
-  assert.strictEqual(p.name, 'Senza file 256k (copia)'); assert.strictEqual(p.ctx, 524288); assert.strictEqual(after('--max-context', p.args), '524288'); assert.strictEqual(p.port, 18892);
+  assert.strictEqual(p.name, 'Senza file 256k (copy)'); assert.strictEqual(p.ctx, 524288); assert.strictEqual(after('--max-context', p.args), '524288'); assert.strictEqual(p.port, 18892);
   assert.deepStrictEqual(p.efforts, ['low', 'high']); assert.strictEqual(one('assente').ctx, 65536); assert.strictEqual(one('assente').efforts, undefined);
   r = await call('POST', '/api/preset/duplicate', { id: 'assente', newId: 'mio-preset', preset: { name: 'Mio' } });
   assert.strictEqual(r.status, 200); assert.strictEqual(one('mio-preset').name, 'Mio');
@@ -146,7 +146,7 @@ async function presetEditing(H) {
 
   // Eliminazione solo dei preset creati dall'utente; ripristino solo di quelli di serie.
   r = await call('POST', '/api/preset/delete', { id: 'assente' });
-  assert.strictEqual(r.status, 400); assert.ok(/di serie/.test(r.error));
+  assert.strictEqual(r.status, 400); assert.ok(/built-in/.test(r.error));
   assert.strictEqual((await call('POST', '/api/preset/reset', { id: 'mio-preset' })).status, 400);
   for (const id of ['assente-copia', 'assente-copia-2', 'mio-preset']) assert.strictEqual((await call('POST', '/api/preset/delete', { id })).status, 200);
   assert.strictEqual((await call('POST', '/api/preset/delete', { id: 'mio-preset' })).status, 400);
@@ -205,14 +205,14 @@ async function presetEditing(H) {
   assert.strictEqual((await req(18894, 'GET', '/api/history')).status, 403);
   const hist = JSON.parse((await req(18894, 'GET', '/api/history', { headers: H })).body);
   assert.ok(hist.points.length >= 1 && typeof hist.points[0].ram === 'number' && Array.isArray(hist.points[0].g));
-  assert.ok(st.events.some((e) => e.kind === 'motore' && e.level === 'ok' && /pronto/.test(e.text)), 'evento pronto');
+  assert.ok(st.events.some((e) => e.kind === 'motore' && e.level === 'ok' && /is ready/.test(e.text)), 'evento pronto');
   assert.deepStrictEqual(st.presets[0].files.map((f) => f.exists), [true]);
   assert.deepStrictEqual(st.presets[1].files.map((f) => [f.role, f.exists]), [['motore', false]]);
   ok('storico, eventi, token dal vivo e file dei preset esposti (storico protetto dal token)');
 
   // Un preset acceso non si modifica (ma si può leggere).
   const busy = await req(18894, 'PUT', '/api/preset', { headers: H, body: JSON.stringify({ id: 'mock', preset: { name: 'Altro nome' } }) });
-  assert.strictEqual(busy.status, 400); assert.ok(/in uso/.test(JSON.parse(busy.body).error));
+  assert.strictEqual(busy.status, 400); assert.ok(/in use/.test(JSON.parse(busy.body).error));
   assert.strictEqual(JSON.parse((await req(18894, 'GET', '/api/preset?id=mock', { headers: H })).body).running, true);
   ok('preset acceso: modifica rifiutata con un messaggio chiaro');
 
@@ -257,7 +257,7 @@ async function presetEditing(H) {
   assert.strictEqual(runner.state.status, 'stopped');
   assert.strictEqual((await req(18895, 'GET', '/v1/models')).status, 503);
   st = JSON.parse((await req(18894, 'GET', '/api/state', { headers: H })).body);
-  assert.ok(/fermato/.test(st.events[0].text), 'evento di arresto');
+  assert.ok(/stopped/.test(st.events[0].text), 'evento di arresto');
   ok('arresto: processo terminato, proxy di nuovo 503');
 
   await presetEditing(H);

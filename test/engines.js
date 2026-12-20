@@ -70,7 +70,7 @@ async function fetcher(url, type) {
   if (url.includes('/commits/')) return { sha: SHA2 };
   if (url.includes('?search=')) return [{ id: 'a/b', downloads: 3 }, { id: 'nome non valido' }];
   const repo = url.match(/api\/models\/([^/]+\/[^/?]+)/)[1];
-  if (!HF[repo]) throw new Error('huggingface.co ha risposto 404.');
+  if (!HF[repo]) throw new Error('huggingface.co responded with 404.');
   return { id: repo, sha: SHA, ...HF[repo] };
 }
 const downloads = {
@@ -103,7 +103,7 @@ const API = '/api/engines';
     const sig = crypto.sign(null, crypto.createHash('blake2b512').update(data).digest(), privateKey), text = `c\n${Buffer.concat([Buffer.from('ED'), id, sig]).toString('base64')}\n`;
     assert.equal(tools.verifyMinisign(data, text, pk), true);
     assert.equal(tools.verifyMinisign(Buffer.from('altro'), text, pk), false);
-    assert.equal(tools.verifyMinisign(data, text), false, 'chiave diversa');
+    assert.equal(tools.verifyMinisign(data, text), false, 'different key');
     assert.equal(tools.verifyMinisign(data, 'niente'), false);
   }
 
@@ -113,13 +113,13 @@ const API = '/api/engines';
   assert.deepEqual(o.engines.map((e) => e.id), ['strata', 'basalt', 'lightning', 'qwengine']);
   const by = (name) => o.models.find((m) => m.name === name), ids = (name) => by(name).recipes.map((r) => r.id);
   assert.deepEqual(ids('Flash-IQ3_S'), ['strata-pack', 'strata-pack-compat']);
-  assert.deepEqual(ids('Qwen4'), [], 'Strata non prepara Qwen4 35B-A3B');
+  assert.deepEqual(ids('Qwen4'), [], 'Strata does not prepare Qwen4 35B-A3B');
   assert.deepEqual(ids('M5'), ['li-mistral5']);
   assert.equal(by('X').complete, false); assert.deepEqual(ids('X'), []);
   assert.deepEqual(ids('qwen4'), ['basalt-qwen4-nvfp4', 'basalt-qwen4-mxfp8']);
-  assert(by('qwen4').recipes.every((r) => !r.ready && /convertitore/.test(r.why)));
+  assert(by('qwen4').recipes.every((r) => !r.ready && /converter/.test(r.why)));
   assert.equal(by('Nano').launch, true);
-  assert.equal(by('Flash-Next').launch, false, 'senza volume n-gram non parte');
+  assert.equal(by('Flash-Next').launch, false, 'does not launch without the n-gram volume');
   assert(!Object.values(RECIPES).some((r) => r.engine === 'qwengine'));
   assert.equal(E.busy(), false);
 
@@ -129,21 +129,21 @@ const API = '/api/engines';
   assert.deepEqual(r.groups.map((g) => [g.id, g.use, g.count]), [['Q', 'ready', 1]]);
   assert.equal((await repo('strata', 'unsloth/Qwen4-35B-A3B-GGUF')).groups.length, 0);
   assert.deepEqual((await repo('strata', 'unsloth/Qwen3.8-Flash-Next-GGUF')).groups.map((g) => [g.name, g.count]), [['F-UD-Q4_K_XL', 2]]);
-  assert.match((await repo('lightning', 'Qwen/Qwen4-35B-A3B')).note, /Nessun file/);
+  assert.match((await repo('lightning', 'Qwen/Qwen4-35B-A3B')).note, /No files/);
   assert.equal((await repo('qwengine', 'Qwen/Qwen4-35B-A3B')).groups.length, 0);
   assert.equal((await repo('qwengine', ENGINES.qwengine.sources[0])).groups[0].count, 5);
-  await no(() => repo('basalt', '../x'), /autore\/nome/);
-  await no(() => repo('toString', 'a/b'), /Motore sconosciuto/);
+  await no(() => repo('basalt', '../x'), /author\/name/);
+  await no(() => repo('toString', 'a/b'), /Unknown engine/);
   assert.deepEqual((await call(`POST ${API}/search`, { engine: 'basalt', q: 'qwen' })).results.map((x) => x.repo), ['a/b']);
 
   // Download: conferma, revisione, spazio, cartella nuova, passaggio da downloads.js.
   const want = { engine: 'basalt', repo: 'jesdga/Qwen4-35B-A3B-Basalt', revision: SHA, group: 'Q' };
-  await no(() => call(`POST ${API}/download`, want), /conferma/);
-  await no(() => call(`POST ${API}/download`, { ...want, confirm: 'true' }), /conferma/);
-  await no(() => call(`POST ${API}/download`, { ...want, revision: 'main', confirm: true }), /Apri prima/);
-  await no(() => call(`POST ${API}/download`, { ...want, group: '../x', confirm: true }), /Gruppo/);
-  await no(() => call(`POST ${API}/download`, { engine: 'basalt', repo: 'privato/x', revision: SHA, group: 'x', confirm: true }), /accesso/);
-  free = 1e9; await no(() => call(`POST ${API}/download`, { ...want, confirm: true }), /Spazio insufficiente/); free = 1e13;
+  await no(() => call(`POST ${API}/download`, want), /confirmation/);
+  await no(() => call(`POST ${API}/download`, { ...want, confirm: 'true' }), /confirmation/);
+  await no(() => call(`POST ${API}/download`, { ...want, revision: 'main', confirm: true }), /Open the repository first/);
+  await no(() => call(`POST ${API}/download`, { ...want, group: '../x', confirm: true }), /file group/);
+  await no(() => call(`POST ${API}/download`, { engine: 'basalt', repo: 'privato/x', revision: SHA, group: 'x', confirm: true }), /access/);
+  free = 1e9; await no(() => call(`POST ${API}/download`, { ...want, confirm: true }), /Not enough disk space/); free = 1e13;
   assert.equal(cfg.loadCatalog().length, 0); assert.equal(started.length, 0);
   // Percorsi e programmi mandati dalla pagina non contano.
   await call(`POST ${API}/download`, { ...want, confirm: true, dest: 'C:\\Windows', file: 'x', exe: 'cmd.exe' });
@@ -151,7 +151,7 @@ const API = '/api/engines';
   assert.equal(items.length, 1); assert.equal(items[0].dest, path.join(AI, 'models', `jesdga-qwen4-35b-a3b-basalt-${SHA.slice(0, 8)}`)); assert.deepEqual(started, [items[0].id]);
   // Un file diverso già al suo posto non si tocca.
   const clash = path.join(items[0].dest, 'Q.basalt'); fs.mkdirSync(items[0].dest, { recursive: true }); fs.writeFileSync(clash, 'mio');
-  await no(() => call(`POST ${API}/download`, { ...want, confirm: true }), /non viene sovrascritto/);
+  await no(() => call(`POST ${API}/download`, { ...want, confirm: true }), /will not be overwritten/);
   assert.equal(fs.readFileSync(clash, 'utf8'), 'mio'); fs.rmSync(items[0].dest, { recursive: true });
   // Il pacchetto Qwengine: file fissati, drafter nella sua sottocartella, prima i piccoli.
   started.length = 0;
@@ -162,21 +162,21 @@ const API = '/api/engines';
   assert.deepEqual(started.map((id) => items.find((i) => i.id === id).size), [10, 11, 20, 3e8, 4e8]);
   // In pausa: prima la coda, per ultimo quello in corso.
   await call(`POST ${API}/download/pause`, { set: qw.set }); assert.equal(paused.length, 5); assert.equal(paused.at(-1), started[0]);
-  await no(() => call(`POST ${API}/download/resume`, { set: qw.set }), /conferma/);
-  await no(() => call(`POST ${API}/download/pause`, { set: 'x' }), /sconosciuto/);
+  await no(() => call(`POST ${API}/download/resume`, { set: qw.set }), /confirmation/);
+  await no(() => call(`POST ${API}/download/pause`, { set: 'x' }), /Unknown download/);
 
   // Conversione.
   const flash = by('Flash-IQ3_S'), conv = { model: flash.id, recipe: 'strata-pack', confirm: true };
-  await no(() => call(`POST ${API}/convert`, { ...conv, confirm: undefined }), /conferma/);
-  await no(() => call(`POST ${API}/convert`, { ...conv, recipe: 'li-mistral5' }), /non vale/);
-  await no(() => call(`POST ${API}/convert`, { ...conv, recipe: 'constructor' }), /sconosciuta/);
-  await no(() => call(`POST ${API}/convert`, { ...conv, model: flash.path }), /sconosciuto/);
-  runner.state.status = 'ready'; await no(() => call(`POST ${API}/convert`, conv), /modello acceso/, 409); runner.state.status = 'stopped';
+  await no(() => call(`POST ${API}/convert`, { ...conv, confirm: undefined }), /confirmation/);
+  await no(() => call(`POST ${API}/convert`, { ...conv, recipe: 'li-mistral5' }), /does not apply/);
+  await no(() => call(`POST ${API}/convert`, { ...conv, recipe: 'constructor' }), /Unknown conversion/);
+  await no(() => call(`POST ${API}/convert`, { ...conv, model: flash.path }), /Unknown local model/);
+  runner.state.status = 'ready'; await no(() => call(`POST ${API}/convert`, conv), /model is running/, 409); runner.state.status = 'stopped';
   bench = true; await no(() => call(`POST ${API}/convert`, conv), /benchmark/, 409); bench = false;
   assert.equal(calls.length, 0);
   const outOf = (args) => args[args.findIndex((a) => a === '--out' || a === '--output') + 1];
   behave = (exe, args, p) => { p.stdout.emit('data', '[3/4] strato\n'); fs.mkdirSync(outOf(args), { recursive: true }); return 0; };
-  await call(`POST ${API}/convert`, conv); assert.equal(E.busy(), true); await no(() => call(`POST ${API}/convert`, conv), /in corso/, 409);
+  await call(`POST ${API}/convert`, conv); assert.equal(E.busy(), true); await no(() => call(`POST ${API}/convert`, conv), /in progress/, 409);
   await E.jobs.wait();
   let j = E.jobs.view(); assert.equal(j.status, 'done', j.error); assert.equal(E.busy(), false);
   let c = calls.pop();
@@ -187,19 +187,19 @@ const API = '/api/engines';
   assert(fs.existsSync(path.join(path.dirname(outOf(c.args)), 'plancia-conversion.json')));
   // Un errore non lascia risultati a metà e non tocca l'originale.
   const before = fs.readdirSync(path.join(AI, 'models/convertiti'));
-  behave = (exe, args, p) => { fs.mkdirSync(outOf(args), { recursive: true }); p.stderr.emit('data', 'formato ignoto\n'); return 1; };
+  behave = (exe, args, p) => { fs.mkdirSync(outOf(args), { recursive: true }); p.stderr.emit('data', 'unknown format\n'); return 1; };
   await call(`POST ${API}/convert`, { ...conv, recipe: 'strata-pack-compat' }); await E.jobs.wait();
-  assert.match(E.jobs.view().error, /codice 1.*formato ignoto/); assert(calls.pop().args.includes('--compat-bf16'));
+  assert.match(E.jobs.view().error, /code 1.*unknown format/); assert(calls.pop().args.includes('--compat-bf16'));
   assert.deepEqual(fs.readdirSync(path.join(AI, 'models/convertiti')), before); assert(fs.existsSync(flash.path));
   // Interruzione.
   behave = () => 'wait';
   const { job } = await call(`POST ${API}/convert`, { ...conv, recipe: 'strata-pack-compat' }); while (!held) await new Promise((ok) => setImmediate(ok));
-  await no(() => call(`POST ${API}/cancel`, { job: job + 1 }), /non è in corso/);
+  await no(() => call(`POST ${API}/cancel`, { job: job + 1 }), /not in progress/);
   await call(`POST ${API}/cancel`, { job }); held(); await E.jobs.wait(); assert.equal(E.jobs.view().status, 'cancelled'); calls.length = 0;
   // Mistral 5: l'indice nasce accanto al GGUF e non sostituisce quello che c'è.
   behave = (exe, args) => { fs.writeFileSync(outOf(args), 'i'); return 0; };
   await call(`POST ${API}/convert`, { model: by('M5').id, recipe: 'li-mistral5', confirm: true }); await E.jobs.wait(); assert.equal(E.jobs.view().status, 'done');
-  await no(() => call(`POST ${API}/convert`, { model: by('M5').id, recipe: 'li-mistral5', confirm: true }), /non viene sovrascritto/);
+  await no(() => call(`POST ${API}/convert`, { model: by('M5').id, recipe: 'li-mistral5', confirm: true }), /will not be overwritten/);
 
   // Aggiornamenti: il controllo non installa; l'installazione vuole la versione mostrata.
   calls.length = 0;
@@ -207,10 +207,10 @@ const API = '/api/engines';
   assert.deepEqual([(await chk('basalt')).target, (await chk('lightning')).target, (await chk('qwengine')).target], ['0.10.0', null, null]);
   assert.match((await chk('qwengine')).note, /dlfcn/); release.blocked = false; assert.equal((await chk('qwengine')).target, SHA2); release.blocked = true;
   const up = { engine: 'basalt', target: '0.10.0', confirm: true };
-  await no(() => call(`POST ${API}/update`, { ...up, confirm: false }), /conferma/);
-  await no(() => call(`POST ${API}/update`, { ...up, target: '0.9.9' }), /cambiata/);
-  await no(() => call(`POST ${API}/update`, { engine: 'lightning', target: SHA, confirm: true }), /rami locali/);
-  assert(calls.every((x) => /git/i.test(x.exe)), 'nessun installatore avviato');
+  await no(() => call(`POST ${API}/update`, { ...up, confirm: false }), /confirmation/);
+  await no(() => call(`POST ${API}/update`, { ...up, target: '0.9.9' }), /has changed/);
+  await no(() => call(`POST ${API}/update`, { engine: 'lightning', target: SHA, confirm: true }), /local branches/);
+  assert(calls.every((x) => /git/i.test(x.exe)), 'no installer started');
   calls.length = 0;
   const unpack = (good) => (exe, args) => {
     const b = path.basename(exe);
@@ -219,19 +219,19 @@ const API = '/api/engines';
     return 0;
   };
   behave = unpack(false); await call(`POST ${API}/update`, up); await E.jobs.wait();
-  assert.match(E.jobs.view().error, /non coincide/); assert.deepEqual(fs.readdirSync(path.join(AI, 'engines')), ['basalt-0.9.0']);
+  assert.match(E.jobs.view().error, /does not match/); assert.deepEqual(fs.readdirSync(path.join(AI, 'engines')), ['basalt-0.9.0']);
   const good = unpack(true), venv = path.join(AI, 'engines/basalt-0.10.0/basalt-v0.10.0-windows-x64');
   behave = (exe, args) => { if (exe.endsWith('uv.exe')) { assert.deepEqual(args, ['sync', '--frozen']); put('engines/basalt-0.10.0/basalt-v0.10.0-windows-x64/.venv/Scripts/python.exe'); } return good(exe, args); };
   calls.length = 0; await call(`POST ${API}/update`, up); await E.jobs.wait();
   assert.equal(E.jobs.view().status, 'done', E.jobs.view().error); assert.equal(calls.at(-1).options.cwd, venv);
-  assert.equal(fs.readFileSync(basaltExe, 'utf8'), 'x', 'la versione precedente resta com’era');
+  assert.equal(fs.readFileSync(basaltExe, 'utf8'), 'x', 'the previous version is left unchanged');
   assert.deepEqual(fs.readdirSync(path.join(AI, 'engines')).sort(), ['basalt-0.10.0', 'basalt-0.9.0']);
   assert.deepEqual(fs.readdirSync(path.join(AI, 'infernix/bin')), ['infernix-serve.exe']);
 
   // Configurazione nuova: copia validata, originale intatto.
   const original = JSON.stringify(cfg.loadPresets()[0]);
-  await no(() => call(`POST ${API}/preset`, { model: by('Nano').id }), /conferma/);
-  await no(() => call(`POST ${API}/preset`, { model: by('M5').id, confirm: true }), /avvio supportato/);
+  await no(() => call(`POST ${API}/preset`, { model: by('Nano').id }), /confirmation/);
+  await no(() => call(`POST ${API}/preset`, { model: by('M5').id, confirm: true }), /not supported yet/);
   const p = cfg.loadPresets().find((x) => x.id === 'nano'); assert.equal(p, undefined);
   const made = await call(`POST ${API}/preset`, { model: by('Nano').id, confirm: true });
   const n = cfg.loadPresets().find((x) => x.id === made.id);
@@ -254,7 +254,7 @@ const API = '/api/engines';
   const html = nodes['[data-part=models]'].innerHTML;
   assert(html.includes('&#60;img') && !html.includes('<img'));
   const press = (dataset) => root.onclick({ target: { closest: () => ({ dataset, disabled: false }) } });
-  press({ en: 'preset', model: state.models.find((m) => m.kind === 'basalt').id }); assert.equal(requests.length, 1, 'senza conferma non parte nulla');
+  press({ en: 'preset', model: state.models.find((m) => m.kind === 'basalt').id }); assert.equal(requests.length, 1, 'nothing starts without confirmation');
 
-  console.log(`motori e modelli: ${Object.keys(RECIPES).length} ricette, ${Object.keys(E.routes).length} rotte verificate`);
+  console.log(`engines and models: ${Object.keys(RECIPES).length} recipes, ${Object.keys(E.routes).length} routes verified`);
 })().catch((e) => { console.error(e); process.exitCode = 1; }).finally(() => { fs.rmSync(TMP, { recursive: true, force: true }); setTimeout(() => process.exit(), 50).unref(); });

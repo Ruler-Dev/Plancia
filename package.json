@@ -2,7 +2,7 @@
   "name": "plancia",
   "productName": "Plancia",
   "version": "0.1.0",
-  "description": "Pannello desktop per servire modelli locali e lanciare i client già collegati",
+  "description": "Local inference, agent routing, benchmarks and a bilingual knowledge graph for Windows",
   "private": true,
   "main": "main.js",
   "scripts": {
@@ -11,13 +11,56 @@
     "test": "node test/smoke.js",
     "test:dashboard": "node test/glossaries.js --full && node test/atlas-index.js && node test/industry.js && node test/library.js && node test/skill-pack.js && node test/metrics.js && node test/duel.js && node test/plots.js && node test/benchmark.js && node test/dashboard.js",
     "test:desktop": "electron test/desktop.js && electron test/skill-guide.js",
-    "test:glossaries": "node test/glossaries.js --full",
-    "test:integrations": "node test/setup.js && node test/swap.js && node test/engines.js && node test/wiki.js && node test/glimmer.js && node test/challenges.js"
+    "test:glossaries": "node test/glossaries.js --full && node test/glossaries-en.js && node test/glossary-guide.js",
+    "test:integrations": "node test/setup.js && node test/swap.js && node test/engines.js && node test/wiki.js && node test/glimmer.js && node test/challenges.js",
+    "icons": "node scripts/icons.js",
+    "dist:win": "npm run icons && electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
-    "electron": "^45.8.2"
+    "@resvg/resvg-js": "2.6.2",
+    "electron": "^45.8.2",
+    "electron-builder": "26.18.0"
   },
   "dependencies": {
     "three": "0.185.1"
+  },
+  "author": "Ruler-Dev",
+  "homepage": "https://github.com/Ruler-Dev/Plancia",
+  "build": {
+    "appId": "dev.ruler.plancia",
+    "productName": "Plancia",
+    "asar": true,
+    "npmRebuild": false,
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "main.js",
+      "ui/**/*",
+      "server/**/*",
+      "package.json",
+      "node_modules/three/build/three.module.js",
+      "node_modules/three/build/three.core.js",
+      "node_modules/three/LICENSE",
+      "!data/**",
+      "!**/*.local.*",
+      "!**/*.log",
+      "!**/*.bak*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "ui/icon.ico",
+      "artifactName": "Plancia-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "runAfterFinish": false,
+      "installerIcon": "ui/icon.ico",
+      "uninstallerIcon": "ui/icon.ico"
+    }
   }
 }

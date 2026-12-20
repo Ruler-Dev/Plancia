@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const tones=['var(--wiki-a)','var(--wiki-b)','var(--wiki-skill)'];
-  const names=['Disciplina','Termine','Skill'];
+  const names=['Discipline','Term','Skill'];
   const {norm,index}=window.PlanciaIndex;
   let root,side,input,back,graph,active=false,loading=false,dirty=true;
   let focus=null,targets=[],history=[],page=0,queued,view,docs;
@@ -10,15 +10,15 @@
   function mount(el) {
     root=el;
     el.innerHTML='<header class="atlas-head"><h2>LLM Wiki</h2>'+
-      '<input type="search" aria-label="Cerca un nodo" placeholder="Cerca termini, discipline e skill"><button type="button" class="btn wiki-docs-open">Documenti</button></header>'+
-      '<div class="atlas-body"><div class="atlas-field"><canvas tabindex="0" aria-label="Trascina per ruotare, Maiusc e trascina per spostarti. Usa le frecce, Spazio per la pausa, + e − per lo zoom. Nodi accessibili anche nella lista."></canvas>'+
-      '<div class="atlas-tools"><button data-at="back" class="btn sm" aria-label="Indietro">←</button><button data-at="home" class="btn sm">Tutta la rete</button>'+
-      '<button data-at="minus" class="btn sm" aria-label="Riduci">−</button><button data-at="plus" class="btn sm" aria-label="Ingrandisci">+</button>'+
-      '<button data-at="reset" class="btn sm" aria-label="Centra" title="Centra">◎</button>'+
-      '<button data-at="pause" class="btn sm"></button><button data-at="expand" class="btn sm" aria-expanded="false">Espandi</button></div>'+
+      '<input type="search" aria-label="Search for a node" placeholder="Search terms, disciplines and skills"><button type="button" class="btn wiki-docs-open">Documents</button></header>'+
+      '<div class="atlas-body"><div class="atlas-field"><canvas tabindex="0" aria-label="Drag to rotate, Shift-drag to pan. Use the arrow keys to rotate, Space to pause, + and − to zoom. Every node is also available in the list."></canvas>'+
+      '<div class="atlas-tools"><button data-at="back" class="btn sm" aria-label="Back">←</button><button data-at="home" class="btn sm">Full network</button>'+
+      '<button data-at="minus" class="btn sm" aria-label="Zoom out">−</button><button data-at="plus" class="btn sm" aria-label="Zoom in">+</button>'+
+      '<button data-at="reset" class="btn sm" aria-label="Reset view" title="Reset view">◎</button>'+
+      '<button data-at="pause" class="btn sm"></button><button data-at="expand" class="btn sm" aria-expanded="false">Expand</button></div>'+
       '<div class="wiki-tip" hidden><b></b><small></small></div>'+
       '<div class="atlas-legend">'+names.map((n,i)=>'<span><i style="--dot:'+tones[i]+'"></i>'+n+'</span>').join('')+'<span class="wiki-count"></span></div></div>'+
-      '<section class="atlas-side" aria-label="Dettagli e collegamenti">Indicizzazione…</section></div>';
+      '<section class="atlas-side" aria-label="Details and links">Indexing…</section></div>';
     docs=documents(el);
     side=q('.atlas-side'); input=q('input');back=q('[data-at=back]');
     input.oninput=()=>{page=0;show();};
@@ -49,15 +49,15 @@
         case 'prev':page--;show();break;
         case 'chat':
           window.planciaGo('chat');
-          window.dispatchEvent(new CustomEvent('plancia:prompt',{detail:{text:'Spiegami «'+focus.label+'» nel contesto di '+focus.parent.label+'. '+focus.text+'\nApprofondisci questo esempio. '+focus.example}}));
+          window.dispatchEvent(new CustomEvent('plancia:prompt',{detail:{text:'Explain “'+focus.label+'” in the context of '+focus.parent.label+'. '+focus.text+'\nExplore this example in depth. '+focus.example}}));
           break;
         case 'use':{
           try{
             const raw=JSON.parse(localStorage.getItem('plancia.skillIds')||'[]');
             const selected=new Set(Array.isArray(raw)?raw:[]);selected.add(focus.id);
             localStorage.setItem('plancia.skillIds',JSON.stringify([...selected]));
-            window.dispatchEvent(new CustomEvent('plancia:library',{detail:{selectionOnly:true}}));toast('Skill precaricata per chat e benchmark');
-          }catch{toast('Salvataggio delle skill non disponibile',true);}
+            window.dispatchEvent(new CustomEvent('plancia:library',{detail:{selectionOnly:true}}));toast('Skill preloaded for chat and benchmark');
+          }catch{toast('Skill selection could not be saved',true);}
           break;
         }
       }
@@ -80,7 +80,7 @@
       focus=next.nodes.find(n=>n.kind===focus?.kind&&n.id===focus.id)||null;
       if(queued)resolveOpen();else show(camera);
     }catch{
-      side.textContent='LLM Wiki non disponibile. Riapri la scheda per riprovare.';
+      side.textContent='LLM Wiki is unavailable. Reopen the tab to try again.';
       failed=true;dirty=true;
     }finally{
       loading=false;
@@ -95,7 +95,9 @@
     const {id,text,term}=queued;
     queued=null;
     const group=graph.groups.find(n=>n.id===id);
-    const target=term&&group?.terms.find(n=>n.label===term);
+    // Callers may pass the source term, its English name or different casing.
+    const wanted=term&&norm(term);
+    const target=term&&group&&(group.terms.find(n=>n.source===term)||group.terms.find(n=>n.label===term)||group.terms.find(n=>n.lower===wanted||n.sourceLower===wanted));
     go(target||group||null,target?'':term||text);
   }
   function go(n,text=''){
@@ -108,31 +110,32 @@
   function show(previousCamera){
     if(!graph)return;
     const search=norm(input.value),{terms,nodes,groups,abilities}=graph;
-    const row=(n,why)=>'<button class="atlas-node" data-kind="'+n.kind+'" data-node="'+n.key+'"><i style="--dot:'+tones[n.kind]+'"></i>'+esc(n.label)+'<small>'+esc(why)+'</small></button>';
+    const row=(n,why)=>'<button class="atlas-node" data-kind="'+n.kind+'" data-node="'+n.key+'"'+(n.it&&n.it.term!==n.label?' title="Italian: '+esc(n.it.term)+'"':'')+'><i style="--dot:'+tones[n.kind]+'"></i>'+esc(n.label)+'<small>'+esc(why)+'</small></button>';
     let detail='',title='',items=[];
     if(search){
-      const found=nodes.filter(n=>(n.search||n.lower).includes(search)).sort((a,b)=>Number(b.lower.startsWith(search))-Number(a.lower.startsWith(search))||a.label.length-b.label.length);
-      title=int(found.length)+' risultati';items=found;
+      const rank=n=>n.lower===search||n.sourceLower===search?3:n.lower.startsWith(search)?2:n.sourceLower?.startsWith(search)?1:0;
+      const found=nodes.filter(n=>(n.search||n.lower).includes(search)).sort((a,b)=>rank(b)-rank(a)||a.label.length-b.label.length);
+      title=int(found.length)+(found.length===1?' result':' results');items=found;
     }else if(!focus){
-      title='Indice generale';
-      detail='<div class="wiki-stats">'+[[terms.length,'termini'],[groups.length,'discipline'],[abilities.length,'skill']].map(([n,label])=>'<div><strong>'+int(n)+'</strong>'+label+'</div>').join('')+'</div>'+
-        '<p class="hint">Apri una disciplina per vedere tutti i termini. La mappa iniziale ne mostra fino a 48 per disciplina.</p>';
+      title='Full index';
+      detail='<div class="wiki-stats">'+[[terms.length,'terms'],[groups.length,'disciplines'],[abilities.length,'skills']].map(([n,label])=>'<div><strong>'+int(n)+'</strong>'+label+'</div>').join('')+'</div>'+
+        '<p class="hint">Open a discipline to see all its terms. The initial map shows up to 48 per discipline.</p>';
       items=[...groups,...abilities];
     }else{
       title=focus.label;
       detail='<p>'+esc(focus.text.slice(0,480))+(focus.text.length>480?'…':'')+'</p>';
-      if(focus.kind===1)detail+='<p class="example">'+esc(focus.example)+'</p><button class="btn sm primary" data-at="chat">Approfondisci in chat</button>'+row(focus.parent,'Disciplina');
-      if(focus.kind===2)detail+='<button class="btn sm primary" data-at="use">Precarica skill</button>';
-      if(focus.sources?.length)detail+='<div class="wiki-sources"><b>Fonti</b>'+focus.sources.map(s=>'<span>'+esc(s.name)+(s.at?.length?' · '+esc(s.at.join(', ')):'')+'</span>').join('')+'</div>';
-      if(focus.en)detail+='<details><summary>English</summary><b>'+esc(focus.en.term)+'</b><p>'+esc(focus.en.definition)+'</p><p>'+esc(focus.en.example)+'</p></details>';
-      items=focus.terms?[...focus.terms].sort((a,b)=>a.label.localeCompare(b.label,"it",{numeric:true})):[...focus.links.keys()].sort((a,b)=>b.kind-a.kind||a.label.localeCompare(b.label,'it'));
-      detail+='<h4>'+int(items.length)+(focus.terms?' termini':' riferimenti testuali e dipendenze')+'</h4>';
+      if(focus.kind===1)detail+='<p class="example">'+esc(focus.example)+'</p><button class="btn sm primary" data-at="chat">Explore in chat</button>'+row(focus.parent,'Discipline');
+      if(focus.kind===2)detail+='<button class="btn sm primary" data-at="use">Preload skill</button>';
+      if(focus.sources?.length)detail+='<div class="wiki-sources"><b>Sources</b>'+focus.sources.map(s=>'<span>'+esc(s.name)+(s.at?.length?' · '+esc(s.at.join(', ')):'')+'</span>').join('')+'</div>';
+      if(focus.it)detail+='<details><summary>Italian</summary><div lang="it"><b>'+esc(focus.it.term)+'</b><p>'+esc(focus.it.definition)+'</p>'+(focus.it.example?'<p>'+esc(focus.it.example)+'</p>':'')+'</div></details>';
+      items=focus.terms?[...focus.terms].sort((a,b)=>a.label.localeCompare(b.label,'en',{numeric:true})):[...focus.links.keys()].sort((a,b)=>b.kind-a.kind||a.label.localeCompare(b.label,'en'));
+      detail+='<h4>'+int(items.length)+(focus.terms?(items.length===1?' term':' terms'):items.length===1?' text reference or dependency':' text references and dependencies')+'</h4>';
     }
     const perPage=(!focus&&!search)?Math.max(step,items.length):step;
     const pages=Math.max(1,Math.ceil(items.length/perPage));page=Math.max(0,Math.min(page,pages-1));
     targets=items.slice(page*perPage,(page+1)*perPage);
-    const pager=pages>1?'<div class="row"><button data-at="prev" class="btn sm" '+(!page?'disabled':'')+'>←</button> '+(page+1)+' / '+pages+' <button data-at="next" class="btn sm" '+(page+1===pages?'disabled':'')+'>→</button></div>':'';
-    side.innerHTML='<div class="nn-kicker">'+(search?'Cerca':focus?names[focus.kind]:'Catalogo')+'</div><h3>'+esc(title)+'</h3>'+detail+pager+
+    const pager=pages>1?'<div class="row"><button data-at="prev" class="btn sm" aria-label="Previous page" '+(!page?'disabled':'')+'>←</button> '+(page+1)+' / '+pages+' <button data-at="next" class="btn sm" aria-label="Next page" '+(page+1===pages?'disabled':'')+'>→</button></div>':'';
+    side.innerHTML='<div class="nn-kicker">'+(search?'Search':focus?names[focus.kind]:'Catalog')+'</div><h3>'+esc(title)+'</h3>'+detail+pager+
       targets.map(n=>row(n,(!search&&focus?.links.get(n))||n.parent?.label||(n.terms?int(n.terms.length):'Skill'))).join('');
     side.scrollTop=0; back.disabled=!history.length;
     view.set(window.PlanciaWikiLayout.layout(graph,search?null:focus,targets,!search&&!focus),previousCamera);
@@ -140,35 +143,36 @@
   // Documenti: caricamento, avanzamento e cartella Markdown. L'elaborazione avviene sul server.
   function documents(el){
     const dialog=document.createElement('dialog');
-    dialog.className='wiki-docs';dialog.setAttribute('aria-label','Documenti della Wiki');
-    dialog.innerHTML='<header><h3>Documenti della Wiki</h3><button type="button" class="btn ghost" data-wd="close" aria-label="Chiudi">✕</button></header>'+
-      '<p class="hint">Il modello attivo legge i documenti e crea voci in italiano e in inglese, collegate alla rete e con la fonte indicata.</p>'+
-      '<div class="wiki-drop"><input type="file" multiple accept=".txt,.md,.markdown,.pdf" hidden><button type="button" class="btn primary" data-wd="pick">Scegli documenti</button><span>oppure trascinali qui. Testo, Markdown o PDF fino a 25 MB.</span></div>'+
-      '<div class="wiki-queue"><p role="status"></p><button type="button" class="btn sm" data-wd="pause" hidden>Metti in pausa</button><button type="button" class="btn sm" data-wd="resume" hidden>Riprendi</button></div>'+
+    dialog.className='wiki-docs';dialog.setAttribute('aria-label','Wiki documents');
+    dialog.innerHTML='<header><h3>Wiki documents</h3><button type="button" class="btn ghost" data-wd="close" aria-label="Close">✕</button></header>'+
+      '<p class="hint">The active model reads your documents and creates entries in English and Italian, linked to the network and credited to their source.</p>'+
+      '<div class="wiki-drop"><input type="file" multiple accept=".txt,.md,.markdown,.pdf" hidden><button type="button" class="btn primary" data-wd="pick">Choose documents</button><span>or drop them here. Text, Markdown or PDF, up to 25 MB.</span></div>'+
+      '<div class="wiki-queue"><p role="status"></p><button type="button" class="btn sm" data-wd="pause" hidden>Pause</button><button type="button" class="btn sm" data-wd="resume" hidden>Resume</button></div>'+
       '<ul></ul>'+
-      '<section><h4>Cartella Markdown</h4><p class="hint">Usala come cartella di lavoro in Pi, OpenCode, T3 o Orca. Le modifiche ai file compaiono nella rete.</p>'+
-      '<div class="wiki-folder"><input type="text" readonly aria-label="Percorso della cartella"><button type="button" class="btn" data-wd="copy">Copia percorso</button><button type="button" class="btn" data-wd="open">Apri in Explorer</button></div></section>';
+      '<section><h4>Markdown folder</h4><p class="hint">Use it as a working folder in Pi, OpenCode, T3 or Orca. File changes appear in the network.</p>'+
+      '<div class="wiki-folder"><input type="text" readonly aria-label="Folder path"><button type="button" class="btn" data-wd="copy">Copy path</button><button type="button" class="btn" data-wd="open">Open in Explorer</button></div></section>';
     el.append(dialog);
     const g=s=>dialog.querySelector(s);
     const file=g('input[type=file]'),list=g('ul'),status=g('[role=status]'),folder=g('.wiki-folder input');
     const opener=el.querySelector('.wiki-docs-open');
     let state=null,seen,sending='',polling=null,last=0,drawn='',armed='';
-    const labels={queued:'In coda',processing:'In elaborazione',done:'Completato',error:'Errore',paused:'In pausa'};
-    const waits={modello:'In attesa: avvia un modello dalla scheda Modelli.',benchmark:'In attesa: riprende alla fine del benchmark.',chat:'In attesa: riprende alla fine della risposta in chat.'};
+    const labels={queued:'Queued',processing:'Processing',done:'Done',error:'Error',paused:'Paused'};
+    const waits={modello:'Waiting: start a model from the Models tab.',model:'Waiting: start a model from the Models tab.',benchmark:'Waiting: resumes when the benchmark ends.',chat:'Waiting: resumes when the chat response ends.'};
+    const plural=(n,one,many)=>int(n)+' '+(n===1?one:many);
     function render(){
       if(!state?.docs)return;
       const todo=state.docs.filter(d=>d.status==='queued'||d.status==='processing').length;
-      opener.textContent=todo?'Documenti · '+int(todo)+' da elaborare':'Documenti';
-      status.textContent=sending||(state.running?'Il modello sta aggiornando la Wiki.':waits[state.waiting]||(todo?'In coda.':state.docs.length?int(state.entries)+' voci in '+int(state.disciplines)+' discipline personali.':'Nessun documento caricato.'));
-      if(!sending&&state.warnings?.length)status.textContent+=' File non leggibili: '+state.warnings.join('; ');
+      opener.textContent=todo?'Documents · '+int(todo)+' to process':'Documents';
+      status.textContent=sending||(state.running?'The model is updating the Wiki.':waits[state.waiting]||(todo?'Queued.':state.docs.length?plural(state.entries,'entry','entries')+' in '+plural(state.disciplines,'personal discipline','personal disciplines')+'.':'No documents uploaded.'));
+      if(!sending&&state.warnings?.length)status.textContent+=' Unreadable files: '+state.warnings.join('; ');
       g('[data-wd=pause]').hidden=!todo;
       g('[data-wd=resume]').hidden=!state.docs.some(d=>d.status==='paused');
       if(folder.value!==state.folder)folder.value=state.folder;
       const html=state.docs.map(d=>'<li><div><b>'+esc(d.name)+'</b><small class="'+(d.status==='error'?'bad':'')+'">'+labels[d.status]+
-        (d.parts>1&&d.status!=='done'?' · '+int(d.next)+' di '+int(d.parts)+' parti':'')+(d.entries?' · '+int(d.entries)+' voci':'')+(d.error?' · '+esc(d.error):'')+'</small>'+
+        (d.parts>1&&d.status!=='done'?' · '+int(d.next)+' of '+int(d.parts)+' parts':'')+(d.entries?' · '+plural(d.entries,'entry','entries'):'')+(d.error?' · '+esc(d.error):'')+'</small>'+
         (d.status==='processing'?'<progress max="'+d.parts+'" value="'+d.next+'"></progress>':'')+'</div>'+
-        (d.status==='error'?'<button type="button" class="btn sm" data-wd="retry" data-id="'+d.id+'">Riprova</button>':'')+
-        '<button type="button" class="btn sm ghost" data-wd="remove" data-id="'+d.id+'" '+(d.status==='processing'?'disabled':'')+'>'+(armed===d.id?'Conferma rimozione':'Rimuovi')+'</button></li>').join('');
+        (d.status==='error'?'<button type="button" class="btn sm" data-wd="retry" data-id="'+d.id+'">Retry</button>':'')+
+        '<button type="button" class="btn sm ghost" data-wd="remove" data-id="'+d.id+'" '+(d.status==='processing'?'disabled':'')+'>'+(armed===d.id?'Confirm removal':'Remove')+'</button></li>').join('');
       // Un elenco identico non si ridisegna: il fuoco e i clic restano al loro posto.
       if(html!==drawn){
         const held=list.contains(document.activeElement)?document.activeElement.dataset:null;
@@ -196,7 +200,7 @@
     }
     const base64=blob=>new Promise((resolve,reject)=>{
       const r=new FileReader();
-      r.onload=()=>resolve(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>reject(Error('File non leggibile.'));
+      r.onload=()=>resolve(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>reject(Error('The file could not be read.'));
       r.readAsDataURL(blob);
     });
     async function send(files){
@@ -204,7 +208,7 @@
       const step=900000;
       for(const [i,f] of files.entries()){
         try{
-          sending='Caricamento di '+f.name+(files.length>1?' ('+(i+1)+' di '+files.length+')':'')+'…';render();
+          sending='Uploading '+f.name+(files.length>1?' ('+(i+1)+' of '+files.length+')':'')+'…';render();
           const {upload}=await api('/api/wiki/upload',{name:f.name,size:f.size});
           for(let offset=0;offset<f.size;offset+=step)
             await api('/api/wiki/upload',{upload,offset,data:await base64(f.slice(offset,offset+step))});
@@ -217,7 +221,7 @@
       folder.focus();folder.select();
       // L'app nega i permessi del browser: la copia classica funziona senza chiederne.
       const copied=document.execCommand('copy')?Promise.resolve():navigator.clipboard.writeText(folder.value);
-      return copied.then(()=>toast('Percorso copiato'),()=>toast('Copia non riuscita: il percorso è selezionato, premi Ctrl+C.',true));
+      return copied.then(()=>toast('Path copied'),()=>toast('Copy failed. The path is selected: press Ctrl+C.',true));
     }
     opener.onclick=()=>{armed='';dialog.showModal();sync().catch(e=>toast(e.message,true));};
     dialog.onclick=async e=>{

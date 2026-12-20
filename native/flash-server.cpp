@@ -1,7 +1,7 @@
 // Server OpenAI persistente per Mistral 5 Flash su Lightning Infer, solo loopback.
 //
 //   flash-server.exe <model.infernix> [--max-context 262144] [--host 127.0.0.1] [--port 8891]
-//       [--placement F:/infernix-tmp/flash.routes] [--reserve-gib G0,G1] [--pin-gib N]
+//       [--placement F:/infernix-tmp/flash.routes] [--reserve-gib G0,G1] [--pin-gib N] [--mtp]
 //       [--reasoning-effort none|minimal|low|medium|high|xhigh|max]
 //
 // GET /health, GET /v1/models, POST /v1/chat/completions (JSON o SSE).
@@ -20,6 +20,8 @@
 #include "core/device_guard.h"
 #include "models/mistral5/frontend/chat.h"
 #include "models/mistral5/program.h"
+#include "models/mistral5/mtp.h"
+#include "models/mistral5/prompt_lookup.h"
 
 #include <nlohmann/json.hpp>
 
@@ -64,7 +66,7 @@ constexpr std::uint32_t kSpanTokens       = 8192;
 constexpr std::uint32_t kWarmSwaps        = 2;
 constexpr std::uint32_t kMaxContext       = 262144;
 constexpr std::int64_t kDefaultMaxTokens  = 65536;
-constexpr std::size_t kMaxQueued          = 8;
+constexpr std::size_t kMaxQueued          = 16;
 constexpr std::size_t kMaxBodyBytes       = std::size_t{64} << 20;
 // Un prefill non si interrompe a meta': lo si divide in fette di piu' span, cosi' i due segmenti
 // lavorano ancora in parallelo e una richiesta annullata libera il motore alla fetta successiva.
@@ -94,12 +96,14 @@ std::string dump(const Json& json) {
 struct Cli {
     std::string model;
     std::string host      = "127.0.0.1";
-    std::string placement = "F:/infernix-tmp/flash.routes";
+    std::string placement;
     std::uint32_t context = kMaxContext;
     int port              = 8891;
     // Memoria lasciata libera dopo cache e scratch: la seconda scheda pilota anche il desktop.
     double reserve_gib[2] = {1.0, 2.0};
     double pin_gib        = 0;
+    bool mtp              = false;
+    bool fixed_placement  = false;
     infernix::ReasoningEffort effort = infernix::ReasoningEffort::High;
 };
 
@@ -120,7 +124,7 @@ T number(const std::string& text, const std::string& flag, T low, T high) {
     T value{};
     const auto [end, error] = std::from_chars(text.data(), text.data() + text.size(), value);
     if (error != std::errc{} || end != text.data() + text.size() || !(value >= low && value <= high)) {
-        throw std::invalid_argument(flag + ": valore non valido \"" + text + "\"");
+        throw std::invalid_argument(flag + ": invalid value \"" + text + "\"");
     }
     return value;
 }
@@ -130,32 +134,34 @@ Cli parse_cli(int argc, char** argv) {
     for (int index = 1; index < argc; ++index) {
         const std::string flag = argv[index];
         const auto value = [&] {
-            if (index + 1 >= argc) { throw std::invalid_argument(flag + " richiede un valore"); }
+            if (index + 1 >= argc) { throw std::invalid_argument(flag + " requires a value"); }
             return std::string(argv[++index]);
         };
         if (flag == "--max-context") { cli.context = number<std::uint32_t>(value(), flag, 2048, kMaxContext); }
         else if (flag == "--host") { cli.host = value(); }
         else if (flag == "--port") { cli.port = number<int>(value(), flag, 1, 65535); }
         else if (flag == "--placement") { cli.placement = value(); }
+        else if (flag == "--fixed-placement") { cli.fixed_placement = true; }
+        else if (flag == "--mtp") { cli.mtp = true; }
         else if (flag == "--pin-gib") { cli.pin_gib = number<double>(value(), flag, 0.0, 96.0); }
         else if (flag == "--reserve-gib") {
             const std::string text = value();
             const auto comma       = text.find(',');
-            if (comma == std::string::npos) { throw std::invalid_argument("--reserve-gib richiede G0,G1"); }
+            if (comma == std::string::npos) { throw std::invalid_argument("--reserve-gib requires G0,G1"); }
             cli.reserve_gib[0] = number<double>(text.substr(0, comma), flag, 0.5, 16.0);
             cli.reserve_gib[1] = number<double>(text.substr(comma + 1), flag, 0.5, 16.0);
         } else if (flag == "--reasoning-effort") {
             const auto effort = effort_from(value());
-            if (!effort) { throw std::invalid_argument("--reasoning-effort: livello sconosciuto"); }
+            if (!effort) { throw std::invalid_argument("--reasoning-effort: unknown level"); }
             cli.effort = *effort;
         } else if (flag.rfind("--", 0) == 0 || !cli.model.empty()) {
-            throw std::invalid_argument("argomento sconosciuto " + flag);
+            throw std::invalid_argument("unknown argument " + flag);
         } else { cli.model = flag; }
     }
-    if (cli.model.empty()) { throw std::invalid_argument("uso: flash-server.exe <model.infernix> [opzioni]"); }
+    if (cli.model.empty()) { throw std::invalid_argument("usage: flash-server.exe <model.infernix> [options]"); }
     if (cli.host == "localhost") { cli.host = "127.0.0.1"; }
     if (cli.host != "127.0.0.1") {
-        throw std::invalid_argument("--host accetta solo il loopback (127.0.0.1 o localhost)");
+        throw std::invalid_argument("--host only accepts loopback (127.0.0.1 or localhost)");
     }
     return cli;
 }
@@ -164,15 +170,15 @@ Cli parse_cli(int argc, char** argv) {
 // Restituisce gli esperti instradati, dal piu' usato, come (blocco << 32) | esperto.
 std::vector<std::uint64_t> read_placement(const std::string& path, std::uint32_t blocks, std::uint32_t experts) {
     std::ifstream in(path, std::ios::binary);
-    if (!in) { throw std::runtime_error("impossibile aprire il piazzamento " + path); }
+    if (!in) { throw std::runtime_error("could not open placement file " + path); }
     std::uint32_t header[3] = {};
     in.read(reinterpret_cast<char*>(header), sizeof(header));
     if (!in || header[0] != 0x4352354DU || header[1] != blocks || header[2] != experts) {
-        throw std::runtime_error(path + " non e' un piazzamento di questo modello");
+        throw std::runtime_error(path + " does not match this model");
     }
     std::vector<std::uint32_t> counts(std::size_t{blocks} * experts);
     in.read(reinterpret_cast<char*>(counts.data()), static_cast<std::streamsize>(counts.size() * 4));
-    if (!in) { throw std::runtime_error(path + " e' troncato"); }
+    if (!in) { throw std::runtime_error(path + " is truncated"); }
     std::vector<std::uint64_t> keys;
     for (std::size_t at = 0; at < counts.size(); ++at) {
         if (counts[at]) { keys.push_back((static_cast<std::uint64_t>(at / experts) << 32) | (at % experts)); }
@@ -199,6 +205,7 @@ struct Outcome {
     std::vector<infernix::GeneratedToolCall> tool_calls;
     std::size_t prompt_tokens = 0, cached_tokens = 0, completion_tokens = 0, reasoning_tokens = 0;
     std::size_t prefill_tokens = 0;
+    unsigned mtp_verified = 0, mtp_accepted = 0;
     double prefill_seconds = 0, decode_seconds = 0;
 };
 
@@ -213,6 +220,7 @@ struct Job {
     std::vector<int> prompt;
     bool starts_in_reasoning = false;
     bool parallel_tool_calls = true;
+    bool allow_mtp = true;
     std::size_t max_tokens   = 0;
     std::vector<std::string> stops;
     Sampling sampling;
@@ -387,7 +395,7 @@ public:
                 static_cast<float>(options_.presence_penalty + options_.frequency_penalty * count);
         }
         const auto best = std::max_element(logits.begin(), logits.end());
-        if (best == logits.end() || !std::isfinite(*best)) { throw std::runtime_error("logit non finiti"); }
+        if (best == logits.end() || !std::isfinite(*best)) { throw std::runtime_error("non-finite logits"); }
         int chosen = static_cast<int>(best - logits.begin());
         if (options_.temperature > 0) { chosen = draw(logits, *best); }
         if (options_.presence_penalty != 0 || options_.frequency_penalty != 0) { ++counts_[chosen]; }
@@ -439,8 +447,8 @@ private:
 // Il modello e il contesto che contiene. Usato solo dal thread principale.
 class Generator {
 public:
-    Generator(m5::Program& program, const fe::Tekken& tekken, int eos)
-        : program_(program), tekken_(tekken), eos_(eos) {}
+    Generator(m5::Program& program, const fe::Tekken& tekken, int eos, m5::MtpHead* head, bool fixed)
+        : program_(program), tekken_(tekken), eos_(eos), head_(head), fixed_(fixed) {}
 
     void reset() {
         committed_.clear();
@@ -473,21 +481,79 @@ public:
         std::vector<int> generated;
         bool stopped = false;
         int token    = prompt.back();
-        start        = Clock::now();
-        while (out.finish_reason.empty()) {
-            if (job.cancelled) { return log_cancelled(job, "decode"); }
-            program_.step(token, nullptr, &logits_, decode_mode_27());
-            committed_.push_back(token);
-            token = sampler.pick(logits_);
+        // A paired target verifies raw argmax only. Sampling and penalties always take serial steps.
+        const bool greedy = head_ && job.allow_mtp && job.sampling.temperature == 0 &&
+                            job.sampling.presence_penalty == 0 && job.sampling.frequency_penalty == 0;
+        m5::PromptLookup history;
+        std::vector<float> hidden, first;
+        auto decode = decode_mode_27();
+        if (head_) {
+            decode.overlap_warm = false;
+            decode.candidate_q8 = true;
+            decode.graph_mixer = true;
+        }
+        if (greedy) {
+            head_->reset();
+            for (const int id : prompt) { history.append(id); }
+        }
+        unsigned verified = 0, accepted = 0;
+        const auto emit = [&](int token) {
             if (token == eos_ || (!job.parallel_tool_calls && live.in_calls() && live.opens_call(token))) {
                 out.finish_reason = "stop";
-                break;
+                return;
             }
             generated.push_back(token);
+            if (greedy) { history.append(token); }
             stopped = live.push(token);
             if (stopped) { out.finish_reason = "stop"; }
             else if (generated.size() >= job.max_tokens) { out.finish_reason = "length"; }
+        };
+        start = Clock::now();
+        while (out.finish_reason.empty()) {
+            if (job.cancelled) { return log_cancelled(job, "decode"); }
+            const auto n = generated.size();
+            if (head_ && !fixed_ && n && n % 128 == 0) { program_.warm_turn(48); }
+            const bool use_head = greedy && n < 8192;
+            int draft = -1;
+            if (use_head && n && n + 1 < job.max_tokens) {
+                const auto match = history.lookup();
+                if (n % 128 == 127 || match.length >= 4) {
+                    head_->advance(hidden, token);
+                    if (n % 128 != 127) { draft = match.continuation.front(); }
+                } else {
+                    float margin = 0;
+                    const int proposal = head_->predict(hidden, token, nullptr, &margin);
+                    if (margin >= 1.0F) { draft = proposal; }
+                }
+            }
+            if (draft >= 0 && draft != eos_) {
+                const auto before = program_.position();
+                const bool hit = program_.verify_pair(token, draft, hidden, logits_, first, decode);
+                if (program_.position() != before + 1U + static_cast<unsigned>(hit)) {
+                    throw std::runtime_error("MTP: inconsistent position after verification");
+                }
+                ++verified;
+                committed_.push_back(token);
+                if (hit) {
+                    ++accepted;
+                    committed_.push_back(draft);
+                    head_->advance(first, draft);
+                    emit(draft);
+                    if (!out.finish_reason.empty()) { break; }
+                }
+            } else {
+                program_.step(token, use_head ? &hidden : nullptr, &logits_, decode);
+                committed_.push_back(token);
+            }
+            token = sampler.pick(logits_);
+            emit(token);
         }
+        if (head_) {
+            if (!fixed_) { program_.warm_turn(48); }
+            std::cerr << "request " << job.number << ": MTP " << accepted << '/' << verified << " accepted\n";
+        }
+        out.mtp_verified = verified;
+        out.mtp_accepted = accepted;
         out.decode_seconds = seconds_since(start);
 
         if (!stopped) {
@@ -495,14 +561,14 @@ public:
             live.finish(parsed);
             out.tool_calls = std::move(parsed.tool_calls);
             if (!out.tool_calls.empty() && out.finish_reason == "stop") { out.finish_reason = "tool_calls"; }
-            if (parsed.malformed_tool_calls) { std::cerr << "richiesta " << job.number << ": chiamata a strumento malformata, resa come testo\n"; }
+            if (parsed.malformed_tool_calls) { std::cerr << "request " << job.number << ": malformed tool call, rendered as text\n"; }
         }
         out.completion_tokens = generated.size();
         out.reasoning_tokens  = live.reasoning_tokens();
-        std::cerr << "richiesta " << job.number << ": prompt " << out.prompt_tokens << " (" << out.cached_tokens
-                  << " gia' in contesto), prefill " << out.prefill_tokens / std::max(out.prefill_seconds, 1e-9)
+        std::cerr << "request " << job.number << ": prompt " << out.prompt_tokens << " (" << out.cached_tokens
+                  << " cached), prefill " << out.prefill_tokens / std::max(out.prefill_seconds, 1e-9)
                   << " tok/s, decode " << out.completion_tokens << " in " << out.decode_seconds << " s ("
-                  << out.completion_tokens / std::max(out.decode_seconds, 1e-9) << " tok/s), fine " << out.finish_reason << '\n';
+                  << out.completion_tokens / std::max(out.decode_seconds, 1e-9) << " tok/s), finish " << out.finish_reason << '\n';
         Event done;
         done.kind    = Event::Kind::Done;
         done.outcome = std::move(out);
@@ -511,12 +577,14 @@ public:
 
 private:
     static void log_cancelled(const Job& job, const char* phase) {
-        std::cerr << "richiesta " << job.number << ": client scollegato durante il " << phase << '\n';
+        std::cerr << "request " << job.number << ": client disconnected during " << phase << '\n';
     }
 
     m5::Program& program_;
     const fe::Tekken& tekken_;
     int eos_;
+    m5::MtpHead* head_;
+    bool fixed_;
     std::vector<int> committed_; // token che lo stato di program_ contiene, in ordine
     std::vector<float> logits_;
 };
@@ -554,32 +622,32 @@ const Json* field(const Json& object, const char* name) {
 double real_field(const Json& body, const char* name, double fallback, double low, double high) {
     const Json* value = field(body, name);
     if (!value) { return fallback; }
-    if (!value->is_number()) { bad_request(std::string(name) + " deve essere un numero"); }
+    if (!value->is_number()) { bad_request(std::string(name) + " must be a number"); }
     const double out = value->get<double>();
-    if (!(out >= low && out <= high)) { bad_request(std::string(name) + " fuori dai limiti"); }
+    if (!(out >= low && out <= high)) { bad_request(std::string(name) + " out of range"); }
     return out;
 }
 
 std::int64_t integer_field(const Json& body, const char* name, std::int64_t fallback, std::int64_t low) {
     const Json* value = field(body, name);
     if (!value) { return fallback; }
-    if (!value->is_number_integer()) { bad_request(std::string(name) + " deve essere un intero"); }
+    if (!value->is_number_integer()) { bad_request(std::string(name) + " must be an integer"); }
     const auto out = value->get<std::int64_t>();
-    if (out < low) { bad_request(std::string(name) + " fuori dai limiti"); }
+    if (out < low) { bad_request(std::string(name) + " out of range"); }
     return out;
 }
 
 bool bool_field(const Json& body, const char* name, bool fallback) {
     const Json* value = field(body, name);
     if (!value) { return fallback; }
-    if (!value->is_boolean()) { bad_request(std::string(name) + " deve essere booleano"); }
+    if (!value->is_boolean()) { bad_request(std::string(name) + " must be a boolean"); }
     return value->get<bool>();
 }
 
 std::string string_field(const Json& object, const char* name) {
     const Json* value = field(object, name);
     if (!value) { return {}; }
-    if (!value->is_string()) { bad_request(std::string(name) + " deve essere una stringa"); }
+    if (!value->is_string()) { bad_request(std::string(name) + " must be a string"); }
     return value->get<std::string>();
 }
 
@@ -587,12 +655,12 @@ std::string content_text(const Json& message) {
     const Json* content = field(message, "content");
     if (!content) { return {}; }
     if (content->is_string()) { return content->get<std::string>(); }
-    if (!content->is_array()) { bad_request("content deve essere una stringa o un elenco di parti"); }
+    if (!content->is_array()) { bad_request("content must be a string or an array of parts"); }
     std::string out;
     for (const Json& part : *content) {
-        if (!part.is_object()) { bad_request("parte di content non valida"); }
+        if (!part.is_object()) { bad_request("invalid content part"); }
         const std::string type = string_field(part, "type");
-        if (type != "text") { bad_request("parte \"" + type + "\" non supportata: il server accetta solo testo"); }
+        if (type != "text") { bad_request("part \"" + type + "\" is unsupported. The server accepts text only."); }
         out += string_field(part, "text");
     }
     return out;
@@ -601,11 +669,11 @@ std::string content_text(const Json& message) {
 std::vector<infernix::ChatMessage> parse_messages(const Json& body) {
     using infernix::ChatRole;
     const Json* list = field(body, "messages");
-    if (!list || !list->is_array() || list->empty()) { bad_request("messages deve essere un elenco non vuoto"); }
+    if (!list || !list->is_array() || list->empty()) { bad_request("messages must be a non-empty array"); }
     std::vector<infernix::ChatMessage> out;
     out.reserve(list->size());
     for (const Json& item : *list) {
-        if (!item.is_object()) { bad_request("messaggio non valido"); }
+        if (!item.is_object()) { bad_request("invalid message"); }
         infernix::ChatMessage message;
         const std::string role = string_field(item, "role");
         if (role == "system") { message.role = ChatRole::System; }
@@ -613,7 +681,7 @@ std::vector<infernix::ChatMessage> parse_messages(const Json& body) {
         else if (role == "user") { message.role = ChatRole::User; }
         else if (role == "assistant") { message.role = ChatRole::Assistant; }
         else if (role == "tool") { message.role = ChatRole::Tool; }
-        else { bad_request("ruolo \"" + role + "\" non supportato"); }
+        else { bad_request("role \"" + role + "\" unsupported"); }
 
         infernix::MessagePart part;
         part.kind = infernix::MessagePartKind::Text;
@@ -623,14 +691,14 @@ std::vector<infernix::ChatMessage> parse_messages(const Json& body) {
         if (message.role == ChatRole::Assistant) {
             message.reasoning_content = string_field(item, field(item, "reasoning_content") ? "reasoning_content" : "reasoning");
             if (const Json* calls = field(item, "tool_calls")) {
-                if (!calls->is_array()) { bad_request("tool_calls deve essere un elenco"); }
+                if (!calls->is_array()) { bad_request("tool_calls must be an array"); }
                 for (const Json& entry : *calls) {
                     const Json* function = entry.is_object() ? field(entry, "function") : nullptr;
-                    if (!function || !function->is_object()) { bad_request("tool_calls: manca function"); }
+                    if (!function || !function->is_object()) { bad_request("tool_calls: missing function"); }
                     infernix::ToolCall call;
                     call.id   = string_field(entry, "id");
                     call.name = string_field(*function, "name");
-                    if (call.name.empty()) { bad_request("tool_calls: manca il nome della funzione"); }
+                    if (call.name.empty()) { bad_request("tool_calls: missing function name"); }
                     if (const Json* arguments = field(*function, "arguments")) {
                         call.arguments_json = arguments->is_string() ? arguments->get<std::string>() : arguments->dump();
                     }
@@ -649,17 +717,17 @@ std::vector<std::string> parse_tools(const Json& body) {
         // Senza decodifica vincolata una chiamata obbligatoria non si puo' garantire.
         const std::string mode = choice->is_string() ? choice->get<std::string>() : std::string();
         if (mode == "none") { wanted = false; }
-        else if (mode != "auto") { bad_request("tool_choice: sono supportati solo \"auto\" e \"none\""); }
+        else if (mode != "auto") { bad_request("tool_choice: the only supported values are \"auto\" and \"none\""); }
     }
     std::vector<std::string> out;
     const Json* tools = field(body, "tools");
     if (!tools) { return out; }
-    if (!tools->is_array()) { bad_request("tools deve essere un elenco"); }
+    if (!tools->is_array()) { bad_request("tools must be an array"); }
     for (const Json& tool : *tools) {
-        if (!tool.is_object() || string_field(tool, "type") != "function") { bad_request("tools: e' supportato solo il tipo function"); }
+        if (!tool.is_object() || string_field(tool, "type") != "function") { bad_request("tools: only supported type is function"); }
         const Json* function = field(tool, "function");
         if (!function || !function->is_object() || string_field(*function, "name").empty()) {
-            bad_request("tools: function senza nome");
+            bad_request("tools: missing function name");
         }
         // Il frontend aggiunge l'involucro {"type": "function", ...} nell'ordine previsto dal modello.
         if (wanted) { out.push_back(function->dump()); }
@@ -674,7 +742,7 @@ infernix::ReasoningEffort parse_effort(const Json& body, infernix::ReasoningEffo
     }
     if (!name.empty()) {
         const auto effort = effort_from(name);
-        if (!effort) { bad_request("reasoning_effort \"" + name + "\" sconosciuto"); }
+        if (!effort) { bad_request("reasoning_effort \"" + name + "\" unknown"); }
         return *effort;
     }
     const Json* extra = field(body, "chat_template_kwargs");
@@ -690,11 +758,11 @@ struct Frontend {
 };
 
 std::shared_ptr<Job> make_job(const Json& body, const Frontend& frontend) {
-    if (!body.is_object()) { bad_request("il corpo deve essere un oggetto JSON"); }
-    if (integer_field(body, "n", 1, 1) != 1) { bad_request("n: e' supportata una sola risposta"); }
-    if (bool_field(body, "logprobs", false)) { bad_request("logprobs non e' supportato"); }
+    if (!body.is_object()) { bad_request("body must be a JSON object"); }
+    if (integer_field(body, "n", 1, 1) != 1) { bad_request("n: only one response supported"); }
+    if (bool_field(body, "logprobs", false)) { bad_request("logprobs are unsupported"); }
     if (const Json* format = field(body, "response_format")) {
-        if (!format->is_object() || string_field(*format, "type") != "text") { bad_request("response_format: e' supportato solo il tipo text"); }
+        if (!format->is_object() || string_field(*format, "type") != "text") { bad_request("response_format: only supported type is text"); }
     }
     auto job = std::make_shared<Job>();
 
@@ -708,7 +776,7 @@ std::shared_ptr<Job> make_job(const Json& body, const Frontend& frontend) {
         job->starts_in_reasoning = rendered.starts_in_reasoning;
     } catch (const std::invalid_argument& error) { bad_request(error.what()); }
     if (job->prompt.size() >= frontend.context) {
-        bad_request("il prompt ha " + std::to_string(job->prompt.size()) + " token, il contesto ne contiene " +
+        bad_request("prompt has " + std::to_string(job->prompt.size()) + " tokens, context holds " +
                         std::to_string(frontend.context), "context_length_exceeded");
     }
 
@@ -716,6 +784,7 @@ std::shared_ptr<Job> make_job(const Json& body, const Frontend& frontend) {
     job->max_tokens   = static_cast<std::size_t>(std::min<std::int64_t>(
         integer_field(body, limit, kDefaultMaxTokens, 1), static_cast<std::int64_t>(frontend.context - job->prompt.size())));
 
+    job->allow_mtp                  = bool_field(body, "plancia_mtp", true);
     job->parallel_tool_calls        = bool_field(body, "parallel_tool_calls", true);
     job->sampling.temperature       = real_field(body, "temperature", 1.0, 0.0, 2.0);
     if (job->sampling.temperature < 1e-3) { job->sampling.temperature = 0; }
@@ -728,12 +797,12 @@ std::shared_ptr<Job> make_job(const Json& body, const Frontend& frontend) {
 
     if (const Json* stop = field(body, "stop")) {
         const auto add = [&](const Json& value) {
-            if (!value.is_string()) { bad_request("stop deve contenere stringhe"); }
+            if (!value.is_string()) { bad_request("stop must contain strings"); }
             auto text = value.get<std::string>();
             if (!text.empty()) { job->stops.push_back(std::move(text)); }
         };
         if (stop->is_array()) {
-            if (stop->size() > 16) { bad_request("stop: al massimo 16 sequenze"); }
+            if (stop->size() > 16) { bad_request("stop: at most 16 sequences"); }
             for (const Json& value : *stop) { add(value); }
         } else { add(*stop); }
     }
@@ -750,7 +819,8 @@ Json usage_json(const Outcome& out) {
 
 // Tempi del motore con i nomi di llama.cpp, letti da Plancia.
 Json timings_json(const Outcome& out) {
-    return Json{{"cache_n", out.cached_tokens},
+    return Json{{"mtp_verified", out.mtp_verified}, {"mtp_accepted", out.mtp_accepted},
+                {"cache_n", out.cached_tokens},
                 {"prompt_n", out.prefill_tokens},
                 {"prompt_ms", out.prefill_seconds * 1e3},
                 {"prompt_per_second", out.prefill_tokens / std::max(out.prefill_seconds, 1e-9)},
@@ -919,14 +989,14 @@ public:
                 if (error.status == 429 || error.status == 503) { res.set_header("Retry-After", "5"); }
                 send_json(res, error.status, error_json(error.what(), error.type, error.code));
             } catch (const std::exception& error) {
-                std::cerr << "errore HTTP: " << error.what() << '\n';
+                std::cerr << "HTTP error: " << error.what() << '\n';
                 send_json(res, 500, error_json(error.what(), "server_error"));
-            } catch (...) { send_json(res, 500, error_json("errore interno", "server_error")); }
+            } catch (...) { send_json(res, 500, error_json("internal error", "server_error")); }
         });
         server_.set_error_handler([](const httplib::Request&, httplib::Response& res) {
             if (!res.body.empty()) { return; }
-            const char* message = res.status == 404 ? "percorso sconosciuto"
-                                : res.status == 413 ? "richiesta troppo grande" : "richiesta non valida";
+            const char* message = res.status == 404 ? "unknown path"
+                                : res.status == 413 ? "request too large" : "invalid request";
             send_json(res, res.status, error_json(message, "invalid_request_error"));
         });
     }
@@ -934,11 +1004,11 @@ public:
     // Apre la porta e comincia a rispondere; il modello arriva dopo, con serve().
     void listen(const std::string& host, int port) {
         if (!server_.bind_to_port(host, port)) {
-            throw std::runtime_error("impossibile aprire " + host + ":" + std::to_string(port) + " (porta occupata?)");
+            throw std::runtime_error("cannot open " + host + ":" + std::to_string(port) + " (port in use?)");
         }
         std::thread([this] {
             server_.listen_after_bind();
-            std::cerr << "FATALE: il server HTTP si e' fermato\n";
+            std::cerr << "FATAL: HTTP server stopped\n";
             std::_Exit(1);
         }).detach();
     }
@@ -955,7 +1025,7 @@ public:
 private:
     const Frontend& ready() {
         const Frontend* frontend = frontend_.load();
-        if (!frontend) { throw HttpError(503, "server_error", "modello in caricamento", "loading"); }
+        if (!frontend) { throw HttpError(503, "server_error", "loading model", "loading"); }
         return *frontend;
     }
 
@@ -972,7 +1042,7 @@ private:
     void chat(const httplib::Request& req, httplib::Response& res) {
         const Frontend& frontend = ready();
         const Json body          = Json::parse(req.body, nullptr, false);
-        if (body.is_discarded()) { bad_request("JSON non valido"); }
+        if (body.is_discarded()) { bad_request("invalid JSON"); }
         Reply reply;
         reply.job         = make_job(body, frontend);
         reply.job->number = ++requests_;
@@ -985,7 +1055,7 @@ private:
         if (stream && options && options->is_object()) { include_usage = bool_field(*options, "include_usage", false); }
 
         if (!queue_.push(reply.job)) {
-            throw HttpError(429, "rate_limit_error", "coda piena: " + std::to_string(kMaxQueued) + " richieste in attesa", "queue_full");
+            throw HttpError(429, "rate_limit_error", "queue full: " + std::to_string(kMaxQueued) + " pending requests", "queue_full");
         }
         if (stream) { answer_stream(res, reply, include_usage); }
         else { answer_whole(req, res, reply); }
@@ -999,13 +1069,13 @@ private:
     std::int64_t started_ =
         std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
     std::mutex mutex_;
-    std::string message_ = "avvio";
+    std::string message_ = "starting";
 };
 
 // Esce senza distruttori: i thread HTTP usano ancora vocabolario e coda. L'attesa consegna ai
 // client l'ultimo errore; sistema e driver liberano RAM e VRAM.
 [[noreturn]] void die(const char* reason) {
-    std::cerr << "FATALE: " << reason << std::endl;
+    std::cerr << "FATAL: " << reason << std::endl;
     std::this_thread::sleep_for(std::chrono::milliseconds(700));
     std::_Exit(1);
 }
@@ -1013,10 +1083,10 @@ private:
 // Carica il modello e serve le richieste. Torna solo con un'eccezione di caricamento.
 void serve(const Cli& cli, Service& service) {
     const auto start = Clock::now();
-    service.loading("Carico i pesi densi sulle due schede");
+    service.loading("Loading dense weights on both GPUs");
     int count = 0;
     CUDA_CHECK(cudaGetDeviceCount(&count));
-    if (count < 2) { throw std::runtime_error("servono due schede CUDA, trovate " + std::to_string(count)); }
+    if (count < 2) { throw std::runtime_error("two CUDA GPUs required, found " + std::to_string(count)); }
     std::vector<std::unique_ptr<infernix::DeviceContext>> contexts;
     std::vector<infernix::DeviceContext*> devices;
     for (int device = 0; device < 2; ++device) {
@@ -1030,9 +1100,9 @@ void serve(const Cli& cli, Service& service) {
         const infernix::artifact::Reader reader(cli.model);
         blocks = static_cast<std::uint32_t>(m5::parse_text_config(reader.directory().component("text").config).blocks.size());
     }
-    if (blocks <= kSplit) { throw std::runtime_error("il modello ha troppo pochi blocchi per la divisione a 36"); }
+    if (blocks <= kSplit) { throw std::runtime_error("too few blocks for a split at 36"); }
     const std::vector<std::uint32_t> ends{kSplit, blocks};
-    const m5::Model model(cli.model, devices, ends);
+    const m5::Model model(cli.model, devices, ends, cli.mtp);
 
     m5::ProgramOptions options;
     options.max_context = cli.context;
@@ -1040,36 +1110,43 @@ void serve(const Cli& cli, Service& service) {
         const infernix::DeviceGuard guard(devices[index]->device);
         std::size_t free_bytes = 0, total_bytes = 0;
         CUDA_CHECK(cudaMemGetInfo(&free_bytes, &total_bytes));
-        std::cerr << "scheda " << index << " (" << devices[index]->props.name << "): "
-                  << static_cast<double>(free_bytes) / (1ULL << 30) << " GiB liberi dopo i pesi densi, riserva "
+        std::cerr << "GPU " << index << " (" << devices[index]->props.name << "): "
+                  << static_cast<double>(free_bytes) / (1ULL << 30) << " GiB free after dense weights, reserve "
                   << cli.reserve_gib[index] << " GiB\n";
         options.segment_cache_bytes.push_back(m5::ProgramOptions::kAllFree);
         options.segment_reserve_bytes.push_back(static_cast<std::uint64_t>(cli.reserve_gib[index] * (1ULL << 30)));
     }
     options.half_caches            = true;
     options.host_experts           = true;
-    options.expert_swaps_per_token = kWarmSwaps;
+    options.paired_verification    = cli.mtp;
+    options.expert_swaps_per_token = (cli.mtp || cli.fixed_placement) ? 0 : kWarmSwaps;
     options.prefill_tokens         = kPrefillTokens;
     options.span_tokens            = kSpanTokens;
     options.tensor_prefill         = true;
     options.prefill_helper         = -1; // la scheda col collegamento piu' veloce, misurato
     options.parallel_segments      = true;
     options.pinned_expert_bytes    = static_cast<std::uint64_t>(cli.pin_gib * (1ULL << 30));
-    options.expert_priority        = read_placement(cli.placement, blocks, model.config().moe.experts);
+    if (!cli.placement.empty()) { options.expert_priority = read_placement(cli.placement, blocks, model.config().moe.experts); }
 
-    service.loading("Leggo gli esperti in VRAM e in RAM (circa 96 GiB)");
+    service.loading("Loading experts into VRAM and RAM (about 96 GiB)");
+    // Reserve the predictor first so the expert cache respects the desktop VRAM margin.
+    std::unique_ptr<m5::MtpHead> predictor;
+    if (cli.mtp) {
+        predictor = std::make_unique<m5::MtpHead>(model, *devices.back(), 8192, 32);
+        std::cerr << "MTP hybridgate, pinned bytes " << predictor->pinned_bytes() << " byte\n";
+    }
     m5::Program program(model, devices, options);
     const auto& made = program.counters();
-    std::cerr << "contesto " << cli.context << " righe FP16; esperti: " << static_cast<double>(made.device_expert_bytes) / (1ULL << 30)
-              << " GiB in VRAM, " << static_cast<double>(made.host_bytes) / (1ULL << 30) << " GiB in RAM, letti in "
+    std::cerr << "context " << cli.context << " FP16 rows, experts: " << static_cast<double>(made.device_expert_bytes) / (1ULL << 30)
+              << " GiB in VRAM, " << static_cast<double>(made.host_bytes) / (1ULL << 30) << " GiB in RAM, loaded in "
               << made.residency_seconds << " s\n";
 
-    service.loading("Preparo il vocabolario");
+    service.loading("Preparing vocabulary");
     const fe::Tekken tekken(model.vocabulary(), static_cast<int>(model.config().special_count));
     const Frontend frontend{tekken, cli.context, cli.effort};
-    Generator generator(program, tekken, model.config().eos_token_id);
+    Generator generator(program, tekken, model.config().eos_token_id, predictor.get(), cli.fixed_placement);
     service.publish(frontend);
-    std::cerr << "pronto in " << seconds_since(start) << " s su http://" << cli.host << ':' << cli.port << "/v1\n";
+    std::cerr << "ready in " << seconds_since(start) << " s at http://" << cli.host << ':' << cli.port << "/v1\n";
 
     for (;;) {
         const auto job = service.queue().pop();
@@ -1077,10 +1154,10 @@ void serve(const Cli& cli, Service& service) {
         try {
             generator.run(*job);
         } catch (const std::exception& error) {
-            std::cerr << "richiesta " << job->number << " fallita: " << error.what() << '\n';
+            std::cerr << "request " << job->number << " failed: " << error.what() << '\n';
             Event failed;
             failed.kind = Event::Kind::Failed;
-            failed.text = std::string("errore del motore: ") + error.what();
+            failed.text = std::string("engine error: ") + error.what();
             job->push(std::move(failed));
             // Lo stato a meta' non e' riusabile. Se nemmeno l'azzeramento riesce, il contesto CUDA
             // e' perso: si esce e Plancia lo mostra, invece di fallire ogni richiesta seguente.

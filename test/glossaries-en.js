@@ -14,7 +14,7 @@ const upper = s => [...new Set(s.match(/\b[A-Z][A-Z0-9]{2,}\b/g) || [])];
 const lost = { numbers: 0, acronyms: 0 };
 for (const g of glossaries) {
   const file = path.join(dir, g.id + '.json');
-  if (!fs.existsSync(file)) continue; // una disciplina può non avere ancora l'inglese
+  assert(fs.existsSync(file), g.id + ': manca la traduzione inglese');
   const [name, description, list] = JSON.parse(fs.readFileSync(file, 'utf8'));
   assert(name && description, g.id + ': nome e descrizione inglesi');
   assert.equal(new Set(list.map(x => x[0])).size, list.length, g.id + ': chiavi ripetute');
@@ -37,12 +37,15 @@ for (const g of glossaries) {
 }
 assert.deepEqual(issues, []);
 // Pochi casi legittimi: numeri scritti in lettere, sigle tradotte, parole italiane gridate negli esempi.
-assert(lost.numbers <= 25, 'numeri persi nelle traduzioni: ' + lost.numbers);
-assert(lost.acronyms <= 40, 'sigle perse nelle traduzioni: ' + lost.acronyms);
+assert(lost.numbers === 0, 'numeri persi nelle traduzioni: ' + lost.numbers);
+assert(lost.acronyms === 0, 'sigle perse nelle traduzioni: ' + lost.acronyms);
 
 // Termini che la traduzione automatica sbagliava: servono da sentinella se i file vengono rigenerati.
 const en = (id, term) => glossaries.find(g => g.id === id).entries.find(x => x.term === term).en;
 for (const [id, term, expected] of [
+  ['inferenza-llm', 'Blocco in testa alla coda', /^head-of-line blocking$/i],
+  ['benchmark-e-profilazione', 'Cache fredda', /^cold cache$/i],
+  ['audio-interattivo', 'Tutti', /^Tutti$/],
   ['sviluppo-videogiochi', 'Code review', /^code review$/i], ['cyber-difensivo', 'Data loss prevention', /^data loss prevention$/i],
   ['tipografia', 'Tabella GPOS (Glyph Positioning)', /GPOS/], ['reti-informatiche', 'Tabella CAM (MAC address table)', /CAM/],
   ['sistemi-operativi', 'Kernel monolitico', /monolithic/i], ['visualizzazione-dati', 'rosa dei venti', /wind rose/i],

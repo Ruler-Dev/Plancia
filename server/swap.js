@@ -78,10 +78,10 @@ function createSwap(overrides = {}) {
     const all = deps.loadPresets().filter((p) => p.modelId === modelId);
     if (!all.length) {
       const ids = models().join(', ');
-      throw new SwapError(404, 'model_not_found', `Plancia: il modello «${String(modelId).slice(0, 120)}» non esiste. Disponibili: ${ids || 'nessuno'}.`);
+      throw new SwapError(404, 'model_not_found', `Plancia: model “${String(modelId).slice(0, 120)}” does not exist. Available: ${ids || 'none'}.`);
     }
     const ready = all.filter(usable);
-    if (!ready.length) throw new SwapError(503, 'model_unavailable', `Plancia: il modello «${modelId}» non si può avviare (disattivato o con file mancanti). Controllalo nella scheda Modelli.`);
+    if (!ready.length) throw new SwapError(503, 'model_unavailable', `Plancia: model “${modelId}” cannot be started (disabled or missing files). Check it in the Models tab.`);
     return ready.find((p) => p.id === lastPreset.get(modelId))
       || ready.reduce((best, p) => ((p.ctx || 0) > (best.ctx || 0) ? p : best));
   }
@@ -93,15 +93,15 @@ function createSwap(overrides = {}) {
     return [...new Set(ids)];
   }
 
-  const externalError = () => new SwapError(409, 'external_engine', 'Plancia: è acceso un motore avviato fuori da Plancia, che non viene fermato. Chiudilo da dove è stato avviato oppure usa il modello già attivo.');
+  const externalError = () => new SwapError(409, 'external_engine', 'Plancia: an engine started outside Plancia is running and will not be stopped. Close it where it was started or use the model that is already active.');
 
   // Tutto ciò che vieta il cambio. Si ripete subito prima di fermare e di avviare.
   function check(modelId) {
-    if (!deps.enabled()) throw new SwapError(503, 'swap_disabled', 'Plancia: il cambio automatico del modello è stato disattivato.');
+    if (!deps.enabled()) throw new SwapError(503, 'swap_disabled', 'Plancia: automatic model switching has been disabled.');
     const preset = presetFor(modelId);
     if (deps.runner.state.status === 'external') throw externalError();
-    if (guard()) throw new SwapError(503, 'busy', 'Plancia è occupata (benchmark, conversione o avvio manuale): il modello ora non si può cambiare. Riprova più tardi.', 30);
-    if (deps.gpuLocked(deps.runner.state.status === 'ready' ? deps.runner.state.presetId : null)) throw new SwapError(503, 'gpu_locked', 'Plancia: la GPU è riservata a un altro lavoro. Riprova quando ha finito.', 60);
+    if (guard()) throw new SwapError(503, 'busy', 'Plancia is busy (benchmark, conversion or manual start): the model cannot be switched now. Try again later.', 30);
+    if (deps.gpuLocked(deps.runner.state.status === 'ready' ? deps.runner.state.presetId : null)) throw new SwapError(503, 'gpu_locked', 'Plancia: the GPU is reserved for another job. Try again when it finishes.', 60);
     const f = failures.get(modelId);
     if (f && Date.now() < f.until) throw f.error;
     return preset;
@@ -116,8 +116,8 @@ function createSwap(overrides = {}) {
       // Con altri gruppi in attesa anche il modello acceso fa la fila, altrimenti un client
       // molto attivo terrebbe fermi gli altri per sempre.
       if (a && a.modelId === modelId && (!queue.size || guard())) { onGrant(a); return () => {}; }
-      if (!allowSwap) throw new SwapError(403, 'forbidden_origin', 'Plancia: una pagina web esterna non può cambiare il modello acceso.');
-      if (waiting() >= L.waiting) throw new SwapError(429, 'queue_full', 'Plancia: troppe richieste in attesa di un modello. Riprova più tardi.', 30);
+      if (!allowSwap) throw new SwapError(403, 'forbidden_origin', 'Plancia: an external web page cannot switch the running model.');
+      if (waiting() >= L.waiting) throw new SwapError(429, 'queue_full', 'Plancia: too many requests are waiting for a model. Try again later.', 30);
       if (!group) check(modelId);
     } catch (e) { onError(e); return () => {}; }
 
@@ -127,7 +127,7 @@ function createSwap(overrides = {}) {
     if (!group.loading) {
       w.timer = setTimeout(() => {
         drop();
-        onError(new SwapError(504, 'queue_timeout', `Plancia: attesa troppo lunga per «${modelId}», il modello precedente è ancora al lavoro.`, 60));
+        onError(new SwapError(504, 'queue_timeout', `Plancia: timed out waiting for “${modelId}”; the previous model is still working.`, 60));
       }, T.wait);
     }
     group.waiters.add(w);
@@ -154,9 +154,9 @@ function createSwap(overrides = {}) {
         const group = queue.values().next().value;
         try { await serve(group); }
         catch (e) {
-          if (!(e instanceof SwapError)) note('bad', `Cambio automatico verso «${group.modelId}» non riuscito: ${e.message}`);
+          if (!(e instanceof SwapError)) note('bad', `Automatic switch to “${group.modelId}” failed: ${e.message}`);
           // I dettagli (percorsi compresi) restano nel registro locale, non vanno ai client remoti.
-          const error = e instanceof SwapError ? e : new SwapError(503, 'swap_failed', `Plancia: il cambio verso «${group.modelId}» non è riuscito. I dettagli sono nella scheda Attività.`);
+          const error = e instanceof SwapError ? e : new SwapError(503, 'swap_failed', `Plancia: the switch to “${group.modelId}” failed. See the Activity tab for details.`);
           settle(group, (w) => w.onError(error));
         }
       }
@@ -190,28 +190,28 @@ function createSwap(overrides = {}) {
     group.loading = true;
     for (const w of group.waiters) clearTimeout(w.timer);
     const from = active();
-    note('info', `Cambio automatico richiesto da ${group.client}: ${from ? `«${from.modelId}» → ` : ''}«${group.modelId}».`);
+    note('info', `Automatic switch requested by ${group.client}: ${from ? `“${from.modelId}” → ` : ''}“${group.modelId}”.`);
 
     if (state.status === 'ready') {
       const port = state.port;
       await runner.stop();
-      if (!await until(() => !['ready', 'stopping'].includes(state.status), T.stop)) throw new SwapError(503, 'stop_timeout', 'Plancia: il modello precedente non si è chiuso in tempo.');
+      if (!await until(() => !['ready', 'stopping'].includes(state.status), T.stop)) throw new SwapError(503, 'stop_timeout', 'Plancia: the previous model did not shut down in time.');
       const limit = Date.now() + T.port;
       while (await deps.portOpen(port)) {
-        if (Date.now() >= limit) throw new SwapError(503, 'port_busy', 'Plancia: la porta del modello precedente non si è liberata.');
+        if (Date.now() >= limit) throw new SwapError(503, 'port_busy', 'Plancia: the previous model\'s port was not released.');
         await sleep(T.poll);
       }
       if (!group.waiters.size) { settle(group, () => {}); return; }   // rinunciato da tutti: inutile caricare
     }
     const preset = check(group.modelId);
-    if (!['stopped', 'failed'].includes(state.status)) throw new SwapError(503, 'busy', 'Plancia: un altro modello si è acceso nel frattempo. Riprova.', 30);
+    if (!['stopped', 'failed'].includes(state.status)) throw new SwapError(503, 'busy', 'Plancia: another model started in the meantime. Try again.', 30);
 
     // Un caricamento iniziato arriva in fondo anche se i client rinunciano: al nuovo tentativo è pronto.
     let error;
     try { await runner.start(preset.id); }
     catch (e) {
-      error = new SwapError(503, 'load_failed', `Plancia: «${group.modelId}» non è partito. I dettagli sono nella scheda Attività.`);
-      note('bad', `«${preset.name || preset.id}» non è partito: ${e.message}`);
+      error = new SwapError(503, 'load_failed', `Plancia: “${group.modelId}” did not start. See the Activity tab for details.`);
+      note('bad', `“${preset.name || preset.id}” did not start: ${e.message}`);
     }
     if (!error) {
       let interrupted = false, why = null;
@@ -222,10 +222,10 @@ function createSwap(overrides = {}) {
       }, (preset.loadTimeoutSec || 1800) * 1000 + T.loadMargin);
       if (grantIfActive()) { failures.delete(group.modelId); return; }
       if (state.status === 'external') throw externalError();
-      if (interrupted || (done && state.status === 'stopped' && !why)) throw new SwapError(503, 'load_stopped', `Plancia: il caricamento di «${group.modelId}» è stato interrotto.`);
-      error = !done || /scaduto/i.test(why || '')
-        ? new SwapError(504, 'load_timeout', `Plancia: «${group.modelId}» non si è caricato entro il tempo previsto.`)
-        : new SwapError(503, 'load_failed', `Plancia: «${group.modelId}» non si è caricato. Guarda il log del motore in Plancia.`);
+      if (interrupted || (done && state.status === 'stopped' && !why)) throw new SwapError(503, 'load_stopped', `Plancia: loading “${group.modelId}” was interrupted.`);
+      error = !done || /timed out/i.test(why || '')
+        ? new SwapError(504, 'load_timeout', `Plancia: “${group.modelId}” did not load within the allowed time.`)
+        : new SwapError(503, 'load_failed', `Plancia: “${group.modelId}” did not load. Check the engine log in Plancia.`);
     }
     failures.set(group.modelId, { until: Date.now() + T.failCooldown, error });
     throw error;

@@ -34,11 +34,11 @@ function readGguf(file) {
   try {
     const buf = Buffer.alloc(1 << 20);
     const n = fs.readSync(fd, buf, 0, buf.length, 0);
-    if (n < 24 || buf.toString('latin1', 0, 4) !== 'GGUF') throw new Error('Non è un file GGUF.');
+    if (n < 24 || buf.toString('latin1', 0, 4) !== 'GGUF') throw new Error('Not a GGUF file.');
     const count = Number(buf.readBigUInt64LE(16));
     const kv = {};
     let at = 24;
-    const need = (k) => { if (at + k > n) throw new RangeError('fine del blocco letto'); };
+    const need = (k) => { if (at + k > n) throw new RangeError('end of the block read'); };
     const u64 = () => { need(8); const v = Number(buf.readBigUInt64LE(at)); at += 8; return v; };
     const str = () => { const k = u64(); need(k); const s = buf.toString('utf8', at, at + k); at += k; return s; };
     const value = (t) => {
@@ -46,11 +46,11 @@ function readGguf(file) {
       if (t === 9) {
         need(4); const et = buf.readUInt32LE(at); at += 4;
         const len = u64();
-        if (et === 8 || et === 9) { for (let i = 0; i < len; i++) value(et); } else { if (!SIZES[et]) throw new Error('Metadati GGUF non validi.'); need(SIZES[et] * len); at += SIZES[et] * len; }
+        if (et === 8 || et === 9) { for (let i = 0; i < len; i++) value(et); } else { if (!SIZES[et]) throw new Error('Invalid GGUF metadata.'); need(SIZES[et] * len); at += SIZES[et] * len; }
         return undefined;
       }
       const size = SIZES[t];
-      if (!size) throw new Error('Metadati GGUF non validi.');
+      if (!size) throw new Error('Invalid GGUF metadata.');
       need(size);
       const p = at; at += size;
       if (t === 4) return buf.readUInt32LE(p);
@@ -100,17 +100,17 @@ function sha256(file) {
 async function get(url, type = 'json') {
   let r;
   try { r = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'plancia' } }); }
-  catch (e) { throw new Error(`${new URL(url).host} non risponde (${e.cause?.code || e.name}).`); }
-  if (!r.ok) throw new Error(`${new URL(url).host} ha risposto ${r.status}${r.status === 401 || r.status === 404 ? ': non esiste o richiede un accesso' : r.status === 403 || r.status === 429 ? ': limite di richieste, riprova più tardi' : ''}.`);
+  catch (e) { throw new Error(`${new URL(url).host} is not responding (${e.cause?.code || e.name}).`); }
+  if (!r.ok) throw new Error(`${new URL(url).host} responded with ${r.status}${r.status === 401 || r.status === 404 ? ': it does not exist or requires access' : r.status === 403 || r.status === 429 ? ': rate limit reached, try again later' : ''}.`);
   return type === 'json' ? r.json() : type === 'buffer' ? Buffer.from(await r.arrayBuffer()) : r.text();
 }
 
 // Come downloads.hfFiles, ma con anche i file piccoli (config, tokenizer): servono ai convertitori.
 async function hfRepo(repo, revision, fetcher = get) {
-  if (!REPO.test(repo || '')) throw new Error('Scrivi il repository come autore/nome.');
-  if (revision != null && !SHA.test(revision)) throw new Error('Revisione non valida.');
+  if (!REPO.test(repo || '')) throw new Error('Enter the repository as author/name.');
+  if (revision != null && !SHA.test(revision)) throw new Error('Invalid revision.');
   const j = await fetcher(`https://huggingface.co/api/models/${repo}${revision ? `/revision/${revision}` : ''}?blobs=true`);
-  if (!SHA.test(j.sha || '')) throw new Error('Risposta di Hugging Face non riconosciuta.');
+  if (!SHA.test(j.sha || '')) throw new Error('Unrecognized response from Hugging Face.');
   return {
     repo: j.id, revision: j.sha, gated: !!j.gated, updated: j.lastModified || null, tags: (j.tags || []).map(String),
     license: j.cardData?.license || null,
@@ -145,7 +145,7 @@ function createJobs({ spawner = spawn, onEnd = () => {} } = {}) {
       if (job.log.length > 300) job.log.shift();
     }
   }
-  const stopped = () => { if (job.cancelled) throw new Error('Interrotto.'); };
+  const stopped = () => { if (job.cancelled) throw new Error('Cancelled.'); };
   const ctx = {
     log,
     check: stopped,
@@ -158,25 +158,25 @@ function createJobs({ spawner = spawn, onEnd = () => {} } = {}) {
         let out = '';
         p.stdout.on('data', (d) => { out = (out + d).slice(-20000); log(d); });
         p.stderr.on('data', log);
-        p.on('error', (e) => { if (child === p) child = null; reject(new Error(`${path.basename(exe)} non parte: ${e.message}`)); });
+        p.on('error', (e) => { if (child === p) child = null; reject(new Error(`${path.basename(exe)} could not start: ${e.message}`)); });
         p.on('close', (code) => {
           if (child === p) child = null;
-          if (job.cancelled) reject(new Error('Interrotto.'));
+          if (job.cancelled) reject(new Error('Cancelled.'));
           else if (code === 0) resolve(out);
-          else reject(new Error(`${path.basename(exe)} è uscito con codice ${code}. ${job.log.filter((l) => !l.startsWith('── ')).at(-1) || ''}`.trim()));
+          else reject(new Error(`${path.basename(exe)} exited with code ${code}. ${job.log.filter((l) => !l.startsWith('── ')).at(-1) || ''}`.trim()));
         });
       });
     },
   };
   function start(info, work) {
-    if (alive()) throw Object.assign(new Error(`È già in corso «${job.title}»: aspetta o interrompilo.`), { status: 409 });
+    if (alive()) throw Object.assign(new Error(`“${job.title}” is already in progress: wait for it to finish or cancel it.`), { status: 409 });
     const me = job = { id: ++seq, ...info, status: 'running', step: '', progress: null, log: [], startedAt: Date.now(), endedAt: null, error: null, result: null, cancelled: false };
     me.done = Promise.resolve().then(() => work(ctx)).then((r) => { me.status = 'done'; me.result = r || null; }, (e) => { me.status = me.cancelled ? 'cancelled' : 'error'; me.error = e.message; })
       .then(() => { me.endedAt = Date.now(); onEnd(me); });
     return me.id;
   }
   function cancel(id) {
-    if (!alive() || job.id !== id) throw new Error('Questo lavoro non è in corso.');
+    if (!alive() || job.id !== id) throw new Error('This job is not in progress.');
     job.cancelled = true;
     // /T: anche i processi figli (il convertitore usa più processi).
     if (child?.pid) execFile('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true }, () => {});

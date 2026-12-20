@@ -122,7 +122,7 @@
       for(let i=0;i<edges.length;i+=stride){
         let {a,b}=edges[i];
         if(selected&&a!==selected&&b!==selected)continue;
-        if(a.node.links.get(b.node)==='Citato da'||a.node.links.get(b.node)==='Richiesta da')[a,b]=[b,a];
+        if(a.node.links.get(b.node)==='Cited by'||a.node.links.get(b.node)==='Required by')[a,b]=[b,a];
         const f=(clock*(.29+.17*sin(a.phase))+i*.6180339)%1;
         const [x,y]=segment(a,b,f);
         c.globalAlpha=.87*sin(PI*f);
@@ -187,7 +187,7 @@
       }
       if(!dots.length){
         c.font='14px "Segoe UI"';c.textAlign='center';c.fillStyle='#b9b2c5';
-        c.fillText('Nessuna voce da mostrare',w/2,h/2);c.textAlign='left';
+        c.fillText('No entries to show',w/2,h/2);c.textAlign='left';
       }
     }
     const running=()=>active&&scene?.dots.length&&focused&&inView&&!document.hidden&&!paused&&!busy&&!drag&&!hover&&!highlight;
@@ -226,17 +226,17 @@
         const node=n.node;
         card.firstElementChild.textContent=node.label;
         const hub=scene.center?.node;
-        const summary=node.terms?int(node.terms.length)+' termini':
-          (node.parent?.label||'Skill')+' · '+int(node.links.size)+' rimandi';
+        const summary=node.terms?int(node.terms.length)+(node.terms.length===1?' term':' terms'):
+          (node.parent?.label||'Skill')+' · '+int(node.links.size)+(node.links.size===1?' link':' links');
         let reason='';
         if(hub&&node!==hub){
-          if(hub.parent===node)reason='Disciplina di '+hub.label;
-          else if(node.parent===hub)reason='Termine di '+hub.label;
+          if(hub.parent===node)reason='Discipline of '+hub.label;
+          else if(node.parent===hub)reason='Term in '+hub.label;
           else if(hub.links.has(node))reason=hub.label+' · '+hub.links.get(node).toLowerCase()+' · '+node.label;
         }
         if(!reason&&hub&&node!==hub){
           const via=[...n.adj.keys()].find(p=>p.adj.has(scene.center));
-          if(via)reason='Tramite '+via.node.label+' · '+via.adj.get(n).toLowerCase()+' · '+node.label;
+          if(via)reason='Via '+via.node.label+' · '+via.adj.get(n).toLowerCase()+' · '+node.label;
         }
         card.lastElementChild.textContent=reason||summary;
       }
@@ -282,7 +282,7 @@
     };
     const pause=control('pause');
     function playback(){
-      pause.textContent=paused?'▷ Anima':'Ⅱ Pausa';
+      pause.textContent=paused?'▷ Animate':'Ⅱ Pause';
       pause.setAttribute('aria-pressed',String(!paused));sync();
     }
     pause.onclick=()=>{
@@ -297,7 +297,7 @@
     expand.onclick=()=>{
       const wide=root.classList.toggle('wiki-wide');
       expand.setAttribute('aria-expanded',String(wide));
-      expand.textContent=wide?'Mostra indice':'Espandi';
+      expand.textContent=wide?'Show index':'Expand';
     };
     canvas.onkeydown=e=>{
       const moves={ArrowRight:[.13,0],ArrowLeft:[-.13,0],ArrowUp:[0,.13],ArrowDown:[0,-.13]};
@@ -366,7 +366,7 @@
           scene.anchors.push(...skills);
         }
         rebuild();
-        count.textContent=int(scene.dots.length)+' nodi · '+int(scene.edges.length)+' legami';
+        count.textContent=int(scene.dots.length)+(scene.dots.length===1?' node · ':' nodes · ')+int(scene.edges.length)+(scene.edges.length===1?' link':' links');
         if(previous){
           ({yaw,pitch,tx,ty,zoom,clock}=previous);
           highlight=null;point(null);sync();

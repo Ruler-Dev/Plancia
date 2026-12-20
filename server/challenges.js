@@ -1,14 +1,14 @@
 'use strict';
-// Prove avanzate: problemi con più vincoli e trappole, pensati per separare i modelli migliori.
-// Si valutano a mano seguendo «check». I risultati attesi sono ricalcolati in test/challenges.js.
+// Advanced challenges: problems with multiple constraints and traps, meant to separate the best models.
+// They are graded by hand following "check". Expected results are recalculated in test/challenges.js.
 const F = '```';
-const THREE_ENV = 'Ambiente: la variabile globale THREE è già pronta quando parte il tuo script. Non caricarla, non usare import, CDN, moduli aggiuntivi (nemmeno OrbitControls), immagini, font o altre risorse di rete. La pagina gira isolata: niente localStorage, cookie o alert.';
-const DEBUG = 'Avanzate: debugging', SQL = 'Avanzate: SQL', THREE = 'Avanzate: Three.js', MESH = 'Avanzate: OBJ e STL', RULES = 'Avanzate: più vincoli';
+const THREE_ENV = 'Environment: the global variable THREE is already available when your script starts. Do not load it, and do not use import, CDNs, additional modules (not even OrbitControls), images, fonts or other network resources. The page runs in isolation: no localStorage, cookies or alert.';
+const DEBUG = 'Advanced: debugging', SQL = 'Advanced: SQL', THREE = 'Advanced: Three.js', MESH = 'Advanced: OBJ and STL', RULES = 'Advanced: multiple constraints';
 
 const prompts = [
   {
-    id: 'adv-debug-cache', category: DEBUG, name: 'Debug: cache LRU con scadenza',
-    text: `Questa cache in JavaScript supera i test semplici ma in produzione restituisce dati sbagliati.
+    id: 'adv-debug-cache', category: DEBUG, name: 'Debug: LRU cache with expiry',
+    text: `This JavaScript cache passes simple tests but returns wrong data in production.
 
 ${F}js
 class Cache {
@@ -28,80 +28,80 @@ class Cache {
 }
 ${F}
 
-Contratto:
-- una voce è valida finché la sua età è minore di ttl; a età uguale a ttl è scaduta
-- l'età parte dall'ultima set: leggere non la allunga
-- get e set rendono la chiave la più recente; a cache piena esce la meno recente
-- aggiornare una chiave presente non deve espellere nessuno
-- una voce scaduta va tolta quando la si incontra e, prima di espellere una voce valida, si tolgono tutte quelle scadute
+Contract:
+- an entry is valid while its age is less than ttl; at an age equal to ttl it has expired
+- age is measured from the last set: reading does not extend it
+- get and set make the key the most recently used; when the cache is full, the least recently used key is evicted
+- updating an existing key must not evict anything
+- an expired entry must be removed when it is encountered and, before evicting a valid entry, all expired entries are removed
 
-1. Elenca ogni difetto citando la riga e la regola violata.
-2. Scrivi la classe corretta con la stessa interfaccia, senza dipendenze.
-3. Con new Cache(2, 100, orologio) esegui a mano la sequenza qui sotto sulla versione originale e su quella corretta. Riporta in tabella il valore di ogni get.
+1. List every defect, citing the line and the rule it violates.
+2. Write the corrected class with the same interface and no dependencies.
+3. With new Cache(2, 100, clock), trace the sequence below by hand on both the original and the corrected version. Report the value of each get in a table.
 
 t=0 set a 1 | t=10 set b 2 | t=20 get a | t=30 set c 3 | t=35 get b | t=40 set a 9 | t=50 get c | t=130 get c | t=139 get a | t=140 get a
 
-4. Indica la complessità di get e set nella tua versione.`,
-    check: `Difetti da trovare:
-1. il confronto usa > invece di >=, quindi a età uguale a ttl la voce risulta ancora valida
-2. get rinnova e.t e allunga la vita della voce
-3. get non sposta la chiave in fondo alla Map: si espelle per ordine di inserimento, non d'uso
-4. la voce scaduta non viene eliminata, e le scadute non escono prima di quelle valide
-5. set espelle anche quando la chiave esiste già
-6. aggiornare una chiave presente non la rende la più recente
+4. State the complexity of get and set in your version.`,
+    check: `Defects to find:
+1. the comparison uses > instead of >=, so at an age equal to ttl the entry is still considered valid
+2. get renews e.t and extends the entry's lifetime
+3. get does not move the key to the end of the Map: eviction follows insertion order, not usage order
+4. the expired entry is not deleted, and expired entries are not removed before valid ones
+5. set evicts even when the key already exists
+6. updating an existing key does not make it the most recently used
 
-Valori di get nella sequenza (a 20, b 35, c 50, c 130, a 139, a 140):
-- originale: 1, 2, 3, 3, 9, 9
-- corretta: 1, undefined, 3, undefined, 9, undefined
+Values of get in the sequence (a at 20, b at 35, c at 50, c at 130, a at 139, a at 140):
+- original: 1, 2, 3, 3, 9, 9
+- corrected: 1, undefined, 3, undefined, 9, undefined
 
-Esegui la classe proposta con un orologio finto: deve dare la seconda riga. set può costare O(n) quando cerca le voci scadute, e la risposta deve dirlo.`,
+Run the proposed class with a fake clock: it must produce the second row. set may cost O(n) when it looks for expired entries, and the answer must say so.`,
   },
   {
-    id: 'adv-debug-concorrenza', category: DEBUG, name: 'Debug: operazioni asincrone con limite',
-    text: `La funzione deve applicare fn a tutti gli elementi con un numero massimo di operazioni contemporanee. Ha più difetti che si nascondono a vicenda.
+    id: 'adv-debug-concorrenza', category: DEBUG, name: 'Debug: async operations with a limit',
+    text: `The function must apply fn to every item with a maximum number of concurrent operations. It has several defects that hide one another.
 
 ${F}js
-async function mappa(items, limite, fn) {
+async function mapLimit(items, limit, fn) {
   const out = [];
   let i = 0;
-  async function operaio() {
+  async function worker() {
     while (i <= items.length) {
       const r = await fn(items[i], i);
       out.push(r);
       i++;
     }
   }
-  for (let n = 0; n < limite; n++) operaio();
+  for (let n = 0; n < limit; n++) worker();
   return out;
 }
 ${F}
 
-Contratto:
-- fn è chiamata una sola volta per elemento, con (elemento, indice), in ordine di indice
-- mai più di limite operazioni in corso; un operaio libero prende subito l'elemento successivo
-- il risultato conserva l'ordine degli elementi, anche se finiscono in ordine diverso
-- al primo errore la promessa viene rifiutata con quell'errore e non partono altri elementi; nessun rifiuto resta senza gestione
-- fn può anche lanciare in modo sincrono; un elenco vuoto restituisce []
-- limite deve essere un intero maggiore di zero, altrimenti la promessa è rifiutata con RangeError
+Contract:
+- fn is called exactly once per item, with (item, index), in index order
+- never more than limit operations in progress; a free worker immediately takes the next item
+- the result preserves the order of the items, even if they finish in a different order
+- on the first error the promise is rejected with that error and no further items start; no rejection is left unhandled
+- fn may also throw synchronously; an empty list returns []
+- limit must be an integer greater than zero, otherwise the promise is rejected with RangeError
 
-1. Elenca i difetti e mostra per ciascuno un caso minimo che lo rivela.
-2. Scrivi la versione corretta in meno di 30 righe, senza librerie.
-3. Considera const r = await mappa([1, 2, 3], 2, async (x) => x) nella versione originale. Quanti elementi contiene r nell'istante in cui await riprende, e perché il suo contenuto può cambiare dopo?
-4. Con limite 2 e durate di 40, 10, 20 e 15 ms, riporta istante di inizio e di fine di ogni elemento nella versione corretta.
-5. Scrivi tre test deterministici che non dipendano da tempi reali.`,
-    check: `Difetti: gli operai non vengono attesi; <= chiama fn con un elemento inesistente; i++ dopo await fa lavorare più operai sullo stesso indice; push perde l'ordine; gli errori diventano rifiuti non gestiti; limite non è controllato.
+1. List the defects and show a minimal case that reveals each one.
+2. Write the corrected version in fewer than 30 lines, without libraries.
+3. Consider const r = await mapLimit([1, 2, 3], 2, async (x) => x) in the original version. How many elements does r contain at the instant await resumes, and why can its contents change afterwards?
+4. With limit 2 and durations of 40, 10, 20 and 15 ms, report the start and end time of each item in the corrected version.
+5. Write three deterministic tests that do not depend on real time.`,
+    check: `Defects: the workers are not awaited; <= calls fn with a nonexistent item; i++ after await makes several workers process the same index; push loses the order; errors become unhandled rejections; limit is not validated.
 
-Punto 3: la funzione ritorna senza aspettare gli operai, che continuano a scrivere nello stesso array. Appena await riprende r contiene 2 elementi, entrambi 1, perché i due operai hanno elaborato lo stesso indice; poi continua a crescere. Conta soprattutto la spiegazione dell'array condiviso.
-Punto 4, inizio e fine in ms: primo 0-40, secondo 0-10, terzo 10-30, quarto 30-45. Durata complessiva 45 ms.
+Point 3: the function returns without waiting for the workers, which keep writing to the same array. As soon as await resumes, r contains 2 elements, both 1, because the two workers processed the same index; it then keeps growing. What matters most is the explanation of the shared array.
+Point 4, start and end in ms: first 0-40, second 0-10, third 10-30, fourth 30-45. Total duration 45 ms.
 
-Prova la versione corretta: risultati in ordine, massimo 2 operazioni contemporanee, [] per un elenco vuoto, RangeError per limite 0 e 1.5. Dopo un errore non devono partire altri elementi. I test devono usare promesse risolte a mano, non setTimeout.`,
+Try the corrected version: results in order, at most 2 concurrent operations, [] for an empty list, RangeError for limits 0 and 1.5. No further items may start after an error. The tests must use manually resolved promises, not setTimeout.`,
   },
   {
-    id: 'adv-debug-mesh', category: DEBUG, name: 'Debug: riparare un solido OBJ',
-    text: `Questo file doveva descrivere un parallelepipedo chiuso, largo 2 (X), alto 3 (Y) e profondo 4 (Z), con le normali verso l'esterno. Un programma di stampa 3D lo rifiuta.
+    id: 'adv-debug-mesh', category: DEBUG, name: 'Debug: repair an OBJ solid',
+    text: `This file was supposed to describe a closed rectangular box, 2 wide (X), 3 high (Y) and 4 deep (Z), with outward-facing normals. A 3D printing program rejects it.
 
 ${F}obj
-o blocco
+o block
 v 0 0 0
 v 2 0 0
 v 2 3 0
@@ -118,29 +118,29 @@ f 2 3 9 6
 f 3 4 8 10
 ${F}
 
-1. Trova tutti i difetti. Per ognuno indica la riga, l'effetto sulla superficie e come l'hai dimostrato.
-2. Correggi il file cambiando il meno possibile: 8 vertici senza doppioni, 6 facce quadrilatere, facce in senso antiorario viste da fuori, nessuna riga oltre a «o», «v», «f» e commenti.
-3. Verifica ogni faccia riportando la sua normale uscente come terna di numeri interi da -1 a 1.
-4. Calcola spigoli, caratteristica di Eulero, area e volume.
+1. Find all the defects. For each one, give the line, its effect on the surface and how you proved it.
+2. Correct the file with as few changes as possible: 8 vertices without duplicates, 6 quadrilateral faces, faces counterclockwise when viewed from outside, no lines other than "o", "v", "f" and comments.
+3. Verify each face by reporting its outward normal as a triple of integers from -1 to 1.
+4. Calculate edges, Euler characteristic, area and volume.
 
-Metti il file corretto in un solo blocco ${F}obj, poi la tabella delle normali e i quattro valori.`,
-    check: `Cinque difetti:
-1. v 2 3 4 compare due volte (vertici 7 e 9)
-2. f 2 3 9 6 usa il doppione, quindi la faccia non è unita a quelle vicine
-3. f 1 2 3 4 è orientata verso l'interno: giusta è 1 4 3 2, o una sua rotazione
-4. f 3 4 8 10 punta a un vertice che non esiste: deve essere 3 4 8 7
-5. manca la faccia X = 0: 4 1 5 8, o una sua rotazione
+Put the corrected file in a single ${F}obj block, followed by the table of normals and the four values.`,
+    check: `Five defects:
+1. v 2 3 4 appears twice (vertices 7 and 9)
+2. f 2 3 9 6 uses the duplicate, so the face is not joined to its neighbours
+3. f 1 2 3 4 faces inward: the correct order is 1 4 3 2, or a rotation of it
+4. f 3 4 8 10 refers to a vertex that does not exist: it must be 3 4 8 7
+5. the X = 0 face is missing: 4 1 5 8, or a rotation of it
 
-Nell'anteprima 3D il file corretto deve dare: 8 vertici, 6 facce, 12 triangoli, dimensioni 2 × 3 × 4, solido chiuso sì, superficie 52, volume 24.
-Spigoli 12, caratteristica di Eulero 2. Le sei normali sono i versi positivi e negativi dei tre assi, ciascuno una volta.`,
+In the 3D preview the corrected file must give: 8 vertices, 6 faces, 12 triangles, dimensions 2 × 3 × 4, closed solid yes, surface area 52, volume 24.
+Edges 12, Euler characteristic 2. The six normals are the positive and negative directions of the three axes, each exactly once.`,
   },
   {
-    id: 'adv-sql-sessioni', category: SQL, name: 'SQL: ricostruire le sessioni',
-    text: `Scrivi una sola query per SQLite 3.45 che ricostruisca le sessioni di lavoro da questi eventi.
+    id: 'adv-sql-sessioni', category: SQL, name: 'SQL: reconstruct sessions',
+    text: `Write a single SQLite 3.45 query that reconstructs work sessions from these events.
 
 ${F}sql
-CREATE TABLE eventi (utente TEXT NOT NULL, istante TEXT NOT NULL);
-INSERT INTO eventi VALUES
+CREATE TABLE events (username TEXT NOT NULL, event_time TEXT NOT NULL);
+INSERT INTO events VALUES
 ('bruno','2026-03-02 00:10:00'), ('anna','2026-03-01 09:50:00'),
 ('anna','2026-03-01 09:00:00'), ('anna','2026-03-01 10:21:00'),
 ('carla','2026-03-01 12:00:00'), ('anna','2026-03-01 10:21:00'),
@@ -148,246 +148,246 @@ INSERT INTO eventi VALUES
 ('bruno','2026-03-02 00:45:00'), ('anna','2026-03-01 10:40:00');
 ${F}
 
-Regole:
-- righe identiche contano una volta sola
-- una nuova sessione comincia quando dall'evento precedente dello stesso utente sono passati più di 30 minuti; 30 minuti esatti non la interrompono
-- una sessione può attraversare la mezzanotte
-- la durata va dal primo all'ultimo evento, in minuti interi; una sessione con un solo evento dura 0
+Rules:
+- identical rows count only once
+- a new session starts when more than 30 minutes have passed since the same user's previous event; exactly 30 minutes does not break it
+- a session may cross midnight
+- duration runs from the first to the last event, in whole minutes; a session with a single event lasts 0
 
-Colonne: utente, sessioni, eventi (distinti), durata_massima_min, inizio_piu_lunga (istante di inizio della sessione più lunga; a parità la prima). Ordina per utente.
+Columns: username, sessions, events (distinct), max_duration_min, longest_start (start time of the longest session; the earliest one in case of a tie). Order by username.
 
-Vincoli: niente CTE ricorsive, variabili, tabelle temporanee o codice esterno. Evita errori di arrotondamento quando trasformi le date in minuti.
+Constraints: no recursive CTEs, variables, temporary tables or external code. Avoid rounding errors when converting dates to minutes.
 
-Rispondi con la query in un blocco ${F}sql, la tabella del risultato e una spiegazione di al massimo 6 righe che chiarisca come tratti i 30 minuti esatti.`,
-    check: `Risultato esatto, in quest'ordine:
+Reply with the query in a ${F}sql block, the result table and an explanation of at most 6 lines that clarifies how you handle exactly 30 minutes.`,
+    check: `Exact result, in this order:
 anna | 2 | 5 | 50 | 2026-03-01 09:00:00
 bruno | 2 | 3 | 20 | 2026-03-01 23:50:00
 carla | 1 | 1 | 0 | 2026-03-01 12:00:00
 
-Esegui la query su SQLite con i dati del prompt. Errori tipici: 6 eventi per anna (doppione contato), 3 sessioni per anna (30 minuti esatti considerati interruzione), 3 sessioni per bruno (taglio a mezzanotte), durata 49 o 19 (julianday troncato invece di unixepoch o strftime('%s')).`,
+Run the query on SQLite with the data from the prompt. Typical errors: 6 events for anna (duplicate counted), 3 sessions for anna (exactly 30 minutes treated as a break), 3 sessions for bruno (split at midnight), duration 49 or 19 (truncated julianday instead of unixepoch or strftime('%s')).`,
   },
   {
-    id: 'adv-sql-fifo', category: SQL, name: 'SQL: costo del venduto FIFO',
-    text: `Un magazzino valorizza le uscite con il metodo FIFO: ogni vendita consuma prima i pezzi acquistati da più tempo. Gli importi sono in centesimi interi.
+    id: 'adv-sql-fifo', category: SQL, name: 'SQL: FIFO cost of goods sold',
+    text: `A warehouse values outgoing stock using the FIFO method: each sale first consumes the units purchased longest ago. Amounts are in whole cents.
 
 ${F}sql
-CREATE TABLE acquisti (id INTEGER PRIMARY KEY, giorno TEXT, articolo TEXT, pezzi INTEGER, costo INTEGER);
-CREATE TABLE vendite (id INTEGER PRIMARY KEY, giorno TEXT, articolo TEXT, pezzi INTEGER);
-INSERT INTO acquisti VALUES
-(1,'2026-01-05','VITE',100,200), (2,'2026-01-12','VITE',60,300), (3,'2026-01-20','VITE',80,250),
-(4,'2026-01-07','DADO',50,100), (5,'2026-01-15','DADO',50,140);
-INSERT INTO vendite VALUES
-(1,'2026-01-10','VITE',70), (2,'2026-01-15','VITE',60), (3,'2026-01-22','VITE',50), (4,'2026-01-16','DADO',70);
+CREATE TABLE purchases (id INTEGER PRIMARY KEY, day TEXT, item TEXT, units INTEGER, cost INTEGER);
+CREATE TABLE sales (id INTEGER PRIMARY KEY, day TEXT, item TEXT, units INTEGER);
+INSERT INTO purchases VALUES
+(1,'2026-01-05','SCREW',100,200), (2,'2026-01-12','SCREW',60,300), (3,'2026-01-20','SCREW',80,250),
+(4,'2026-01-07','NUT',50,100), (5,'2026-01-15','NUT',50,140);
+INSERT INTO sales VALUES
+(1,'2026-01-10','SCREW',70), (2,'2026-01-15','SCREW',60), (3,'2026-01-22','SCREW',50), (4,'2026-01-16','NUT',70);
 ${F}
 
-Scrivi due query per SQLite 3.45, ciascuna in una sola istruzione SELECT (CTE ammesse, ricorsione esclusa):
-A. per ogni vendita: id, articolo, pezzi, costo_totale in centesimi; ordina per id
-B. per ogni articolo: articolo, pezzi_rimasti, valore_rimasto in centesimi; ordina per articolo
+The cost column is the cost per unit. Write two SQLite 3.45 queries, each as a single SELECT statement (CTEs allowed, recursion excluded):
+A. for each sale: id, item, units, total_cost in cents; order by id
+B. for each item: item, units_left, value_left in cents; order by item
 
-Vincoli:
-- una vendita può attingere a più lotti e un lotto può servire più vendite
-- a parità di giorno vale l'ordine di id
-- puoi assumere che i pezzi venduti siano sempre già stati acquistati
-- la soluzione deve funzionare con qualunque numero di lotti e vendite, senza valori scritti a mano
-- un articolo mai venduto deve comparire in B con tutto il suo valore
+Constraints:
+- a sale may draw on several lots and a lot may serve several sales
+- on the same day, id order applies
+- you may assume that the units sold have always been purchased already
+- the solution must work with any number of lots and sales, without hard-coded values
+- an item that has never been sold must appear in B with its full value
 
-Riporta le due tabelle di risultato e verifica che, per ogni articolo, costo del venduto più valore rimasto sia uguale al totale acquistato.`,
+Report the two result tables and verify that, for each item, cost of goods sold plus remaining value equals the total purchased.`,
     check: `Query A:
-1 | VITE | 70 | 14000
-2 | VITE | 60 | 15000
-3 | VITE | 50 | 14000
-4 | DADO | 70 | 7800
+1 | SCREW | 70 | 14000
+2 | SCREW | 60 | 15000
+3 | SCREW | 50 | 14000
+4 | NUT | 70 | 7800
 
 Query B:
-DADO | 30 | 4200
-VITE | 60 | 15000
+NUT | 30 | 4200
+SCREW | 60 | 15000
 
-Quadratura: VITE 43000 + 15000 = 58000; DADO 7800 + 4200 = 12000.
-L'idea corretta è sovrapporre gli intervalli cumulati di lotti e vendite. Esegui le query; poi aggiungi un articolo acquistato e mai venduto: deve comparire in B. Usare un costo medio è sbagliato.`,
+Reconciliation: SCREW 43000 + 15000 = 58000; NUT 7800 + 4200 = 12000.
+The correct idea is to overlap the cumulative intervals of lots and sales. Run the queries; then add an item that was purchased and never sold: it must appear in B. Using an average cost is wrong.`,
   },
   {
-    id: 'adv-three-ingranaggi', category: THREE, name: 'Three.js: treno di ingranaggi esatto',
-    text: `Crea in una sola pagina HTML un treno di tre ingranaggi che ingranano davvero, con Three.js.
+    id: 'adv-three-ingranaggi', category: THREE, name: 'Three.js: exact gear train',
+    text: `Create a train of three gears that actually mesh, in a single HTML page, using Three.js.
 
 ${THREE_ENV}
 
-Geometria:
-- ingranaggi con 24, 12 e 36 denti, allineati sull'asse X, con lo stesso modulo 0,25: il raggio primitivo è modulo × denti / 2
-- il primo ha il centro nell'origine; gli interassi sono la somma dei raggi primitivi
-- denti modellati (ExtrudeGeometry o BufferGeometry), non disegnati su una texture; foro centrale e spessore 0,6
-- i denti non si devono compenetrare in modo visibile: calcola lo sfasamento iniziale di ogni ruota
+Geometry:
+- gears with 24, 12 and 36 teeth, aligned along the X axis, with the same module of 0.25: the pitch radius is module × teeth / 2
+- the first is centred at the origin; the centre distances are the sums of the pitch radii
+- modelled teeth (ExtrudeGeometry or BufferGeometry), not drawn on a texture; central hole and thickness of 0.6
+- the teeth must not visibly interpenetrate: calculate the initial phase offset of each gear
 
-Movimento:
-- il primo gira a 10 giri al minuto in senso antiorario visto dalla telecamera; gli altri seguono i rapporti, con il verso corretto
-- gli angoli si calcolano dal tempo simulato, mai sommando incrementi a ogni fotogramma
+Motion:
+- the first turns at 10 revolutions per minute counterclockwise as seen from the camera; the others follow the gear ratios, in the correct direction
+- angles are calculated from simulated time, never by accumulating increments at each frame
 
-Interfaccia:
-- trascina per girare attorno, rotellina per lo zoom con limiti
-- Spazio mette in pausa e riprende senza salti; R riporta il tempo a 0; il tasto T porta il tempo a 3,0 s esatti e mette in pausa
-- un cursore cambia la velocità da 0 a 3 senza far saltare le ruote
-- un riquadro mostra tempo simulato e, per ogni ruota, centro X, giri al minuto con segno (positivo se antiorario) e rotazione antioraria da 0,0° a 359,9°, escluso lo sfasamento iniziale
+Interface:
+- drag to orbit, mouse wheel to zoom with limits
+- Space pauses and resumes without jumps; R resets the time to 0; the T key sets the time to exactly 3.0 s and pauses
+- a slider changes the speed from 0 to 3 without making the gears jump
+- a panel shows simulated time and, for each gear, centre X, signed revolutions per minute (positive if counterclockwise) and counterclockwise rotation from 0.0° to 359.9°, excluding the initial phase offset
 
-Con prefers-reduced-motion la scena parte in pausa. La finestra si può ridimensionare senza deformazioni.
+With prefers-reduced-motion the scene starts paused. The window can be resized without distortion.
 
-Rispondi con un solo blocco ${F}html completo.`,
-    check: `1. La scena si avvia nell'anteprima senza errori e senza richieste di rete.
-2. Centri X: 0, 4,5 e 10,5. Raggi primitivi: 3, 1,5 e 4,5.
-3. Giri al minuto a velocità 1: +10, -20, +6,667.
-4. Premi T (3,0 s): le rotazioni sono 180,0°, 0,0° e 120,0°.
-5. La ruota centrale gira al contrario delle altre due e nei punti di contatto un dente entra in un vano, da fermo e in movimento.
-6. Muovendo il cursore le ruote cambiano velocità senza saltare; Spazio e ripresa non perdono tempo.`,
+Reply with a single complete ${F}html block.`,
+    check: `1. The scene starts in the preview without errors and without network requests.
+2. Centre X: 0, 4.5 and 10.5. Pitch radii: 3, 1.5 and 4.5.
+3. Revolutions per minute at speed 1: +10, -20, +6.667.
+4. Press T (3.0 s): the rotations are 180.0°, 0.0° and 120.0°.
+5. The middle gear turns in the opposite direction to the other two, and at the contact points a tooth enters a gap, both at rest and in motion.
+6. Moving the slider changes the gears' speed without jumps; Space and resuming do not lose time.`,
   },
   {
-    id: 'adv-three-braccio', category: THREE, name: 'Three.js: braccio con cinematica inversa',
-    text: `Crea in una sola pagina HTML un braccio robotico piano a due segmenti con cinematica inversa analitica, usando Three.js.
+    id: 'adv-three-braccio', category: THREE, name: 'Three.js: arm with inverse kinematics',
+    text: `Create a planar two-segment robotic arm with analytical inverse kinematics, in a single HTML page, using Three.js.
 
 ${THREE_ENV}
 
-Modello:
-- base nell'origine, movimento nel piano XY; segmenti lunghi 3 e 2 unità, con spessore e giunti visibili
-- q1 è l'angolo del primo segmento dall'asse X positivo, antiorario; q2 è l'angolo del secondo rispetto al primo
-- scegli sempre la soluzione con q2 minore o uguale a zero
-- un bersaglio troppo lontano o troppo vicino si proietta sul bordo raggiungibile, lungo la stessa direzione dalla base; se coincide con la base usa la direzione dell'asse X positivo
-- nessun NaN: proteggi l'argomento di acos dagli arrotondamenti
+Model:
+- base at the origin, movement in the XY plane; segments 3 and 2 units long, with visible thickness and joints
+- q1 is the counterclockwise angle of the first segment from the positive X axis; q2 is the angle of the second relative to the first
+- always choose the solution with q2 less than or equal to zero
+- a target that is too far or too close is projected onto the reachable boundary, along the same direction from the base; if it coincides with the base, use the direction of the positive X axis
+- no NaN: protect the argument of acos from rounding errors
 
-Interfaccia:
-- trascinando il bersaglio con il mouse, il braccio lo segue; trascinando lo sfondo si sposta la visuale, senza conflitti fra i due gesti
-- due campi numerici X e Y e un pulsante «Vai» per inserire un bersaglio esatto
-- i movimenti comandati con «Vai» sono animati in 0,6 s, dipendono dal tempo e non dai fotogrammi, e si possono interrompere con un nuovo comando
-- riquadro con q1 e q2 in gradi con due decimali, posizione della punta, distanza fra punta e bersaglio e stato: raggiungibile, troppo lontano o troppo vicino
-- mostra la corona circolare raggiungibile
+Interface:
+- when the target is dragged with the mouse, the arm follows it; dragging the background moves the view, with no conflict between the two gestures
+- two numeric fields X and Y and a "Go" button to enter an exact target
+- movements triggered with "Go" are animated over 0.6 s, depend on time and not on frames, and can be interrupted by a new command
+- a panel with q1 and q2 in degrees to two decimal places, the tip position, the distance between tip and target, and the status: reachable, too far or too close
+- show the reachable annulus
 
-Niente librerie di cinematica e niente metodi iterativi. Rispondi con un solo blocco ${F}html completo, con le formule spiegate in commenti brevi.`,
-    check: `Inserisci questi bersagli e premi Vai (q1 e q2 in gradi, a movimento finito):
-- (3, 2): 67,38 e -90,00, raggiungibile
-- (0, 4): 118,96 e -75,52, raggiungibile
-- (6, 0): 0,00 e 0,00, troppo lontano, punta in (5, 0), distanza 1
-- (0,5, 0): 0,00 e -180,00, troppo vicino, punta in (1, 0), distanza 0,5
-- (0, 0): punta in (1, 0), nessun NaN
+No kinematics libraries and no iterative methods. Reply with a single complete ${F}html block, with the formulas explained in brief comments.`,
+    check: `Enter these targets and press Go (q1 and q2 in degrees, once the movement has finished):
+- (3, 2): 67.38 and -90.00, reachable
+- (0, 4): 118.96 and -75.52, reachable
+- (6, 0): 0.00 and 0.00, too far, tip at (5, 0), distance 1
+- (0.5, 0): 0.00 and -180.00, too close, tip at (1, 0), distance 0.5
+- (0, 0): tip at (1, 0), no NaN
 
-Gli angoli possono differire di 360°. La corona ha raggi 1 e 5. Trascinare il bersaglio non deve spostare la visuale e un secondo «Vai» durante il movimento non deve provocare salti.`,
+Angles may differ by 360°. The annulus has radii 1 and 5. Dragging the target must not move the view, and a second "Go" during the movement must not cause jumps.`,
   },
   {
-    id: 'adv-obj-flangia', category: MESH, name: 'OBJ: flangia con collare',
-    text: `Modella in formato Wavefront OBJ una flangia con collare, forata da parte a parte. L'unità è il centimetro e l'asse di rotazione è l'asse Y.
+    id: 'adv-obj-flangia', category: MESH, name: 'OBJ: flange with collar',
+    text: `Model a flange with a collar, bored all the way through, in Wavefront OBJ format. The unit is the centimetre and the axis of revolution is the Y axis.
 
-Profilo da ruotare, come coppie (raggio, altezza) in quest'ordine, chiuso fra l'ultima e la prima:
+Profile to revolve, as (radius, height) pairs in this order, closed between the last and the first:
 (1, 0), (4, 0), (4, 1), (2, 1), (2, 3), (1, 3)
 
-Vincoli:
-- 24 settori uguali; il primo anello di punti sta nel semipiano con X positiva e Z = 0
-- esattamente 144 vertici, senza doppioni, e 144 facce tutte quadrilatere: anche le superfici piane sono divise in settori, senza un vertice al centro
-- superficie chiusa, ogni spigolo condiviso da due facce percorse in versi opposti, normali verso l'esterno del materiale, compresa la parete del foro
-- coordinate con 4 decimali al massimo
-- l'ultimo settore si richiude sui vertici del primo
-- solo righe «o», «v», «f» e commenti; indici positivi; nessuna abbreviazione o «e così via»
+Constraints:
+- 24 equal sectors; the first ring of points lies in the half-plane with positive X and Z = 0
+- exactly 144 vertices, without duplicates, and 144 faces, all quadrilateral: flat surfaces are also divided into sectors, without a central vertex
+- closed surface, every edge shared by two faces that traverse it in opposite directions, normals pointing out of the material, including on the wall of the hole
+- coordinates with at most 4 decimal places
+- the last sector closes on the vertices of the first
+- only "o", "v", "f" lines and comments; positive indices; no abbreviations or "and so on"
 
-Metti tutto in un solo blocco ${F}obj. Dopo il blocco scrivi una riga con spigoli, caratteristica di Eulero, area della sezione del profilo e volume del poliedro (non del solido curvo) con due decimali.`,
-    check: `Nell'anteprima 3D:
-- 144 vertici, 144 facce, 288 triangoli, nessuna faccia scartata
-- dimensioni 8 × 3 × 8
-- solido chiuso: sì; nessuno spigolo aperto o rovesciato
-- volume circa 65,22
+Put everything in a single ${F}obj block. After the block, write one line with the edges, Euler characteristic, area of the profile cross-section and volume of the polyhedron (not of the curved solid) to two decimal places.`,
+    check: `In the 3D preview:
+- 144 vertices, 144 faces, 288 triangles, no discarded faces
+- dimensions 8 × 3 × 8
+- closed solid: yes; no open or reversed edges
+- volume approximately 65.22
 
-Riga finale: 288 spigoli, caratteristica di Eulero 0 (c'è un foro passante), area della sezione 5, volume 65,22. Il valore 65,97 (21π) è quello del solido curvo ed è sbagliato.
-Guarda il foro dall'alto: deve essere libero da parte a parte. Puntini di sospensione o facce mancanti rendono la prova non superata.`,
+Final line: 288 edges, Euler characteristic 0 (there is a through hole), cross-section area 5, volume 65.22. The value 65.97 (21π) belongs to the curved solid and is wrong.
+Look at the hole from above: it must be clear all the way through. Ellipses or missing faces mean the challenge is failed.`,
   },
   {
-    id: 'adv-stl-staffa', category: MESH, name: 'STL: staffa a L con foro quadrato',
-    text: `Scrivi un file STL in formato testo (ASCII) di una staffa a L con un foro passante. L'unità è il millimetro.
+    id: 'adv-stl-staffa', category: MESH, name: 'STL: L-bracket with square hole',
+    text: `Write a text-format (ASCII) STL file of an L-shaped bracket with a through hole. The unit is the millimetre.
 
-Forma:
-- profilo a L nel piano XY, con vertici (0,0), (40,0), (40,10), (15,10), (15,30), (0,30)
-- estruso lungo Z da 0 a 20
-- foro quadrato verticale nella parte bassa: X da 20 a 30, Z da 5 a 15, attraversa tutto lo spessore da Y 0 a Y 10
+Shape:
+- L-shaped profile in the XY plane, with vertices (0,0), (40,0), (40,10), (15,10), (15,30), (0,30)
+- extruded along Z from 0 to 20
+- vertical square hole in the lower part: X from 20 to 30, Z from 5 to 15, passing through the full thickness from Y 0 to Y 10
 
-Vincoli:
-- usa solo i 20 vertici geometrici necessari, 12 del profilo e 8 del foro: nessun punto aggiunto sui lati
-- esattamente 40 triangoli, nessuno di area nulla, nessuna sovrapposizione
-- superficie chiusa: ogni spigolo appartiene a due triangoli; nessun vertice cade a metà di uno spigolo altrui
-- vertici in senso antiorario visti da fuori e normale unitaria coerente su ogni facet; le pareti del foro guardano verso l'interno del foro
-- sintassi STL completa, da «solid staffa» a «endsolid staffa»
+Constraints:
+- use only the 20 geometric vertices needed, 12 for the profile and 8 for the hole: no points added along the sides
+- exactly 40 triangles, none with zero area, no overlaps
+- closed surface: every edge belongs to two triangles; no vertex falls partway along another triangle's edge
+- vertices counterclockwise when viewed from outside and a consistent unit normal on every facet; the walls of the hole face the inside of the hole
+- complete STL syntax, from "solid bracket" to "endsolid bracket"
 
-Attenzione: le facce a L non sono convesse e quelle forate non si possono coprire con due triangoli.
+Note: the L-shaped faces are not convex, and the faces with the hole cannot be covered with two triangles.
 
-Rispondi con un solo blocco ${F}stl completo, poi una riga con numero di triangoli, area totale e volume.`,
-    check: `Nell'anteprima 3D:
-- 40 triangoli, nessun triangolo di area nulla
-- dimensioni 40 × 30 × 20
-- solido chiuso: sì
-- superficie 4.400 mm², volume 13.000 mm³
+Reply with a single complete ${F}stl block, then one line with the number of triangles, total area and volume.`,
+    check: `In the 3D preview:
+- 40 triangles, no zero-area triangles
+- dimensions 40 × 30 × 20
+- closed solid: yes
+- surface area 4,400 mm², volume 13,000 mm³
 
-Nell'STL i vertici si ripetono a ogni triangolo: il visore ne conta 120, ma le posizioni distinte devono essere 20.
-Guarda il foro lungo Y: deve essere aperto da entrambe le parti. Volume 14.000 vuol dire che il foro manca; «solido chiuso: no» indica facce mancanti o rovesciate.`,
+In STL the vertices are repeated for every triangle: the viewer counts 120, but there must be 20 distinct positions.
+Look at the hole along Y: it must be open on both sides. A volume of 14,000 means the hole is missing; "closed solid: no" indicates missing or reversed faces.`,
   },
   {
-    id: 'adv-vincoli-turni', category: RULES, name: 'Vincoli: otto turni, una soluzione',
-    text: `Assegna otto persone a otto turni: quattro giorni (lunedì, martedì, mercoledì, giovedì), ciascuno con una mattina e un pomeriggio. Una persona per turno e un turno per persona.
+    id: 'adv-vincoli-turni', category: RULES, name: 'Constraints: eight shifts, one solution',
+    text: `Assign eight people to eight shifts: four days (Monday, Tuesday, Wednesday, Thursday), each with a morning and an afternoon. One person per shift and one shift per person.
 
-Persone: Ada, Bruno, Carla, Dario, Elena, Fabio, Gina, Hugo.
+People: Ada, Bruno, Carla, Dario, Elena, Fabio, Gina, Hugo.
 
-Vincoli:
-1. Ada lavora in un giorno precedente a quello di Bruno.
-2. Carla lavora di mattina e mai il lunedì.
-3. Dario ed Elena lavorano lo stesso giorno.
-4. Fabio lavora di pomeriggio.
-5. Gina lavora esattamente il giorno dopo Fabio.
-6. Hugo e Bruno lavorano in fasce diverse, uno di mattina e l'altro di pomeriggio.
-7. Elena lavora di pomeriggio.
-8. Hugo non lavora né lunedì né giovedì.
-9. Carla lavora in un giorno precedente a quello di Dario.
-10. Bruno lavora in un giorno precedente a quello di Carla.
+Constraints:
+1. Ada works on an earlier day than Bruno.
+2. Carla works in the morning and never on Monday.
+3. Dario and Elena work on the same day.
+4. Fabio works in the afternoon.
+5. Gina works exactly the day after Fabio.
+6. Hugo and Bruno work in different slots, one in the morning and the other in the afternoon.
+7. Elena works in the afternoon.
+8. Hugo works on neither Monday nor Thursday.
+9. Carla works on an earlier day than Dario.
+10. Bruno works on an earlier day than Carla.
 
-Consegna:
-- la tabella dei turni
-- una dimostrazione che la soluzione è unica, passo per passo, citando i numeri dei vincoli
-- quante soluzioni esistono togliendo soltanto il vincolo 10, elencandole tutte
-- la verifica dei dieci vincoli sulla soluzione finale, uno per riga`,
-    check: `Soluzione unica:
-lunedì: Ada mattina, Fabio pomeriggio
-martedì: Bruno mattina, Gina pomeriggio
-mercoledì: Carla mattina, Hugo pomeriggio
-giovedì: Dario mattina, Elena pomeriggio
+Deliverables:
+- the shift table
+- a step-by-step proof that the solution is unique, citing the constraint numbers
+- how many solutions exist when only constraint 10 is removed, listing them all
+- a check of the ten constraints against the final solution, one per line`,
+    check: `Unique solution:
+Monday: Ada morning, Fabio afternoon
+Tuesday: Bruno morning, Gina afternoon
+Wednesday: Carla morning, Hugo afternoon
+Thursday: Dario morning, Elena afternoon
 
-Senza il vincolo 10 le soluzioni sono 4: quella sopra e altre tre, con Ada, Fabio, Gina, Dario ed Elena negli stessi turni.
-- Carla martedì mattina, Bruno mercoledì mattina, Hugo mercoledì pomeriggio
-- Carla martedì mattina, Hugo mercoledì mattina, Bruno mercoledì pomeriggio
-- Hugo martedì mattina, Carla mercoledì mattina, Bruno mercoledì pomeriggio
-Una tabella giusta senza dimostrazione dell'unicità vale solo in parte.`,
+Without constraint 10 there are 4 solutions: the one above and three others, with Ada, Fabio, Gina, Dario and Elena in the same shifts.
+- Carla Tuesday morning, Bruno Wednesday morning, Hugo Wednesday afternoon
+- Carla Tuesday morning, Hugo Wednesday morning, Bruno Wednesday afternoon
+- Hugo Tuesday morning, Carla Wednesday morning, Bruno Wednesday afternoon
+A correct table without a proof of uniqueness earns only partial credit.`,
   },
   {
-    id: 'adv-vincoli-officina', category: RULES, name: 'Vincoli: pianificare un fermo impianto',
-    text: `Un'officina deve completare sette attività nel minor tempo possibile. Ha due tecnici e un solo ponte sollevatore. Un'attività iniziata non si interrompe.
+    id: 'adv-vincoli-officina', category: RULES, name: 'Constraints: plan a plant shutdown',
+    text: `A workshop must complete seven activities in the shortest possible time. It has two technicians and a single vehicle lift. Once started, an activity cannot be interrupted.
 
-| Attività | Durata (ore) | Dopo | Tecnici | Ponte |
+| Activity | Duration (hours) | After | Technicians | Lift |
 |---|---|---|---|---|
-| A | 3 | nessuna | 1 | no |
-| B | 2 | nessuna | 1 | sì |
-| C | 4 | A | 1 | sì |
-| D | 2 | A e B | 1 | no |
+| A | 3 | none | 1 | no |
+| B | 2 | none | 1 | yes |
+| C | 4 | A | 1 | yes |
+| D | 2 | A and B | 1 | no |
 | E | 3 | B | 2 | no |
-| F | 2 | C e D | 1 | sì |
-| G | 1 | E e F | 2 | no |
+| F | 2 | C and D | 1 | yes |
+| G | 1 | E and F | 2 | no |
 
-Un'attività può cominciare nell'istante in cui finiscono le precedenti e si liberano le risorse. I tempi partono da zero.
+An activity may start at the instant its predecessors finish and the resources become free. Times start at zero.
 
-1. Trova un piano di durata minima. Per ogni attività indica inizio, fine, tecnici e uso del ponte.
-2. Dimostra che non si può fare di meglio. La sola somma del cammino critico non basta: spiega che cosa aggiunge il limite dei tecnici.
-3. Riporta ora per ora quanti tecnici sono occupati e se il ponte è in uso.
-4. Un secondo ponte accorcerebbe il piano? E un terzo tecnico, con un solo ponte? Calcola la nuova durata minima nei due casi, separatamente.
+1. Find a plan of minimum duration. For each activity give start, end, technicians and lift usage.
+2. Prove that it is impossible to do better. The critical path total alone is not enough: explain what the limit on technicians adds.
+3. Report hour by hour how many technicians are busy and whether the lift is in use.
+4. Would a second lift shorten the plan? What about a third technician, with a single lift? Calculate the new minimum duration in the two cases, separately.
 
-Chiudi con un oggetto JSON in un blocco ${F}json: {"durata":0,"inizi":{"A":0,"B":0,"C":0,"D":0,"E":0,"F":0,"G":0},"con_due_ponti":0,"con_tre_tecnici":0}`,
-    check: `Durata minima: 13 ore. Un piano valido: A 0, B 0, C 3, D 3, E 7, F 10, G 12. Ne esistono altri con la stessa durata: controlla precedenze, al massimo 2 tecnici per volta e ponte mai doppio (B, C, F).
+Finish with a JSON object in a ${F}json block: {"duration":0,"starts":{"A":0,"B":0,"C":0,"D":0,"E":0,"F":0,"G":0},"with_two_lifts":0,"with_three_technicians":0}`,
+    check: `Minimum duration: 13 hours. A valid plan: A 0, B 0, C 3, D 3, E 7, F 10, G 12. Others exist with the same duration: check precedences, at most 2 technicians at a time and the lift never double-booked (B, C, F).
 
-Il cammino critico A, C, F, G dura 10 ore e non basta: E occupa entrambi i tecnici per 3 ore, quindi non può sovrapporsi a nessuna attività. A, C, F e G sono in sequenza e anche E va messa in fila: 10 + 3 = 13.
+The critical path A, C, F, G lasts 10 hours and is not enough: E occupies both technicians for 3 hours, so it cannot overlap with any activity. A, C, F and G are sequential and E must be placed in line too: 10 + 3 = 13.
 
-Con due ponti: 13 ore, nessun guadagno. Con tre tecnici e un ponte: 10 ore, cioè il cammino critico.`,
+With two lifts: 13 hours, no gain. With three technicians and one lift: 10 hours, i.e. the critical path.`,
   },
   {
-    id: 'adv-vincoli-portafoglio', category: RULES, name: 'Vincoli: scegliere i progetti',
-    text: `Hai 50 mila euro e otto progetti. Trova il gruppo con il valore totale più alto. Ogni progetto si fa per intero oppure non si fa.
+    id: 'adv-vincoli-portafoglio', category: RULES, name: 'Constraints: choose the projects',
+    text: `You have 50 thousand euros and eight projects. Find the group with the highest total value. Each project is either done in full or not at all.
 
-| Progetto | Costo (k€) | Valore |
+| Project | Cost (k€) | Value |
 |---|---|---|
 | A | 14 | 21 |
 | B | 9 | 13 |
@@ -398,24 +398,24 @@ Con due ponti: 13 ore, nessun guadagno. Con tre tecnici e un ponte: 10 ore, cio�
 | G | 8 | 9 |
 | H | 5 | 6 |
 
-Vincoli:
-- il costo totale non supera 50
-- C richiede G
-- F richiede D
-- A e F non possono stare insieme
-- serve almeno uno fra B e H
+Constraints:
+- the total cost does not exceed 50
+- C requires G
+- F requires D
+- A and F cannot be together
+- at least one of B and H is needed
 
-Consegna:
-1. il gruppo migliore con costo e valore
-2. il secondo miglior valore possibile e tutti i gruppi che lo raggiungono
-3. la dimostrazione che il primo è ottimo, senza limitarti a dire di aver provato tutte le combinazioni: usa almeno un limite superiore per escludere interi casi
-4. una regola che sceglie un progetto alla volta in base al rapporto valore/costo: descrivila con precisione, applicala e spiega perché in generale non garantisce il gruppo migliore
-5. come cambia il gruppo migliore se il costo di E sale da 6 a 7`,
-    check: `1. A, C, E, G, H: costo 50, valore 73. È l'unico gruppo con questo valore.
-2. Secondo valore: 70, con due gruppi: A, B, C, G (costo 48) e B, C, D, G, H (costo 50).
-5. Con E a 7 il gruppo migliore vale 70 e i due gruppi del punto 2 sono entrambi ottimi: A, C, E, G, H costerebbe 51.
+Deliverables:
+1. the best group with its cost and value
+2. the second-best possible value and all the groups that reach it
+3. a proof that the first is optimal, without merely saying that you tried every combination: use at least one upper bound to rule out entire cases
+4. a rule that chooses one project at a time based on the value/cost ratio: describe it precisely, apply it and explain why it does not guarantee the best group in general
+5. how the best group changes if the cost of E rises from 6 to 7`,
+    check: `1. A, C, E, G, H: cost 50, value 73. It is the only group with this value.
+2. Second-best value: 70, with two groups: A, B, C, G (cost 48) and B, C, D, G, H (cost 50).
+5. With E at 7 the best group is worth 70 and the two groups from point 2 are both optimal: A, C, E, G, H would cost 51.
 
-Controlla a mano che ogni gruppo citato rispetti C con G, F con D, A senza F, almeno uno fra B e H. Per il punto 4 conta che la regola usata sia dichiarata e applicata con coerenza, soprattutto quando C o F richiedono un altro progetto.`,
+Check by hand that every group cited respects C with G, F with D, A without F, at least one of B and H. For point 4, what matters is that the rule used is stated and applied consistently, especially when C or F require another project.`,
   },
 ];
 

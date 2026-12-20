@@ -55,18 +55,20 @@ for (const g of guide) {
   for (const k of ['title', 'lead', 'when', 'skip', 'example', 'expect', 'result', 'next', 'differs']) assert(g[k] && g[k].trim(), `${g.id}: ${k}`);
   assert.deepStrictEqual(g.with || [], DEPENDENCIES[g.id] || [], `supporti: ${g.id}`);
   if (!g.step) assert(DEPENDENCIES[g.used].includes(g.id), `usata da: ${g.id}`);
+  for (const v of Object.values(g)) assert(!/[àèéìòù«»]/i.test(String(v)), `inglese: ${g.id}`);
+  assert(g.example.endsWith('Reply in English.'), `lingua: ${g.id}`);
   assert(!g.example.startsWith('/'), `in chat un comando accumulerebbe le fasi: ${g.id}`);
   assert.strictEqual((g.example.match(/```/g) || []).length % 2, 0, g.id);
 }
 
 // I quattro difetti promessi dall'esempio di revisione ci sono davvero.
 const diff = /```diff\n([\s\S]*?)```/.exec(guide.find(g => g.id === 'code-review').example)[1].replace(/^\+/gm, '');
-const { postoLiberato, conferma } = vm.runInNewContext(diff + '\n;({ postoLiberato, conferma })');
-assert.throws(() => postoLiberato({ attesa: [] }, 0), /undefined/);
-const corso = { attesa: [{ socio: 'Ada' }], iscritti: [] };
-postoLiberato(corso, 0);
-assert.strictEqual(corso.offerta.scadenza, 7200, 'secondi al posto di millisecondi');
-assert(conferma(corso, 'Ada', 9e9), 'scadenza non controllata');
-assert(conferma(corso, 'Ada', 9e9) && corso.iscritti.length === 2, 'conferma ripetibile');
+const { placeFreed, confirmOffer } = vm.runInNewContext(diff + '\n;({ placeFreed, confirmOffer })');
+assert.throws(() => placeFreed({ waiting: [] }, 0), /undefined/);
+const course = { waiting: [{ member: 'Ada' }], enrolled: [] };
+placeFreed(course, 0);
+assert.strictEqual(course.offer.expiresAt, 7200, 'seconds instead of milliseconds');
+assert(confirmOffer(course, 'Ada', 9e9), 'expiry not checked');
+assert(confirmOffer(course, 'Ada', 9e9) && course.enrolled.length === 2, 'repeatable confirmation');
 
 console.log('skill-pack: ok');

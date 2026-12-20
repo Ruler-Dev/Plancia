@@ -91,15 +91,15 @@ function setState(patch) {
 
 async function start(presetId) {
   if (child || state.status === 'starting' || state.status === 'ready') {
-    throw new Error('C\'è già un modello acceso: fermalo prima.');
+    throw new Error('A model is already running: stop it first.');
   }
   const preset = cfg.loadPresets().find((p) => p.id === presetId);
-  if (!preset) throw new Error(`Preset sconosciuto: ${presetId}`);
+  if (!preset) throw new Error(`Unknown preset: ${presetId}`);
   if (preset.disabled) throw new Error(preset.disabled);
   const miss = missingFiles(preset);
-  if (miss.length) throw new Error('File mancanti:\n' + miss.join('\n'));
+  if (miss.length) throw new Error('Missing files:\n' + miss.join('\n'));
   if (await portBusy(preset.port)) {
-    throw new Error(`La porta ${preset.port} è occupata: un altro server è acceso (per esempio da "qwen start"). Fermalo prima.`);
+    throw new Error(`Port ${preset.port} is in use: another server is running (for example, from "qwen start"). Stop it first.`);
   }
 
   const args = (preset.args || []).map((a) => String(a).replace('{port}', preset.port));
@@ -108,9 +108,9 @@ async function start(presetId) {
   const logFile = path.join(cfg.LOGS, `${preset.id}-${stamp}.log`);
   logStream = fs.createWriteStream(logFile, { flags: 'a' });
 
-  log(`── avvio ${preset.name} (${preset.engine}) sulla porta ${preset.port}`, 'app');
+  log(`── starting ${preset.name} (${preset.engine}) on port ${preset.port}`, 'app');
   log(`${preset.exe} ${args.join(' ')}`, 'app');
-  activity.add('motore', 'info', `Avvio di «${preset.name}» (motore ${preset.engine}, porta ${preset.port}): caricamento in corso.`);
+  activity.add('motore', 'info', `Starting “${preset.name}” (engine ${preset.engine}, port ${preset.port}): loading.`);
   const label = preset.name;
 
   if(require('./gpu').managed(preset)) {
@@ -127,23 +127,23 @@ async function start(presetId) {
   child.stdout.on('data', (d) => log(d, 'out'));
   child.stderr.on('data', (d) => log(d, 'err'));
   child.on('error', (e) => {
-    log(`avvio fallito: ${e.message}`, 'app');
-    if (child === me) { child = null; stopHealth(); setState({ status: 'failed', error: e.message, pid: null }); activity.add('motore', 'bad', `«${label}» non è partito: ${e.message}`); }
+    log(`start failed: ${e.message}`, 'app');
+    if (child === me) { child = null; stopHealth(); setState({ status: 'failed', error: e.message, pid: null }); activity.add('motore', 'bad', `“${label}” did not start: ${e.message}`); }
   });
   child.on('exit', (code) => {
     if (child !== me) return;
     child = null;
     stopHealth();
     const wasStopping = state.status === 'stopping';
-    log(`── processo terminato (codice ${code})`, 'app');
+    log(`── process exited (code ${code})`, 'app');
     if (logStream) { logStream.end(); logStream = null; }
     if (wasStopping) {
       const why = state.error;
       setState({ status: 'stopped', presetId: null, pid: null, port: null, modelId: null, progress: null, message: null, error: null });
-      activity.add('motore', why ? 'warn' : 'info', why ? `«${label}» fermato: ${why}` : `«${label}» fermato: memoria liberata.`);
+      activity.add('motore', why ? 'warn' : 'info', why ? `“${label}” stopped: ${why}` : `“${label}” stopped: memory released.`);
     } else {
-      setState({ status: 'failed', pid: null, progress: null, error: `Il server è uscito con codice ${code}. Guarda il log.` });
-      activity.add('motore', 'bad', `«${label}» si è chiuso da solo (codice ${code}). Guarda il log del motore.`);
+      setState({ status: 'failed', pid: null, progress: null, error: `The server exited with code ${code}. Check the log.` });
+      activity.add('motore', 'bad', `“${label}” exited unexpectedly (code ${code}). Check the engine log.`);
     }
   });
 
@@ -166,9 +166,9 @@ function watchHealth(preset) {
       try { const j = JSON.parse(r.body); if (j && j.loaded === false) loaded = false; } catch { /* non JSON: 200 basta */ }
       if (loaded && state.status === 'starting') {
         const secs = Math.round((Date.now() - state.startedAt) / 1000);
-        log(`── modello pronto in ${secs}s`, 'app');
+        log(`── model ready in ${secs}s`, 'app');
         setState({ status: 'ready', loadSecs: secs, progress: 1, message: null });
-        activity.add('motore', 'ok', `«${preset.name}» è pronto: caricato in ${secs} s.`);
+        activity.add('motore', 'ok', `“${preset.name}” is ready: loaded in ${secs} s.`);
       }
     } else if (r && state.status === 'starting') {
       try {
@@ -177,11 +177,11 @@ function watchHealth(preset) {
         if (p != null || j.message) setState({ progress: p, message: j.message || null });
       } catch { /* risposta non JSON */ }
     } else if (!r && state.status === 'ready') {
-      log('attenzione: /health non risponde', 'app');
+      log('warning: /health is not responding', 'app');
     }
     if (state.status === 'starting' && Date.now() > deadline) {
-      log(`── tempo di caricamento scaduto (${preset.loadTimeoutSec || 1800}s)`, 'app');
-      setState({ error: 'Tempo di caricamento scaduto.' });
+      log(`── loading timed out (${preset.loadTimeoutSec || 1800}s)`, 'app');
+      setState({ error: 'Loading timed out.' });
       stop();
       return;
     }
@@ -197,8 +197,8 @@ function stop() {
     if (!child) return resolve(false);
     const pid = child.pid;
     setState({ status: 'stopping' });
-    log('── arresto del server', 'app');
-    activity.add('motore', 'info', 'Arresto richiesto: il motore viene chiuso.');
+    log('── stopping the server', 'app');
+    activity.add('motore', 'info', 'Stop requested: the engine is shutting down.');
     // /T: anche i figli (Strata e Basalt tengono il motore come processo figlio).
     execFile('taskkill', ['/PID', String(pid), '/T', '/F'], { windowsHide: true }, () => resolve(true));
   });
@@ -225,13 +225,13 @@ async function probeExternal() {
     const modelId = match ? match.modelId : ids[0];
     if (state.status !== 'external' || state.port !== port || state.modelId !== modelId) {
       setState({ status: 'external', presetId: match ? match.id : null, port, modelId, pid: null, error: null, progress: null, message: null, startedAt: null, loadSecs: null });
-      activity.add('motore', 'info', `Trovato un modello acceso fuori da Plancia sulla porta ${port} (${modelId || 'id sconosciuto'}): viene usato, non fermato.`);
+      activity.add('motore', 'info', `Found a model running outside Plancia on port ${port} (${modelId || 'unknown ID'}): it will be used, not stopped.`);
     }
     return;
   }
   if (state.status === 'external') {
     setState({ status: 'stopped', presetId: null, port: null, modelId: null });
-    activity.add('motore', 'info', 'Il modello acceso fuori da Plancia non risponde più: considerato spento.');
+    activity.add('motore', 'info', 'The model running outside Plancia is no longer responding: it is considered stopped.');
   }
 }
 setInterval(() => { probeExternal().catch(() => {}); }, 5000).unref();
@@ -253,7 +253,7 @@ function activePreset() {
 function plan(presetId, reclaim) {
   return new Promise((resolve, reject) => {
     const preset = cfg.loadPresets().find((p) => p.id === presetId);
-    if (!preset || !preset.plan) return reject(new Error('Questo preset non ha un piano di memoria.'));
+    if (!preset || !preset.plan) return reject(new Error('This preset has no memory plan.'));
     const args = preset.plan.args.slice();
     if (reclaim) args.push('--plan-reclaim-mib', reclaim);
     execFile(preset.plan.exe, args, { cwd: preset.cwd, env: Object.assign({}, process.env, preset.env || {}), windowsHide: true, timeout: 120000, maxBuffer: 8 << 20 },

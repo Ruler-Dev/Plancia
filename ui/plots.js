@@ -2,7 +2,7 @@
 // Una sola scena alla volta. Nessun ciclo di rendering quando il grafico è fermo.
 (() => {
   const palette=['#ff7925','#9756ff','#ffbf62','#e15bb9','#d3acff','#ff5e65','#facda1','#ba82ff'];
-  const modes=['Matrice','Traiettorie','Dispersione','Accuratezza','Prefill','Primo token','Ripetizioni'];
+  const modes=['Matrix','Trajectories','Scatter','Accuracy','Prefill','First token','Repetitions'];
   const valid=Number.isFinite;
   // Ogni curva confronta le ripetizioni con la prima dello stesso prompt.
   // Una esecuzione fissa prompt, skill e parametri per tutti i preset.
@@ -57,10 +57,10 @@
   }
   function mount(el){
     root=el;
-    root.innerHTML='<header class="plot-top"><div><div class="nn-kicker">Laboratorio · WebGL</div><h2>Profili di inferenza</h2></div>'+
-      '<div class="row"><button class="btn sm" data-gl3="reset">Centra</button><button class="btn sm" data-gl3="hide">Disattiva WebGL</button></div></header>'+
+    root.innerHTML='<header class="plot-top"><div><div class="nn-kicker">Lab · WebGL</div><h2>Inference profiles</h2></div>'+
+      '<div class="row"><button class="btn sm" data-gl3="reset">Center</button><button class="btn sm" data-gl3="hide">Disable WebGL</button></div></header>'+
       '<div class="plot-modes">'+modes.map((n,i)=>'<button class="btn sm" data-mode="'+i+'">'+n+'</button>').join('')+'</div>'+
-      '<p class="hint plot-caption"></p><div class="plot-stage"></div><div class="plot-key"></div><div class="plot-prompts"></div><div class="nn-hint plot-help">Trascina per ruotare · Frecce e tasti + / − per navigare · Passa su un punto per i valori</div>';
+      '<p class="hint plot-caption"></p><div class="plot-stage"></div><div class="plot-key"></div><div class="plot-prompts"></div><div class="nn-hint plot-help">Drag to rotate · Use arrow keys and + / − to navigate · Hover over a point for values</div>';
     stage=root.querySelector('.plot-stage');output=root.querySelector('.plot-caption');
     root.onclick=e=>{
       const b=e.target.closest('button');
@@ -77,7 +77,7 @@
   }
   function controls(canvas){
     canvas.tabIndex=0;
-    canvas.setAttribute('aria-label','Grafico WebGL interattivo. I dati sono nella tabella dei risultati.');
+    canvas.setAttribute('aria-label','Interactive WebGL chart. The data is in the results table.');
     canvas.onpointerdown=e=>{if(e.button===0){canvas.setPointerCapture(e.pointerId);drag=e;tip.hidden=true;}};
     canvas.onlostpointercapture=()=>{drag=null;};
     canvas.onpointerleave=()=>{tip.hidden=true;};
@@ -102,14 +102,14 @@
   }
   async function refresh(){
     const token=++version;
-    root.querySelector('[data-gl3=hide]').textContent=hidden?'Attiva WebGL':'Disattiva WebGL';
+    root.querySelector('[data-gl3=hide]').textContent=hidden?'Enable WebGL':'Disable WebGL';
     root.querySelector('[data-gl3=reset]').disabled=hidden;
     for(const b of root.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed',String(+b.dataset.mode===mode));
     stage.hidden=hidden;
     root.querySelector('.plot-help').hidden=hidden;
     const key=root.querySelector('.plot-key');key.hidden=hidden;
     root.querySelector('.plot-prompts').hidden=hidden;
-    if(hidden){output.textContent='WebGL spento. Rimangono disponibili la proiezione leggera e le tabelle.';return;}
+    if(hidden){output.textContent='WebGL is off. The lightweight projection and tables remain available.';return;}
     key.innerHTML=groups.map((g,i)=>'<button class="btn sm ghost" data-series="'+i+'" aria-pressed="'+(i===highlight)+'" style="color:'+palette[i]+'">'+(i+1)+' · '+esc(g.name)+'</button>').join('');
     try{
       if(!renderer){
@@ -117,7 +117,7 @@
         if(token!==version)return;
         const canvas=document.createElement('canvas');
         context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
-        if(!context)throw Error('WebGL 2 non disponibile');
+        if(!context)throw Error('WebGL 2 unavailable');
         renderer=new gl.WebGLRenderer({canvas,context,alpha:true,antialias:true});
         camera=new gl.OrthographicCamera(-1,1,1,-1,.1,80);
         overlay=document.createElement('canvas');overlay.className='labels';overlay.setAttribute('aria-hidden','true');
@@ -131,7 +131,7 @@
   }
   function fallback(){
     hidden=true;suspend();refresh();
-    output.textContent='WebGL 2 non disponibile. Usa il grafico leggero e i valori esatti qui sotto.';
+    output.textContent='WebGL 2 is unavailable. Use the lightweight chart and exact values below.';
   }
   function update(el,rows,running){
     const signature=JSON.stringify([running,rows]);
@@ -175,13 +175,13 @@
     const yMax=mode===3?100:mode===6?Math.max(110,peak('ratio',cycles.flat())):peak(metric);
     const height=v=>v*3.65/yMax;
     const message=[
-      'Altezza media di decode per prompt e serie in tok/s. Ogni riga corrisponde a una serie.',
-      'Decode in tok/s per prova, in ordine cronologico all’interno di ogni serie. I vuoti interrompono la linea.',
-      'Una sfera per prova con tutte e tre le misure. Altezza del decode, larghezza del prefill e profondità del tempo al primo token.',
-      'Percentuale media di campi corretti per esercizio e serie. I dischi sul piano indicano zero.',
-      'Prefill medio per prompt e serie in tok/s. Le colonne più alte indicano maggiore velocità.',
-      'Tempo medio al primo token per prompt e serie in ms. Le colonne più basse indicano una risposta più rapida.',
-      'Ripetizioni · Mediana del decode rispetto alla prima prova (100%). Ogni rapporto usa la stessa esecuzione, configurazione, fonte e prompt. Servono almeno due prove riuscite.'
+      'Height shows average decode speed in tok/s by prompt and series. Each row is one series.',
+      'Decode speed in tok/s per trial, in chronological order within each series. Missing values break the line.',
+      'One sphere per trial with all three metrics. Height shows decode, width shows prefill, and depth shows time to first token.',
+      'Average percentage of correct fields by task and series. Spheres on the base plane indicate zero.',
+      'Average prefill speed in tok/s by prompt and series. Taller columns are faster.',
+      'Average time to first token in ms by prompt and series. Shorter columns mean a faster response.',
+      'Repetitions · Median decode speed relative to the first trial (100%). Each ratio uses the same run, configuration, source and prompt. At least two successful trials are required.'
     ];
     const barrels=[0,3,4,5].includes(mode), xMax=peak('prefill'),zMax=peak('delay');
     const count=Math.max(1,...(mode===6?cycles:series).map(a=>a.length));
@@ -191,7 +191,7 @@
       path([V(-4,y,2.64),V(-4,y,-2.64),V(4,y,-2.64)],0x896499,.26);
       label(V(-4.42,y,2.64),num(yMax*i/4,1)+(unit==='%'?'%':''));
     }
-    label(V(-4,4.14,2.64),['Decode tok/s','Decode tok/s','Decode tok/s','Score','Prefill tok/s','TTFT ms','Decode relativo'][mode],'#ffaf74');
+    label(V(-4,4.14,2.64),['Decode tok/s','Decode tok/s','Decode tok/s','Score','Prefill tok/s','TTFT ms','Relative decode'][mode],'#ffaf74');
     if(barrels){
       prompts.forEach(([id,name],i)=>label(V(slot(i,prompts.length,8),0,3.06),'P'+(i+1)));
     }else if(mode===6){
@@ -201,7 +201,7 @@
       label(V(3,0,3),'Prefill · '+num(xMax)+' tok/s','#d4a9ff');
       label(V(4,0,-2.84),'TTFT · '+num(zMax)+' ms','#ffa633');
     }else{
-      label(V(-3.7,0,3),'Prova 1');label(V(3.7,0,3),'Prova '+count);
+      label(V(-3.7,0,3),'Trial 1');label(V(3.7,0,3),'Trial '+count);
     }
     series.forEach((rows,i)=>{
       const ink=palette[i],alpha=highlight===-1||highlight===i?1:.13;
@@ -231,7 +231,7 @@
           if(!r){path(points,ink,alpha);points=[];continue;}
           const pos=V(slot(j,count,8),height(r.ratio),z);
           points.push(pos);
-          mark(pos,'Ripetizione '+r.iteration+'\n'+num(r.ratio,1)+'% · n = '+int(r.n));
+          mark(pos,'Repetition '+r.iteration+'\n'+num(r.ratio,1)+'% · n = '+int(r.n));
         }
         path(points,ink,alpha);
       }else{
@@ -241,7 +241,7 @@
           if(mode===2&&(!valid(r.delay)||!valid(r.prefill)))return;
           const x=mode===2?8*r.prefill/xMax-4:slot(j,count,8);
           const pos=V(x,height(r.speed),mode===2?2.64-5.28*r.delay/zMax:z);
-          let desc=r.label+' · prova '+(j+1)+'\n'+num(r.speed,2)+' tok/s';
+          let desc=r.label+' · trial '+(j+1)+'\n'+num(r.speed,2)+' tok/s';
           if(mode===2){
             desc+='\nPrefill '+num(r.prefill)+' tok/s · '+num(r.delay)+' ms';
             path([pos,V(x,0,pos.z)],ink,.3*alpha);
@@ -253,8 +253,8 @@
     });
     if(!marks.length){sphere.dispose();box.dispose();}
     const clipped=barrels&&new Set(data.map(r=>r.prompt)).size>prompts.length;
-    output.textContent=message[mode]+(limited?' Prime 8 serie.':'')+(clipped?' Primi 12 prompt.':'')+
-      (!marks.length?' Nessuna misura disponibile con questi filtri.':'');
+    output.textContent=message[mode]+(limited?' First 8 series.':'')+(clipped?' First 12 prompts.':'')+
+      (!marks.length?' No measurements match these filters.':'');
     root.querySelector('.plot-prompts').innerHTML=barrels?prompts.map(([,name],i)=>'<span><b>P'+(i+1)+'</b> '+esc(name)+'</span>').join(''):'';
     stage.hidden=!marks.length;
     root.querySelector('.plot-help').hidden=!marks.length;

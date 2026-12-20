@@ -4,14 +4,15 @@
   let scoped = false, results = [], note = {}, tokens = [], trail = [], guide = null, pending = 0;
   const selected = new Set(), count = 24;
   const get = s => root.querySelector(s);
-  let shared, lang='it', field='all', sort='best';
-  const display=x=>lang==='en' && x.en || x;
-  const en=()=>lang==='en';
+  let shared, lang='en', field='all', sort='best';
+  const display=x=>en() && x.en || x;
+  // English is the default. “both” reads English first, with the Italian text below it.
+  const en=()=>lang!=='it', spoken=()=>en()?'en':'it';
   const say=(it,eng)=>en()?eng:it;
-  const collator=new Intl.Collator('it',{numeric:true,sensitivity:'base'});
+  const collator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
   const alpha=(a,b)=>collator.compare(display(a).term,display(b).term);
   const home=x=>data[Number(x.key.split('.')[0])];
-  const EXAMPLES=['come ridurre la latenza','ombre che sfarfallano','query lenta','il modello inventa le risposte','contrasto colore','race condition'];
+  const EXAMPLES=['first token latency','jagged edges','slow query','model invents facts','color contrast','race condition'];
 
   // Le guide e la ricerca stanno in un modulo a parte: se manca, i glossari restano consultabili.
   let helper;
@@ -52,10 +53,10 @@
     const query=search.value.trim();
     if(!query)return search.focus();
     const candidates=find(query,true).rows.map(r=>r.entry).filter(x=>!scoped||home(x)===group).slice(0,10);
-    prompt('Quale termine tecnico corrisponde a questa descrizione? '+query+'\nConfronta le interpretazioni più plausibili, motiva la scelta e indica un criterio pratico per distinguerle. Se manca un dettaglio, chiedimelo. Distingui le ipotesi dai termini del glossario.\n'+format(candidates));
+    prompt('Which technical term matches this description? '+query+'\nCompare the most plausible interpretations, justify your choice and give a practical way to tell them apart. If a detail is missing, ask me. Keep assumptions separate from glossary terms.\n'+format(candidates));
   }
   function chat(x){
-    const row=display(x),d=guide?.explain(x,home(x),data,lang);
+    const row=display(x),d=guide?.explain(x,home(x),data,spoken());
     const name=en()&&home(x).en?.name||x.group;
     if(en())return prompt('Explain '+row.term+' in '+name+' in detail. '+row.definition+'\nWork through this example, explain the mechanism and contrast it with a common misconception. '+row.example+
       (d?.contrast?'\nAlso compare it with '+d.contrast.term+': '+d.contrast.definition:'')+(d?'\nFinish with a check I can run myself. Starting point: '+d.ask:''));
@@ -72,21 +73,21 @@
   }
   function mount(el) {
     root = el;
-    root.innerHTML = `<header class="gl-title"><div><h2>Glossari</h2><p class="hint" id="gl-count"></p></div>
+    root.innerHTML = `<header class="gl-title"><div><h2>Glossaries</h2><p class="hint" id="gl-count"></p></div>
       <button class="btn ghost" data-gl="atlas">LLM Wiki ↗</button>
-      <button class="btn ghost" data-gl="refresh">Aggiorna</button></header>
+      <button class="btn ghost" data-gl="refresh">Refresh</button></header>
       <div class="gl-search"><div class="gl-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
-        <input type="search" autocomplete="off" spellcheck="false" placeholder="Cerca un termine o descrivi il problema" aria-label="Cerca termine, definizione o esempio" aria-describedby="gl-hint">
-        <kbd aria-hidden="true">/</kbd><button class="btn ghost sm" data-gl="clear" hidden>Cancella</button></div>
-      <div class="gl-options"><select aria-label="Campo di ricerca" data-field><option value="all">Tutti i campi</option><option value="name">Nome</option><option value="def">Definizione</option><option value="similar">Concetti simili</option></select>
-      <select aria-label="Ordine dei risultati" data-sort><option value="best">Più pertinenti</option><option value="az">A–Z</option></select>
-      <select aria-label="Lingua delle voci" data-language><option value="it">Italiano</option><option value="en">English · automatic</option><option value="both">IT + EN</option></select>
-      <button class="btn sm" data-gl="ask" title="Prepara la domanda con i candidati più vicini, poi premi Invia in chat">Chiedi all’agente ↗</button></div>
+        <input type="search" autocomplete="off" spellcheck="false" placeholder="Search for a term or describe the problem" aria-label="Search terms, definitions or examples" aria-describedby="gl-hint">
+        <kbd aria-hidden="true">/</kbd><button class="btn ghost sm" data-gl="clear" hidden>Clear</button></div>
+      <div class="gl-options"><select aria-label="Search field" data-field><option value="all">All fields</option><option value="name">Name</option><option value="def">Definition</option><option value="similar">Similar concepts</option></select>
+      <select aria-label="Result order" data-sort><option value="best">Most relevant</option><option value="az">A–Z</option></select>
+      <select aria-label="Entry language" data-language><option value="en">English</option><option value="it">Italian</option><option value="both">English + Italian</option></select>
+      <button class="btn sm" data-gl="ask" title="Prepares a question with the closest matches. Press Send in chat to ask it.">Ask the agent ↗</button></div>
       <div class="gl-tips" id="gl-hint" aria-live="polite"></div></div>
-      <div class="gl-frame"><nav aria-label="Discipline"></nav><div class="gl-content">
-        <header class="gl-controls"><button class="btn ghost" data-gl="all">Seleziona pagina</button>
-        <button class="btn ghost" data-gl="none">Deseleziona</button><button class="btn ghost" data-gl="md">Esporta .md</button>
-        <button class="btn" data-gl="skill">Crea skill</button></header>
+      <div class="gl-frame"><nav aria-label="Disciplines"></nav><div class="gl-content">
+        <header class="gl-controls"><button class="btn ghost" data-gl="all">Select page</button>
+        <button class="btn ghost" data-gl="none">Deselect all</button><button class="btn ghost" data-gl="md">Export .md</button>
+        <button class="btn" data-gl="skill">Create skill</button></header>
         <div id="gl-list"></div></div></div>`;
     index = get('nav'); list = get('#gl-list'); search = get('input[type=search]');
     list.addEventListener('keydown',e=>{
@@ -183,17 +184,17 @@
   }
   function controls() {
     const btn = get('[data-gl=skill]');
-    btn.textContent = selected.size ? 'Crea skill · ' + int(selected.size) : 'Crea skill';
+    btn.textContent = selected.size ? 'Create skill · ' + int(selected.size) : 'Create skill';
     btn.disabled = get('[data-gl=none]').disabled = !selected.size;
-    get('[data-gl=md]').title = (selected.size ? 'Esporta le voci selezionate' : search.value.trim() ? 'Esporta i risultati' : 'Esporta il glossario aperto') + ' con gli approfondimenti';
+    get('[data-gl=md]').title = (selected.size ? 'Export the selected entries' : search.value.trim() ? 'Export the results' : 'Export the open glossary') + ' with their in-depth guides';
   }
   const chips=items=>items.map(x=>`<button class="gl-chip" data-query="${esc(x)}">${esc(x)}</button>`).join('');
   function tips(q){
-    if(!q)return '<span>Prova</span>'+chips(EXAMPLES);
-    if(!results.length)return '<span>Nessuna voce trovata'+(scoped?' in questa disciplina':'')+'. Prova con meno parole, oppure chiedi all’agente.</span>'+(scoped?'<button class="gl-chip" data-gl="global">Cerca in tutte le discipline</button>':'');
-    if(note.corrected)return '<span>Nessun risultato per «'+esc(q)+'». Ecco le voci per</span>'+chips([note.corrected]);
-    if(note.partial)return '<span>Nessuna voce contiene tutte le parole. Ecco le più vicine'+(note.related?', cercando anche':'')+'</span>'+chips(note.related||[]);
-    return '<span>'+(field==='similar'?'Somiglianza per parole in comune · IT + EN':sort==='az'?'Risultati A–Z':'Prima i nomi che corrispondono, poi definizioni ed esempi')+'</span>';
+    if(!q)return '<span>Try</span>'+chips(EXAMPLES);
+    if(!results.length)return '<span>No entries found'+(scoped?' in this discipline':'')+'. Try fewer words, or ask the agent.</span>'+(scoped?'<button class="gl-chip" data-gl="global">Search all disciplines</button>':'');
+    if(note.corrected)return '<span>No results for “'+esc(q)+'”. Showing entries for</span>'+chips([note.corrected]);
+    if(note.partial)return '<span>No entry contains every word. Showing the closest matches'+(note.related?', also searching for':'')+'</span>'+chips(note.related||[]);
+    return '<span>'+(field==='similar'?'Similarity by shared words, in English and Italian':sort==='az'?'Results A–Z':'Matching names first, then definitions and examples')+'</span>';
   }
   function render() {
     if (!group) return;
@@ -205,7 +206,7 @@
     get('[data-gl=ask]').disabled=!q;
     get('[data-gl=clear]').hidden=!q;
     get('[data-sort]').disabled=!q;
-    index.innerHTML = (q ? '<button data-gl="global" aria-pressed="'+!scoped+'">Tutte le discipline<span>'+found.rows.length+'</span></button>' : '') + data.map((g,i)=>({g,i})).sort((a,b)=>collator.compare(display(a.g).name,display(b.g).name)).map(({g,i}) => {
+    index.innerHTML = (q ? '<button data-gl="global" aria-pressed="'+!scoped+'">All disciplines<span>'+found.rows.length+'</span></button>' : '') + data.map((g,i)=>({g,i})).sort((a,b)=>collator.compare(display(a.g).name,display(b.g).name)).map(({g,i}) => {
       const n=q?counts.get(g.id)||0:g.entries.length;
       return `<button data-group="${i}" ${n?'':'class="none" '}aria-pressed="${group === g && (!q || scoped)}">${esc(display(g).name)}<span>${n}</span></button>`;
     }).join('');
@@ -217,12 +218,12 @@
     get('.gl-tips').innerHTML=tips(q);
     const pages = Math.max(1, Math.ceil(results.length / count));
     page = Math.max(0, Math.min(page, pages - 1));
-    const back=trail.length?`<button class="btn sm" data-gl="back">← Torna a ${esc(display(itemAt(trail.at(-1).key)).term)}</button>`:'';
-    list.innerHTML = `<div class="gl-nav">${back}<h3>${q ? int(results.length) + (results.length===1?' risultato':' risultati') : esc(display(group).name)}</h3>
-      <button class="btn ghost sm" data-gl="prev" ${page ? '' : 'disabled'} aria-label="Pagina precedente">←</button>
-      <span><input data-gl-page type="number" aria-label="Vai alla pagina" min="1" max="${pages}" value="${page+1}"> / ${pages}</span>
-      <button class="btn ghost sm" data-gl="next" ${page + 1 === pages ? 'disabled' : ''} aria-label="Pagina successiva">→</button></div>
-      <p class="hint">${q ? (scoped ? esc(display(group).name) : 'Ricerca su tutte le discipline') : esc(display(group).description||'')}</p><div class="gl-cards">` +
+    const back=trail.length?`<button class="btn sm" data-gl="back">← Back to ${esc(display(itemAt(trail.at(-1).key)).term)}</button>`:'';
+    list.innerHTML = `<div class="gl-nav">${back}<h3>${q ? int(results.length) + (results.length===1?' result':' results') : esc(display(group).name)}</h3>
+      <button class="btn ghost sm" data-gl="prev" ${page ? '' : 'disabled'} aria-label="Previous page">←</button>
+      <span><input data-gl-page type="number" aria-label="Go to page" min="1" max="${pages}" value="${page+1}"> / ${pages}</span>
+      <button class="btn ghost sm" data-gl="next" ${page + 1 === pages ? 'disabled' : ''} aria-label="Next page">→</button></div>
+      <p class="hint">${q ? (scoped ? esc(display(group).name) : 'Searching all disciplines') : esc(display(group).description||'')}</p><div class="gl-cards">` +
       results.slice(page*count, (page+1)*count).map(card).join('') + '</div>';
     list.scrollTop = 0;
     controls();
@@ -234,22 +235,23 @@
   }
   function card(x){
     const row=display(x),g=home(x);
+    const tongue=en()&&x.en?'en':'it';
     return `<article><label><input type="checkbox" data-entry="${x.key}" ${selected.has(x) ? 'checked' : ''}>
-        <strong>${text(row.term)}</strong></label><p>${text(row.definition)}</p><div>${text(row.example)}</div>
-        ${lang==='both'&&x.en?'<section lang="en"><b>'+text(x.en.term)+'</b><p>'+text(x.en.definition)+'</p><p>'+text(x.en.example)+'</p></section>':''}
-        ${lang!=='it'&&!x.en?'<small class="gl-only">'+say('Solo in italiano','Italian only')+'</small>':''}
-        <details data-context="${x.key}"><summary>${say('Approfondisci e confronta','Go deeper and compare')}</summary></details>
-        <footer><small>${esc(display(g).name)}</small><button class="btn ghost sm" data-key="${x.key}" data-gl="node">LLM Wiki ↗</button><button class="btn ghost sm" data-key="${x.key}" data-gl="chat">In chat ↗</button></footer></article>`;
+        <strong lang="${tongue}">${text(row.term)}</strong></label><p lang="${tongue}">${text(row.definition)}</p><div lang="${tongue}">${text(row.example)}</div>
+        ${lang==='both'&&x.en?'<section lang="it"><b>'+text(x.term)+'</b><p>'+text(x.definition)+'</p><p>'+text(x.example)+'</p></section>':''}
+        ${lang!=='it'&&!x.en?'<small class="gl-only">Not translated</small>':''}
+        <details data-context="${x.key}"><summary>Go deeper and compare</summary></details>
+        <footer><small>${esc(display(g).name)}</small><button class="btn ghost sm" data-key="${x.key}" data-gl="node">LLM Wiki ↗</button><button class="btn ghost sm" data-key="${x.key}" data-gl="chat">Open in chat ↗</button></footer></article>`;
   }
   const link=(x,label)=>`<button class="gl-chip" data-gl="go" data-key="${x.entry.key}" title="${esc(x.definition)}">${esc(label||x.term)}</button>`;
   function fill(el){
     if(el.children.length>1)return;
     const x=itemAt(el.dataset.context);
-    if(!guide){el.insertAdjacentHTML('beforeend','<p class="hint">Approfondimenti non disponibili: manca il file glossary-guide.js.</p>');return;}
-    const d=guide.explain(x,home(x),data,lang),row=display(x);
+    if(!guide){el.insertAdjacentHTML('beforeend','<p class="hint">In-depth guides are unavailable: glossary-guide.js is missing.</p>');return;}
+    const d=guide.explain(x,home(x),data,spoken()),row=display(x);
     const path=(title,items,label=y=>y.term)=>items.length?`<div><h5>${title}</h5><div class="gl-links">${items.map(y=>link(y,label(y))).join('')}</div></div>`:'';
     const step=(title,body)=>`<li><b>${title}</b><p>${esc(body)}</p></li>`;
-    el.insertAdjacentHTML('beforeend',`<div class="gl-deep"${en()?' lang="en"':''}>
+    el.insertAdjacentHTML('beforeend',`<div class="gl-deep" lang="${spoken()}">
       <p class="gl-tags"><span>${esc(d.kind)}</span><span>${say('Guida del tema','Theme guide')} · ${esc(d.theme)}</span></p>
       <div class="gl-cols"><section><h4>${say('Come usarla','How to use it')}</h4><ol>
         ${step(say('Perché conta','Why it matters'),d.why)}
@@ -266,27 +268,27 @@
     return rows.map(x => {
       const g=home(x),both=lang==='both'&&x.en;
       const part=y=>'## '+y.term+' · '+(y===x?x.group:g.en?.name||x.group)+'\n\n'+y.definition+'\n\n'+y.example;
-      return (both?[x,x.en]:[display(x)]).map(part).concat(deep&&guide?guide.markdown(x,g,data,lang):[]).join('\n\n');
+      return (both?[x.en,x]:[display(x)]).map(part).concat(deep&&guide?guide.markdown(x,g,data,spoken()):[]).join('\n\n');
     }).join('\n\n');
   }
   function download() {
     if (!group) return;
     const url = URL.createObjectURL(new Blob([format(selected.size ? [...selected] : results,true)], {type:'text/markdown;charset=utf-8'}));
-    const a = document.createElement('a'); a.href = url; a.download = selected.size ? 'selezione.md' : search.value.trim() ? 'risultati.md' : group.id + '.md'; a.click();
+    const a = document.createElement('a'); a.href = url; a.download = selected.size ? 'selection.md' : search.value.trim() ? 'results.md' : group.id + '.md'; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   async function save(button) {
     const rows = [...selected];
     if (!rows.length) return;
     const text = 'Use this terminology when answering domain-specific questions.\n\n' + format(rows);
-    if (text.length > 60000) return toast('Seleziona meno termini. Una skill può contenere fino a 60.000 caratteri.', true);
+    if (text.length > 60000) return toast('Select fewer terms. A skill can hold up to 60,000 characters.', true);
     button.disabled = true;
     try {
-      const name = rows[0].group + ' · ' + rows[0].term + (rows.length === 1 ? '' : ' + ' + (rows.length-1));
-      await api('/api/library/save', {kind:'skills', item:{name:name.slice(0,120), category:'Glossari', text}});
+      const name = display(home(rows[0])).name + ' · ' + display(rows[0]).term + (rows.length === 1 ? '' : ' + ' + (rows.length-1));
+      await api('/api/library/save', {kind:'skills', item:{name:name.slice(0,120), category:'Glossaries', text}});
       window.dispatchEvent(new CustomEvent('plancia:library'));
       selected.clear(); render();
-      toast('Skill salvata in Libreria. Puoi precaricarla nella chat o nel benchmark.');
+      toast('Skill saved to the Library. You can preload it in chat or benchmark.');
     } catch (e) { toast(e.message, true); } finally { controls(); }
   }
   async function load(refresh=false) {
@@ -305,7 +307,7 @@
         if (keys.has(x.group + '\n' + x.term)) selected.add(x);
       }));
       group = data.find(g => g.id === group?.id) || data[0];
-      get('#gl-count').textContent = data.length + ' discipline · ' + int(all.length) + ' termini' + (warnings.length ? ' · Alcune voci non disponibili' : '');
+      get('#gl-count').textContent = data.length + ' disciplines · ' + int(all.length) + ' terms' + (warnings.length ? ' · Some entries are unavailable' : '');
       render();
       warm();
     } catch (e) { get('#gl-count').textContent = e.message; } finally { loading = false; }

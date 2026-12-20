@@ -66,12 +66,12 @@
     const rates=rows.map(r=>r.tokS).filter(valid);
     const prefill=rows.map(r=>r.prefillTokS).filter(valid);
     const mean=a=>a.length?num(a.reduce((x,y)=>x+y,0)/a.length,1):'—';
-    const estimated=(key)=>rows.some(r=>r[key]==='proxy')?' · stime incluse':'';
+    const estimated=(key)=>rows.some(r=>r[key]==='proxy')?' · includes estimates':'';
     const items=[
-      ['Richieste',valid(t.count)?int(t.count):'—','',valid(t.active)?int(t.active)+' in corso':'Sessione corrente',[]],
-      ['Prefill medio',mean(prefill),'tok/s',prefill.length?int(prefill.length)+' campioni'+estimated('prefillSource'):'In attesa di dati',prefill],
-      ['Decode medio',mean(rates),'tok/s',rates.length?int(rates.length)+' campioni'+estimated('tokSSource'):'In attesa di dati',rates],
-      ['Picco decode',rates.length?num(Math.max(...rates),1):'—','tok/s',rates.length?'Risposte recenti'+estimated('tokSSource'):'In attesa di dati',[]]
+      ['Requests',valid(t.count)?int(t.count):'—','',valid(t.active)?int(t.active)+' in progress':'Current session',[]],
+      ['Average prefill',mean(prefill),'tok/s',prefill.length?int(prefill.length)+(prefill.length===1?' sample':' samples')+estimated('prefillSource'):'Waiting for data',prefill],
+      ['Average decode',mean(rates),'tok/s',rates.length?int(rates.length)+(rates.length===1?' sample':' samples')+estimated('tokSSource'):'Waiting for data',rates],
+      ['Peak decode',rates.length?num(Math.max(...rates),1):'—','tok/s',rates.length?'Recent answers'+estimated('tokSSource'):'Waiting for data',[]]
     ];
     const key=JSON.stringify(items);
     if(key!==last){
@@ -98,15 +98,15 @@
     const color=i=>colors[i%colors.length];
     const value=(n,unit='')=>valid(n)?num(n,2)+unit:'—';
     const points=ranked.map((r,i)=>({...r,i})).filter(r=>[r.speed,r.latency,r[third]].every(valid));
-    const label=scored?'Accuratezza %':'Prefill tok/s';
+    const label=scored?'Accuracy %':'Prefill tok/s';
     const missing=series.length-points.length;
-    el.innerHTML='<header><div><div class="nn-kicker">Prestazioni · 3D</div><h2>Confronto delle medie</h2></div>'+
-      (points.length?'<button class="btn sm ghost">Ripristina vista</button>':'')+'</header>'+
-      (scored&&!comparable?'<p class="nn-warning">Prompt valutati diversi tra le serie. Filtra per lo stesso esercizio prima di confrontare le percentuali.</p>':'')+
-      (points.length?'<canvas tabindex="0" aria-label="Grafico 3D di decode, tempo al primo token e '+label+'. Dati nella tabella. Trascina o usa le frecce."></canvas>'+
-      '<div class="nn-hint">Trascina per ruotare · Seleziona un nome per evidenziare il punto</div>':'')+
-      (missing?'<p class="nn-hint">'+missing+' serie solo in tabella per misure mancanti.</p>':'')+
-      '<div class="nn-scroll"><table><thead><tr><th>Serie</th><th>Decode tok/s</th><th>Picco</th><th>Prefill tok/s</th><th>1° token</th><th>Accuratezza</th><th>Valutate</th><th>Errori / prove</th></tr></thead><tbody>'+
+    el.innerHTML='<header><div><div class="nn-kicker">Performance · 3D</div><h2>Average comparison</h2></div>'+
+      (points.length?'<button class="btn sm ghost">Reset view</button>':'')+'</header>'+
+      (scored&&!comparable?'<p class="nn-warning">Scored prompts differ between series. Filter by the same task before comparing percentages.</p>':'')+
+      (points.length?'<canvas tabindex="0" aria-label="3D chart of decode, time to first token and '+label+'. Data is in the table. Drag or use the arrow keys."></canvas>'+
+      '<div class="nn-hint">Drag to rotate · Select a name to highlight its point</div>':'')+
+      (missing?'<p class="nn-hint">'+missing+' series shown only in the table because of missing measurements.</p>':'')+
+      '<div class="nn-scroll"><table><thead><tr><th>Series</th><th>Decode tok/s</th><th>Peak</th><th>Prefill tok/s</th><th>First token</th><th>Accuracy</th><th>Scored</th><th>Errors / trials</th></tr></thead><tbody>'+
       ranked.map((r,i)=>'<tr style="--ink:'+color(i)+'"><td><button data-rank="'+i+'" aria-pressed="false">'+(i+1)+' · '+esc(r.name)+'</button></td>'+
         '<td><div class="nn-bar" style="--fill:'+100*(r.speed||0)/xMax+'%">'+value(r.speed)+'</div></td><td>'+value(r.max)+'</td><td>'+value(r.prefill)+'</td><td>'+value(r.latency,' ms')+
         '</td><td>'+value(r.score,'%')+'</td><td>'+int(r.samples)+'</td><td>'+r.errors+' / '+r.jobs+'</td></tr>').join('')+
@@ -135,7 +135,7 @@
       }
       const origin=project(0,0,0);
       [[project(1,0,0),'Decode · '+num(xMax)+' tok/s',colors[0]],
-       [project(0,0,1),'1° token · '+num(zMax)+' ms',colors[1]],
+       [project(0,0,1),'First token · '+num(zMax)+' ms',colors[1]],
        [project(0,1,0),label+' · '+num(yMax),colors[2]]].forEach(([end,name,ink])=>{
         line(c,origin,end,ink,1.5);text(name,end,end[1]<origin[1]?-16:16,ink);
       });

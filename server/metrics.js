@@ -189,14 +189,14 @@ function clean(rec) {
 
 function load() {
   try {
-    if (fs.statSync(FILE).size > FILE_MAX) throw new Error('file troppo grande');
+    if (fs.statSync(FILE).size > FILE_MAX) throw new Error('file too large');
     const j = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-    if (!j || !Array.isArray(j.requests)) throw new Error('formato sconosciuto');
+    if (!j || !Array.isArray(j.requests)) throw new Error('unknown format');
     return j.requests.map(clean).filter(Boolean).slice(-MAX);
   } catch (e) {
     if (e.code === 'ENOENT') return [];
     // Niente messaggio originale: quello di JSON.parse riporta pezzi del file.
-    console.error('[metriche] registro illeggibile: messo da parte come metrics.json.corrotto');
+    console.error('[metrics] unreadable log: set aside as metrics.json.corrotto');
     try { fs.renameSync(FILE, FILE + '.corrotto'); } catch { /* si riparte comunque da zero */ }
     return [];
   }
@@ -215,7 +215,7 @@ function flush() {
     dirty = false;
     return true;
   } catch (e) {               // disco pieno o file in uso: riprova alla prossima richiesta
-    if (e.code !== 'ENOENT') console.error(`[metriche] salvataggio non riuscito (${e.code || 'errore'})`);
+    if (e.code !== 'ENOENT') console.error(`[metrics] save failed (${e.code || 'error'})`);
     return false;
   }
 }

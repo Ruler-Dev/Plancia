@@ -30,40 +30,40 @@ const newer = (a, b) => { const x = vnum(a), y = vnum(b); for (let i = 0; i < 4;
 const ENGINES = {
   strata: {
     name: 'Strata', repo: 'Niko1221/Strata', presetEngine: 'strata', search: 'gguf',
-    formats: 'GGUF di Qwen3.8 Flash Next, con un pack preparato da iq_pack.py',
+    formats: 'Qwen3.8 Flash Next GGUF, with a pack prepared by iq_pack.py',
     sources: ['ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF', 'unsloth/Qwen3.8-Flash-Next-GGUF'],
     limits: [
-      'Il pack non basta per partire: servono anche configurazione JSON e drafter MTP, che prepara il setup di Strata.',
-      'DeepSeek V4.1 e Qwen3.6 35B-A3B si installano dal setup di Strata 0.2. Qwen4 35B-A3B non è fra i suoi modelli.',
-      'L’aggiornamento scarica i sorgenti in una cartella nuova. Il motore compilato lo sceglie poi SETUP.bat in quella cartella.',
+      'The pack alone is not enough to run the model: you also need the JSON configuration and MTP drafter, which Strata setup prepares.',
+      'DeepSeek V4.1 and Qwen3.6 35B-A3B are installed through Strata 0.2 setup. Qwen4 35B-A3B is not among its supported models.',
+      'Updating downloads the source code to a new folder. SETUP.bat in that folder then selects the compiled engine.',
     ],
   },
   basalt: {
     name: 'Basalt', repo: 'jesdga95/basalt', presetEngine: 'basalt', search: 'basalt',
-    formats: 'Un file .basalt già pronto, oppure un checkpoint Qwen4 35B-A3B da convertire',
+    formats: 'A ready-to-use .basalt file, or a Qwen4 35B-A3B checkpoint to convert',
     sources: ['jesdga/Muse-Glimmer-1.5-Basalt', 'jesdga/Qwen4-35B-A3B-Basalt', 'jesdga/Mistral-5-Nano-Basalt', 'jesdga/Qwen3.8-Flash-Next-Basalt', 'jesdga/Qwen3.8-27B-Basalt', 'jesdga/Qwen3.6-35B-A3B-Basalt', 'RadixArk/Qwen4-35B-A3B-NVFP4', 'Qwen/Qwen4-35B-A3B'],
     limits: [
-      'La conversione usa la CPU, senza statistiche di calibrazione: il pack pubblicato dall’autore è più fedele.',
-      'La conversione di Qwen3.6 35B-A3B richiede PyTorch con CUDA e qui non è offerta: usa il pack già pronto.',
+      'Conversion runs on the CPU without calibration statistics: the pack published by the author is more accurate.',
+      'Converting Qwen3.6 35B-A3B requires PyTorch with CUDA and is not available here: use the ready-made pack.',
     ],
   },
   lightning: {
     name: 'Lightning Infer', repo: 'Ruler-Dev/Lightning-Infer', presetEngine: 'infernix', search: 'infernix',
-    formats: 'Artifact .infernix, oppure checkpoint e GGUF coperti dalle ricette ufficiali',
+    formats: '.infernix artifacts, or checkpoints and GGUF files covered by the official recipes',
     sources: ['wallawalla47/Qwen3.8-Flash-Next-NVIDIA-NVFP4-Dense8-Infernix', 'nvidia/Qwen3.8-Flash-Next-NVFP4', 'Qwen/Qwen3.6-35B-A3B', 'Qwen/Qwen3.8-27B', 'Qwen/Qwen3.6-27B', 'antirez/mistral-5-flash-gguf'],
     limits: [
-      'La versione installata non ha l’architettura qwen4_moe: gli artifact di Qwen4 35B-A3B non partono.',
-      'Per Mistral 5 Flash compila il server dedicato di Plancia e seleziona il preset Flash.',
-      'Il motore è compilato da rami locali: qui si controlla se GitHub ha novità, senza aggiornare. La cartella infernix\\bin non viene toccata.',
+      'The installed version lacks the qwen4_moe architecture: Qwen4 35B-A3B artifacts will not run.',
+      'For Mistral 5 Flash, build Plancia’s dedicated server and select the Flash preset.',
+      'The engine is built from local branches: this only checks GitHub for changes and does not update anything. The infernix\\bin folder is left untouched.',
     ],
   },
   qwengine: {
     name: 'Qwengine', repo: 'satellitedown/qwengine', presetEngine: 'qwengine', search: null,
-    formats: 'Solo Qwen4 35B-A3B in safetensors NVFP4, con drafter DFlash2',
+    formats: 'Only Qwen4 35B-A3B in NVFP4 safetensors format, with the DFlash2 drafter',
     sources: ['satellitedown/Qwen4-35B-A3B-NVFP4-Abliterated', 'Integral-Inference/Qwen4-35B-A3B-NVFP4'],
     limits: [
-      'Legge direttamente il checkpoint NVFP4: non esiste una conversione.',
-      'La copia installata è un ramo locale con drafter e visione sulla seconda scheda. Una versione nuova da GitHub non ha quelle opzioni.',
+      'Reads the NVFP4 checkpoint directly: no conversion is available.',
+      'The installed copy is a local branch that runs the drafter and vision on the second GPU. A new version from GitHub does not include those options.',
     ],
   },
 };
@@ -75,31 +75,31 @@ const QWEN4 = /^Qwen4Moe/, RADIX = 'RadixArk/Qwen4-35B-A3B-NVFP4';   // l'unico 
 const STRATA_QUANT = (n) => (/UD-/.test(n) ? /UD-(Q4_K_XL|IQ4_XS)$/ : /-(Q2_0|IQ2_XS|IQ3_XXS|IQ3_S)$/).test(n);
 const RECIPES = {
   'strata-pack': {
-    engine: 'strata', name: 'Pack Strata', note: 'Tensori identici al GGUF. Si ferma se trova un formato che il motore non legge.', factor: 0.4,
+    engine: 'strata', name: 'Strata pack', note: 'Tensors identical to the GGUF. Stops if it finds a format the engine cannot read.', factor: 0.4,
     accept: (m) => m.kind === 'gguf' && m.arch === 'qwen4exp' && m.experts === 512,
     tool: (t) => t.strataPack,
     command: (t, m, out) => ({ exe: t.strataPack.python, args: ['-B', t.strataPack.script, '--gguf', m.file, '--out', out], cwd: t.strataPack.root }),
   },
   'strata-pack-compat': {
-    engine: 'strata', name: 'Pack Strata · compatibilità BF16', note: 'Per i GGUF comuni, come quelli di Unsloth: arrotonda a BF16 le proiezioni piccole.', factor: 0.4,
+    engine: 'strata', name: 'Strata pack · BF16 compatibility', note: 'For common GGUF files, such as those from Unsloth: rounds small projections to BF16.', factor: 0.4,
     accept: (m) => RECIPES['strata-pack'].accept(m),
     tool: (t) => t.strataPack,
     command: (t, m, out) => { const c = RECIPES['strata-pack'].command(t, m, out); return { ...c, args: [...c.args, '--compat-bf16'] }; },
   },
   'basalt-qwen4-nvfp4': {
-    engine: 'basalt', name: 'Qwen4 35B-A3B · NVFP4', note: 'Esperti a 4 bit e tabella n-gram IQ4_NL. Un checkpoint già NVFP4 conserva i suoi codici.', factor: 1, vision: true, ext: '.basalt',
+    engine: 'basalt', name: 'Qwen4 35B-A3B · NVFP4', note: '4-bit experts and an IQ4_NL n-gram table. A checkpoint already in NVFP4 keeps its original codes.', factor: 1, vision: true, ext: '.basalt',
     accept: (m) => m.kind === 'checkpoint' && QWEN4.test(m.arch) && (!m.quantized || m.repo === RADIX),
     tool: (t) => t.basaltConvert,
     command: (t, m, out) => ({ exe: t.basaltConvert.python, args: ['-B', t.basaltConvert.script, '--checkpoint', m.dir, '--ple-q', 'iq4_nl', '--workers', '8', '--out', out], cwd: t.basaltConvert.root }),
   },
   'basalt-qwen4-mxfp8': {
-    engine: 'basalt', name: 'Qwen4 35B-A3B · MXFP8', note: 'Circa 62 GB, più fedele e più lento. Parte dal checkpoint BF16 originale.', factor: 0.7, vision: true, ext: '.basalt',
+    engine: 'basalt', name: 'Qwen4 35B-A3B · MXFP8', note: 'About 62 GB, more accurate and slower. Starts from the original BF16 checkpoint.', factor: 0.7, vision: true, ext: '.basalt',
     accept: (m) => m.kind === 'checkpoint' && QWEN4.test(m.arch) && !m.quantized,
     tool: (t) => t.basaltConvert,
     command: (t, m, out) => ({ exe: t.basaltConvert.python, args: ['-B', t.basaltConvert.script, '--checkpoint', m.dir, '--experts-mxfp8', '0-39', '--dense-q8-0', '--ple-q', 'q8_0', '--head-i8', '--workers', '8', '--out', out], cwd: t.basaltConvert.root }),
   },
   'li-mistral5': {
-    engine: 'lightning', name: 'Mistral 5 Flash · indice Infernix', note: 'Scrive circa 5 MB accanto al GGUF, che resta necessario. Richiede il server dedicato di Plancia.', factor: 0, beside: true, ext: '.infernix',
+    engine: 'lightning', name: 'Mistral 5 Flash · Infernix index', note: 'Writes about 5 MB alongside the GGUF, which is still required. Requires Plancia’s dedicated server.', factor: 0, beside: true, ext: '.infernix',
     accept: (m) => m.kind === 'gguf' && m.arch === 'mistral5',
     tool: (t) => t.liMistral,
     command: (t, m, out) => ({ exe: t.liMistral.python, args: ['-B', '-m', 'tools.convert.mistral5_gguf', '--gguf', m.file, '--output', out], cwd: t.liMistral.root }),
@@ -119,11 +119,11 @@ function lightning(id, name, repo, recipe, template, note, extra = []) {
     }),
   };
 }
-lightning('li-flash-dense8', 'Flash Next · Dense8', 'nvidia/Qwen3.8-Flash-Next-NVFP4', 'qwen3_8_flash_next_nvfp4_dense8', null, 'La variante più veloce in generazione. Scrive anche il volume n-gram da 52 GB.');
-lightning('li-flash-nvfp4', 'Flash Next · NVFP4 esatto', 'nvidia/Qwen3.8-Flash-Next-NVFP4', 'qwen3_8_flash_next_nvfp4', null, 'Pesi identici a quelli di NVIDIA. Scrive anche il volume n-gram da 52 GB.');
-lightning('li-qwen36-35b', 'Qwen3.6 35B-A3B', 'Qwen/Qwen3.6-35B-A3B', 'qwen3_6_35b_a3b', 'qwen3_6.jinja', 'Esperti Q4 e Q5/Q6, proiezioni Q8.');
-lightning('li-qwen38-27b', 'Qwen3.8 27B', 'Qwen/Qwen3.8-27B', 'qwen3_8_27b', 'qwen3_8.jinja', 'Proiezioni Q4/Q5, vocabolario Q8.');
-lightning('li-qwen36-27b', 'Qwen3.6 27B', 'Qwen/Qwen3.6-27B', 'qwen3_6_27b', 'qwen3_6.jinja', 'Proiezioni Q4/Q5, vocabolario Q6.');
+lightning('li-flash-dense8', 'Flash Next · Dense8', 'nvidia/Qwen3.8-Flash-Next-NVFP4', 'qwen3_8_flash_next_nvfp4_dense8', null, 'The fastest variant for generation. Also writes the 52 GB n-gram volume.');
+lightning('li-flash-nvfp4', 'Flash Next · exact NVFP4', 'nvidia/Qwen3.8-Flash-Next-NVFP4', 'qwen3_8_flash_next_nvfp4', null, 'Weights identical to NVIDIA’s. Also writes the 52 GB n-gram volume.');
+lightning('li-qwen36-35b', 'Qwen3.6 35B-A3B', 'Qwen/Qwen3.6-35B-A3B', 'qwen3_6_35b_a3b', 'qwen3_6.jinja', 'Q4 and Q5/Q6 experts, Q8 projections.');
+lightning('li-qwen38-27b', 'Qwen3.8 27B', 'Qwen/Qwen3.8-27B', 'qwen3_8_27b', 'qwen3_8.jinja', 'Q4/Q5 projections, Q8 vocabulary.');
+lightning('li-qwen36-27b', 'Qwen3.6 27B', 'Qwen/Qwen3.6-27B', 'qwen3_6_27b', 'qwen3_6.jinja', 'Q4/Q5 projections, Q6 vocabulary.');
 
 function create(opts = {}) {
   const AI = path.resolve(opts.ai || process.env.PLANCIA_AI_ROOT || path.resolve(cfg.ROOT, '..'));
@@ -136,29 +136,29 @@ function create(opts = {}) {
   const runner = opts.runner || require('./runner');
   const benchBusy = opts.benchBusy || (() => require('./benchmark').busy());
   const freeBytes = opts.freeBytes || (() => { try { const s = fs.statfsSync(path.parse(AI).root); return s.bavail * s.bsize; } catch { return null; } });
-  const jobs = tools.createJobs({ spawner: opts.spawner, onEnd: (j) => activity.add('app', j.status === 'done' ? 'ok' : j.status === 'cancelled' ? 'warn' : 'bad', `${j.title}: ${j.status === 'done' ? 'completato' : j.error}`) });
+  const jobs = tools.createJobs({ spawner: opts.spawner, onEnd: (j) => activity.add('app', j.status === 'done' ? 'ok' : j.status === 'cancelled' ? 'warn' : 'bad', `${j.title}: ${j.status === 'done' ? 'completed' : j.error}`) });
   let pending = false;
 
   const busy = () => pending || jobs.busy();
-  const confirmed = (b) => { if (b.confirm !== true) fail('Serve la conferma esplicita.'); };
-  const engineOf = (id) => (typeof id === 'string' && Object.hasOwn(ENGINES, id) ? ENGINES[id] : fail('Motore sconosciuto.'));
+  const confirmed = (b) => { if (b.confirm !== true) fail('Explicit confirmation is required.'); };
+  const engineOf = (id) => (typeof id === 'string' && Object.hasOwn(ENGINES, id) ? ENGINES[id] : fail('Unknown engine.'));
   function quiet() {
-    if (benchBusy()) fail('C’è un benchmark in corso: aspetta che finisca.', 409);
-    if (!['stopped', 'failed'].includes(runner.state.status)) fail('C’è un modello acceso: fermalo prima, questa operazione usa molta CPU, RAM e disco.', 409);
+    if (benchBusy()) fail('A benchmark is in progress: wait for it to finish.', 409);
+    if (!['stopped', 'failed'].includes(runner.state.status)) fail('A model is running: stop it first, as this operation uses a lot of CPU, RAM, and disk.', 409);
   }
   // Una cartella o un file che sta per nascere: dentro l'area dei motori, mai in infernix, mai già esistente.
   function fresh(target) {
-    if (!tools.inside(AI, target) || tools.inside(path.join(AI, 'infernix'), target) || path.resolve(target) === LOCKED) fail('Destinazione non ammessa.');
-    if (exists(target)) fail(`Esiste già, non viene sovrascritto: ${target}`);
+    if (!tools.inside(AI, target) || tools.inside(path.join(AI, 'infernix'), target) || path.resolve(target) === LOCKED) fail('Destination not allowed.');
+    if (exists(target)) fail(`Already exists and will not be overwritten: ${target}`);
     return target;
   }
   function space(bytes) {
     const free = freeBytes();
-    if (free != null && free < bytes + MARGIN) fail(`Spazio insufficiente: servono ${Math.ceil(bytes / GB)} GB più 20 GB di margine, liberi ${Math.floor(free / GB)} GB.`);
+    if (free != null && free < bytes + MARGIN) fail(`Not enough disk space: ${Math.ceil(bytes / GB)} GB plus a 20 GB margin required, ${Math.floor(free / GB)} GB free.`);
   }
   // Operazioni che prima interrogano la rete: il posto si prenota subito, così due clic non si accavallano.
   async function exclusive(fn) {
-    if (busy()) fail('C’è già un’operazione in corso sui motori: aspetta o interrompila.', 409);
+    if (busy()) fail('An engine operation is already in progress: wait for it to finish or cancel it.', 409);
     pending = true;
     try { return await fn(); } finally { pending = false; }
   }
@@ -186,15 +186,15 @@ function create(opts = {}) {
       if (!exists(path.join(root, 'setup.py'))) continue;
       const build = cfg.readJson(path.join(base, 'bin', 'BUILD.json'), {});
       const head = exists(path.join(root, '.git')) ? await git(root, 'rev-parse', 'HEAD') : null;
-      out.strata.push({ version: build.version || d.replace(/^strata-?/, '') || 'sorgenti', root, head, ready: exists(path.join(root, '.venv', 'Scripts', 'python.exe')) || cfg.loadPresets().some((p) => (p.args || []).some((a) => String(a).toLowerCase().startsWith(root.toLowerCase() + path.sep))) });
+      out.strata.push({ version: build.version || d.replace(/^strata-?/, '') || 'source', root, head, ready: exists(path.join(root, '.venv', 'Scripts', 'python.exe')) || cfg.loadPresets().some((p) => (p.args || []).some((a) => String(a).toLowerCase().startsWith(root.toLowerCase() + path.sep))) });
     }
     const li = path.join(AI, 'infernix', 'src'), liExe = path.join(LOCKED, 'infernix-serve.exe');
-    if (exists(liExe)) { const head = await git(li, 'rev-parse', 'HEAD'); out.lightning.push({ version: head ? head.slice(0, 8) : 'compilazione locale', root: li, exe: liExe, head, ready: true }); }
+    if (exists(liExe)) { const head = await git(li, 'rev-parse', 'HEAD'); out.lightning.push({ version: head ? head.slice(0, 8) : 'local build', root: li, exe: liExe, head, ready: true }); }
     for (const root of [path.join(AI, 'qwengine'), ...dirs(INSTALL).filter((d) => /^qwengine-[0-9a-f]{8}$/.test(d)).map((d) => path.join(INSTALL, d))]) {
       const exe = path.join(root, 'build', 'apps', 'qwengine-serve.exe');
       if (!exists(path.join(root, 'runtime-manifest.json'))) continue;
       const head = await git(root, 'rev-parse', 'HEAD'), base = await git(root, 'merge-base', 'HEAD', 'origin/main');
-      out.qwengine.push({ version: head ? head.slice(0, 8) : 'compilazione locale', root, exe, head, base: base || head, local: !!base && base !== head, ready: exists(exe) });
+      out.qwengine.push({ version: head ? head.slice(0, 8) : 'local build', root, exe, head, base: base || head, local: !!base && base !== head, ready: exists(exe) });
     }
     seen = { at: Date.now(), value: out };
     return out;
@@ -277,12 +277,12 @@ function create(opts = {}) {
     return out;
   }
   const usesModel = (p, m) => (p.args || []).some((a) => String(a).toLowerCase() === (m.file || m.dir).toLowerCase());
-  const model = (id) => scan().find((m) => m.id === id) || fail('Modello locale sconosciuto.');
+  const model = (id) => scan().find((m) => m.id === id) || fail('Unknown local model.');
 
   function recipesFor(m, t) {
     if (!m.complete) return [];
     return Object.entries(RECIPES).filter(([, r]) => r.accept(m)).map(([id, r]) => ({ id, engine: r.engine, name: r.name, note: r.note, ready: !!r.tool(t),
-      why: r.tool(t) ? null : r.engine === 'basalt' && t.basaltVersion ? 'Scarica prima il convertitore di Basalt.' : 'Strumento di conversione non trovato.' }));
+      why: r.tool(t) ? null : r.engine === 'basalt' && t.basaltVersion ? 'Download the Basalt converter first.' : 'Conversion tool not found.' }));
   }
   function launchable(m, inst) {
     if (!m.complete) return false;
@@ -306,23 +306,23 @@ function create(opts = {}) {
   function groups(engine, info, inst) {
     const out = [], has = (re) => info.files.filter((f) => re.test(f.file));
     const add = (id, name, files, use, note) => { if (files.length) out.push({ id, name, use, note, size: files.reduce((a, f) => a + f.size, 0), count: files.length, files }); };
-    const whole = (use, note) => { if (info.files.some((f) => f.file === 'config.json')) add('checkpoint', 'Checkpoint completo', info.files.filter((f) => essential(f.file)), use, note); };
+    const whole = (use, note) => { if (info.files.some((f) => f.file === 'config.json')) add('checkpoint', 'Full checkpoint', info.files.filter((f) => essential(f.file)), use, note); };
     const split = (files) => { const g = new Map(); for (const f of files) { const k = prefer(f.file); if (!g.has(k)) g.set(k, []); g.get(k).push(f); } return g; };
     if (engine === 'basalt') {
-      for (const [k, files] of split(has(/\.basalt$/i))) add(k, path.basename(k), files, 'ready', 'Pronto per Basalt');
-      if (QWEN4.test(info.arch || '') && (!info.quantized || info.repo === RADIX)) whole('convert', 'Da convertire in .basalt');
+      for (const [k, files] of split(has(/\.basalt$/i))) add(k, path.basename(k), files, 'ready', 'Ready for Basalt');
+      if (QWEN4.test(info.arch || '') && (!info.quantized || info.repo === RADIX)) whole('convert', 'Needs conversion to .basalt');
     } else if (engine === 'strata') {
       // 176,9 miliardi di parametri contro i 56,4 di Qwen4 35B-A3B, che usa la stessa architettura GGUF.
-      if (info.gguf?.arch === 'qwen4exp' && info.gguf.params > 1e11) for (const [k, files] of split(has(/\.gguf$/i).filter((f) => !/mmproj|imatrix|mtp|draft/i.test(f.file)))) if (STRATA_QUANT(k)) add(k, path.basename(k), files, 'convert', 'Da preparare con il pack Strata');
+      if (info.gguf?.arch === 'qwen4exp' && info.gguf.params > 1e11) for (const [k, files] of split(has(/\.gguf$/i).filter((f) => !/mmproj|imatrix|mtp|draft/i.test(f.file)))) if (STRATA_QUANT(k)) add(k, path.basename(k), files, 'convert', 'Needs preparation with the Strata pack');
     } else if (engine === 'lightning') {
-      if (info.tags.includes('qwen4_exp')) add('infernix', 'Artifact Infernix e volume n-gram', [...has(/^[^/]+\.(infernix|ngram)$/i), ...has(/^(LICENSE|NOTICE|README)[^/]*$/i)], 'ready', 'Pronto per Lightning Infer');
+      if (info.tags.includes('qwen4_exp')) add('infernix', 'Infernix artifact and n-gram volume', [...has(/^[^/]+\.(infernix|ngram)$/i), ...has(/^(LICENSE|NOTICE|README)[^/]*$/i)], 'ready', 'Ready for Lightning Infer');
       if (out[0] && !has(/\.infernix$/i).length) out.length = 0;
-      if (info.gguf?.arch === 'mistral5') for (const [k, files] of split(has(/\.gguf$/i))) add(k, path.basename(k), files, 'convert', 'Da indicizzare. Il convertitore rifiuta i tipi che non conosce');
-      if (Object.values(RECIPES).some((r) => r.repo === info.repo)) whole('convert', 'Da convertire con la ricetta ufficiale');
+      if (info.gguf?.arch === 'mistral5') for (const [k, files] of split(has(/\.gguf$/i))) add(k, path.basename(k), files, 'convert', 'Needs indexing. The converter rejects types it does not recognize');
+      if (Object.values(RECIPES).some((r) => r.repo === info.repo)) whole('convert', 'Needs conversion with the official recipe');
     } else if (engine === 'qwengine') {
       const man = manifest(inst);
-      if (man && info.repo === man.repo) add('qwen4', 'Qwen4 35B-A3B NVFP4 e DFlash2', [...man.model, ...man.dflash], 'ready', 'File e impronte SHA-256 fissati da Qwengine');
-      else if (man && ENGINES.qwengine.sources.includes(info.repo) && QWEN4.test(info.arch || '') && info.quantized) add('qwen4', 'Qwen4 35B-A3B NVFP4 e DFlash2', [...info.files.filter((f) => essential(f.file)), ...man.dflash], 'ready', 'Pesi base indicati dal README di Qwengine');
+      if (man && info.repo === man.repo) add('qwen4', 'Qwen4 35B-A3B NVFP4 and DFlash2', [...man.model, ...man.dflash], 'ready', 'Files and SHA-256 hashes pinned by Qwengine');
+      else if (man && ENGINES.qwengine.sources.includes(info.repo) && QWEN4.test(info.arch || '') && info.quantized) add('qwen4', 'Qwen4 35B-A3B NVFP4 and DFlash2', [...info.files.filter((f) => essential(f.file)), ...man.dflash], 'ready', 'Base weights listed in the Qwengine README');
     }
     return out;
   }
@@ -344,22 +344,22 @@ function create(opts = {}) {
   const release = async () => {
     const r = await fetcher('https://api.github.com/repos/jesdga95/basalt/releases/latest');
     const m = /^v(\d+\.\d+\.\d+)$/.exec(r.tag_name || '');
-    if (!m) fail('Versione di Basalt non riconosciuta.');
+    if (!m) fail('Unrecognized Basalt version.');
     return m[1];
   };
-  const mainSha = async (repo, branch = 'main') => { const r = await fetcher(`https://api.github.com/repos/${repo}/commits/${branch}`); if (!tools.SHA.test(r.sha || '')) fail('Risposta di GitHub non riconosciuta.'); return r.sha; };
+  const mainSha = async (repo, branch = 'main') => { const r = await fetcher(`https://api.github.com/repos/${repo}/commits/${branch}`); if (!tools.SHA.test(r.sha || '')) fail('Unrecognized response from GitHub.'); return r.sha; };
   async function check(id) {
     const e = engineOf(id), inst = (await installed(true))[id];
     if (id === 'basalt') {
       const v = await release(), cur = inst[0]?.version || null, partial = inst.some((x) => x.version === v && !x.ready);
-      return { engine: id, current: cur, latest: v, target: v, available: partial || !cur || newer(v, cur), action: partial ? 'Completa l’ambiente Python' : 'Installa accanto a quella attuale', note: 'Archivio ufficiale per Windows, con firma e SHA-256 controllati.' };
+      return { engine: id, current: cur, latest: v, target: v, available: partial || !cur || newer(v, cur), action: partial ? 'Complete the Python environment' : 'Install alongside the current version', note: 'Official Windows archive, with verified signature and SHA-256.' };
     }
     const sha = await mainSha(e.repo, id === 'lightning' ? 'master' : 'main');
-    if (id === 'lightning') return { engine: id, current: inst[0]?.version || null, latest: sha.slice(0, 8), target: null, available: false, changed: !inst.some((x) => x.head === sha), action: null, note: inst.some((x) => x.head === sha) ? 'I sorgenti locali coincidono con GitHub.' : 'GitHub ha sorgenti diversi: l’aggiornamento richiede una compilazione dai tuoi rami.' };
-    if (id === 'strata') return { engine: id, current: inst.map((x) => x.version).join(', '), latest: sha.slice(0, 8), target: sha, available: !inst.some((x) => x.head === sha) && !exists(path.join(AI, `strata-${sha.slice(0, 8)}`)), action: 'Scarica i sorgenti in una cartella nuova', note: 'Poi esegui SETUP.bat nella cartella nuova: sceglie il motore compilato e il modello.' };
+    if (id === 'lightning') return { engine: id, current: inst[0]?.version || null, latest: sha.slice(0, 8), target: null, available: false, changed: !inst.some((x) => x.head === sha), action: null, note: inst.some((x) => x.head === sha) ? 'The local source code matches GitHub.' : 'GitHub has different source code: updating requires a build from your branches.' };
+    if (id === 'strata') return { engine: id, current: inst.map((x) => x.version).join(', '), latest: sha.slice(0, 8), target: sha, available: !inst.some((x) => x.head === sha) && !exists(path.join(AI, `strata-${sha.slice(0, 8)}`)), action: 'Download the source code to a new folder', note: 'Then run SETUP.bat in the new folder: it selects the compiled engine and the model.' };
     const same = inst.some((x) => x.ready && (x.base === sha || x.head === sha));
     const blocked = same ? null : await windowsBlocker(sha);
-    return { engine: id, current: inst[0]?.version || null, latest: sha.slice(0, 8), target: blocked ? null : sha, available: !same && !blocked, changed: !same, action: 'Scarica e compila in una cartella nuova', note: same ? 'Il ramo locale parte già dall’ultima versione.' : blocked || 'Scarica circa 1 GB di strumenti CUDA e compila con Visual Studio.' };
+    return { engine: id, current: inst[0]?.version || null, latest: sha.slice(0, 8), target: blocked ? null : sha, available: !same && !blocked, changed: !same, action: 'Download and build in a new folder', note: same ? 'The local branch is already based on the latest version.' : blocked || 'Downloads about 1 GB of CUDA tools and builds with Visual Studio.' };
   }
   // La versione pubblicata includeva <dlfcn.h>, che su Windows non esiste: senza una protezione la compilazione fallisce di sicuro.
   async function windowsBlocker(sha) {
@@ -368,19 +368,19 @@ function create(opts = {}) {
     if (at < 0) return null;
     let guarded = 0;
     for (const l of lines.slice(0, at)) { if (/^\s*#\s*if/.test(l)) guarded++; else if (/^\s*#\s*endif/.test(l)) guarded--; }
-    return guarded > 0 ? null : 'La versione su GitHub non si compila su Windows: include dlfcn.h. Il tuo ramo locale ha già la correzione.';
+    return guarded > 0 ? null : 'The GitHub version does not build on Windows because it includes dlfcn.h. Your local branch already has the fix.';
   }
 
   const GIT_ENV = { GIT_TERMINAL_PROMPT: '0' };
   function staging() { fs.mkdirSync(INSTALL, { recursive: true }); return fs.mkdtempSync(path.join(INSTALL, '.plancia-')); }
   const clean = (d) => { if (tools.inside(INSTALL, d) && path.basename(d).startsWith('.plancia-')) fs.rmSync(d, { recursive: true, force: true, maxRetries: 8, retryDelay: 500 }); };
   async function clone(ctx, repo, ref, target, sha) {
-    const gitExe = tools.which('git.exe') || fail('Git non è installato.');
+    const gitExe = tools.which('git.exe') || fail('Git is not installed.');
     const tmp = staging(), dir = path.join(tmp, 'src');
     try {
-      ctx.step(`Scarico i sorgenti di ${repo}`);
+      ctx.step(`Downloading the source code for ${repo}`);
       await ctx.run(gitExe, ['-c', 'core.autocrlf=false', 'clone', '--depth', '1', '--branch', ref, `https://github.com/${repo}.git`, dir], { cwd: tmp, env: GIT_ENV });
-      if (sha) { const head = (await ctx.run(gitExe, ['-C', dir, 'rev-parse', 'HEAD'], { cwd: tmp, env: GIT_ENV })).trim(); if (head !== sha) fail('La versione è cambiata nel frattempo: ripeti il controllo.'); }
+      if (sha) { const head = (await ctx.run(gitExe, ['-C', dir, 'rev-parse', 'HEAD'], { cwd: tmp, env: GIT_ENV })).trim(); if (head !== sha) fail('The version changed in the meantime: check again.'); }
       ctx.check();
       fs.renameSync(dir, fresh(target));
     } finally { clean(tmp); }
@@ -388,41 +388,41 @@ function create(opts = {}) {
 
   async function installBasalt(ctx, v) {
     const parent = path.join(INSTALL, `basalt-${v}`), stem = `basalt-v${v}-windows-x64`, root = path.join(parent, stem);
-    const uv = [path.join(HOME, '.local', 'bin', 'uv.exe'), tools.which('uv.exe')].find((f) => f && exists(f)) || fail('uv non è installato: serve per l’ambiente Python di Basalt.');
+    const uv = [path.join(HOME, '.local', 'bin', 'uv.exe'), tools.which('uv.exe')].find((f) => f && exists(f)) || fail('uv is not installed: it is required for Basalt’s Python environment.');
     if (!exists(path.join(root, 'bin', 'basalt.exe'))) {
       const tmp = staging(), base = `https://github.com/jesdga95/basalt/releases/download/v${v}/`;
       try {
-        ctx.step('Controllo la firma del rilascio');
+        ctx.step('Verifying the release signature');
         const raw = await fetcher(base + 'release.json', 'buffer'), sig = await fetcher(base + 'release.json.minisig', 'text');
-        if (!(opts.verify || tools.verifyMinisign)(raw, sig)) fail('La firma del rilascio non è valida: niente è stato installato.');
+        if (!(opts.verify || tools.verifyMinisign)(raw, sig)) fail('The release signature is invalid: nothing was installed.');
         const rel = JSON.parse(raw.toString('utf8')), asset = (rel.assets || []).find((a) => a.name === `${stem}.zip`);
-        if (rel.schema !== 1 || rel.version !== v || !asset || !/^[0-9a-f]{64}$/.test(asset.sha256)) fail('Il manifesto del rilascio non contiene l’archivio per Windows.');
+        if (rel.schema !== 1 || rel.version !== v || !asset || !/^[0-9a-f]{64}$/.test(asset.sha256)) fail('The release manifest does not contain the Windows archive.');
         space(asset.size * 5);
         const zip = path.join(tmp, 'basalt.zip'), dir = path.join(tmp, 'out');
-        ctx.step(`Scarico Basalt ${v} (${Math.round(asset.size / 1e6)} MB)`);
+        ctx.step(`Downloading Basalt ${v} (${Math.round(asset.size / 1e6)} MB)`);
         await ctx.run(path.join(SYS, 'curl.exe'), ['-sSL', '--fail', '--proto', '=https', '--proto-redir', '=https', '--retry', '5', '-o', zip, base + asset.name], { cwd: tmp });
-        ctx.step('Verifico SHA-256 ed estraggo');
-        if (sizeOf(zip) !== asset.size || await tools.sha256(zip) !== asset.sha256) fail('L’archivio scaricato non coincide con il manifesto firmato.');
+        ctx.step('Verifying SHA-256 and extracting');
+        if (sizeOf(zip) !== asset.size || await tools.sha256(zip) !== asset.sha256) fail('The downloaded archive does not match the signed manifest.');
         fs.mkdirSync(dir);
         await ctx.run(path.join(SYS, 'tar.exe'), ['-xf', zip, '-C', dir], { cwd: tmp });
-        if (!exists(path.join(dir, stem, 'bin', 'basalt.exe'))) fail('Contenuto dell’archivio non riconosciuto.');
+        if (!exists(path.join(dir, stem, 'bin', 'basalt.exe'))) fail('Unrecognized archive contents.');
         ctx.check();
         fs.renameSync(dir, fresh(parent));
       } finally { clean(tmp); }
     }
-    ctx.step('Preparo l’ambiente Python');
+    ctx.step('Preparing the Python environment');
     await ctx.run(uv, ['sync', '--frozen'], { cwd: root });
-    return { text: `Basalt ${v} è installato. Le configurazioni esistenti usano ancora la versione precedente.`, path: root };
+    return { text: `Basalt ${v} is installed. Existing configurations still use the previous version.`, path: root };
   }
   async function installQwengine(ctx, sha) {
     const root = path.join(INSTALL, `qwengine-${sha.slice(0, 8)}`);
     if (!exists(root)) await clone(ctx, ENGINES.qwengine.repo, 'main', root, sha);
-    ctx.step('Preparo gli strumenti CUDA');
+    ctx.step('Preparing the CUDA tools');
     await ctx.run(path.join(SYS, 'WindowsPowerShell', 'v1.0', 'powershell.exe'), ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', path.join(root, 'scripts', 'windows', 'setup-toolchain.ps1')], { cwd: root });
-    ctx.step('Compilo');
+    ctx.step('Building');
     await ctx.run(path.join(SYS, 'cmd.exe'), ['/d', '/c', 'scripts\\windows\\build.bat'], { cwd: root });
-    if (!exists(path.join(root, 'build', 'apps', 'qwengine-serve.exe'))) fail('La compilazione non ha prodotto il server.');
-    return { text: 'Qwengine è compilato in una cartella nuova. La versione in uso resta quella di prima.', path: root };
+    if (!exists(path.join(root, 'build', 'apps', 'qwengine-serve.exe'))) fail('The build did not produce the server.');
+    return { text: 'Qwengine has been built in a new folder. The version in use has not changed.', path: root };
   }
 
   // ------------------------------------------------------------- rotte
@@ -450,8 +450,8 @@ function create(opts = {}) {
 
   async function search(b) {
     const e = engineOf(b.engine), q = String(b.q || '').trim();
-    if (q.length < 2 || q.length > 100) fail('Scrivi almeno due lettere.');
-    if (!e.search) fail('Qwengine legge solo i repository consigliati.');
+    if (q.length < 2 || q.length > 100) fail('Enter between 2 and 100 characters.');
+    if (!e.search) fail('Qwengine only reads the recommended repositories.');
     const r = await fetcher(`https://huggingface.co/api/models?search=${encodeURIComponent(q)}&filter=${e.search}&sort=downloads&limit=20`);
     return { results: (Array.isArray(r) ? r : []).filter((x) => tools.REPO.test(x.id || '')).map((x) => ({ repo: x.id, downloads: +x.downloads || 0, updated: x.lastModified || x.createdAt || null })) };
   }
@@ -459,32 +459,32 @@ function create(opts = {}) {
     const { info, list } = await repoInfo(b, await installed());
     return { engine: b.engine, repo: info.repo, revision: info.revision, updated: info.updated, license: info.license, gated: info.gated,
       groups: list.map(({ files, ...g }) => ({ ...g, present: already(files)?.name || null })),
-      note: info.gated ? 'Il repository richiede di accettare le condizioni su Hugging Face: Plancia non usa il tuo token, quindi non può scaricarlo.' : list.length ? null : `Nessun file che ${ENGINES[b.engine].name} sappia leggere o convertire con gli strumenti installati.` };
+      note: info.gated ? 'This repository requires you to accept its terms on Hugging Face: Plancia does not use your token, so it cannot download it.' : list.length ? null : `No files that ${ENGINES[b.engine].name} can read or convert with the installed tools.` };
   }
 
   async function download(b) {
     confirmed(b);
     return exclusive(async () => {
-      if (!tools.SHA.test(b.revision || '')) fail('Apri prima il repository e scegli i file.');
+      if (!tools.SHA.test(b.revision || '')) fail('Open the repository first and choose the files.');
       const { info, list } = await repoInfo(b, await installed());
-      if (info.revision !== b.revision) fail('La revisione è cambiata: riapri il repository.');
-      if (info.gated) fail('Il repository richiede un accesso autorizzato.');
-      const g = list.find((x) => x.id === b.group) || fail('Gruppo di file sconosciuto.');
+      if (info.revision !== b.revision) fail('The revision has changed: reopen the repository.');
+      if (info.gated) fail('The repository requires authorized access.');
+      const g = list.find((x) => x.id === b.group) || fail('Unknown file group.');
       const found = already(g.files);
-      if (found) fail(`Già presente: ${found.file || found.dir}`);
+      if (found) fail(`Already present: ${found.file || found.dir}`);
       const catalog = cfg.loadCatalog(), root = folder(info), set = `${b.engine}:${slug(info.repo)}:${slug(g.id)}:${info.revision.slice(0, 8)}`;
-      if (!tools.inside(MODELS, root)) fail('Destinazione non ammessa.');
+      if (!tools.inside(MODELS, root)) fail('Destination not allowed.');
       const ids = [], added = [];
       let need = 0;
       // Prima i file piccoli: un errore di configurazione si vede subito e non dopo decine di GB.
       for (const f of [...g.files].sort((x, y) => x.size - y.size)) {
         const repo = f.repo || info.repo, revision = f.revision || info.revision, dest = f.sub ? path.join(root, f.sub) : root, target = path.join(dest, f.file);
-        if (!tools.inside(root, target)) fail('Nome di file non ammesso.');
+        if (!tools.inside(root, target)) fail('File name not allowed.');
         let item = catalog.find((i) => i.repo === repo && i.revision === revision && i.file === f.file && path.resolve(i.dest) === path.resolve(dest));
         // Un file che c'è già ma non è quello atteso non si tocca.
-        if (exists(target) && sizeOf(target) !== f.size) fail(`Esiste già un file diverso, non viene sovrascritto: ${target}`);
-        if (!item) { item = { id: `${slug(`${repo}/${f.file}`)}-${revision.slice(0, 8)}${f.sub ? `-${slug(info.repo)}` : ''}`, name: `${path.basename(root)} · ${f.file}`, repo, revision, file: f.file, size: f.size, ...(f.sha256 ? { sha256: f.sha256 } : {}), dest, engine: b.engine, set, setName: g.name, setRepo: info.repo, note: `Motore: ${ENGINES[b.engine].name}.` };
-          if (catalog.some((i) => i.id === item.id) || added.some((i) => i.id === item.id)) fail('Voce di catalogo già usata da un altro file.');
+        if (exists(target) && sizeOf(target) !== f.size) fail(`A different file already exists and will not be overwritten: ${target}`);
+        if (!item) { item = { id: `${slug(`${repo}/${f.file}`)}-${revision.slice(0, 8)}${f.sub ? `-${slug(info.repo)}` : ''}`, name: `${path.basename(root)} · ${f.file}`, repo, revision, file: f.file, size: f.size, ...(f.sha256 ? { sha256: f.sha256 } : {}), dest, engine: b.engine, set, setName: g.name, setRepo: info.repo, note: `Engine: ${ENGINES[b.engine].name}.` };
+          if (catalog.some((i) => i.id === item.id) || added.some((i) => i.id === item.id)) fail('Catalog entry already used by another file.');
           added.push(item); }
         if (!exists(target)) { need += f.size - (sizeOf(target + '.part') || 0); ids.push(item.id); }
       }
@@ -496,7 +496,7 @@ function create(opts = {}) {
   }
   function setItems(id) {
     const items = cfg.loadCatalog().filter((i) => i.set && i.set === id);
-    return items.length ? items : fail('Download sconosciuto.');
+    return items.length ? items : fail('Unknown download.');
   }
   function pause(b) {
     const items = setItems(b.set), view = downloads.view(), of = (i) => view.find((d) => d.id === i.id)?.status;
@@ -517,27 +517,27 @@ function create(opts = {}) {
     return exclusive(async () => {
       quiet();
       const t = toolset(await installed()), m = model(b.model);
-      const r = typeof b.recipe === 'string' && Object.hasOwn(RECIPES, b.recipe) ? RECIPES[b.recipe] : fail('Conversione sconosciuta.');
-      if (!m.complete) fail('Il modello è incompleto.');
-      if (!r.accept(m)) fail('Questa conversione non vale per il modello scelto.');
-      if (!r.tool(t)) fail('Lo strumento di conversione non è installato.');
+      const r = typeof b.recipe === 'string' && Object.hasOwn(RECIPES, b.recipe) ? RECIPES[b.recipe] : fail('Unknown conversion.');
+      if (!m.complete) fail('The model is incomplete.');
+      if (!r.accept(m)) fail('This conversion does not apply to the selected model.');
+      if (!r.tool(t)) fail('The conversion tool is not installed.');
       space(m.size * r.factor);
       const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14), name = path.basename(m.file || m.dir).replace(/(-00001-of-\d{5})?\.gguf$/i, '').slice(0, 80);
       const dir = r.beside ? m.dir : path.join(OUTPUT, `${slug(name)}-${b.recipe}-${stamp}`);
       const out = fresh(r.ext ? path.join(dir, name + r.ext) : path.join(dir, 'pack'));
       const c = r.command(t, m, out);
-      const id = jobs.start({ kind: 'convert', title: `Conversione di ${m.name} · ${r.name}`, engine: r.engine, output: r.beside ? null : dir }, async (ctx) => {
+      const id = jobs.start({ kind: 'convert', title: `Conversion of ${m.name} · ${r.name}`, engine: r.engine, output: r.beside ? null : dir }, async (ctx) => {
         if (!r.beside) { fs.mkdirSync(OUTPUT, { recursive: true }); fs.mkdirSync(dir); }
         try {
-          ctx.step('Converto');
+          ctx.step('Converting');
           // Le ricette usano la CPU: le schede restano nascoste anche a una libreria che provasse a usarle.
           await ctx.run(c.exe, c.args, { cwd: c.cwd, env: { CUDA_VISIBLE_DEVICES: '-1', PYTHONDONTWRITEBYTECODE: '1', PYTHONUTF8: '1', PYTHONUNBUFFERED: '1' } });
-          if (!exists(out)) fail('Il convertitore è finito senza scrivere il risultato.');
+          if (!exists(out)) fail('The converter finished without writing any output.');
           if (!r.beside) cfg.writeJson(path.join(dir, 'plancia-conversion.json'), { recipe: b.recipe, engine: r.engine, vision: !!r.vision, source: m.file || m.dir, repo: m.repo, revision: m.revision, at: new Date().toISOString() });
-          return { text: `Conversione completata: ${out}`, path: out };
+          return { text: `Conversion complete: ${out}`, path: out };
         } catch (e) {
           // La cartella è nata con questo lavoro: un risultato a metà non serve a nessuno.
-          if (!r.beside && tools.inside(OUTPUT, dir)) { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 500 }); } catch { ctx.log(`Resti da eliminare a mano: ${dir}`); } }
+          if (!r.beside && tools.inside(OUTPUT, dir)) { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 500 }); } catch { ctx.log(`Leftover files to delete manually: ${dir}`); } }
           throw e;
         }
       });
@@ -549,47 +549,47 @@ function create(opts = {}) {
     confirmed(b); engineOf(b.engine);
     return exclusive(async () => {
       quiet();
-      if (b.engine === 'lightning') fail('Lightning Infer si aggiorna solo compilando dai rami locali.');
+      if (b.engine === 'lightning') fail('Lightning Infer can only be updated by building from local branches.');
       const c = await check(b.engine);
-      if (!c.available || !c.target) fail(c.note || 'Nessun aggiornamento da installare.');
-      if (b.target !== c.target) fail('La versione disponibile è cambiata: ripeti il controllo.');
+      if (!c.available || !c.target) fail(c.note || 'No update to install.');
+      if (b.target !== c.target) fail('The available version has changed: check again.');
       const name = ENGINES[b.engine].name;
       const work = { basalt: (ctx) => installBasalt(ctx, c.target), qwengine: (ctx) => installQwengine(ctx, c.target),
-        strata: async (ctx) => { const root = path.join(AI, `strata-${c.target.slice(0, 8)}`); await clone(ctx, ENGINES.strata.repo, 'main', root, c.target); return { text: `Sorgenti di Strata scaricati. Esegui SETUP.bat in ${root} per completare.`, path: root }; } }[b.engine];
-      return { job: jobs.start({ kind: 'update', title: `Aggiornamento di ${name} a ${c.latest}`, engine: b.engine }, async (ctx) => { try { return await work(ctx); } finally { seen.at = 0; } }) };
+        strata: async (ctx) => { const root = path.join(AI, `strata-${c.target.slice(0, 8)}`); await clone(ctx, ENGINES.strata.repo, 'main', root, c.target); return { text: `Strata source code downloaded. Run SETUP.bat in ${root} to finish.`, path: root }; } }[b.engine];
+      return { job: jobs.start({ kind: 'update', title: `Update ${name} to ${c.latest}`, engine: b.engine }, async (ctx) => { try { return await work(ctx); } finally { seen.at = 0; } }) };
     });
   }
   async function converter(b) {
     confirmed(b);
     return exclusive(async () => {
       const t = toolset(await installed(true));
-      if (!t.basaltVersion) fail('Installa prima Basalt.');
-      if (t.basaltConvert) fail('Il convertitore è già presente.');
+      if (!t.basaltVersion) fail('Install Basalt first.');
+      if (t.basaltConvert) fail('The converter is already installed.');
       const v = t.basaltVersion, target = fresh(path.join(INSTALL, `basalt-src-${v}`));
-      return { job: jobs.start({ kind: 'tool', title: `Convertitore di Basalt ${v}`, engine: 'basalt' }, async (ctx) => { await clone(ctx, ENGINES.basalt.repo, `v${v}`, target); return { text: 'Convertitore pronto.', path: target }; }) };
+      return { job: jobs.start({ kind: 'tool', title: `Basalt ${v} converter`, engine: 'basalt' }, async (ctx) => { await clone(ctx, ENGINES.basalt.repo, `v${v}`, target); return { text: 'Converter ready.', path: target }; }) };
     });
   }
 
   // Una revisione nuova interessa solo se cambia i file che hai.
   async function checkModel(b) {
     const m = model(b.model);
-    if (!m.repo) fail('Non si conosce il repository di origine di questo modello.');
+    if (!m.repo) fail('The source repository for this model is unknown.');
     const info = await tools.hfRepo(m.repo, null, fetcher), mine = cfg.loadCatalog().filter((i) => i.repo === m.repo && tools.inside(i.dest, m.file || path.join(m.dir, 'x')));
     const changed = info.revision === m.revision ? [] : mine.filter((i) => { const f = info.files.find((x) => x.file === i.file); return f && (f.size !== i.size || (i.sha256 && f.sha256 && f.sha256 !== i.sha256)); }).map((i) => i.file);
-    return { repo: m.repo, revision: info.revision, changed, text: changed.length ? `Nuova versione: ${changed.length === 1 ? 'è cambiato un file' : `sono cambiati ${changed.length} file`}. Il download va in una cartella separata.` : 'I file che hai sono quelli attuali.' };
+    return { repo: m.repo, revision: info.revision, changed, text: changed.length ? `New version: ${changed.length === 1 ? '1 file has changed' : `${changed.length} files have changed`}. The download goes into a separate folder.` : 'Your files are up to date.' };
   }
 
   // Una configurazione nuova parte da una dello stesso motore: si copia con presets.js (backup compreso), poi si cambiano programma e modello.
   async function preset(b) {
     confirmed(b);
-    if (busy()) fail('Attendi la fine dell’operazione in corso.', 409);
-    if (benchBusy()) fail('C’è un benchmark in corso.', 409);
+    if (busy()) fail('Wait for the current operation to finish.', 409);
+    if (benchBusy()) fail('A benchmark is in progress.', 409);
     const inst = await installed(), m = model(b.model);
-    if (!launchable(m, inst)) fail('Per questo modello non c’è ancora un avvio supportato.');
+    if (!launchable(m, inst)) fail('Launching this model is not supported yet.');
     const engine = m.kind === 'basalt' ? 'basalt' : m.kind === 'infernix' ? 'infernix' : 'qwengine', list = cfg.loadPresets();
     const local = inst.qwengine.find((x) => x.ready);
     const base = list.find((p) => p.engine === engine && (engine !== 'infernix' || path.resolve(p.exe) === path.join(LOCKED, 'infernix-serve.exe')) && (engine !== 'qwengine' || path.resolve(p.exe) === path.resolve(local.exe)));
-    if (!base) fail('Manca una configurazione di partenza per questo motore.');
+    if (!base) fail('There is no base configuration for this engine.');
     const originals = cfg.readJson(presets.DEFAULTS, {}).presets || [];
     // Stesso modello, Basalt più recente: si copia la configurazione collaudata e cambia solo il programma.
     const tuned = engine === 'basalt' && list.find((p) => p.engine === 'basalt' && usesModel(p, m));
@@ -597,7 +597,7 @@ function create(opts = {}) {
     const mid = tuned ? `${slug(tuned.id)}-${slug(fresher.version)}`.slice(0, 60) : slug(m.name).slice(0, 48);
     let id = mid; for (let n = 2; list.some((p) => p.id === id) || originals.some((p) => p.id === id); n++) id = `${mid}-${n}`;
     if (tuned) {
-      if (path.resolve(tuned.exe) === path.resolve(fresher.exe)) fail('Questo modello usa già la versione più recente di Basalt.');
+      if (path.resolve(tuned.exe) === path.resolve(fresher.exe)) fail('This model already uses the latest installed version of Basalt.');
       presets.duplicate(tuned.id, { newId: id, preset: { name: `${tuned.name} · Basalt ${fresher.version}` } });
       const all = cfg.loadPresets(), p = all.find((x) => x.id === id);
       Object.assign(p, { exe: fresher.exe, cwd: fresher.root }, p.plan ? { plan: { ...p.plan, exe: fresher.exe } } : {});
@@ -620,7 +620,7 @@ function create(opts = {}) {
     } else if (m.ngram) {
       args = base.args.slice(); ctx = base.ctx;
       const i = args.indexOf('--ngram-volume'), k = args.indexOf('--model-id');
-      if (i < 0 || k < 0) fail('La configurazione di partenza non ha gli argomenti attesi.');
+      if (i < 0 || k < 0) fail('The base configuration does not have the expected arguments.');
       const old = [args[0], args[i + 1]]; args[0] = m.file; args[i + 1] = m.ngram; args[k + 1] = mid;
       over = { requires: [m.file, m.ngram, ...(base.requires || []).filter((f) => !old.includes(f) && /dflash/i.test(f))] };
     } else {
@@ -628,9 +628,9 @@ function create(opts = {}) {
       args = [m.file, '--max-context', String(ctx), '--kv-dtype', 'int8', '--model-id', mid, ...tail];
       over = { requires: [m.file], caps: { vision: false, responses: false, anthropic: true } };
     }
-    presets.duplicate(base.id, { newId: id, preset: { name: `${m.name} (nuovo)`, summary: `Creata da Plancia per ${ENGINES[m.engine].name}. Contesto e schede da verificare prima dell’uso.`, ctx, args, ...(engine === 'basalt' ? { efforts: [] } : {}) } });
+    presets.duplicate(base.id, { newId: id, preset: { name: `${m.name} (new)`, summary: `Created by Plancia for ${ENGINES[m.engine].name}. Check the context and GPU settings before use.`, ctx, args, ...(engine === 'basalt' ? { efforts: [] } : {}) } });
     const after = cfg.loadPresets(), p = after.find((x) => x.id === id);
-    Object.assign(p, over, { group: 'Aggiunti', modelId: mid, modelLabel: `${m.name} (locale)` });
+    Object.assign(p, over, { group: 'Added', modelId: mid, modelLabel: `${m.name} (local)` });
     delete p.disabled; if (engine !== 'basalt') delete p.plan;
     cfg.savePresets(after);
     return { id, name: p.name };

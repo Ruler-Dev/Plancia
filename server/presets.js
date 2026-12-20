@@ -57,6 +57,10 @@ function engineFlags(engine) {
       if (f.value != null) { e.kind = 'value'; if (!e.values.includes(f.value)) e.values.push(f.value); }
     }
   }
+  // The bundled Flash server implements the switch even on a fresh install.
+  if (engine === 'lightning-infer' && !seen.has('--mtp')) {
+    seen.set('--mtp', {flag:'--mtp', kind:'switch', values:[], link:null, managed:false});
+  }
   return [...seen.values()];
 }
 
@@ -87,54 +91,54 @@ function write(list) {
 
 // ---------------------------------------------------------------- validazione
 function int(v, min, max, what, field) {
-  if (typeof v !== 'number' || !Number.isInteger(v) || v < min || v > max) fail(`${what}: serve un numero intero tra ${min} e ${max}.`, field);
+  if (typeof v !== 'number' || !Number.isInteger(v) || v < min || v > max) fail(`${what}: must be an integer between ${min} and ${max}.`, field);
   return v;
 }
 
 function text(v, min, max, what, field) {
-  if (typeof v !== 'string') fail(`${what}: serve un testo.`, field);
+  if (typeof v !== 'string') fail(`${what}: must be text.`, field);
   const s = v.trim();
-  if (s.length < min) fail(`${what}: non può restare vuoto.`, field);
-  if (s.length > max || /[\r\n\0]/.test(s)) fail(`${what}: al massimo ${max} caratteri, su una riga sola.`, field);
+  if (s.length < min) fail(`${what}: cannot be empty.`, field);
+  if (s.length > max || /[\r\n\0]/.test(s)) fail(`${what}: must be at most ${max} characters on a single line.`, field);
   return s;
 }
 
 function reservedPorts() { return [...new Set([8894, 8895, cfg.settings.uiPort, cfg.settings.proxyPort])]; }
 
 function validate(patch) {
-  if (!isObj(patch)) fail('Manca l\'oggetto "preset" con i campi da cambiare.');
+  if (!isObj(patch)) fail('The "preset" object with the fields to change is missing.');
   const out = {};
-  for (const k of Object.keys(patch)) if (!EDITABLE.includes(k)) fail(`Il campo «${k}» non si può modificare da qui (si possono cambiare: ${EDITABLE.join(', ')}).`, k);
-  if ('name' in patch) out.name = text(patch.name, 1, 120, 'Nome', 'name');
-  if ('group' in patch) out.group = text(patch.group, 1, 60, 'Gruppo', 'group');
-  if ('summary' in patch) out.summary = text(patch.summary, 0, 600, 'Descrizione', 'summary');
-  if ('ctx' in patch) out.ctx = int(patch.ctx, 1, 16777216, 'Contesto', 'ctx');
-  if ('maxTokens' in patch) out.maxTokens = int(patch.maxTokens, 1, 16777216, 'Risposta massima', 'maxTokens');
-  if ('loadTimeoutSec' in patch) out.loadTimeoutSec = int(patch.loadTimeoutSec, 10, 86400, 'Attesa massima del caricamento (secondi)', 'loadTimeoutSec');
+  for (const k of Object.keys(patch)) if (!EDITABLE.includes(k)) fail(`The “${k}” field cannot be edited here (editable fields: ${EDITABLE.join(', ')}).`, k);
+  if ('name' in patch) out.name = text(patch.name, 1, 120, 'Name', 'name');
+  if ('group' in patch) out.group = text(patch.group, 1, 60, 'Group', 'group');
+  if ('summary' in patch) out.summary = text(patch.summary, 0, 600, 'Description', 'summary');
+  if ('ctx' in patch) out.ctx = int(patch.ctx, 1, 16777216, 'Context', 'ctx');
+  if ('maxTokens' in patch) out.maxTokens = int(patch.maxTokens, 1, 16777216, 'Maximum response', 'maxTokens');
+  if ('loadTimeoutSec' in patch) out.loadTimeoutSec = int(patch.loadTimeoutSec, 10, 86400, 'Maximum loading time (seconds)', 'loadTimeoutSec');
   if ('port' in patch) {
-    out.port = int(patch.port, 1024, 65535, 'Porta', 'port');
-    if (reservedPorts().includes(out.port)) fail(`Porta ${out.port}: è riservata a Plancia (interfaccia e proxy). Scegline un'altra.`, 'port');
+    out.port = int(patch.port, 1024, 65535, 'Port', 'port');
+    if (reservedPorts().includes(out.port)) fail(`Port ${out.port} is reserved for Plancia (interface and proxy). Choose another one.`, 'port');
   }
   if ('efforts' in patch) {
     const e = patch.efforts;
-    if (!Array.isArray(e) || e.length > 8 || e.some((x) => typeof x !== 'string' || !/^[a-z][a-z0-9-]{0,15}$/.test(x))) fail('Livelli di effort: serve un elenco di parole minuscole (per esempio low, medium, high), al massimo 8.', 'efforts');
-    if (new Set(e).size !== e.length) fail('Livelli di effort: ci sono doppioni.', 'efforts');
+    if (!Array.isArray(e) || e.length > 8 || e.some((x) => typeof x !== 'string' || !/^[a-z][a-z0-9-]{0,15}$/.test(x))) fail('Effort levels: must be a list of lowercase words (for example low, medium, high), 8 at most.', 'efforts');
+    if (new Set(e).size !== e.length) fail('Effort levels: duplicates are not allowed.', 'efforts');
     out.efforts = e.slice();
   }
   if ('args' in patch) {
     const a = patch.args;
-    if (!Array.isArray(a) || a.length > 400) fail('Argomenti: serve un elenco di testi (al massimo 400).', 'args');
+    if (!Array.isArray(a) || a.length > 400) fail('Arguments: must be a list of strings (400 at most).', 'args');
     a.forEach((x, i) => {
-      if (typeof x !== 'string') fail(`Argomenti: l'argomento n. ${i + 1} non è un testo (i numeri vanno scritti fra virgolette).`, 'args');
-      if (!x.length || x.length > 4096 || /[\r\n\0]/.test(x)) fail(`Argomenti: l'argomento n. ${i + 1} è vuoto, troppo lungo o contiene un a capo.`, 'args');
+      if (typeof x !== 'string') fail(`Arguments: argument ${i + 1} is not a string (numbers must be enclosed in quotes).`, 'args');
+      if (!x.length || x.length > 4096 || /[\r\n\0]/.test(x)) fail(`Arguments: argument ${i + 1} is empty, too long, or contains a line break.`, 'args');
     });
     out.args = a.slice();
   }
   if ('env' in patch) {
-    if (!isObj(patch.env) || Object.keys(patch.env).length > 64) fail('Variabili d\'ambiente: serve un oggetto NOME → valore.', 'env');
+    if (!isObj(patch.env) || Object.keys(patch.env).length > 64) fail('Environment variables: must be a NAME → value object.', 'env');
     for (const [k, v] of Object.entries(patch.env)) {
-      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)) fail(`Variabili d'ambiente: «${k}» non è un nome valido (lettere, cifre e _).`, 'env');
-      if (typeof v !== 'string' || v.length > 4096 || /[\r\n\0]/.test(v)) fail(`Variabili d'ambiente: il valore di ${k} deve essere un testo su una riga.`, 'env');
+      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)) fail(`Environment variables: “${k}” is not a valid name (use letters, digits, and _).`, 'env');
+      if (typeof v !== 'string' || v.length > 4096 || /[\r\n\0]/.test(v)) fail(`Environment variables: the value of ${k} must be single-line text.`, 'env');
     }
     out.env = Object.assign({}, patch.env);
   }
@@ -153,10 +157,10 @@ function merge(cur, patch) {
     const n = /^\d+$/.test(after.value) ? +after.value : null;
     const fieldChanged = next[field] !== cur[field];
     const flagChanged = !before || before.flag !== after.flag || before.value !== after.value;
-    if (fieldChanged && flagChanged && n !== next[field]) fail(`${field === 'ctx' ? 'Contesto' : 'Risposta massima'}: il campo vale ${next[field]} ma negli argomenti ${after.flag} vale ${after.value}. Devono coincidere.`, field);
+    if (fieldChanged && flagChanged && n !== next[field]) fail(`${field === 'ctx' ? 'Context' : 'Maximum response'}: the field is set to ${next[field]}, but ${after.flag} is set to ${after.value} in the arguments. They must match.`, field);
     if (fieldChanged) { next.args = next.args.slice(); next.args[after.at + 1] = String(next[field]); }
     else if (flagChanged) {
-      if (!n || n > 16777216) fail(`Argomenti: il valore di ${after.flag} deve essere un numero intero positivo.`, 'args');
+      if (!n || n > 16777216) fail(`Arguments: the value of ${after.flag} must be a positive integer.`, 'args');
       next[field] = n;
     }
   }
@@ -178,12 +182,12 @@ function merge(cur, patch) {
 // Un preset acceso non si tocca: runner e client rileggono il file mentre il motore gira con i valori vecchi.
 function running(id) { return runner.state.presetId === id && !['stopped', 'failed'].includes(runner.state.status); }
 function notRunning(id, verb) {
-  if (running(id)) fail(`Questo preset è in uso adesso: ferma il modello prima di ${verb}${verb === 'modificarlo' ? ', oppure usa «Salva come nuovo preset»' : ''}.`);
+  if (running(id)) fail(`This preset is currently in use: stop the model before ${verb} it${verb === 'editing' ? ', or use “Save as new preset”' : ''}.`);
 }
 
 function find(list, id) {
   const i = list.findIndex((p) => p.id === id);
-  if (typeof id !== 'string' || i < 0) fail(`Preset sconosciuto: ${id}`);
+  if (typeof id !== 'string' || i < 0) fail(`Unknown preset: ${id}`);
   return i;
 }
 
@@ -211,7 +215,7 @@ function save(id, patch) {
   ensureDefaults();
   const list = cfg.loadPresets();
   const i = find(list, id);
-  notRunning(id, 'modificarlo');
+  notRunning(id, 'editing');
   list[i] = merge(list[i], validate(patch));
   write(list);
   return get(id);
@@ -231,11 +235,11 @@ function duplicate(id, { newId, preset: patch } = {}) {
   let nid = newId;
   if (nid === undefined || nid === null || nid === '') nid = freeId(list, id);
   else {
-    if (typeof nid !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(nid)) fail('Identificativo del nuovo preset: solo lettere minuscole, cifre, punto, trattino e _ (al massimo 64 caratteri).', 'newId');
-    if (list.some((p) => p.id === nid) || loadDefaults().some((p) => p.id === nid)) fail(`Esiste già un preset con l'identificativo «${nid}»: scegline un altro.`, 'newId');
+    if (typeof nid !== 'string' || !/^[a-z0-9][a-z0-9._-]{0,63}$/.test(nid)) fail('New preset ID: use only lowercase letters, digits, periods, hyphens, and _ (64 characters at most).', 'newId');
+    if (list.some((p) => p.id === nid) || loadDefaults().some((p) => p.id === nid)) fail(`A preset with the ID “${nid}” already exists: choose another one.`, 'newId');
   }
   const copy = Object.assign(merge(list[i], clean), { id: nid });
-  if (!('name' in clean) || list.some((p) => p.name === copy.name)) copy.name = `${copy.name} (copia)`;
+  if (!('name' in clean) || list.some((p) => p.name === copy.name)) copy.name = `${copy.name} (copy)`;
   list.splice(i + 1, 0, copy);
   write(list);
   return get(nid);
@@ -245,8 +249,8 @@ function remove(id) {
   ensureDefaults();
   const list = cfg.loadPresets();
   const i = find(list, id);
-  if (loadDefaults().some((d) => d.id === id)) fail('Questo è un preset di serie: non si elimina. Puoi riportarlo ai valori originali con «Ripristina originale».');
-  notRunning(id, 'eliminarlo');
+  if (loadDefaults().some((d) => d.id === id)) fail('This is a built-in preset and cannot be deleted. You can return it to its original values with “Restore original”.');
+  notRunning(id, 'deleting');
   list.splice(i, 1);
   write(list);
   return { ok: true };
@@ -257,8 +261,8 @@ function reset(id) {
   const original = loadDefaults().find((d) => d.id === id);
   const list = cfg.loadPresets();
   const i = list.findIndex((p) => p.id === id);
-  if (!original) fail(i < 0 ? `Preset sconosciuto: ${id}` : 'Questo preset l\'hai creato tu: non ha valori originali a cui tornare.');
-  notRunning(id, 'ripristinarlo');
+  if (!original) fail(i < 0 ? `Unknown preset: ${id}` : 'You created this preset, so it has no original values to restore.');
+  notRunning(id, 'restoring');
   if (i < 0) list.push(original); else list[i] = original;
   write(list);
   return get(id);

@@ -86,7 +86,7 @@ function wireOpencode(models, selected, replace) {
   const d = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { $schema: 'https://opencode.ai/config.json' };
   if(replace){d.provider={};d.enabled_providers=[PROVIDER];}
   d.provider = d.provider || {};
-  const entry = { npm: '@ai-sdk/openai-compatible', name: 'Plancia (locale)', options: { baseURL: baseUrl(), apiKey: 'local' }, models: {} };
+  const entry = { npm: '@ai-sdk/openai-compatible', name: 'Plancia (local)', options: { baseURL: baseUrl(), apiKey: 'local' }, models: {} };
   for (const m of models) {
     // Senza queste capacità dichiarate opencode assume il minimo: niente allegati né reasoning.
     entry.models[m.id] = {
@@ -130,14 +130,14 @@ function wirePi(models, selected, replace) {
 // (dalla 0.145 i profili non stanno più in [profiles.<nome>]).
 function wireCodex(models, active) {
   const file = DEFS.codex.config();
-  if (!fs.existsSync(file)) throw new Error('config.toml di Codex non trovato.');
+  if (!fs.existsSync(file)) throw new Error('Codex config.toml not found.');
   let text = fs.readFileSync(file, 'utf8');
   const nl = eol(text);
   const block = [
     '# --- aggiunto da Plancia ---------------------------------------------',
-    '# Si attiva solo con `codex --profile plancia`; il provider predefinito resta com\'è.',
+    '# Active only with `codex --profile plancia`; the default provider is left unchanged.',
     `[model_providers.${PROVIDER}]`,
-    'name = "Plancia (locale)"',
+    'name = "Plancia (local)"',
     `base_url = "${baseUrl()}"`,
     'wire_api = "responses"',
     `env_key = "${cfg.settings.apiKeyEnv}"`,
@@ -172,18 +172,18 @@ function wireCodex(models, active) {
 // attesa non si scrive nulla.
 function wireDeepseek(models, active, setDefault) {
   const file = DEFS.deepseek.config();
-  if (!fs.existsSync(file)) throw new Error('cordis.patch.yml non trovato: profilo "desktop" di DSH assente.');
+  if (!fs.existsSync(file)) throw new Error('cordis.patch.yml not found: the DSH "desktop" profile is missing.');
   const original = fs.readFileSync(file, 'utf8');
   const nl = eol(original);
   const lines = original.split(/\r?\n/);
   const indent = (l) => l.length - l.trimStart().length;
 
   const iEntry = lines.findIndex((l) => /^- id: llm-pi-ai\s*$/.test(l));
-  if (iEntry < 0) throw new Error('In cordis.patch.yml manca la voce "- id: llm-pi-ai": non modifico il file.');
+  if (iEntry < 0) throw new Error('cordis.patch.yml has no "- id: llm-pi-ai" entry: the file was not modified.');
   let iEnd = lines.findIndex((l, i) => i > iEntry && /^- /.test(l));
   if (iEnd < 0) iEnd = lines.length;
   const iProv = lines.findIndex((l, i) => i > iEntry && i < iEnd && /^ {4}providers:\s*$/.test(l));
-  if (iProv < 0) throw new Error('In cordis.patch.yml la voce llm-pi-ai non ha "config.providers": non modifico il file.');
+  if (iProv < 0) throw new Error('The llm-pi-ai entry in cordis.patch.yml has no "config.providers": the file was not modified.');
 
   // Toglie un eventuale blocco "plancia:" già presente.
   const iOld = lines.findIndex((l, i) => i > iProv && i < iEnd && new RegExp(`^ {6}${PROVIDER}:\\s*$`).test(l));
@@ -196,7 +196,7 @@ function wireDeepseek(models, active, setDefault) {
     `      ${PROVIDER}:`,
     '        streamIdleTimeoutMs: 3600000',
     '        timeoutMs: 3600000',
-    '        displayName: Plancia (locale)',
+    '        displayName: Plancia (local)',
     '        api: openai-completions',
     `        baseURL: ${baseUrl()}`,
     '        models:',
@@ -211,7 +211,7 @@ function wireDeepseek(models, active, setDefault) {
 
   if (setDefault && active && active.modelId) {
     const iDef = lines.findIndex((l) => /^- id: agent-default-model\s*$/.test(l));
-    if(iDef < 0) throw new Error('Profilo DeepSeek senza agent-default-model.');
+    if(iDef < 0) throw new Error('The DeepSeek profile has no agent-default-model.');
     if (iDef >= 0) {
       let foundProvider=false,foundModel=false;
       let k = iDef + 1;
@@ -220,7 +220,7 @@ function wireDeepseek(models, active, setDefault) {
         if (/^ {4}model:/.test(lines[k])) {foundModel=true;lines[k] = `    model: ${active.modelId}`;}
         k++;
       }
-      if(!foundModel||!foundProvider) throw new Error('Profilo DeepSeek con campi modello mancanti.');
+      if(!foundModel||!foundProvider) throw new Error('The DeepSeek profile is missing model fields.');
     }
   }
   return writeIfChanged(file, lines.join(nl));
@@ -228,14 +228,14 @@ function wireDeepseek(models, active, setDefault) {
 
 function wire(id, active, opts = {}) {
   const models = modelList(active);
-  if (!models.length) throw new Error('Nessun preset con un id di modello.');
+  if (!models.length) throw new Error('No preset has a model ID.');
   switch (id) {
     case 'opencode': return wireOpencode(models, opts.persist && active?.modelId,opts.replace);
     case 'pi': return wirePi(models, opts.persist && active?.modelId,opts.replace);
     case 'codex': return wireCodex(models, active);
     case 'deepseek': return wireDeepseek(models, active, !!opts.setDefault);
     case 'claude': return false;
-    default: throw new Error(`Client sconosciuto: ${id}`);
+    default: throw new Error(`Unknown client: ${id}`);
   }
 }
 
@@ -257,9 +257,9 @@ function list(active) {
   return Object.entries(DEFS).map(([id, def]) => {
     const exe = def.exe();
     let blocked = null;
-    if (!exe) blocked = 'non installato';
+    if (!exe) blocked = 'not installed';
     else if (active && def.needs && !(active.caps && active.caps[def.needs])) {
-      blocked = def.needs === 'responses' ? 'il modello attivo non espone /v1/responses' : 'il modello attivo non espone l\'API Anthropic';
+      blocked = def.needs === 'responses' ? 'the active model does not expose /v1/responses' : 'the active model does not expose the Anthropic API';
     }
     return { id, name: def.name, kind: def.kind, installed: !!exe, wired: isWired(id), blocked, config: def.config() };
   });
@@ -275,11 +275,11 @@ function openTerminal(exe, args, cwd, env) {
 
 function launch(id, active, opts = {}) {
   const def = DEFS[id];
-  if (!def) throw new Error(`Client sconosciuto: ${id}`);
-  if (!active) throw new Error('Nessun modello attivo: avviane uno prima.');
+  if (!def) throw new Error(`Unknown client: ${id}`);
+  if (!active) throw new Error('No active model: start one first.');
   const exe = def.exe();
-  if (!exe) throw new Error(`${def.name} non è installato.`);
-  if (def.needs && !(active.caps && active.caps[def.needs])) throw new Error(`${def.name} non funziona con questo modello.`);
+  if (!exe) throw new Error(`${def.name} is not installed.`);
+  if (def.needs && !(active.caps && active.caps[def.needs])) throw new Error(`${def.name} does not work with this model.`);
   const changed = wire(id, active, opts);
   const cwd = opts.cwd && fs.existsSync(opts.cwd) ? opts.cwd : HOME;
   const env = Object.assign({}, process.env, { [cfg.settings.apiKeyEnv]: 'local' });

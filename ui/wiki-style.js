@@ -3,19 +3,19 @@
 (() => {
   const {sin,cos,PI}=Math, TAU=2*PI;
   const forms=[
-    ['Iride','M10 1.8a8.2 8.2 0 1 0 .1 0M10 5a5 5 0 1 0 .1 0M4 5l12 10M5 16 15 4'],
-    ['Isole','M7 2a4 4 0 1 0 .1 0M14 9a4 4 0 1 0 .1 0M4 12a2.5 2.5 0 1 0 .1 0'],
-    ['Elica','M4 1C4 10 16 10 16 19M16 1C16 10 4 10 4 19M5 4h10M7 7h6M5 16h10M7 13h6'],
-    ['Strati','M1 6l9-4 9 4-9 4Z M1 10l9 4 9-4M1 14l9 4 9-4'],
-    ['Raggiera','M10 10V1M10 10L1 7M10 10l-6 8M10 10l6 8M10 10l9-3M10 4l6 4-2 7H6L4 8Z']
+    ['Iris','M10 1.8a8.2 8.2 0 1 0 .1 0M10 5a5 5 0 1 0 .1 0M4 5l12 10M5 16 15 4'],
+    ['Islands','M7 2a4 4 0 1 0 .1 0M14 9a4 4 0 1 0 .1 0M4 12a2.5 2.5 0 1 0 .1 0'],
+    ['Helix','M4 1C4 10 16 10 16 19M16 1C16 10 4 10 4 19M5 4h10M7 7h6M5 16h10M7 13h6'],
+    ['Layers','M1 6l9-4 9 4-9 4Z M1 10l9 4 9-4M1 14l9 4 9-4'],
+    ['Radial','M10 10V1M10 10L1 7M10 10l-6 8M10 10l6 8M10 10l9-3M10 4l6 4-2 7H6L4 8Z']
   ];
   // Nome, tre colori per il grafo, skill, testo, fondo.
   const themes=[
-    ['Laguna','#76ffe0','#20c4ed','#627dff','#ffbf83','#d6fff5','#030b10'],
-    ['Bosco','#e1ff76','#7de39d','#18a39c','#ff9b72','#eeffd9','#07100b'],
-    ['Orchidea','#ffacbf','#fa51a6','#a26cff','#67ede3','#ffe8ef','#100612'],
-    ['Ghiaccio','#f1f8ff','#91c8ff','#4673f5','#cbddff','#e1f3ff','#080d16'],
-    ['Ambra','#fff3ba','#ffc04f','#ff6640','#f5eede','#fff3cd','#110b06']
+    ['Lagoon','#76ffe0','#20c4ed','#627dff','#ffbf83','#d6fff5','#030b10'],
+    ['Forest','#e1ff76','#7de39d','#18a39c','#ff9b72','#eeffd9','#07100b'],
+    ['Orchid','#ffacbf','#fa51a6','#a26cff','#67ede3','#ffe8ef','#100612'],
+    ['Ice','#f1f8ff','#91c8ff','#4673f5','#cbddff','#e1f3ff','#080d16'],
+    ['Amber','#fff3ba','#ffc04f','#ff6640','#f5eede','#fff3cd','#110b06']
   ];
   function arrange(scene,mode){
     const {dots,byNode}=scene;
@@ -103,11 +103,11 @@
     }catch{}
     const bar=document.createElement('div');
     bar.className='wiki-design';
-    bar.innerHTML='<div class="wiki-forms" role="group" aria-label="Forma della rete">'+forms.map(([name,path],i)=>
+    bar.innerHTML='<div class="wiki-forms" role="group" aria-label="Network layout">'+forms.map(([name,path],i)=>
       '<button data-form="'+i+'"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="'+path+'"/></svg>'+name+'</button>').join('')+
-      '</div><div class="wiki-colors" role="group" aria-label="Colori della rete">'+themes.map(([name,a,b,c],i)=>
+      '</div><div class="wiki-colors" role="group" aria-label="Network colors">'+themes.map(([name,a,b,c],i)=>
       '<button data-palette="'+i+'" aria-label="'+name+'" title="'+name+'" style="--swatch:linear-gradient(140deg,'+a+','+b+' 50%,'+c+')"></button>').join('')+
-      '<button data-names title="Mostra o nascondi i nomi" aria-label="Etichette">Aa</button></div>';
+      '<button data-names title="Show or hide names" aria-label="Labels">Aa</button></div>';
     root.querySelector('.atlas-head').after(bar);
     function apply(reset){
       const theme=themes[palette];

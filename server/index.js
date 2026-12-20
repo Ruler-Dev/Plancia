@@ -61,8 +61,8 @@ function readBody(req) {
   return new Promise((resolve, reject) => {
     let s = '';
     req.setEncoding('utf8');
-    req.on('data', (c) => { s += c; if (s.length > 2e6) reject(new Error('corpo troppo grande')); });
-    req.on('end', () => { try { resolve(s ? JSON.parse(s) : {}); } catch { reject(new Error('JSON non valido')); } });
+    req.on('data', (c) => { s += c; if (s.length > 2e6) reject(new Error('request body too large')); });
+    req.on('end', () => { try { resolve(s ? JSON.parse(s) : {}); } catch { reject(new Error('invalid JSON')); } });
     req.on('error', reject);
   });
 }
@@ -82,8 +82,8 @@ function allowed(req, url) {
 // prima di agire. Il benchmark si ferma solo dalla sua rotta (/api/bench/stop).
 function conflict(message) { return Object.assign(new Error(message), { status: 409 }); }
 const exclusive = (fn) => async (b, url) => {
-  if (swap.busy() && url.pathname!=='/api/stop') throw conflict('Cambio automatico in corso.');
-  if (benchmark.busy()) throw conflict('C\'è un benchmark in corso: aspetta che finisca oppure interrompilo dalla scheda Benchmark.');
+  if (swap.busy() && url.pathname!=='/api/stop') throw conflict('Automatic model switch in progress.');
+  if (benchmark.busy()) throw conflict('A benchmark is running: wait for it to finish or stop it from the Benchmark tab.');
   return fn(b, url);
 };
 
@@ -91,8 +91,8 @@ const exclusive = (fn) => async (b, url) => {
 // stesso istante passerebbero entrambe, quindi qui se ne accetta una per volta.
 let starting = false;
 async function startModel(id) {
-  if (wiki.busy()||engines.busy()||swap.busy()) throw conflict('Attendi la fine del lavoro in corso.');
-  if (starting) throw conflict('Un avvio è già in corso: aspetta un momento.');
+  if (wiki.busy()||engines.busy()||swap.busy()) throw conflict('Wait for the current job to finish.');
+  if (starting) throw conflict('A model is already starting: wait a moment.');
   starting = true;
   try {
     await runner.start(id);
@@ -126,9 +126,9 @@ const routes = {
   ...metrics.routes,
   // Un avvio accettato ma non ancora visibile nello stato del motore non va scavalcato.
   'POST /api/bench/start': async (b, url) => {
-    if (wiki.busy()||engines.busy()||swap.busy()||swap.status().waiting) throw conflict('Attendi il completamento delle richieste in corso.');
-    if (inference.busy()) throw conflict('Attendi la fine della risposta in chat o interrompila.');
-    if (starting) throw conflict('Un modello si sta avviando: riprova tra un momento.');
+    if (wiki.busy()||engines.busy()||swap.busy()||swap.status().waiting) throw conflict('Wait for the current requests to complete.');
+    if (inference.busy()) throw conflict('Wait for the chat response to finish or stop it.');
+    if (starting) throw conflict('A model is starting: try again in a moment.');
     return benchmark.routes['POST /api/bench/start'](b, url);
   },
   'GET /api/state': async () => snapshot(),
@@ -177,7 +177,7 @@ const routes = {
   'POST /api/open': async (b) => {
     const map = { logs: cfg.LOGS, presets: cfg.files.presets, data: cfg.DATA };
     const target = map[b.what];
-    if (!target) throw new Error('Destinazione sconosciuta.');
+    if (!target) throw new Error('Unknown destination.');
     execFile('explorer.exe', [target], { windowsHide: false }, () => {});
     return { ok: true };
   },
@@ -193,7 +193,7 @@ function handle(req, res) {
   if (req.method === 'GET' && !url.pathname.startsWith('/api/')) {
     if (['/vendor/three.module.js', '/vendor/three.core.js'].includes(url.pathname)) {
       const file = path.join(cfg.ROOT, 'node_modules', 'three', 'build', path.basename(url.pathname));
-      if (!fs.existsSync(file)) return send(res, 404, { error: 'Three.js mancante' });
+      if (!fs.existsSync(file)) return send(res, 404, { error: 'Three.js is missing' });
       res.writeHead(200, { 'content-type': MIME['.js'], 'cache-control': 'no-cache' });
       return fs.createReadStream(file).on('error', () => res.destroy()).pipe(res);
     }
@@ -202,7 +202,7 @@ function handle(req, res) {
     res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
     return fs.createReadStream(file).pipe(res);
   }
-  if (!allowed(req, url)) return send(res, 403, { error: 'Accesso negato.' });
+  if (!allowed(req, url)) return send(res, 403, { error: 'Access denied.' });
 
   if (req.method === 'GET' && url.pathname === '/api/events') {
     res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
@@ -216,8 +216,8 @@ function handle(req, res) {
   }
   // Chat: risponde a pezzi (NDJSON) e legge da sé il corpo, quindi sta fuori dalle rotte JSON.
   if (req.method === 'POST' && url.pathname === '/api/chat') {
-    if(swap.busy()){req.resume();return send(res,409,{error:'Cambio di modello in corso.'});}
-    if (benchmark.busy()) { req.resume(); return send(res, 409, { error: 'C\'è un benchmark in corso: la chat torna disponibile appena finisce o quando lo interrompi.' }); }
+    if(swap.busy()){req.resume();return send(res,409,{error:'Model switch in progress.'});}
+    if (benchmark.busy()) { req.resume(); return send(res, 409, { error: 'A benchmark is running: chat will be available again when it finishes or you stop it.' }); }
     Promise.resolve().then(() => inference.handle(req, res)).catch((e) => {
       console.error(`[chat] ${e.message}`);
       if (res.headersSent) res.destroy(); else send(res, 500, { error: e.message });
@@ -225,7 +225,7 @@ function handle(req, res) {
     return;
   }
   const fn = routes[`${req.method} ${url.pathname}`];
-  if (!fn) return send(res, 404, { error: 'Rotta sconosciuta.' });
+  if (!fn) return send(res, 404, { error: 'Unknown route.' });
   (req.method === 'POST' || req.method === 'PUT' ? readBody(req) : Promise.resolve({}))
     .then((b) => fn(b, url))
     .then((out) => send(res, 200, out))
@@ -243,7 +243,7 @@ async function startServer() {
   const server = http.createServer(handle);
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(cfg.settings.uiPort, '127.0.0.1', resolve); });
   const url = `http://127.0.0.1:${cfg.settings.uiPort}/`;
-  console.log(`[plancia] interfaccia ${url}  ·  proxy http://127.0.0.1:${cfg.settings.proxyPort}/v1`);
+  console.log(`[plancia] interface ${url}  ·  proxy http://127.0.0.1:${cfg.settings.proxyPort}/v1`);
   return { url };
 }
 
@@ -256,6 +256,6 @@ function shutdown() {
 module.exports = { startServer, shutdown };
 
 if (require.main === module) {
-  startServer().catch((e) => { console.error(`[plancia] ${e.code === 'EADDRINUSE' ? 'porta già in uso: Plancia è già aperta?' : e.message}`); process.exit(1); });
+  startServer().catch((e) => { console.error(`[plancia] ${e.code === 'EADDRINUSE' ? 'port already in use: is Plancia already open?' : e.message}`); process.exit(1); });
   for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { shutdown(); process.exit(0); });
 }

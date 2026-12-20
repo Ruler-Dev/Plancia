@@ -7,7 +7,7 @@
   const RELEASE_MS = 30000;      // scheda nascosta: dopo questo tempo si libera la scheda video
   const FRAME_HIDDEN_MS = 60000; // scheda nascosta: dopo questo tempo l'anteprima si ferma
   const SILENT_WARN = 6000, SILENT_STOP = 20000;
-  const KINDS = { obj: 'Modello OBJ', stl: 'Modello STL', json: 'Geometria JSON', html: 'Pagina HTML', js: 'JavaScript' };
+  const KINDS = { obj: 'OBJ model', stl: 'STL model', json: 'JSON geometry', html: 'HTML page', js: 'JavaScript' };
   const isModel = (k) => k === 'obj' || k === 'stl' || k === 'json';
 
   /* ------------------------------------------------------------ riconoscere */
@@ -55,7 +55,7 @@
     if (html.length === 1 && (css.length || js.length)) {
       const tail = css.map((b) => '<style>\n' + b.text.replace(/<\/style/gi, '<\\/style') + '\n</style>\n').join('') + js.map((b) => scriptTag(b.text) + '\n').join('');
       const h = html[0].text, at = h.toLowerCase().lastIndexOf('</body>');
-      out.unshift({ kind: 'html', label: 'Pagina completa', text: at >= 0 ? h.slice(0, at) + tail + h.slice(at) : h + '\n' + tail });
+      out.unshift({ kind: 'html', label: 'Full page', text: at >= 0 ? h.slice(0, at) + tail + h.slice(at) : h + '\n' + tail });
     }
     return out.filter((b) => b.kind !== 'css');
   }
@@ -63,7 +63,7 @@
   // Per le anteprime dentro altre schede servono solo contenuti da vedere:
   // una funzione JavaScript o un JSON di risposta non lo sono.
   const THREE_USE = /\bTHREE\.\w|['"/]three(?=['"@./])/;
-  const name3d = (b) => (b.kind === 'obj' ? 'OBJ' : b.kind === 'stl' ? 'STL' : b.kind === 'json' ? 'JSON 3D' : THREE_USE.test(b.text) ? 'Three.js' : 'Pagina');
+  const name3d = (b) => (b.kind === 'obj' ? 'OBJ' : b.kind === 'stl' ? 'STL' : b.kind === 'json' ? '3D JSON' : THREE_USE.test(b.text) ? 'Three.js' : 'Page');
   function scan(text) {
     return extract(String(text ?? '')).filter((b) => (b.kind === 'json' ? /"(vertices|positions?)"\s*:/.test(b.text)
       : b.kind === 'html' ? /<(html|body|script|canvas|svg|style)\b/i.test(b.text)
@@ -79,7 +79,7 @@
     if (ids.length < 3 || ids.some((i) => !Number.isInteger(i) || i < 0 || i >= count || !Number.isFinite(m.v[i * 3] + m.v[i * 3 + 1] + m.v[i * 3 + 2]))) { m.skipped++; return false; }
     m.faces++;
     for (let k = 1; k < ids.length - 1; k++) { m.tri.push(ids[0], ids[k], ids[k + 1]); m.part.push(part); }
-    if (m.part.length > MAX_TRI) fail('Il modello ha troppi triangoli per essere mostrato qui (massimo 1,5 milioni).');
+    if (m.part.length > MAX_TRI) fail('This model has too many triangles to display here (maximum 1.5 million).');
     return true;
   }
   function parseObj(text) {
@@ -113,7 +113,7 @@
       if (ns.some((k) => !(k >= 0 && k < vn.length / 3))) allNormals = false;
       if (allNormals) for (let k = 1; k < ns.length - 1; k++) corner.push(ns[0], ns[k], ns[k + 1]);
     }
-    m.parts = [...names.keys()].map((s) => s || 'Senza nome');
+    m.parts = [...names.keys()].map((s) => s || 'Unnamed');
     if (anyColor) m.c = col;
     if (allNormals && corner.length) {
       m.n = new Float32Array(corner.length * 3);
@@ -123,12 +123,12 @@
   }
   const asciiStl = (buffer) => /^\s*solid\b[\s\S]*\bfacet\b/i.test(new TextDecoder().decode(buffer.slice(0, 1024)));
   function parseStl(data) {
-    const m = emptyMesh(); m.parts = ['Solido'];
+    const m = emptyMesh(); m.parts = ['Solid'];
     const push = (a) => { const i = m.v.length / 3; m.v.push(...a); addFace(m, [i, i + 1, i + 2], 0); };
     if (typeof data !== 'string') {
       const dv = new DataView(data), n = data.byteLength >= 84 ? dv.getUint32(80, true) : 0;
-      if (!n || 84 + n * 50 > data.byteLength) fail('Il file STL è incompleto o danneggiato.');
-      if (n > MAX_TRI) fail('Il modello ha troppi triangoli per essere mostrato qui (massimo 1,5 milioni).');
+      if (!n || 84 + n * 50 > data.byteLength) fail('The STL file is incomplete or corrupted.');
+      if (n > MAX_TRI) fail('This model has too many triangles to display here (maximum 1.5 million).');
       for (let i = 0; i < n; i++) { const a = []; for (let k = 0; k < 9; k++) a.push(dv.getFloat32(84 + i * 50 + 12 + k * 4, true)); push(a); }
       return m;
     }
@@ -137,17 +137,17 @@
     return m;
   }
   function parseJson(text) {
-    let j; try { j = JSON.parse(text); } catch (e) { fail('Il JSON non è valido: ' + e.message); }
+    let j; try { j = JSON.parse(text); } catch (e) { fail('Invalid JSON: ' + e.message); }
     j = j || {};
     const m = emptyMesh(), d = j.data || {}, at = d.attributes || {};
     const v = j.vertices || j.positions || (at.position && at.position.array);
     let f = j.faces || j.indices || j.triangles || (d.index && d.index.array);
-    if (!Array.isArray(v)) fail('Nel JSON manca l’elenco «vertices».');
+    if (!Array.isArray(v)) fail('The JSON is missing the “vertices” array.');
     const add = (n) => m.v.push(typeof n === 'number' ? n : NaN);
     if (typeof v[0] === 'number') for (let i = 0; i + 2 < v.length; i += 3) { add(v[i]); add(v[i + 1]); add(v[i + 2]); }
     else for (const p of v) { const q = Array.isArray(p) ? p : p ? [p.x, p.y, p.z] : []; add(q[0]); add(q[1]); add(q[2]); }
     if (!Array.isArray(f)) f = Array.from({ length: m.v.length / 3 }, (_, i) => i);
-    m.parts = [String(j.name || 'Geometria').slice(0, 80)];
+    m.parts = [String(j.name || 'Geometry').slice(0, 80)];
     if (typeof f[0] === 'number') for (let i = 0; i + 2 < f.length; i += 3) addFace(m, [f[i], f[i + 1], f[i + 2]], 0);
     else for (const q of f) addFace(m, Array.isArray(q) ? q : [], 0);
     return m;
@@ -155,7 +155,7 @@
   // Misure vere, calcolate sui triangoli: servono anche a giudicare un modello generato.
   function measure(m) {
     const t = m.tri.length / 3;
-    if (!t) fail(m.skipped ? 'Nessuna faccia valida: gli indici puntano a vertici che non esistono.' : 'Non ho trovato facce da disegnare.');
+    if (!t) fail(m.skipped ? 'No valid faces: the indices point to vertices that do not exist.' : 'No faces to draw were found.');
     const pos = new Float32Array(t * 9), min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
     for (let i = 0; i < t * 3; i++) for (let a = 0; a < 3; a++) {
       const x = m.v[m.tri[i] * 3 + a]; pos[i * 3 + a] = x;
@@ -163,7 +163,7 @@
       if (x > max[a]) max[a] = x;
     }
     const size = max.map((x, a) => x - min[a]), diag = Math.hypot(...size);
-    if (!(diag > 1e-12) || diag > 1e15) fail('Le dimensioni del modello non sono valide.');
+    if (!(diag > 1e-12) || diag > 1e15) fail('The model dimensions are invalid.');
     let area = 0, vol = 0, flat = 0;
     for (let i = 0; i < t; i++) {
       const p = (k, a) => m.v[m.tri[i * 3 + k] * 3 + a] - min[a];
@@ -200,7 +200,7 @@
   /* ------------------------------------------------------------------ esempi */
   // Una ventola intubata costruita con la matematica: solidi chiusi, scritti in OBJ.
   function demoObj() {
-    const out = ['# Ventola intubata, generata da Plancia'], f = (n) => String(+n.toFixed(4));
+    const out = ['# Ducted fan, generated by Plancia'], f = (n) => String(+n.toFixed(4));
     let base = 1;
     const add = (name, pts, faces) => {
       out.push('o ' + name);
@@ -214,8 +214,8 @@
       for (let s = 0; s < seg; s++) for (let i = 0; i < n; i++) { const t = (s + 1) % seg, k = (i + 1) % n; faces.push([s * n + i, s * n + k, t * n + k, t * n + i]); }
       add(name, pts, faces);
     };
-    lathe('Convogliatore', [[2.08, -0.5], [2.3, -0.56], [2.42, -0.3], [2.4, 0.3], [2.26, 0.56], [2.1, 0.5], [2.05, 0]], 72);
-    lathe('Mozzo', [[0.12, -0.46], [0.46, -0.46], [0.56, -0.3], [0.56, 0.2], [0.44, 0.46], [0.26, 0.62], [0.12, 0.64]], 48);
+    lathe('Duct', [[2.08, -0.5], [2.3, -0.56], [2.42, -0.3], [2.4, 0.3], [2.26, 0.56], [2.1, 0.5], [2.05, 0]], 72);
+    lathe('Hub', [[0.12, -0.46], [0.46, -0.46], [0.56, -0.3], [0.56, 0.2], [0.44, 0.46], [0.26, 0.62], [0.12, 0.64]], 48);
     const pts = [], faces = [], steps = 14, ring = 12;
     for (let b = 0; b < 9; b++) {
       const turn = (b / 9) * Math.PI * 2, at0 = pts.length;
@@ -230,7 +230,7 @@
       for (let s = 0; s < steps; s++) for (let i = 0; i < ring; i++) { const o = at0 + s * ring, j = (i + 1) % ring; faces.push([o + i, o + ring + i, o + ring + j, o + j]); }
       faces.push(Array.from({ length: ring }, (_, i) => at0 + i), Array.from({ length: ring }, (_, i) => at0 + steps * ring + ring - 1 - i));
     }
-    add('Pale', pts, faces);
+    add('Blades', pts, faces);
     return out.join('\n') + '\n';
   }
   const DEMO_THREE = `import * as THREE from 'three';
@@ -254,7 +254,7 @@ const sun = new THREE.DirectionalLight(0xffffff, 2.4);
 sun.position.set(4, 8, 3);
 scene.add(sun);
 
-// Un campo di colonne mosso da due onde che si incontrano.
+// A field of columns moved by two intersecting waves.
 const N = 22;
 const bars = new THREE.InstancedMesh(
   new THREE.BoxGeometry(0.26, 1, 0.26),
@@ -285,19 +285,19 @@ addEventListener('resize', () => {
 });
 `;
   const DEMO_GAME = `<!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Deriva</title>
+<title>Drift</title>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0b111c; }
   canvas { display: block; width: 100%; height: 100%; outline: none; }
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="Deriva: raccogli i cristalli, evita i detriti"></canvas>
+<canvas id="c" tabindex="0" aria-label="Drift: collect the crystals, avoid the debris"></canvas>
 <script>
-// Deriva: la navetta ha inerzia. Frecce o WASD per spingere, oppure tieni premuto il mouse.
+// Drift: the ship has inertia. Use the arrow keys or WASD to thrust, or hold down the mouse button.
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const keys = new Set(), aim = { on: false, x: 0, y: 0 };
 let W, H, ship, gem, rocks, score, best = 0, live = false, last = 0;
@@ -336,8 +336,8 @@ function draw(t) {
     g.fillStyle = '#e8edf6'; text(String(score), 34, 22);
   }
   if (!live) {
-    g.fillStyle = '#e8edf6'; text(ship ? 'Colpito' : 'Deriva', H / 2 - 14, 30);
-    g.fillStyle = '#a9b5c9'; text(ship ? 'Record ' + best + '. Spazio o clic per riprovare' : 'Prendi i cristalli, evita i detriti. Spazio o clic per partire', H / 2 + 18, 15);
+    g.fillStyle = '#e8edf6'; text(ship ? 'Hit' : 'Drift', H / 2 - 14, 30);
+    g.fillStyle = '#a9b5c9'; text(ship ? 'Best ' + best + '. Press Space or click to retry' : 'Collect the crystals, avoid the debris. Press Space or click to start', H / 2 + 18, 15);
   }
 }
 function loop(t) { const dt = Math.min(0.04, (t - last) / 1000); last = t; if (live) step(dt); draw(t); requestAnimationFrame(loop); }
@@ -359,9 +359,9 @@ size(); requestAnimationFrame(loop);
 </html>
 `;
   const DEMOS = {
-    model: { title: 'Ventola intubata', make: () => ({ kind: 'obj', text: demoObj() }) },
-    three: { title: 'Campo di onde', make: () => ({ kind: 'js', text: DEMO_THREE }) },
-    game: { title: 'Deriva', make: () => ({ kind: 'html', text: DEMO_GAME }) },
+    model: { title: 'Ducted fan', make: () => ({ kind: 'obj', text: demoObj() }) },
+    three: { title: 'Wave field', make: () => ({ kind: 'js', text: DEMO_THREE }) },
+    game: { title: 'Drift', make: () => ({ kind: 'html', text: DEMO_GAME }) },
   };
 
   /* ---------------------------------------------------- orbita della visuale */
@@ -463,9 +463,9 @@ size(); requestAnimationFrame(loop);
     for (const [k, type] of [['log', 'log'], ['info', 'log'], ['debug', 'log'], ['warn', 'warn'], ['error', 'error']]) {
       console[k] = (...a) => { try { send(type, a.slice(0, 12).map(show).join(' ')); } catch (_) { /* oggetto non leggibile */ } };
     }
-    addEventListener('error', (e) => { if (e.message) send('error', e.message + (e.lineno ? ' (riga ' + e.lineno + ')' : '')); });
+    addEventListener('error', (e) => { if (e.message) send('error', e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '')); });
     addEventListener('unhandledrejection', (e) => send('error', show(e.reason)));
-    document.addEventListener('securitypolicyviolation', (e) => send('warn', 'Bloccato, il riquadro è senza rete: ' + (e.blockedURI || e.violatedDirective)));
+    document.addEventListener('securitypolicyviolation', (e) => send('warn', 'Blocked: the sandbox has no network access: ' + (e.blockedURI || e.violatedDirective)));
     for (const k of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'WebTransport']) { try { delete window[k]; } catch (_) { /* assente */ } }
     // Senza origine non c'è archivio: uno finto, in memoria, evita che i giochi si blocchino.
     for (const k of ['localStorage', 'sessionStorage']) {
@@ -504,7 +504,7 @@ size(); requestAnimationFrame(loop);
       src = src.replace(/^import\s*\{([^}]*)\}\s*from\s*['"]\.\/three\.core(?:\.min)?\.js['"];?/gm, (_, a) => 'const {' + spec(a).map(([x, y]) => (y ? x + ': ' + y : x)).join(', ') + '} = __core;');
       src = src.replace(/^export\s*\{([^}]*)\}\s*from\s*['"]\.\/three\.core(?:\.min)?\.js['"];?/gm, (_, a) => { for (const [x, y = x] of spec(a)) put(y, `${y}: __core.${x}`); return ''; });
       src = src.replace(/^export\s*\{([^}]*)\};?/gm, (_, a) => { for (const [x, y = x] of spec(a)) put(y, `${y}: ${x}`); return ''; });
-      if (!ret.length || /^(import|export)\b/m.test(src)) fail('Questa versione di Three.js non si può usare nel riquadro isolato.');
+      if (!ret.length || /^(import|export)\b/m.test(src)) fail('This version of Three.js cannot be used in the isolated sandbox.');
       return `'use strict';\n${src}\nreturn {${ret.join(', ')}};`;
     };
     const a = wrap(core); names.clear();
@@ -550,15 +550,15 @@ size(); requestAnimationFrame(loop);
       head += `<script>${three.code}</script><script type="importmap">${JSON.stringify({ imports })}</script>`;
     }
     const inside = (head + body).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-    return `<!DOCTYPE html>${META}<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b111c}iframe{display:block;border:0;width:100%;height:100%}</style><iframe title="Contenuto" sandbox="allow-scripts" allow="" referrerpolicy="no-referrer" srcdoc="${inside}"></iframe>`;
+    return `<!DOCTYPE html>${META}<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b111c}iframe{display:block;border:0;width:100%;height:100%}</style><iframe title="Content" sandbox="allow-scripts" allow="" referrerpolicy="no-referrer" srcdoc="${inside}"></iframe>`;
   }
 
   /* -------------------------------------------------------------------- vista */
   let root = null, ui = {}, visible = false, tabOn = false;
   let items = [], at = 0, title = '', job = 0;   // job: scarta i lavori superati da uno nuovo
   const item = () => items[at] || null;
-  const fmt = (v) => Number(v).toLocaleString('it-IT');
-  const fmtSize = (v) => (Math.abs(v) >= 1e6 || (v && Math.abs(v) < 0.001) ? Number(v).toExponential(2).replace('.', ',') : Number(v).toLocaleString('it-IT', { maximumSignificantDigits: 4 }));
+  const fmt = (v) => Number(v).toLocaleString('en-US');
+  const fmtSize = (v) => (Math.abs(v) >= 1e6 || (v && Math.abs(v) < 0.001) ? Number(v).toExponential(2) : Number(v).toLocaleString('en-US', { maximumSignificantDigits: 4 }));
   const node = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   function status(text, bad) { if (ui.status.textContent !== text) ui.status.textContent = text; ui.status.classList.toggle('bad', !!bad); }
   function notice(head, text, bad) {
@@ -569,43 +569,43 @@ size(); requestAnimationFrame(loop);
   const TEMPLATE = `
     <button type="button" class="btn vw-back" data-vw="back" hidden></button>
     <div class="sec-head">
-      <div><h2>Visore</h2><p class="hint">Apri un modello 3D oppure prova una pagina o un gioco scritto da un modello. Il codice parte solo quando lo avvii tu, in un riquadro isolato e senza rete.</p></div>
+      <div><h2>Viewer</h2><p class="hint">Open a 3D model, or try a page or game written by a model. Code runs only when you start it, in an isolated sandbox with no network access.</p></div>
       <div class="row wrap vw-open">
-        <select data-vw="demo" aria-label="Apri un esempio"><option value="">Esempi</option><option value="model">Ventola intubata (modello 3D)</option><option value="three">Campo di onde (Three.js)</option><option value="game">Deriva (gioco HTML)</option></select>
-        <button type="button" class="btn primary" data-vw="file">Apri un file</button>
-        <input type="file" data-vw="input" accept=".obj,.stl,.json,.html,.htm,.js,.mjs" aria-label="File da aprire" hidden>
+        <select data-vw="demo" aria-label="Open an example"><option value="">Examples</option><option value="model">Ducted fan (3D model)</option><option value="three">Wave field (Three.js)</option><option value="game">Drift (HTML game)</option></select>
+        <button type="button" class="btn primary" data-vw="file">Open a file</button>
+        <input type="file" data-vw="input" accept=".obj,.stl,.json,.html,.htm,.js,.mjs" aria-label="File to open" hidden>
       </div>
     </div>
     <div class="vw-grid">
       <div class="card vw-main">
         <div class="row wrap vw-head">
           <div class="vw-name"><h3 data-vw="title"></h3><small data-vw="status" role="status"></small></div>
-          <select data-vw="picker" aria-label="Contenuto da mostrare" hidden></select>
-          <div class="row" data-vw="runbar" hidden><button type="button" class="btn primary" data-vw="run">Avvia anteprima</button><button type="button" class="btn danger" data-vw="stop" disabled>Ferma</button></div>
-          <button type="button" class="btn" data-vw="full">Schermo intero</button>
+          <select data-vw="picker" aria-label="Content to display" hidden></select>
+          <div class="row" data-vw="runbar" hidden><button type="button" class="btn primary" data-vw="run">Start preview</button><button type="button" class="btn danger" data-vw="stop" disabled>Stop</button></div>
+          <button type="button" class="btn" data-vw="full">Full screen</button>
         </div>
         <div class="vw-stage" data-vw="stage">
-          <div class="vw-pad" data-vw="pad" tabindex="0" role="application" aria-label="Modello 3D: frecce per ruotare, più e meno per lo zoom, zero per inquadrare" hidden></div>
+          <div class="vw-pad" data-vw="pad" tabindex="0" role="application" aria-label="3D model: arrow keys to rotate, plus and minus to zoom, zero to fit to view" hidden></div>
           <div class="vw-frame" data-vw="frame"></div>
           <div class="vw-notice" data-vw="notice"></div>
         </div>
         <div class="vw-tools" data-vw="tools" hidden>
-          <div class="seg" role="group" aria-label="Aspetto"><button type="button" data-look="solid" class="on" aria-pressed="true">Superficie</button><button type="button" data-look="wire" aria-pressed="false">Fili</button><button type="button" data-look="both" aria-pressed="false">Entrambi</button></div>
-          <div class="seg" role="group" aria-label="Punto di vista"><button type="button" data-view="iso">Tre quarti</button><button type="button" data-view="front">Fronte</button><button type="button" data-view="side">Lato</button><button type="button" data-view="top">Alto</button></div>
-          <label class="inline"><input type="checkbox" data-vw="spin">Rotazione</label>
-          <label class="inline"><input type="checkbox" data-vw="grid" checked>Griglia</label>
-          <label class="inline"><input type="checkbox" data-vw="zup">Asse Z in alto</label>
-          <label class="inline" data-vw="partsLab"><input type="checkbox" data-vw="parts" checked>Parti a colori</label>
+          <div class="seg" role="group" aria-label="Appearance"><button type="button" data-look="solid" class="on" aria-pressed="true">Surface</button><button type="button" data-look="wire" aria-pressed="false">Wireframe</button><button type="button" data-look="both" aria-pressed="false">Both</button></div>
+          <div class="seg" role="group" aria-label="Viewpoint"><button type="button" data-view="iso">Three-quarter</button><button type="button" data-view="front">Front</button><button type="button" data-view="side">Side</button><button type="button" data-view="top">Top</button></div>
+          <label class="inline"><input type="checkbox" data-vw="spin">Rotate</label>
+          <label class="inline"><input type="checkbox" data-vw="grid" checked>Grid</label>
+          <label class="inline"><input type="checkbox" data-vw="zup">Z axis up</label>
+          <label class="inline" data-vw="partsLab"><input type="checkbox" data-vw="parts" checked>Color parts</label>
         </div>
         <p class="hintline vw-help" data-vw="help"></p>
       </div>
       <div class="vw-side">
-        <div class="card" data-vw="statsCard" hidden><h3>Misure</h3><dl class="vw-stats" data-vw="stats"></dl><div data-vw="warns"></div></div>
-        <div class="card" data-vw="logCard" hidden><div class="row between"><h3>Messaggi</h3><button type="button" class="btn ghost sm" data-vw="logClear">Svuota</button></div><div class="vw-log" data-vw="log" tabindex="0" role="log" aria-label="Messaggi dell'anteprima"></div></div>
+        <div class="card" data-vw="statsCard" hidden><h3>Measurements</h3><dl class="vw-stats" data-vw="stats"></dl><div data-vw="warns"></div></div>
+        <div class="card" data-vw="logCard" hidden><div class="row between"><h3>Messages</h3><button type="button" class="btn ghost sm" data-vw="logClear">Clear</button></div><div class="vw-log" data-vw="log" tabindex="0" role="log" aria-label="Preview messages"></div></div>
         <div class="card vw-source">
-          <div class="row between"><h3>Sorgente</h3><select data-vw="kind" aria-label="Tipo di contenuto"></select></div>
-          <textarea data-vw="code" spellcheck="false" autocomplete="off" aria-label="Sorgente" placeholder="Incolla qui un OBJ, un STL di testo, una pagina HTML o codice Three.js"></textarea>
-          <div class="row wrap"><button type="button" class="btn" data-vw="apply">Mostra</button><button type="button" class="btn" data-vw="copy">Copia</button><button type="button" class="btn" data-vw="save">Salva</button></div>
+          <div class="row between"><h3>Source</h3><select data-vw="kind" aria-label="Content type"></select></div>
+          <textarea data-vw="code" spellcheck="false" autocomplete="off" aria-label="Source" placeholder="Paste OBJ data, a text STL, an HTML page or Three.js code here"></textarea>
+          <div class="row wrap"><button type="button" class="btn" data-vw="apply">Show</button><button type="button" class="btn" data-vw="copy">Copy</button><button type="button" class="btn" data-vw="save">Save</button></div>
         </div>
       </div>
     </div>`;
@@ -616,7 +616,7 @@ size(); requestAnimationFrame(loop);
   function threeModule() {
     if (!moduleP) {
       moduleP = (window.THREE ? Promise.resolve(window.THREE) : import('/vendor/three.module.js')).then((m) => { T = m; Orbit = makeOrbit(T); return m; })
-        .catch((e) => { moduleP = null; console.error('[plancia] Three.js:', e); throw new Error('Non riesco a caricare Three.js, il motore grafico del visore.'); });
+        .catch((e) => { moduleP = null; console.error('[plancia] Three.js:', e); throw new Error('Could not load Three.js, the Viewer’s graphics engine.'); });
     }
     return moduleP;
   }
@@ -691,9 +691,9 @@ size(); requestAnimationFrame(loop);
       lastT = t;
     }
     try { paint(); } catch (e) {
-      console.error('[plancia] visore:', e); halt(); ui.spin.checked = false;
+      console.error('[plancia] viewer:', e); halt(); ui.spin.checked = false;
       ui.pad.hidden = true; ui.tools.hidden = true;
-      notice('La grafica 3D non è disponibile', 'La scheda video non ha accettato il disegno. Riprova con «Aggiorna il modello».', true);
+      notice('3D graphics are unavailable', 'The graphics card could not render the model. Try again with “Refresh model”.', true);
     }
   }
   function paint() {
@@ -702,7 +702,7 @@ size(); requestAnimationFrame(loop);
     fitRenderer(renderer, camera, w, h);
     renderer.render(scene, camera);
   }
-  function onLost(ev) { ev.preventDefault(); releaseGpu(); ui.spin.checked = false; status('La scheda video ha interrotto il disegno. Muovi il modello per riprovare.', true); }
+  function onLost(ev) { ev.preventDefault(); releaseGpu(); ui.spin.checked = false; status('The graphics card stopped rendering. Move the model to try again.', true); }
   function releaseGpu() {
     clearTimeout(releaseT); releaseT = 0; halt();
     if (!renderer) return;
@@ -742,16 +742,16 @@ size(); requestAnimationFrame(loop);
   // Misure e avvisi in parole, uguali nel visore e nelle anteprime.
   function facts(m, s) {
     const closed = s.open === 0 && !s.multi && !s.turned;
-    const rows = [['Triangoli', fmt(s.tris)], ['Facce', fmt(m.faces)], ['Vertici', fmt(s.verts)], ['Parti', fmt(m.parts.length)],
-      ['Dimensioni X, Y, Z', s.size.map(fmtSize).join(' × ')], ['Superficie', fmtSize(s.area)],
-      ['Volume', s.vol == null ? 'non calcolabile' : fmtSize(s.vol)],
-      ['Solido chiuso', s.open == null ? 'non controllato' : closed ? 'sì' : 'no']];
+    const rows = [['Triangles', fmt(s.tris)], ['Faces', fmt(m.faces)], ['Vertices', fmt(s.verts)], ['Parts', fmt(m.parts.length)],
+      ['X, Y, Z dimensions', s.size.map(fmtSize).join(' × ')], ['Surface area', fmtSize(s.area)],
+      ['Volume', s.vol == null ? 'cannot be calculated' : fmtSize(s.vol)],
+      ['Closed solid', s.open == null ? 'not checked' : closed ? 'yes' : 'no']];
     const warns = [];
-    if (s.open) warns.push(`Spigoli aperti: ${fmt(s.open)}. La superficie ha dei buchi.`);
-    if (s.multi) warns.push(`Spigoli condivisi da più di due facce: ${fmt(s.multi)}.`);
-    if (s.turned) warns.push(`Spigoli tra facce orientate in versi opposti: ${fmt(s.turned)}.`);
-    if (m.skipped) warns.push(`Facce scartate perché non valide: ${fmt(m.skipped)}.`);
-    if (s.flat) warns.push(`Triangoli di area nulla: ${fmt(s.flat)}.`);
+    if (s.open) warns.push(`Open edges: ${fmt(s.open)}. The surface has holes.`);
+    if (s.multi) warns.push(`Edges shared by more than two faces: ${fmt(s.multi)}.`);
+    if (s.turned) warns.push(`Edges between faces with opposite orientations: ${fmt(s.turned)}.`);
+    if (m.skipped) warns.push(`Invalid faces skipped: ${fmt(m.skipped)}.`);
+    if (s.flat) warns.push(`Zero-area triangles: ${fmt(s.flat)}.`);
     return [rows.map(([k, v]) => { const d = node('div'); d.append(node('dt', '', k), node('dd', '', v)); return d; }), warns.map((x) => node('p', 'warnline', x))];
   }
   function showStats(m, s) {
@@ -762,7 +762,7 @@ size(); requestAnimationFrame(loop);
     const d = item(), id = ++job;
     ui.statsCard.hidden = true; ui.tools.hidden = true; ui.pad.hidden = true;
     if (T) clearModel();
-    notice('Leggo il modello', ''); status('');
+    notice('Reading model', ''); status('');
     try {
       await loadThree(); if (id !== job) return;
       const m = parse(d.kind, d.buffer || d.text), s = measure(m);
@@ -770,7 +770,7 @@ size(); requestAnimationFrame(loop);
       ui.partsLab.hidden = m.parts.length < 2;
       ui.pad.hidden = false; ui.tools.hidden = false; ui.notice.hidden = true;
       setModel(m, s); showStats(m, s); status(KINDS[d.kind]);
-    } catch (e) { if (id === job) { ui.pad.hidden = true; ui.tools.hidden = true; notice('Non riesco a mostrare il modello', e.message, true); status(''); } }
+    } catch (e) { if (id === job) { ui.pad.hidden = true; ui.tools.hidden = true; notice('Could not display the model', e.message, true); status(''); } }
   }
 
   /* --------------------------------------------------------------- anteprima */
@@ -780,7 +780,7 @@ size(); requestAnimationFrame(loop);
   function launch(body, three, { host, title: name, status: say, log: note, stopped }) {
     const el = document.createElement('iframe');
     el.setAttribute('sandbox', 'allow-scripts'); el.setAttribute('allow', ''); el.setAttribute('referrerpolicy', 'no-referrer');
-    el.title = 'Anteprima isolata: ' + name;
+    el.title = 'Isolated preview: ' + name;
     el.srcdoc = buildFrame(body, three);
     let seen = Date.now(), ready = false, flood = 0, floodAt = 0, paused = false, off = 0, over = false;
     const inner = () => { try { return el.contentWindow && el.contentWindow[0]; } catch { return null; } };
@@ -793,18 +793,18 @@ size(); requestAnimationFrame(loop);
     function beat() {
       if (paused) return;
       const quiet = Date.now() - seen;
-      if (quiet > SILENT_STOP) return end(ready ? 'Il contenuto non rispondeva più ed è stato fermato.' : 'Il contenuto non è riuscito a partire entro venti secondi.', true);
-      if (quiet > SILENT_WARN) say('L’anteprima non risponde. Se resta bloccata si ferma da sola.', true);
+      if (quiet > SILENT_STOP) return end(ready ? 'The content stopped responding and was shut down.' : 'The content did not start within twenty seconds.', true);
+      if (quiet > SILENT_WARN) say('The preview is not responding. If it remains stuck, it will stop automatically.', true);
       tell('ping');
     }
     function hear(ev) {
       if (!ev.source || ev.source !== inner() || !ev.data || ev.data.plancia !== 'viewer') return;
       const t = Date.now(); if (t - floodAt > 1000) { floodAt = t; flood = 0; }
-      if (++flood > 400) return end('Il contenuto inviava troppi messaggi ed è stato fermato.', true);
+      if (++flood > 400) return end('The content sent too many messages and was stopped.', true);
       const { type } = ev.data, text = typeof ev.data.text === 'string' ? ev.data.text.slice(0, 600) : '';
       seen = t;
       if (type === 'ready') { ready = true; if (paused) tell('pause'); }
-      if (type === 'ready' || type === 'pong') { if (ready) say('In esecuzione, isolata e senza rete'); } else if (flood <= 60 && ['log', 'warn', 'error'].includes(type)) note(text, type);
+      if (type === 'ready' || type === 'pong') { if (ready) say('Running in isolation with no network access'); } else if (flood <= 60 && ['log', 'warn', 'error'].includes(type)) note(text, type);
     }
     const timer = setInterval(beat, 2000);
     window.addEventListener('message', hear);
@@ -814,7 +814,7 @@ size(); requestAnimationFrame(loop);
       show(on) { // in pausa quando la scheda non si vede
         if (!on && !paused) {
           paused = true; tell('pause');
-          off = setTimeout(() => end('Si è fermata perché la scheda è rimasta nascosta per un minuto.'), FRAME_HIDDEN_MS);
+          off = setTimeout(() => end('The preview stopped because the tab was hidden for one minute.'), FRAME_HIDDEN_MS);
         } else if (on && paused) { paused = false; seen = Date.now(); clearTimeout(off); tell('resume'); }
       },
     };
@@ -828,7 +828,7 @@ size(); requestAnimationFrame(loop);
   function threeSources() {
     if (!threeText) {
       const get = (n) => fetch('/vendor/' + n).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
-      threeText = Promise.all([get('three.core.js'), get('three.module.js')]).then(([a, b]) => bundleThree(a, b), () => fail('La copia locale di Three.js non è disponibile.'));
+      threeText = Promise.all([get('three.core.js'), get('three.module.js')]).then(([a, b]) => bundleThree(a, b), () => fail('The local copy of Three.js is unavailable.'));
       threeText.catch(() => { threeText = null; });
     }
     return threeText;
@@ -836,21 +836,21 @@ size(); requestAnimationFrame(loop);
   async function start() {
     const d = item(); if (!d || isModel(d.kind) || !readEditor()) return;
     stop(); const id = ++job;
-    ui.log.replaceChildren(); ui.run.disabled = true; status('Preparo l’anteprima');
+    ui.log.replaceChildren(); ui.run.disabled = true; status('Preparing preview');
     try {
       const p = prepare(d.kind, d.text), three = p.usesThree ? await threeSources() : null;
       if (id !== job) return;
-      for (const s of p.missing) log('Non disponibile senza rete: ' + s, 'warn');
-      ui.notice.hidden = true; ui.stop.disabled = false; ui.run.textContent = 'Riavvia'; status('Anteprima avviata');
+      for (const s of p.missing) log('Unavailable without network access: ' + s, 'warn');
+      ui.notice.hidden = true; ui.stop.disabled = false; ui.run.textContent = 'Restart'; status('Preview started');
       run = launch(p.body, three, { host: ui.frame, title, status, log, stopped });
       run.show(visible);
-    } catch (e) { if (id === job) { notice('L’anteprima non è partita', e.message, true); status(''); } } finally { if (id === job) ui.run.disabled = false; }
+    } catch (e) { if (id === job) { notice('The preview did not start', e.message, true); status(''); } } finally { if (id === job) ui.run.disabled = false; }
   }
   function stop() { if (run) run.stop(); }
   function stopped(why, bad) {
     run = null; job++;
-    ui.stop.disabled = true; ui.run.disabled = false; ui.run.textContent = 'Avvia anteprima';
-    notice('Anteprima ferma', why || 'Avviala di nuovo quando vuoi.', bad); status('');
+    ui.stop.disabled = true; ui.run.disabled = false; ui.run.textContent = 'Start preview';
+    notice('Preview stopped', why || 'Start it again whenever you like.', bad); status('');
   }
 
   /* ------------------------------------------------- anteprime in altre schede */
@@ -863,16 +863,16 @@ size(); requestAnimationFrame(loop);
     const bar = node('div', 'vw-embed-bar'), info = node('small'), dl = node('dl', 'vw-embed-facts'), msgs = node('div', 'vw-embed-log');
     const button = (label, cls, fn) => { const b = node('button', 'btn sm ' + cls, label); b.type = 'button'; b.addEventListener('click', fn); return b; };
     let cur = null, on = true, dead = false, turn = 0, live = null, three = null;
-    info.setAttribute('role', 'status'); msgs.setAttribute('role', 'log'); msgs.setAttribute('aria-label', 'Messaggi della scena');
-    pad.tabIndex = 0; pad.setAttribute('role', 'application'); pad.setAttribute('aria-label', 'Modello 3D: frecce per ruotare, più e meno per lo zoom, zero per inquadrare');
+    info.setAttribute('role', 'status'); msgs.setAttribute('role', 'log'); msgs.setAttribute('aria-label', 'Scene messages');
+    pad.tabIndex = 0; pad.setAttribute('role', 'application'); pad.setAttribute('aria-label', '3D model: arrow keys to rotate, plus and minus to zoom, zero to fit to view');
     const say = (t, bad) => { if (info.textContent !== t) info.textContent = t; info.classList.toggle('bad', !!bad); };
     const tell = (head, body, bad, action) => { note.replaceChildren(node('b', '', head), node('p', '', body), ...(action ? [action] : [])); note.classList.toggle('bad', !!bad); note.hidden = false; };
 
-    const pick = node('select'); pick.setAttribute('aria-label', 'Contenuto da mostrare'); pick.hidden = found.length < 2;
+    const pick = node('select'); pick.setAttribute('aria-label', 'Content to display'); pick.hidden = found.length < 2;
     pick.append(...found.map((b, i) => { const o = node('option', '', `${i + 1}. ${b.label || b.name}`); o.value = i; return o; }));
-    const go = button('Avvia', 'primary', play), end = button('Ferma', 'danger', () => { if (live) live.stop(); go.focus(); });
-    const wires = button('Fili', '', () => { if (three) three.wires(wires.getAttribute('aria-pressed') !== 'true'); }), fit = button('Inquadra', '', () => { if (three) three.reset(); });
-    const full = button('Schermo intero', 'ghost', () => stage.requestFullscreen().catch(() => toast('Schermo intero non disponibile', true)));
+    const go = button('Start', 'primary', play), end = button('Stop', 'danger', () => { if (live) live.stop(); go.focus(); });
+    const wires = button('Wireframe', '', () => { if (three) three.wires(wires.getAttribute('aria-pressed') !== 'true'); }), fit = button('Fit to view', '', () => { if (three) three.reset(); });
+    const full = button('Full screen', 'ghost', () => stage.requestFullscreen().catch(() => toast('Full screen is unavailable', true)));
     pick.addEventListener('change', () => open(+pick.value));
     bar.append(pick, go, end, wires, fit, full, info);
     stage.append(pad, frameEl, note); el.append(stage, bar, dl, msgs); host.append(el);
@@ -885,38 +885,38 @@ size(); requestAnimationFrame(loop);
       go.hidden = end.hidden = true; full.hidden = false;
       if (cur.model) return drawModel();
       idle();
-      tell(`${cur.name === 'Pagina' ? 'Pagina' : 'Scena ' + cur.name} pronta`, 'È codice scritto dal modello: parte solo quando premi Avvia, in un riquadro isolato e senza rete.');
+      tell(`${cur.name === 'Page' ? 'Page' : cur.name + ' scene'} ready`, 'This code was written by the model. It runs only when you press Start, in an isolated sandbox with no network access.');
     }
     async function drawModel() {
       const id = turn;
-      tell('Leggo il modello', '');
+      tell('Reading model', '');
       try {
         await threeModule(); if (dead || id !== turn) return;
         const m = parse(cur.kind, cur.text), s = measure(m), [rows, warns] = facts(m, s);
         pad.hidden = false; note.hidden = true;
-        three = stage3d(pad, m, s, cur.kind === 'stl', (why) => { pad.hidden = true; tell('La grafica 3D non è disponibile', why, true); }, (w) => wires.setAttribute('aria-pressed', String(w)));
+        three = stage3d(pad, m, s, cur.kind === 'stl', (why) => { pad.hidden = true; tell('3D graphics are unavailable', why, true); }, (w) => wires.setAttribute('aria-pressed', String(w)));
         if (on) three.draw();
-        dl.replaceChildren(...rows, ...warns); dl.hidden = false; say(`${cur.name}. Trascina per ruotare; fai clic e usa la rotella per lo zoom.`);
-      } catch (e) { if (!dead && id === turn) { pad.hidden = true; wires.hidden = fit.hidden = full.hidden = true; tell('Non riesco a mostrare il modello', e.message, true); } }
+        dl.replaceChildren(...rows, ...warns); dl.hidden = false; say(`${cur.name}. Drag to rotate; click, then use the mouse wheel to zoom.`);
+      } catch (e) { if (!dead && id === turn) { pad.hidden = true; wires.hidden = fit.hidden = full.hidden = true; tell('Could not display the model', e.message, true); } }
     }
     async function play() {
       if (dead || live || cur.model) return;
-      const id = ++turn; go.disabled = true; msgs.replaceChildren(); msgs.hidden = true; say('Preparo l’anteprima');
+      const id = ++turn; go.disabled = true; msgs.replaceChildren(); msgs.hidden = true; say('Preparing preview');
       const write = (t, type) => { if (type === 'log') return; msgs.hidden = false; msgs.append(node('div', type === 'error' ? 'bad' : 'warn', t)); while (msgs.childElementCount > 40) msgs.firstElementChild.remove(); };
       try {
         const p = prepare(cur.kind, cur.text), src = p.usesThree ? await threeSources() : null;
         if (dead || id !== turn) return;
-        for (const x of p.missing) write('Non disponibile senza rete: ' + x, 'warn');
-        note.hidden = true; go.hidden = true; end.hidden = false; say('Anteprima avviata');
-        live = launch(p.body, src, { host: frameEl, title: name, status: say, log: write, stopped(why, bad) { live = null; turn++; idle(); say(''); tell('Anteprima ferma', why || 'Avviala di nuovo quando vuoi.', bad); } });
+        for (const x of p.missing) write('Unavailable without network access: ' + x, 'warn');
+        note.hidden = true; go.hidden = true; end.hidden = false; say('Preview started');
+        live = launch(p.body, src, { host: frameEl, title: name, status: say, log: write, stopped(why, bad) { live = null; turn++; idle(); say(''); tell('Preview stopped', why || 'Start it again whenever you like.', bad); } });
         live.show(on);
-      } catch (e) { if (!dead && id === turn) { idle(); say(''); tell('L’anteprima non è partita', e.message, true); } }
+      } catch (e) { if (!dead && id === turn) { idle(); say(''); tell('The preview did not start', e.message, true); } }
     }
     open(0);
     return {
       el,
       get running() { return !!live; },
-      halt() { if (live) live.stop('Si è fermata perché l’elenco è stato aggiornato.'); },
+      halt() { if (live) live.stop('The preview stopped because the list was updated.'); },
       show(v) { if (v === on) return; on = v; if (live) live.show(v); if (three) { if (v) three.draw(); else three.sleep(); } },
       destroy() { if (dead) return; clear(); dead = true; el.remove(); },
     };
@@ -928,7 +928,7 @@ size(); requestAnimationFrame(loop);
     tint(x, m.parts.length > 1);
     group.add(x.solidMesh, x.wireMesh); group.rotation.x = zup ? -Math.PI / 2 : 0; group.updateMatrixWorld(true);
     const { center, radius } = boundsOf(x.solidMesh);
-    const lose = (ev) => { ev.preventDefault(); sleep(); failed('La scheda video ha interrotto il disegno. Chiudi e riapri l’anteprima.'); };
+    const lose = (ev) => { ev.preventDefault(); sleep(); failed('The graphics card stopped rendering. Close and reopen the preview.'); };
     function sleep() { awake = false; cancelAnimationFrame(ask); ask = 0; if (r) { const old = r; r = null; dropRenderer(old, lose); } }
     function draw() { awake = true; if (!ask) ask = requestAnimationFrame(paintNow); }
     function paintNow() {
@@ -937,7 +937,7 @@ size(); requestAnimationFrame(loop);
       try {
         if (!r) { r = makeRenderer(lose); pad.replaceChildren(r.domElement); }
         fitRenderer(r, cam, w, h); r.render(sc, cam);
-      } catch (e) { sleep(); failed('La scheda video non ha accettato il disegno.'); }
+      } catch (e) { sleep(); failed('The graphics card could not render the model.'); }
     }
     const wires = (v) => { x.wireMesh.visible = v; x.wire.color.set(0x0b111c); onWire(v); draw(); }, reset = () => { frameOn(cam, orb, pad, center, radius, 'iso'); draw(); };
     // La rotella scorre la pagina finché non si fa clic sul modello.
@@ -954,7 +954,7 @@ size(); requestAnimationFrame(loop);
 
   /* --------------------------------------------------------------- contenuti */
   function show(list, name) {
-    items = list; title = String(name || 'Senza titolo').slice(0, 120);
+    items = list; title = String(name || 'Untitled').slice(0, 120);
     ui.picker.replaceChildren(...items.map((b, i) => { const o = node('option', '', `${i + 1}. ${b.label || KINDS[b.kind]}`); o.value = i; return o; }));
     ui.picker.hidden = items.length < 2;
     select(0);
@@ -962,51 +962,51 @@ size(); requestAnimationFrame(loop);
   function select(i) {
     stop(); job++; at = i;
     const d = item(), code = !!d && !isModel(d.kind), big = !!d && (!!d.buffer || d.text.length > MAX_EDIT);
-    ui.title.textContent = d ? title : 'Nessun contenuto aperto';
+    ui.title.textContent = d ? title : 'No content open';
     if (d) ui.kind.value = d.kind;
-    ui.code.value = big ? (d.buffer ? 'File binario: il contenuto non si può modificare qui.' : 'File troppo grande per essere modificato qui.') : d ? d.text : '';
+    ui.code.value = big ? (d.buffer ? 'Binary file: its content cannot be edited here.' : 'This file is too large to edit here.') : d ? d.text : '';
     ui.code.readOnly = big; ui.kind.disabled = !d || big; ui.copy.disabled = !!d && !!d.buffer; ui.save.disabled = !d; ui.full.hidden = !d;
-    ui.apply.hidden = code; ui.apply.textContent = d ? 'Aggiorna il modello' : 'Mostra';
+    ui.apply.hidden = code; ui.apply.textContent = d ? 'Refresh model' : 'Show';
     ui.runbar.hidden = !code; ui.logCard.hidden = !code; ui.run.disabled = false; ui.log.replaceChildren();
-    ui.help.textContent = !d ? '' : code ? 'Per i giochi da tastiera fai prima clic nel riquadro. Cambiando scheda l’anteprima va in pausa.' : 'Trascina per ruotare, Maiusc e trascina per spostare, rotella per lo zoom. Da tastiera: frecce, più e meno, zero per inquadrare.';
+    ui.help.textContent = !d ? '' : code ? 'For keyboard games, click inside the preview first. Switching tabs pauses the preview.' : 'Drag to rotate, Shift-drag to pan, use the mouse wheel to zoom. Keyboard: arrow keys to rotate, plus and minus to zoom, zero to fit to view.';
     if (d && !code) return showModel();
     if (T) clearModel();
     releaseGpu();
     ui.pad.hidden = true; ui.tools.hidden = true; ui.statsCard.hidden = true;
     status(d ? KINDS[d.kind] : '');
-    if (d) notice('Pronto da provare', 'Controlla il sorgente, poi avvia l’anteprima. Finché non lo fai, il codice resta semplice testo.');
-    else notice('Trascina qui un file', 'OBJ, STL, JSON, HTML o JavaScript. Puoi anche incollare il sorgente o partire da un esempio.');
+    if (d) notice('Ready to try', 'Review the source, then start the preview. Until you do, the code remains plain text.');
+    else notice('Drop a file here', 'OBJ, STL, JSON, HTML or JavaScript. You can also paste source code or start from an example.');
   }
   function readEditor() { // porta nel contenuto attuale ciò che è scritto nell'editor
     const d = item(); if (!d) return false;
     if (!ui.code.readOnly) d.text = ui.code.value;
-    if (!d.buffer && !d.text.trim()) { toast('Il sorgente è vuoto', true); return false; }
+    if (!d.buffer && !d.text.trim()) { toast('The source is empty', true); return false; }
     return true;
   }
   function apply() {
     if (item()) { if (!readEditor()) return; if (isModel(item().kind)) showModel(); else start(); return; }
-    if (!ui.code.value.trim()) return toast('Il sorgente è vuoto', true);
-    openText(ui.code.value, 'Contenuto incollato');
+    if (!ui.code.value.trim()) return toast('The source is empty', true);
+    openText(ui.code.value, 'Pasted content');
   }
   function openText(text, name) {
     const list = extract(String(text ?? ''));
-    if (!list.length) { toast('Qui non c’è un modello 3D né una pagina da mostrare', true); return false; }
+    if (!list.length) { toast('There is no 3D model or page to display here', true); return false; }
     show(list, name); return true;
   }
   async function openFile(f) {
     if (!f) return;
-    if (f.size > MAX_FILE) return toast('Il file è troppo grande: il massimo è 60 MB', true);
+    if (f.size > MAX_FILE) return toast('The file is too large. The maximum size is 60 MB', true);
     const ext = (f.name.split('.').pop() || '').toLowerCase(), kind = ['obj', 'stl', 'json', 'html', 'htm', 'js', 'mjs'].includes(ext) ? LANG[ext] : null;
-    if (!kind) return toast('Formato non supportato. Usa OBJ, STL, JSON, HTML o JavaScript', true);
+    if (!kind) return toast('Unsupported format. Use OBJ, STL, JSON, HTML or JavaScript', true);
     try {
       const buffer = await f.arrayBuffer();
       show([kind === 'stl' && !asciiStl(buffer) ? { kind, text: '', buffer } : { kind, text: new TextDecoder().decode(buffer) }], f.name);
-    } catch (e) { console.error('[plancia] visore:', e); toast('Non riesco a leggere il file', true); }
+    } catch (e) { console.error('[plancia] viewer:', e); toast('Could not read the file', true); }
   }
   function save() {
     const d = item(); if (!d || !readEditor()) return;
     const a = node('a'), url = URL.createObjectURL(new Blob([d.buffer || d.text], { type: 'application/octet-stream' }));
-    const base = title.replace(/\.(obj|stl|json|html?|m?js)$/i, '').replace(/[^\p{L}\p{N} _-]+/gu, ' ').trim().slice(0, 60) || 'contenuto';
+    const base = title.replace(/\.(obj|stl|json|html?|m?js)$/i, '').replace(/[^\p{L}\p{N} _-]+/gu, ' ').trim().slice(0, 60) || 'content';
     a.href = url; a.download = base + '.' + d.kind; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
   function refresh() {
@@ -1037,9 +1037,9 @@ size(); requestAnimationFrame(loop);
     ui.stop.addEventListener('click', () => { stop(); ui.run.focus(); });
     ui.apply.addEventListener('click', apply); ui.save.addEventListener('click', save);
     ui.code.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); apply(); } });
-    ui.copy.addEventListener('click', () => { const d = item(); navigator.clipboard.writeText(d && ui.code.readOnly ? d.text : ui.code.value).then(() => toast('Copiato'), () => toast('Non riesco a copiare', true)); });
+    ui.copy.addEventListener('click', () => { const d = item(); navigator.clipboard.writeText(d && ui.code.readOnly ? d.text : ui.code.value).then(() => toast('Copied'), () => toast('Could not copy', true)); });
     ui.logClear.addEventListener('click', () => ui.log.replaceChildren());
-    ui.full.addEventListener('click', () => ui.stage.requestFullscreen().catch(() => toast('Schermo intero non disponibile', true)));
+    ui.full.addEventListener('click', () => ui.stage.requestFullscreen().catch(() => toast('Full screen is unavailable', true)));
     el.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-look], [data-view]'); if (!b) return;
       if (b.dataset.look) setLook(b.dataset.look); else viewFrom(b.dataset.view);
@@ -1065,7 +1065,7 @@ size(); requestAnimationFrame(loop);
   function comeFrom() {
     const v = document.querySelector('.view.on'), id = v ? v.id.replace(/^view-/, '') : '';
     if (!id || id === 'viewer' || id === origin) return;
-    origin = id; ui.back.hidden = false; ui.back.textContent = '← Torna a ' + (v.getAttribute('aria-label') || id);
+    origin = id; ui.back.hidden = false; ui.back.textContent = '← Back to ' + (v.getAttribute('aria-label') || id);
   }
   function update(_state, on) { tabOn = !!on; if (root) { if (!on) comeFrom(); refresh(); } }
   // Usata da Chat e Benchmark: mostra il contenuto, senza mai eseguirlo da sola.
