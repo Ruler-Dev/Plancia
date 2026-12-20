@@ -1,0 +1,3852 @@
+[
+ {
+  "term": "Cerchio magico",
+  "definition": "Spazio simbolico, descritto da Huizinga, entro cui le regole del gioco sostituiscono quelle della vita ordinaria.",
+  "example": "Al tavolo, rubare la cittadella dell'amico è accettato dentro il cerchio magico e sarebbe offensivo fuori."
+ },
+ {
+  "term": "Atteggiamento lusorio",
+  "definition": "Disponibilità del giocatore ad accettare ostacoli artificiali per il piacere di superarli.",
+  "example": "Nel golf si accetta di usare un bastone per far entrare la pallina in una buca lontana, anche se camminando sarebbe più facile."
+ },
+ {
+  "term": "Paidia e ludus",
+  "definition": "Coppia di Caillois che oppone il gioco libero e spontaneo (paidia) a quello governato da regole rigide (ludus).",
+  "example": "I bambini che inventano un mondo con scatole sono in paidia, mentre un torneo di scacchi è ludus."
+ },
+ {
+  "term": "Agon, alea, mimicry, ilinx",
+  "definition": "Le quattro categorie di Caillois: competizione, caso, simulazione e vertigine.",
+  "example": "Un torneo è agon, la roulette alea, il gioco di ruolo mimicry e la giostra ilinx."
+ },
+ {
+  "term": "Tipi di giocatore di Bartle",
+  "definition": "Classificazione di giocatori di mondi condivisi in achiever, explorer, socializer e killer, secondo ciò che cercano.",
+  "example": "L'explorer perlustra ogni caverna per una nota di lore, mentre il killer cerca duelli con altri giocatori."
+ },
+ {
+  "term": "Achiever",
+  "definition": "Giocatore motivato soprattutto dall'ottenere traguardi, punteggi e completamenti.",
+  "example": "Rigioca il livello finché non ottiene il rango massimo e tutti gli obiettivi."
+ },
+ {
+  "term": "Explorer",
+  "definition": "Giocatore che trae piacere dalla scoperta di luoghi, meccaniche e segreti.",
+  "example": "Cerca pareti sospette e prova combinazioni di oggetti che nessun tutorial menziona."
+ },
+ {
+  "term": "Socializer",
+  "definition": "Giocatore che usa il gioco soprattutto come spazio di relazione con altre persone.",
+  "example": "Entra nel gioco per chiacchierare con la gilda mentre pesca, senza badare alla classifica."
+ },
+ {
+  "term": "Killer",
+  "definition": "Giocatore che cerca l'affermazione sugli altri, sfidandoli o ostacolandoli.",
+  "example": "Passa le serate in aree PvP, cercando di battere i migliori giocatori."
+ },
+ {
+  "term": "Modello dei motivatori di Yee",
+  "definition": "Analisi delle motivazioni dei giocatori in azione, socialità e immersione, divisi in sottocomponenti.",
+  "example": "Un profilo con punteggio alto in Maestria e basso in Socialità giocherà volentieri da solo in sfide difficili."
+ },
+ {
+  "term": "Gamification",
+  "definition": "Applicazione di elementi tipici dei giochi, come punti e livelli, a contesti non ludici.",
+  "example": "Un'app di studio assegna punti e serie quotidiane per incoraggiare la ripetizione."
+ },
+ {
+  "term": "Gioco a somma zero",
+  "definition": "Situazione in cui il vantaggio di un giocatore equivale esattamente allo svantaggio dell'altro.",
+  "example": "Negli scacchi, ciò che un giocatore guadagna in vittoria l'altro lo perde."
+ },
+ {
+  "term": "Gioco a somma non nulla",
+  "definition": "Situazione in cui gli esiti possono avvantaggiare o danneggiare tutti, aprendo spazio alla cooperazione.",
+  "example": "Due giocatori che commerciano risorse complementari finiscono entrambi più ricchi."
+ },
+ {
+  "term": "Informazione perfetta",
+  "definition": "Condizione in cui tutti i giocatori conoscono sempre lo stato completo del gioco e le mosse passate.",
+  "example": "Nella dama non c'è nulla di nascosto: ognuno vede l'intera scacchiera."
+ },
+ {
+  "term": "Informazione nascosta",
+  "definition": "Elemento del gioco noto solo ad alcuni giocatori, come le carte in mano.",
+  "example": "Nel poker ciascuno conosce le proprie carte ma non quelle degli avversari."
+ },
+ {
+  "term": "Gioco asimmetrico",
+  "definition": "Gioco in cui i partecipanti hanno ruoli, risorse o obiettivi diversi, pur essendo bilanciati.",
+  "example": "Un giocatore comanda il mostro, e gli altri quattro i cacciatori, ciascuno con regole proprie."
+ },
+ {
+  "term": "Gioco simmetrico",
+  "definition": "Gioco in cui tutti i partecipanti partono con le stesse risorse e regole.",
+  "example": "Nel tennis ambedue i giocatori hanno stesso campo, racchetta e regole."
+ },
+ {
+  "term": "Gioco a turni",
+  "definition": "Struttura in cui i giocatori agiscono a turno, con tempo per riflettere.",
+  "example": "Nel gioco tattico ogni unità si muove e attacca, poi tocca all'avversario."
+ },
+ {
+  "term": "Gioco in tempo reale",
+  "definition": "Struttura in cui tutti agiscono contemporaneamente, senza pause tra le azioni.",
+  "example": "Nello strategico in tempo reale le unità continuano a muoversi mentre il giocatore dà ordini."
+ },
+ {
+  "term": "Tempo reale con pausa",
+  "definition": "Modello in cui si può fermare l'azione per impartire ordini a più personaggi e poi riprendere.",
+  "example": "Nel gioco di ruolo il giocatore ferma il combattimento, assegna gli attacchi e fa ripartire il tempo."
+ },
+ {
+  "term": "Gioco cooperativo",
+  "definition": "Gioco in cui i partecipanti collaborano contro il sistema, per vincere o perdere insieme.",
+  "example": "Nel gioco da tavolo di pandemie i giocatori si coordinano per fermare le malattie."
+ },
+ {
+  "term": "Gioco semi-cooperativo",
+  "definition": "Gioco in cui la collaborazione è necessaria ma uno o più giocatori hanno un obiettivo personale divergente.",
+  "example": "Tutti vogliono sopravvivere, ma il traditore segreto lavora per far fallire la squadra."
+ },
+ {
+  "term": "Ruolo nascosto",
+  "definition": "Meccanica in cui alcuni giocatori ricevono segretamente un ruolo con obiettivi particolari.",
+  "example": "Nel gioco di deduzione, un partecipante è l'impostore e gli altri devono scoprirlo."
+ },
+ {
+  "term": "Dilemma del prigioniero",
+  "definition": "Situazione in cui la scelta individuale più razionale porta a un risultato peggiore di quello della cooperazione.",
+  "example": "Due soci possono tradirsi per un piccolo vantaggio e finire peggio che collaborando."
+ },
+ {
+  "term": "Gioco ripetuto",
+  "definition": "Situazione in cui la stessa interazione si ripete, permettendo strategie basate sulla reputazione.",
+  "example": "In un torneo di dilemmi ripetuti, Occhio per occhio premia la cooperazione."
+ },
+ {
+  "term": "Tragedia dei beni comuni",
+  "definition": "Dinamica in cui l'uso egoistico di una risorsa condivisa porta al suo esaurimento.",
+  "example": "Ogni giocatore pesca troppo dal lago comune e alla fine non rimangono pesci."
+ },
+ {
+  "term": "Free rider",
+  "definition": "Partecipante che trae beneficio da uno sforzo collettivo senza contribuire.",
+  "example": "In una gilda c'è chi usa i bonus comuni senza mai partecipare alle imprese."
+ },
+ {
+  "term": "Kingmaking",
+  "definition": "Situazione in cui un giocatore ormai fuori dalla vittoria decide chi vincerà tra gli altri.",
+  "example": "Con la sconfitta certa, il giocatore sceglie di attaccare uno dei due avversari e decide la partita."
+ },
+ {
+  "term": "Paralisi da analisi",
+  "definition": "Blocco decisionale causato da troppe opzioni o troppe informazioni da valutare.",
+  "example": "Davanti a quaranta mosse possibili, il giocatore passa dieci minuti senza decidere."
+ },
+ {
+  "term": "Giocatore alfa",
+  "definition": "Partecipante che in un gioco cooperativo detta le scelte a tutti gli altri, riducendo la loro autonomia.",
+  "example": "Nel gioco cooperativo, un giocatore esperto dice a ciascuno cosa fare, e gli altri non decidono più."
+ },
+ {
+  "term": "Effetto valanga",
+  "definition": "Meccanismo per cui un vantaggio iniziale genera altri vantaggi, rendendo la partita sempre più sbilanciata.",
+  "example": "Chi cattura il primo castello ottiene più risorse, con cui ne conquista altri."
+ },
+ {
+  "term": "Meccanica di rimonta",
+  "definition": "Regola o struttura che aiuta chi è in svantaggio a recuperare, per mantenere l'incertezza.",
+  "example": "Chi è ultimo riceve un bonus di risorse nel turno successivo."
+ },
+ {
+  "term": "Feedback positivo",
+  "definition": "Dinamica in cui un risultato rafforza se stesso, accelerando uno scostamento tra giocatori.",
+  "example": "Più monete accumula un giocatore, più terreni può comprare per produrne ancora."
+ },
+ {
+  "term": "Feedback negativo",
+  "definition": "Dinamica in cui un risultato attiva forze che lo riducono, riportando il sistema verso l'equilibrio.",
+  "example": "Il giocatore in testa subisce il malus Bersaglio e tutti gli altri lo attaccano."
+ },
+ {
+  "term": "Leader in fuga",
+  "definition": "Situazione in cui un giocatore ha accumulato un vantaggio tale da non poter più essere raggiunto.",
+  "example": "Al metà gara l'auto in testa ha un minuto di vantaggio e la gara è decisa."
+ },
+ {
+  "term": "Effetto dotazione",
+  "definition": "Tendenza a dare più valore a ciò che si possiede rispetto a ciò che non si possiede.",
+  "example": "Il giocatore rifiuta di vendere un'arma comune a un prezzo alto perché è sua."
+ },
+ {
+  "term": "Avversione alla perdita",
+  "definition": "Tendenza a percepire una perdita come più pesante di un guadagno equivalente.",
+  "example": "Perdere 100 monete fa più male di quanto faccia piacere vincerne 100."
+ },
+ {
+  "term": "Fallacia dei costi irrecuperabili",
+  "definition": "Errore di proseguire un'azione per non sprecare quanto già investito, anche quando conviene smettere.",
+  "example": "Il giocatore insiste a potenziare un'arma debole perché ci ha già investito molto."
+ },
+ {
+  "term": "Fallacia del giocatore d'azzardo",
+  "definition": "Convinzione errata che dopo una serie di esiti simili ne diventi più probabile uno diverso.",
+  "example": "Dopo cinque fallimenti consecutivi nel potenziamento, il giocatore crede che il successo sia vicino."
+ },
+ {
+  "term": "Effetto Zeigarnik",
+  "definition": "Tendenza a ricordare meglio i compiti incompleti rispetto a quelli finiti, che spinge a completare ciò che è in sospeso.",
+  "example": "La lista di missioni non concluse tiene il giocatore a cuore del gioco anche fuori dalla sessione."
+ },
+ {
+  "term": "Effetto del progresso dotato",
+  "definition": "Maggiore impegno nel completare un'attività quando si parte già con qualche progresso visibile.",
+  "example": "La tessera fedeltà con due timbri omaggio spinge a completare i restanti otto."
+ },
+ {
+  "term": "Effetto del gradiente dell'obiettivo",
+  "definition": "Aumento della motivazione man mano che ci si avvicina alla meta.",
+  "example": "La barra quasi piena spinge a giocare ancora una partita per completarla."
+ },
+ {
+  "term": "Regola del picco e della fine",
+  "definition": "Tendenza a valutare un'esperienza soprattutto in base al momento di maggiore intensità e a come termina.",
+  "example": "Il giocatore ricorda la battaglia finale e l'epilogo più dei venti livelli noiosi che li precedono."
+ },
+ {
+  "term": "Schedula a rapporto variabile",
+  "definition": "Programma di rinforzo in cui la ricompensa arriva dopo un numero imprevedibile di azioni.",
+  "example": "Il giocatore apre scrigni senza sapere quale conterrà un oggetto raro."
+ },
+ {
+  "term": "Quasi vittoria",
+  "definition": "Esito che sfiora il successo e che stimola a riprovare più di una sconfitta netta.",
+  "example": "Nella slot machine due simboli uguali e il terzo appena sotto fanno ritentare."
+ },
+ {
+  "term": "Sconto iperbolico",
+  "definition": "Tendenza a preferire una ricompensa vicina rispetto a una maggiore ma più lontana nel tempo.",
+  "example": "Il giocatore sceglie il premio immediato anche se aspettare la settimana dopo gli darebbe il doppio."
+ },
+ {
+  "term": "Eccesso di scelta",
+  "definition": "Difficoltà di decidere o soddisfazione ridotta quando le opzioni disponibili sono troppe.",
+  "example": "Un menu con 200 abilità iniziali blocca i nuovi giocatori, che ne scelgono a caso."
+ },
+ {
+  "term": "Effetto predefinito",
+  "definition": "Tendenza a lasciare invariata l'opzione preselezionata.",
+  "example": "La maggioranza usa la configurazione dei comandi proposta all'inizio."
+ },
+ {
+  "term": "Prova sociale",
+  "definition": "Tendenza a considerare corretto o desiderabile ciò che fanno molte altre persone.",
+  "example": "Vedendo che molti scelgono il guerriero, i nuovi giocatori lo preferiscono."
+ },
+ {
+  "term": "Reciprocità",
+  "definition": "Tendenza a ricambiare un favore ricevuto, sfruttata in alcuni meccanismi di retention.",
+  "example": "Dopo aver ricevuto un regalo da un amico, il giocatore sente di dovergliene mandare uno."
+ },
+ {
+  "term": "Esperienza ottimale",
+  "definition": "Stato di piena concentrazione in cui sfida e abilità sono in equilibrio, descritto da Csikszentmihalyi.",
+  "example": "Il giocatore perde la nozione del tempo mentre una gara di precisione procede al limite delle sue capacità."
+ },
+ {
+  "term": "Zona di sviluppo prossimale",
+  "definition": "Distanza tra ciò che si sa fare da soli e ciò che si riesce con un aiuto, base per progettare la crescita delle sfide.",
+  "example": "Il livello propone un salto più lungo del precedente e fornisce un indizio per riuscire."
+ },
+ {
+  "term": "Curva a dente di sega",
+  "definition": "Andamento della difficoltà con picchi seguiti da momenti di recupero, in alternanza.",
+  "example": "Dopo ogni boss, il livello seguente è più leggero e permette di riprendere fiato."
+ },
+ {
+  "term": "Rigiocabilità",
+  "definition": "Capacità di un gioco di offrire esperienze diverse a ogni nuova partita.",
+  "example": "Ogni partita genera mappe e oggetti diversi, e il giocatore ritorna senza ripetere gli stessi passi."
+ },
+ {
+  "term": "Maestria",
+  "definition": "Livello di abilità raggiunto dal giocatore, che cresce con la pratica e rende l'esperienza gratificante.",
+  "example": "Dopo mesi di allenamento, il giocatore anticipa ogni schema d'attacco del boss."
+ },
+ {
+  "term": "Tetto di abilità",
+  "definition": "Livello massimo di abilità raggiungibile in un gioco, che determina quanta crescita resta disponibile ai giocatori esperti.",
+  "example": "Gli scacchi hanno un tetto di abilità altissimo, mentre il tris viene padroneggiato in pochi minuti."
+ },
+ {
+  "term": "Pavimento di abilità",
+  "definition": "Livello minimo di competenza richiesto per giocare in modo decente, che determina l'accessibilità iniziale.",
+  "example": "Il personaggio con un solo attacco ha un pavimento molto basso."
+ },
+ {
+  "term": "Piazzamento lavoratori",
+  "definition": "Meccanica in cui si assegnano segnalini a spazi che offrono azioni, con posti limitati e occupabili una sola volta.",
+  "example": "Il giocatore manda un lavoratore alla fucina prima degli altri, così nessuno può forgiare in quel turno."
+ },
+ {
+  "term": "Costruzione del mazzo",
+  "definition": "Meccanica in cui il giocatore parte con poche carte e ne aggiunge o rimuove nel corso della partita, migliorando il proprio mazzo.",
+  "example": "Dopo ogni scontro il giocatore sceglie una carta nuova tra tre e può scartarne una debole."
+ },
+ {
+  "term": "Draft di carte",
+  "definition": "Meccanica in cui ciascun giocatore sceglie una carta da una mano e passa il resto al vicino, finché tutte non sono assegnate.",
+  "example": "Ciascuno prende la carta migliore dal pacchetto e passa le restanti a sinistra."
+ },
+ {
+  "term": "Piazzamento di tessere",
+  "definition": "Meccanica in cui si aggiungono tessere a una mappa condivisa, rispettando regole di adiacenza.",
+  "example": "Posizionando una tessera di strada accanto a una città si estende la rete di collegamenti."
+ },
+ {
+  "term": "Controllo dell'area",
+  "definition": "Meccanica in cui vince chi ha più influenza in zone della mappa, ottenuta con unità o carte.",
+  "example": "Alla fine del round chi ha più truppe in una regione ne incassa i punti."
+ },
+ {
+  "term": "Costruzione di motore",
+  "definition": "Meccanica in cui le risorse prodotte vengono investite in nuovi elementi che ne producono di più.",
+  "example": "Il giocatore compra una miniera, che gli dà più monete per comprare la fabbrica."
+ },
+ {
+  "term": "Collezione di set",
+  "definition": "Meccanica in cui si raccolgono carte o oggetti dello stesso tipo, perché i set completi valgono più punti.",
+  "example": "Tre carte di spezie uguali valgono 10 punti, quattro diverse ne valgono 12."
+ },
+ {
+  "term": "Spingi la fortuna",
+  "definition": "Meccanica in cui si può continuare a tentare per un premio crescente, rischiando di perdere tutto.",
+  "example": "Il giocatore lancia ancora i dadi per aumentare il bottino, ma uno scudo nero annulla il turno."
+ },
+ {
+  "term": "Bluff",
+  "definition": "Meccanica basata sul nascondere o falsificare informazioni per indurre gli avversari in errore.",
+  "example": "Il giocatore dichiara di avere un tris con in mano solo una coppia."
+ },
+ {
+  "term": "Asta",
+  "definition": "Meccanica in cui i giocatori fanno offerte per ottenere un bene, con regole su prezzo e vincitore.",
+  "example": "Alla fine dell'asta chi ha fatto l'offerta più alta si aggiudica la proprietà."
+ },
+ {
+  "term": "Punti azione",
+  "definition": "Risorsa limitata che ciascun giocatore può spendere per eseguire azioni in un turno.",
+  "example": "Con tre punti azione puoi muovere due volte e attaccare, oppure ricaricare e coprirti."
+ },
+ {
+  "term": "Programmazione dei movimenti",
+  "definition": "Meccanica in cui i giocatori scelgono in anticipo una sequenza di azioni che poi si eseguono in ordine.",
+  "example": "Ognuno dispone cinque carte di movimento e vede il robot compiere la sequenza."
+ },
+ {
+  "term": "Scelta simultanea",
+  "definition": "Meccanica in cui tutti decidono in segreto e rivelano insieme la propria scelta.",
+  "example": "Ciascuno gira la carta azione nello stesso momento, e si risolve in ordine di iniziativa."
+ },
+ {
+  "term": "Lancio di dadi",
+  "definition": "Meccanica che introduce casualità tramite dadi, con probabilità note e interpretabili.",
+  "example": "Lanciando due dadi, il sette è il risultato più probabile."
+ },
+ {
+  "term": "Assegnazione di dadi",
+  "definition": "Meccanica in cui i dadi tirati vengono poi piazzati dal giocatore in spazi con effetti diversi.",
+  "example": "Dopo il tiro, il giocatore usa il sei per costruire e il due per commerciare."
+ },
+ {
+  "term": "Costruzione di borsa",
+  "definition": "Variante in cui si pescano segnalini casuali da una sacca, che si arricchisce di nuovi segnalini durante la partita.",
+  "example": "Il giocatore aggiunge alla borsa segnalini rossi per aumentare la probabilità di pescarli."
+ },
+ {
+  "term": "Costruzione di percorsi",
+  "definition": "Meccanica in cui si collegano punti della mappa con tratte, spesso tramite carte da collezionare.",
+  "example": "I giocatori reclamano tratte di ferrovia tra città per completare i collegamenti segreti."
+ },
+ {
+  "term": "Movimento a punti",
+  "definition": "Meccanica in cui ogni unità ha un budget di punti da spendere per muoversi, con costi diversi per terreno.",
+  "example": "Una collina costa due punti di movimento e la strada uno."
+ },
+ {
+  "term": "Griglia esagonale",
+  "definition": "Mappa divisa in esagoni, che dà sei direzioni equivalenti ed evita l'ambiguità delle diagonali.",
+  "example": "Su griglia esagonale ogni casella confinante dista esattamente un passo."
+ },
+ {
+  "term": "Nebbia di guerra",
+  "definition": "Regola per cui il giocatore vede solo le aree esplorate o in vista delle sue unità.",
+  "example": "Le zone già visitate restano visibili, ma il movimento nemico lì non è mostrato."
+ },
+ {
+  "term": "Zona di controllo",
+  "definition": "Area attorno a un'unità in cui il nemico subisce penalità di movimento o attacchi.",
+  "example": "Entrando nella zona di controllo, il cavaliere nemico deve fermarsi."
+ },
+ {
+  "term": "Attacco ai fianchi",
+  "definition": "Bonus per l'attacco da una direzione laterale o da dietro rispetto alla posizione del bersaglio.",
+  "example": "Due soldati ai lati del bersaglio ottengono il bonus di fiancheggiamento."
+ },
+ {
+  "term": "Attacco d'opportunità",
+  "definition": "Attacco gratuito concesso quando un nemico lascia una zona di controllo senza averne il permesso.",
+  "example": "Se il ladro si allontana senza disimpegnarsi, subisce un colpo dal guerriero adiacente."
+ },
+ {
+  "term": "Iniziativa",
+  "definition": "Valore o regola che stabilisce l'ordine con cui i partecipanti agiscono in un turno.",
+  "example": "Il giocatore con iniziativa maggiore agisce per primo nello scontro."
+ },
+ {
+  "term": "Economia delle azioni",
+  "definition": "Valutazione di quante azioni utili un giocatore può eseguire per turno rispetto agli avversari.",
+  "example": "Una carta che dà due azioni extra vale molto più di una che infligge solo danno."
+ },
+ {
+  "term": "Reazione",
+  "definition": "Azione eseguibile fuori turno in risposta a un evento, come parare o contrattaccare.",
+  "example": "Quando il nemico attacca, il giocatore spende la reazione per schivare."
+ },
+ {
+  "term": "Sorveglianza",
+  "definition": "Azione che prepara un'unità a colpire chiunque entri nel suo campo durante il turno avversario.",
+  "example": "Il cecchino mette sorveglianza sul corridoio e spara al primo nemico che compare."
+ },
+ {
+  "term": "Sistema di copertura",
+  "definition": "Regole che riducono la probabilità di essere colpiti per un'unità protetta da ostacoli.",
+  "example": "Dietro un muro basso il bersaglio ha un 40% di probabilità in meno di essere colpito."
+ },
+ {
+  "term": "Probabilità di colpire",
+  "definition": "Valore percentuale mostrato o calcolato che indica quanto è probabile che un attacco vada a segno.",
+  "example": "Il gioco mostra 75% accanto al bersaglio prima di confermare il tiro."
+ },
+ {
+  "term": "Colpo critico",
+  "definition": "Esito eccezionale di un attacco, che infligge danno maggiorato.",
+  "example": "Con il 5% di probabilità, la spada raddoppia il danno."
+ },
+ {
+  "term": "Errore critico",
+  "definition": "Esito disastroso di un'azione, con conseguenze negative per chi la compie.",
+  "example": "Con un 1 naturale, l'arciere rompe l'arco."
+ },
+ {
+  "term": "Penetrazione dell'armatura",
+  "definition": "Capacità di un attacco di ignorare parte della protezione del bersaglio.",
+  "example": "La balestra ignora il 30% dell'armatura nemica."
+ },
+ {
+  "term": "Tipi di danno",
+  "definition": "Categorie di danno, come fuoco, ghiaccio o fisico, a cui bersagli diversi reagiscono in modo diverso.",
+  "example": "Il troll subisce danni da fuoco doppi ma resiste a quelli taglienti."
+ },
+ {
+  "term": "Stati alterati",
+  "definition": "Condizioni temporanee che modificano le capacità di un'unità, come veleno o paralisi.",
+  "example": "Il veleno infligge 5 danni a turno per tre turni."
+ },
+ {
+  "term": "Potenziamento e indebolimento",
+  "definition": "Effetti che aumentano le capacità di alleati o riducono quelle dei nemici per un periodo.",
+  "example": "La benedizione aumenta l'attacco del 20% per tre turni, mentre il malus riduce la velocità nemica."
+ },
+ {
+  "term": "Controllo della folla",
+  "definition": "Capacità di limitare le azioni dei nemici, per esempio con stordimento o rallentamento.",
+  "example": "La trappola di ghiaccio blocca tre nemici per quattro secondi."
+ },
+ {
+  "term": "Aggro",
+  "definition": "Misura dell'attenzione che un nemico dedica a un personaggio, che determina chi viene attaccato.",
+  "example": "Il guerriero prende l'aggro del boss, così l'arcere può infliggere danno senza essere colpito."
+ },
+ {
+  "term": "Trinità tank, healer, DPS",
+  "definition": "Struttura di ruoli in cui un personaggio assorbe i colpi, uno cura e uno infligge danno.",
+  "example": "La squadra funziona perché il difensore regge il boss, la curatrice lo sostiene e il mago colpisce."
+ },
+ {
+  "term": "Provocazione",
+  "definition": "Abilità che costringe i nemici a bersagliare un personaggio specifico.",
+  "example": "Il paladino usa Provocazione e i nemici ignorano il mago in seconda fila."
+ },
+ {
+  "term": "Kiting",
+  "definition": "Tattica di colpire un nemico da lontano mentre ci si sposta per non essere raggiunti.",
+  "example": "L'arciere spara, arretra, ricarica e spara ancora mentre il lupo lo insegue lento."
+ },
+ {
+  "term": "Rush",
+  "definition": "Strategia che punta a vincere rapidamente con un attacco precoce, prima che l'avversario si sviluppi.",
+  "example": "Il giocatore costruisce subito unità base e attacca il nemico prima che costruisca difese."
+ },
+ {
+  "term": "Turtling",
+  "definition": "Strategia difensiva in cui ci si concentra su protezione e sviluppo, evitando scontri finché non si è forti.",
+  "example": "Il giocatore costruisce mura alte e torri, rimandando l'espansione per molti minuti."
+ },
+ {
+  "term": "Ordine di costruzione",
+  "definition": "Sequenza prestabilita di edifici o unità da produrre in apertura di una partita strategica.",
+  "example": "Nella build order il giocatore prima costruisce due lavoratori, poi la caserma."
+ },
+ {
+  "term": "Macro e micro",
+  "definition": "Distinzione tra gestione economica e produzione generale (macro) e controllo dettagliato delle singole unità (micro).",
+  "example": "Nel gioco strategico, il giocatore espande l'economia mentre in battaglia sposta le unità ferite."
+ },
+ {
+  "term": "Espansione",
+  "definition": "Costruzione di nuove basi per sfruttare più risorse e aumentare il potenziale economico.",
+  "example": "Al sesto minuto il giocatore fonda una seconda base vicino a un giacimento."
+ },
+ {
+  "term": "Albero tecnologico",
+  "definition": "Struttura di ricerche e sblocchi che dà accesso a unità e potenziamenti sempre più avanzati.",
+  "example": "Per costruire carri armati bisogna prima sviluppare la fabbrica e la ricerca meccanica."
+ },
+ {
+  "term": "Controllo della mappa",
+  "definition": "Possesso di punti chiave del territorio, che dà risorse, visibilità e libertà di movimento.",
+  "example": "Chi controlla il centro della mappa vede ogni mossa dell'avversario."
+ },
+ {
+  "term": "Punto di cattura",
+  "definition": "Area che una squadra deve occupare per ottenere punti o un obiettivo.",
+  "example": "La squadra rimane sul punto A per dieci secondi e lo conquista."
+ },
+ {
+  "term": "Re della collina",
+  "definition": "Modalità in cui vince chi mantiene il controllo di una zona per più tempo.",
+  "example": "Il centro della mappa è l'obiettivo: chi vi resta di più accumula i punti."
+ },
+ {
+  "term": "Spinta del carico",
+  "definition": "Modalità in cui una squadra scorta un oggetto lungo un percorso mentre l'altra cerca di fermarlo.",
+  "example": "Il carro avanza solo se un attaccante gli sta vicino e nessun difensore lo contesta."
+ },
+ {
+  "term": "Estrazione",
+  "definition": "Modalità in cui si raccolgono bottini rischiosi e bisogna raggiungere un punto di uscita per conservarli.",
+  "example": "Il giocatore esce dalla mappa con un tesoro prima che scada il tempo, oppure perde tutto."
+ },
+ {
+  "term": "Ultimo sopravvissuto",
+  "definition": "Modalità in cui il gioco termina quando resta un solo giocatore o una sola squadra.",
+  "example": "Dopo le eliminazioni, il campo si restringe finché ne resta uno."
+ },
+ {
+  "term": "Zona che si restringe",
+  "definition": "Area sicura che si riduce progressivamente, costringendo i giocatori a incontrarsi.",
+  "example": "Il cerchio si stringe ogni due minuti e chi è fuori subisce danni."
+ },
+ {
+  "term": "Pesca iniziale",
+  "definition": "Fase iniziale in cui il giocatore riceve le prime carte o risorse, che condiziona le prime scelte.",
+  "example": "All'inizio si pescano cinque carte e si può rimescolarne una sola volta."
+ },
+ {
+  "term": "Mulligan",
+  "definition": "Possibilità di scartare la mano iniziale e pescarne una nuova, di solito con una penalità.",
+  "example": "Con una mano di sole terre, il giocatore usa il mulligan e ne ripesca sei."
+ },
+ {
+  "term": "Curva di mana",
+  "definition": "Distribuzione dei costi delle carte di un mazzo, che influenza la fluidità del gioco.",
+  "example": "Un mazzo con troppe carte da sei mana ha una curva alta e subisce gli attacchi iniziali."
+ },
+ {
+  "term": "Vantaggio di carte",
+  "definition": "Possesso di più risorse o carte utili rispetto all'avversario, che permette più opzioni.",
+  "example": "La carta che elimina due creature e ne pesca una offre vantaggio di carte."
+ },
+ {
+  "term": "Tempo",
+  "definition": "Nei giochi di carte e strategia, misura del ritmo e dell'efficienza con cui si usano le risorse rispetto all'avversario.",
+  "example": "Giocare un'unità economica che costringe l'avversario a spendere più mana è una mossa di tempo."
+ },
+ {
+  "term": "Condizione di vittoria",
+  "definition": "Regola che definisce quando e come la partita termina e chi vince.",
+  "example": "La partita termina quando un giocatore raggiunge dieci punti vittoria."
+ },
+ {
+  "term": "Condizione di sconfitta",
+  "definition": "Regola che stabilisce quando un giocatore o la squadra perde.",
+  "example": "La squadra perde se la città raggiunge il livello massimo di contagio."
+ },
+ {
+  "term": "Condizione di pareggio",
+  "definition": "Regola che determina l'esito quando nessun giocatore soddisfa la vittoria prima di una fine prestabilita.",
+  "example": "Dopo cinquanta mosse senza catture la partita è dichiarata patta."
+ },
+ {
+  "term": "Spareggio",
+  "definition": "Regola aggiuntiva per decidere il vincitore in caso di parità di punti.",
+  "example": "A parità di punti vince chi ha più monete rimaste."
+ },
+ {
+  "term": "Telegrafia",
+  "definition": "Segnale visivo o sonoro che anticipa un attacco nemico, dando al giocatore il tempo di reagire.",
+  "example": "Il boss solleva l'ascia e brilla di rosso mezzo secondo prima di colpire."
+ },
+ {
+  "term": "Fase di preparazione",
+  "definition": "Parte iniziale di un attacco o di un'azione durante cui il personaggio si prepara e non ha ancora effetto.",
+  "example": "La spinta del gigante ha una lunga preparazione, facile da punire con una schivata."
+ },
+ {
+  "term": "Fase attiva",
+  "definition": "Frame o istante in cui un attacco può realmente colpire.",
+  "example": "Nel fendente, solo i due frame centrali sono attivi e infliggono danno."
+ },
+ {
+  "term": "Fase di recupero",
+  "definition": "Parte finale di un'azione in cui il personaggio resta vulnerabile e non può agire.",
+  "example": "Dopo il colpo mancato, il guerriero resta scoperto per un secondo."
+ },
+ {
+  "term": "Stordimento da colpo",
+  "definition": "Breve blocco di un personaggio colpito, durante il quale non può agire.",
+  "example": "Il colpo di pugno lascia il bersaglio immobile per quattro frame."
+ },
+ {
+  "term": "Combo",
+  "definition": "Sequenza di attacchi collegati in modo che ciascuno possa seguire il precedente senza che l'avversario reagisca.",
+  "example": "Pugno, calcio e lancio formano una combo di tre colpi."
+ },
+ {
+  "term": "Combo in aria",
+  "definition": "Sequenza di colpi inflitti a un avversario sollevato, che resta in aria fino alla caduta.",
+  "example": "Dopo il lancio, il personaggio lo colpisce quattro volte prima che tocchi terra."
+ },
+ {
+  "term": "Priorità di attacco",
+  "definition": "Regola che stabilisce quale colpo prevale quando due attacchi si scontrano.",
+  "example": "Il fendente alto ha priorità sul calcio basso e vince lo scambio."
+ },
+ {
+  "term": "Vantaggio in frame",
+  "definition": "Differenza di tempo tra la ripresa di chi attacca e quella del difensore dopo un colpo, che decide chi agisce per primo.",
+  "example": "Dopo il colpo bloccato, l'attaccante ha vantaggio di tre frame e può avviare un'altra mossa."
+ },
+ {
+  "term": "Gioco neutrale",
+  "definition": "Fase in cui nessuno dei due ha ancora il vantaggio e si cerca di ottenerlo, nei giochi di combattimento.",
+  "example": "I due combattenti restano a distanza, sondando lo spazio, finché uno non sbaglia."
+ },
+ {
+  "term": "Footsies",
+  "definition": "Gioco di posizionamento a media distanza in cui si cerca di colpire l'avversario appena fuori portata.",
+  "example": "Il giocatore avanza e indietreggia per far sbagliare un attacco e punirlo."
+ },
+ {
+  "term": "Zoning",
+  "definition": "Strategia che usa attacchi a distanza per tenere il nemico lontano e controllarne lo spazio.",
+  "example": "Il mago lancia sfere di fuoco per impedirgli di avvicinarsi."
+ },
+ {
+  "term": "Mix-up",
+  "definition": "Alternanza di attacchi che richiedono difese diverse, per costringere l'avversario a indovinare.",
+  "example": "Il giocatore alterna colpi alti e bassi: chi si para nel modo sbagliato viene colpito."
+ },
+ {
+  "term": "Pressione",
+  "definition": "Serie di attacchi o minacce che costringono l'avversario alla difesa, senza permettergli di contrattaccare.",
+  "example": "Il lottatore insiste con colpi veloci e l'avversario non trova mai l'attimo per rispondere."
+ },
+ {
+  "term": "Parata",
+  "definition": "Difesa attiva con tempismo preciso, che annulla il danno e spesso apre il nemico a un contrattacco.",
+  "example": "Parando al momento giusto, il personaggio devia il colpo e stordisce il nemico."
+ },
+ {
+  "term": "Schivata perfetta",
+  "definition": "Evasione a tempismo ravvicinato, che concede un vantaggio come rallentamento del tempo.",
+  "example": "Schivando all'ultimo istante, il tempo rallenta e il giocatore può contrattaccare."
+ },
+ {
+  "term": "Barra di guardia",
+  "definition": "Indicatore che si riempie quando si blocca e provoca la rottura della difesa se raggiunge il massimo.",
+  "example": "Troppe parate riempiono la barra e lo scudo si rompe."
+ },
+ {
+  "term": "Barra dell'energia speciale",
+  "definition": "Risorsa che si carica combattendo e permette di eseguire mosse potenti.",
+  "example": "Quando la barra è piena, il giocatore scatena il colpo finale."
+ },
+ {
+  "term": "Mossa finale",
+  "definition": "Attacco molto potente, usabile raramente, spesso accompagnato da un'animazione speciale.",
+  "example": "Il personaggio esegue la mossa finale e infligge un terzo della salute del boss."
+ },
+ {
+  "term": "Esecuzione",
+  "definition": "Mossa che elimina un nemico indebolito, spesso con animazione dedicata.",
+  "example": "Dopo aver rotto la guardia, il giocatore finisce il nemico con un'esecuzione."
+ },
+ {
+  "term": "Attacco alle spalle",
+  "definition": "Colpo inferto a un nemico non rivolto verso di noi, spesso con danno elevato o uccisione immediata.",
+  "example": "Il ladro si avvicina e uccide la guardia con un colpo alle spalle."
+ },
+ {
+  "term": "Combattimento a distanza ravvicinata",
+  "definition": "Scontro in cui i partecipanti si trovano a pochi passi, con armi e tattiche adatte.",
+  "example": "Nel corridoio stretto il fucile a pompa è più efficace del fucile di precisione."
+ },
+ {
+  "term": "Combattimento a ondate",
+  "definition": "Struttura in cui i nemici arrivano in gruppi successivi, con pause tra una e l'altra.",
+  "example": "Ogni ondata porta più nemici, e tra due ondate si può riparare e ricaricare."
+ },
+ {
+  "term": "Incontro con boss",
+  "definition": "Scontro con un nemico speciale, con meccaniche proprie, che rappresenta un traguardo di un livello.",
+  "example": "Il boss ha tre fasi e il giocatore deve imparare i suoi schemi per sconfiggerlo."
+ },
+ {
+  "term": "Fase del boss",
+  "definition": "Sezione di un combattimento in cui il boss usa un insieme di attacchi, che cambia al calare della salute.",
+  "example": "A metà salute, il boss entra nella seconda fase e inizia a evocare minioni."
+ },
+ {
+  "term": "Finestra di vulnerabilità",
+  "definition": "Momento in cui il nemico è esposto e il giocatore può infliggere danno maggiore.",
+  "example": "Dopo aver sferrato la carica, il boss resta incastrato nel muro per cinque secondi."
+ },
+ {
+  "term": "Schema di attacco",
+  "definition": "Sequenza di azioni che un nemico ripete in modo riconoscibile, che il giocatore può imparare.",
+  "example": "Il drago alterna soffio, schiaffo con la coda e volo, in un ciclo di tre mosse."
+ },
+ {
+  "term": "Salto parabolico",
+  "definition": "Traiettoria del salto con arco di salita e discesa, determinata da velocità e gravità.",
+  "example": "Il giocatore calcola la parabola del salto per atterrare sulla piattaforma."
+ },
+ {
+  "term": "Altezza variabile del salto",
+  "definition": "Meccanica in cui la durata della pressione del tasto determina quanto in alto si salta.",
+  "example": "Un tocco rapido fa saltare di un metro, tenere premuto lo porta a tre."
+ },
+ {
+  "term": "Controllo in aria",
+  "definition": "Capacità di influenzare la traiettoria del personaggio mentre è in volo.",
+  "example": "Dopo il salto, il giocatore può ancora spostarsi a destra o a sinistra."
+ },
+ {
+  "term": "Doppio salto",
+  "definition": "Capacità di eseguire un secondo salto in aria, che estende la portata del personaggio.",
+  "example": "Premendo salto in cima all'arco il personaggio sale ancora per raggiungere la sporgenza."
+ },
+ {
+  "term": "Scatto",
+  "definition": "Movimento rapido e breve in una direzione, spesso con invulnerabilità o costo di risorsa.",
+  "example": "Lo scatto sposta il personaggio di quattro metri e ha un tempo di ricarica di due secondi."
+ },
+ {
+  "term": "Salto sul muro",
+  "definition": "Capacità di rimbalzare tra pareti per salire in verticale.",
+  "example": "Il giocatore alterna i salti tra due muri per scalare il pozzo."
+ },
+ {
+  "term": "Slancio",
+  "definition": "Velocità acquisita, che il giocatore deve conservare e sfruttare per superare ostacoli.",
+  "example": "Scendendo dalla rampa con slancio, il personaggio supera il burrone."
+ },
+ {
+  "term": "Platforming di precisione",
+  "definition": "Stile in cui i salti richiedono tempismo e posizionamento molto esatti.",
+  "example": "Il livello propone saltelli tra piattaforme larghe un passo, senza checkpoint intermedi."
+ },
+ {
+  "term": "Distanza tra checkpoint",
+  "definition": "Quantità di gioco che si perde cadendo, da calibrare in base alla difficoltà del tratto.",
+  "example": "Prima del salto difficile c'è un checkpoint: l'errore costa pochi secondi."
+ },
+ {
+  "term": "Rimbalzo",
+  "definition": "Meccanica per cui colpire un nemico dall'alto o una superficie speciale spinge il personaggio in aria.",
+  "example": "Il personaggio salta sulla testa del nemico e rimbalza verso la piattaforma alta."
+ },
+ {
+  "term": "Scia di aspirazione",
+  "definition": "Effetto che permette di guadagnare velocità stando dietro a un altro veicolo.",
+  "example": "Dietro la monoposto in testa, il pilota prende velocità e prepara il sorpasso."
+ },
+ {
+  "term": "Derapata",
+  "definition": "Tecnica di guida in cui il veicolo scivola controllato in curva, spesso premiata con un bonus di velocità.",
+  "example": "Una derapata lunga riempie la barra del turbo."
+ },
+ {
+  "term": "Turbo",
+  "definition": "Accelerazione temporanea ottenuta da una risorsa o da una azione di guida.",
+  "example": "Dopo la derapata il pilota riceve un turbo di due secondi."
+ },
+ {
+  "term": "Scatola degli oggetti",
+  "definition": "Elemento della pista che assegna casualmente un'arma o un bonus al pilota che lo raccoglie.",
+  "example": "Il pilota in ultima posizione riceve più spesso oggetti potenti."
+ },
+ {
+  "term": "Linea ideale",
+  "definition": "Traiettoria che minimizza il tempo di percorrenza di una curva.",
+  "example": "Il fantasma del giro precedente mostra la linea ideale sulla pista."
+ },
+ {
+  "term": "Giro fantasma",
+  "definition": "Registrazione di un giro precedente mostrata come auto trasparente per confrontare il proprio tempo.",
+  "example": "Il giocatore insegue il fantasma del suo record per migliorarsi di un decimo."
+ },
+ {
+  "term": "Rilevamento del giocatore",
+  "definition": "Indicatore che mostra quanto un nemico si sta accorgendo del giocatore, nei giochi stealth.",
+  "example": "L'icona sopra la guardia si riempie di rosso man mano che nota il giocatore."
+ },
+ {
+  "term": "Rumore del giocatore",
+  "definition": "Suono prodotto da azioni come correre o sparare, che può attirare i nemici.",
+  "example": "Camminare sulla ghiaia fa più rumore che camminare sul tappeto."
+ },
+ {
+  "term": "Ombra e luce",
+  "definition": "Uso di aree illuminate e buie per determinare la visibilità del giocatore nei giochi stealth.",
+  "example": "Nell'ombra il personaggio è quasi invisibile, sotto il lampione è ben visibile."
+ },
+ {
+  "term": "Distrazione",
+  "definition": "Azione che attira l'attenzione dei nemici lontano da un punto, per facilitare il passaggio.",
+  "example": "Il giocatore lancia una bottiglia contro il muro e la guardia va a controllare."
+ },
+ {
+  "term": "Percorso di pattuglia",
+  "definition": "Tragitto prestabilito che un nemico segue, che il giocatore può imparare.",
+  "example": "La guardia percorre il corridoio, gira a destra e torna indietro ogni trenta secondi."
+ },
+ {
+  "term": "Stato di allerta",
+  "definition": "Condizione in cui i nemici hanno percepito una minaccia e cercano attivamente il giocatore.",
+  "example": "Dopo l'allarme le guardie perlustrano le stanze per un minuto prima di tornare normali."
+ },
+ {
+  "term": "Eliminazione silenziosa",
+  "definition": "Modo di sconfiggere un nemico senza attirare attenzione.",
+  "example": "Il giocatore colpisce alle spalle e nasconde il corpo dietro la cassa."
+ },
+ {
+  "term": "Momento Eureka",
+  "definition": "Istante in cui il giocatore comprende la soluzione di un enigma, dando soddisfazione.",
+  "example": "Dopo aver notato che l'ombra forma una chiave, il giocatore capisce come sbloccare la porta."
+ },
+ {
+  "term": "Falso indizio",
+  "definition": "Elemento che sembra rilevante per una soluzione ma la porta fuori strada, usato con cautela.",
+  "example": "Il quadro in sala sembra suggerire un codice, ma è solo decorazione."
+ },
+ {
+  "term": "Enigma a catena",
+  "definition": "Serie di enigmi collegati, dove la soluzione di uno fornisce ciò che serve per il successivo.",
+  "example": "Trovare la chiave apre il baule, che contiene la lente per leggere la mappa."
+ },
+ {
+  "term": "Enigma di insegnamento",
+  "definition": "Enigma semplice progettato per mostrare una meccanica nuova in un ambiente sicuro.",
+  "example": "La stanza con un solo blocco da spingere insegna la meccanica prima di quelle complesse."
+ },
+ {
+  "term": "Svolta dell'enigma",
+  "definition": "Variazione inattesa di una meccanica già conosciuta, che porta a un nuovo modo di usarla.",
+  "example": "Dopo aver spinto i blocchi per tutto il livello, ora bisogna farli cadere per costruire un ponte."
+ },
+ {
+  "term": "Enigma di prospettiva",
+  "definition": "Enigma in cui la soluzione dipende dal punto di vista del giocatore.",
+  "example": "Da un angolo preciso le travi sparse sembrano formare un ponte e diventano percorribili."
+ },
+ {
+  "term": "Enigma fisico",
+  "definition": "Enigma che usa le leggi della simulazione, come peso, spinta o gravità.",
+  "example": "Il giocatore pone una cassa sulla bilancia per sollevare la piattaforma."
+ },
+ {
+  "term": "Enigma logico",
+  "definition": "Enigma risolvibile ragionando sulle regole, senza abilità motorie.",
+  "example": "Le tre torce vanno accese in base a indizi sul loro ordine."
+ },
+ {
+  "term": "Combinazione di oggetti",
+  "definition": "Meccanica in cui due o più oggetti vengono uniti per ottenerne uno nuovo.",
+  "example": "Corda e uncino diventano un rampino."
+ },
+ {
+  "term": "Stamina",
+  "definition": "Risorsa che si consuma compiendo azioni fisiche come correre o schivare e si rigenera con il riposo.",
+  "example": "Dopo uno sprint di cinque secondi la barra di stamina è vuota e il personaggio deve rallentare."
+ },
+ {
+  "term": "Tetto morbido",
+  "definition": "Limite oltre il quale la crescita di una statistica continua ma con rendimenti molto ridotti.",
+  "example": "Oltre 60 punti di velocità, ogni punto aggiuntivo dà solo un decimo del beneficio iniziale."
+ },
+ {
+  "term": "Tetto rigido",
+  "definition": "Limite assoluto che una statistica non può superare, indipendentemente dagli equipaggiamenti.",
+  "example": "La riduzione del tempo di ricarica non può superare il 40%, qualunque sia il numero di oggetti."
+ },
+ {
+  "term": "Curva dell'esperienza",
+  "definition": "Funzione che stabilisce quanti punti servono per salire da un livello al successivo.",
+  "example": "Dal livello 1 al 2 servono 100 punti, mentre dal 49 al 50 ne servono centomila."
+ },
+ {
+  "term": "Livello di scala dei nemici",
+  "definition": "Sistema che adatta forza e livello dei nemici a quelli del giocatore.",
+  "example": "Nella foresta i lupi sono sempre due livelli sopra il personaggio, in qualunque momento si visiti."
+ },
+ {
+  "term": "Grinding",
+  "definition": "Ripetizione di attività per accumulare esperienza o risorse, necessaria per progredire.",
+  "example": "Il giocatore sconfigge cento slime per ottenere il livello necessario ad affrontare il boss."
+ },
+ {
+  "term": "Farming",
+  "definition": "Raccolta ripetuta di oggetti o risorse da una fonte specifica, spesso per ottenere un oggetto raro.",
+  "example": "Il giocatore affronta lo stesso mini-boss venti volte per ottenere l'elmo."
+ },
+ {
+  "term": "Gioco incrementale",
+  "definition": "Genere in cui numeri e produzione crescono senza sosta, con acquisti che accelerano la crescita.",
+  "example": "Il giocatore compra una fabbrica che produce più monete per comprare un'altra fabbrica."
+ },
+ {
+  "term": "Progresso offline",
+  "definition": "Meccanica per cui il gioco continua ad accumulare risorse anche quando il giocatore non è connesso.",
+  "example": "Al rientro dopo otto ore, il giocatore trova le miniere che hanno prodotto per tutto il tempo."
+ },
+ {
+  "term": "Affisso",
+  "definition": "Proprietà secondaria di un oggetto, estratta da un insieme di possibilità, che ne varia le statistiche.",
+  "example": "La spada ha tra gli affissi +12% di velocità d'attacco e +8 alla forza."
+ },
+ {
+  "term": "Livello dell'oggetto",
+  "definition": "Valore che indica la potenza di un equipaggiamento e quali affissi può avere.",
+  "example": "Un anello di livello 60 può avere affissi più forti di uno di livello 30."
+ },
+ {
+  "term": "Bonus di set",
+  "definition": "Beneficio ottenuto quando si indossano più pezzi di uno stesso set di equipaggiamento.",
+  "example": "Con quattro pezzi del set del Mago, la ricarica degli incantesimi è ridotta del 20%."
+ },
+ {
+  "term": "Oggetto leggendario",
+  "definition": "Oggetto di massima rarità, con effetti unici e spesso ottenuto con grande difficoltà.",
+  "example": "La spada leggendaria evoca un fulmine a ogni terzo colpo."
+ },
+ {
+  "term": "Oggetto unico",
+  "definition": "Oggetto con proprietà fisse e un nome proprio, di cui esiste una sola versione.",
+  "example": "L'amuleto del Custode ha sempre gli stessi effetti, non ne esistono varianti."
+ },
+ {
+  "term": "Scomposizione",
+  "definition": "Processo di distruggere un oggetto in cambio di materiali per il crafting.",
+  "example": "Il giocatore scompone l'arma comune e ottiene tre frammenti di ferro."
+ },
+ {
+  "term": "Reroll",
+  "definition": "Ripetizione di una generazione casuale per ottenere un risultato migliore, di solito a un costo.",
+  "example": "Il fabbro rilancia gli affissi dell'armatura per 200 monete."
+ },
+ {
+  "term": "Incastonatura",
+  "definition": "Spazio in un oggetto in cui inserire gemme o rune per aggiungere effetti.",
+  "example": "L'armatura ha due incastonature: una per rubino e una per zaffiro."
+ },
+ {
+  "term": "Incantamento",
+  "definition": "Aggiunta di proprietà magiche a un oggetto tramite risorse o un incantatore.",
+  "example": "L'incantamento Fuoco aggiunge 6 di danno bruciante alla spada."
+ },
+ {
+  "term": "Protezione dalla sfortuna",
+  "definition": "Meccanismo che aumenta la probabilità di un esito raro dopo molti tentativi falliti.",
+  "example": "Dopo cinquanta aperture senza oggetti rari, la prossima ne dà uno garantito."
+ },
+ {
+  "term": "Legame alla raccolta",
+  "definition": "Regola per cui un oggetto raccolto diventa non scambiabile e proprio del giocatore.",
+  "example": "Il pezzo di armatura raccolto dal boss è legato al personaggio che lo prende."
+ },
+ {
+  "term": "Casa d'aste",
+  "definition": "Sistema in cui i giocatori mettono in vendita oggetti per offerte di altri, con prezzi regolati dal mercato.",
+  "example": "Il giocatore mette a 2.000 monete l'anello raro e lo vende dopo un giorno."
+ },
+ {
+  "term": "Coda di produzione",
+  "definition": "Elenco di oggetti in lavorazione che il sistema completa in sequenza, in tempo reale o in ore.",
+  "example": "Il giocatore mette in coda tre spade, che saranno pronte dopo due ore."
+ },
+ {
+  "term": "Meccanica dell'attesa",
+  "definition": "Sistema che richiede di aspettare tempo reale prima di completare un'azione, o di pagare per accelerarla.",
+  "example": "La costruzione dura sei ore, ma con una gemma si completa subito."
+ },
+ {
+  "term": "Sistema di energia",
+  "definition": "Risorsa che limita il numero di azioni giocabili in un periodo, e si ricarica con il tempo.",
+  "example": "Ogni livello costa cinque energie, che si rigenerano in dieci minuti ciascuna."
+ },
+ {
+  "term": "Premio di accesso giornaliero",
+  "definition": "Ricompensa che il giocatore ottiene per aver aperto il gioco ogni giorno.",
+  "example": "Dopo sette giorni di accessi consecutivi si ottiene un premio maggiore."
+ },
+ {
+  "term": "Serie",
+  "definition": "Conteggio dei giorni o delle azioni consecutive, spesso premiato e perso se si interrompe.",
+  "example": "La serie di allenamenti arriva a 21 giorni e raddoppia l'esperienza ottenuta."
+ },
+ {
+  "term": "Missione giornaliera",
+  "definition": "Compito proposto ogni giorno con ricompensa, che invita a tornare nel gioco.",
+  "example": "Oggi bisogna sconfiggere dieci nemici per guadagnare 50 gemme."
+ },
+ {
+  "term": "Respec",
+  "definition": "Possibilità di ridistribuire i punti abilità già spesi, di solito con un costo.",
+  "example": "Il giocatore paga 500 monete per azzerare l'albero delle abilità e ricostruirlo."
+ },
+ {
+  "term": "Punto talento",
+  "definition": "Unità spendibile per sbloccare o migliorare abilità di un personaggio.",
+  "example": "Salendo di livello ottiene un punto talento da spendere nel ramo delle trappole."
+ },
+ {
+  "term": "Classe del personaggio",
+  "definition": "Archetipo che definisce abilità, ruolo e stile di gioco di un personaggio.",
+  "example": "Il guerriero ha molta salute e attacchi ravvicinati, il mago ha poca difesa ma grande potere."
+ },
+ {
+  "term": "Multiclasse",
+  "definition": "Possibilità di combinare livelli o abilità di più classi in un unico personaggio.",
+  "example": "Il personaggio ha cinque livelli da ladro e tre da mago e usa abilità di entrambi."
+ },
+ {
+  "term": "Archetipo del personaggio",
+  "definition": "Modello di ruolo e funzione che sintetizza tratti, punti di forza e limiti di un personaggio.",
+  "example": "Il ranger è un archetipo di arciere agile, abile in esplorazione e debole in mischia."
+ },
+ {
+  "term": "Abilità passiva",
+  "definition": "Capacità sempre attiva che non richiede un comando o una risorsa.",
+  "example": "L'abilità passiva Pelle di ferro riduce il danno ricevuto del 5%."
+ },
+ {
+  "term": "Abilità attiva",
+  "definition": "Capacità che il giocatore deve usare volontariamente, spesso con un costo o un tempo di ricarica.",
+  "example": "Lancio di fuoco è un'abilità attiva con ricarica di sei secondi."
+ },
+ {
+  "term": "Abilità suprema",
+  "definition": "Capacità molto potente e rara da usare, che spesso cambia le sorti di uno scontro.",
+  "example": "La suprema del mago colpisce tutti i nemici nell'area con una pioggia di meteore."
+ },
+ {
+  "term": "Risorsa del personaggio",
+  "definition": "Valore consumato da abilità, come mana, rabbia o energia.",
+  "example": "Gli incantesimi consumano mana, mentre il guerriero accumula rabbia colpendo."
+ },
+ {
+  "term": "Punti combo",
+  "definition": "Risorsa accumulata con attacchi consecutivi, che viene spesa per una mossa finale.",
+  "example": "Il ladro accumula cinque punti combo e li spende per un colpo letale."
+ },
+ {
+  "term": "Attributo",
+  "definition": "Statistica di base di un personaggio, come forza o intelligenza, da cui derivano altre caratteristiche.",
+  "example": "La forza aumenta il danno in mischia e la capacità di carico."
+ },
+ {
+  "term": "Statistica derivata",
+  "definition": "Valore calcolato a partire da attributi e equipaggiamento, come probabilità di schivata.",
+  "example": "La probabilità di schivata si calcola dall'agilità e dal peso dell'armatura."
+ },
+ {
+  "term": "Formula del danno",
+  "definition": "Espressione che stabilisce quanto danno infligge un attacco, in base a statistiche e bersaglio.",
+  "example": "Il danno è attacco meno difesa, con minimo di un punto."
+ },
+ {
+  "term": "Formula di riduzione del danno",
+  "definition": "Funzione che trasforma la difesa in una percentuale di danno evitato, spesso con rendimenti decrescenti.",
+  "example": "Con 100 punti di armatura si ignora il 33% del danno, con 200 il 50%."
+ },
+ {
+  "term": "Valore atteso",
+  "definition": "Media dei risultati di un evento casuale ponderati per la loro probabilità.",
+  "example": "Un attacco che colpisce al 50% con 100 di danno ha valore atteso di 50."
+ },
+ {
+  "term": "Varianza",
+  "definition": "Misura di quanto i risultati di un evento casuale si discostano dalla media.",
+  "example": "Un'arma con danno 1-100 ha più varianza di una con danno 45-55."
+ },
+ {
+  "term": "Distribuzione a campana",
+  "definition": "Distribuzione dei risultati in cui i valori centrali sono più probabili di quelli estremi.",
+  "example": "Sommando tre dadi, i risultati vicino a dieci escono molto più spesso di tre o diciotto."
+ },
+ {
+  "term": "Casualità ponderata",
+  "definition": "Selezione casuale in cui ogni esito ha una probabilità diversa.",
+  "example": "Il bottino normale ha il 70% di probabilità, quello raro il 25% e l'epico il 5%."
+ },
+ {
+  "term": "Sacchetto di mescolamento",
+  "definition": "Metodo che estrae esiti da un insieme finito senza reinserimento, garantendo una distribuzione uniforme nel tempo.",
+  "example": "Il generatore di blocchi mescola sette tetramini e li distribuisce tutti prima di mescolare di nuovo."
+ },
+ {
+  "term": "Casualità pseudo-distribuita",
+  "definition": "Sistema in cui la probabilità cresce dopo ogni fallimento e si azzera dopo un successo, riducendo le serie estreme.",
+  "example": "Un colpo critico al 25% nominale diventa più probabile a ogni colpo mancato."
+ },
+ {
+  "term": "Tavola di probabilità",
+  "definition": "Elenco di esiti possibili con le relative probabilità.",
+  "example": "La tabella assegna 60% a Niente, 30% a Moneta e 10% a Gemma."
+ },
+ {
+  "term": "Rapporto costo-beneficio",
+  "definition": "Confronto tra ciò che un'azione costa e ciò che restituisce, alla base di molte scelte di design.",
+  "example": "Un potenziamento da 100 monete che aumenta il danno del 2% ha un rapporto basso."
+ },
+ {
+  "term": "Sink di valuta a lungo termine",
+  "definition": "Meccanismo che toglie dall'economia una quantità di valuta anche per giocatori ricchi.",
+  "example": "Le case di lusso costano milioni e assorbono le ricchezze dei giocatori avanzati."
+ },
+ {
+  "term": "Generazione di valuta",
+  "definition": "Fonti attraverso cui il gioco immette denaro nell'economia.",
+  "example": "Ogni missione completata aggiunge monete al portafoglio."
+ },
+ {
+  "term": "Economia chiusa",
+  "definition": "Sistema in cui le risorse si scambiano e si distruggono, senza immissione dall'esterno.",
+  "example": "Tutte le monete esistenti provengono da giocatori che le scambiano, e nessuna viene creata."
+ },
+ {
+  "term": "Economia aperta",
+  "definition": "Sistema in cui risorse e valuta vengono create e distrutte continuamente dal gioco.",
+  "example": "Il gioco immette monete tramite missioni e le toglie con tasse e riparazioni."
+ },
+ {
+  "term": "Monopolio di mercato",
+  "definition": "Situazione in cui un solo giocatore o gruppo controlla un bene, fissandone il prezzo.",
+  "example": "Un gruppo compra tutto il minerale raro e lo rivende a un prezzo triplo."
+ },
+ {
+  "term": "Arbitraggio",
+  "definition": "Acquisto di un bene dove costa poco e rivendita dove vale di più, per ottenere profitto.",
+  "example": "Il mercante compra grano nel villaggio a 5 monete e lo vende in città a 9."
+ },
+ {
+  "term": "Prezzo dinamico",
+  "definition": "Prezzo che varia in base a domanda, offerta o evento.",
+  "example": "Dopo l'assedio, il prezzo delle armi sale del 40% finché le scorte non vengono ripristinate."
+ },
+ {
+  "term": "Rendita passiva",
+  "definition": "Reddito ottenuto senza attività diretta, come affitto di proprietà o produzione automatica.",
+  "example": "La casa produce 10 monete all'ora anche mentre il giocatore è altrove."
+ },
+ {
+  "term": "Contrabbando",
+  "definition": "Commercio di beni vietati che comporta rischi e premi più alti.",
+  "example": "Trasportare spezie illegali dà il triplo del guadagno ma può costare la nave se si viene fermati."
+ },
+ {
+  "term": "Domanda e offerta",
+  "definition": "Relazione per cui il prezzo di un bene dipende da quanto è richiesto e da quanto ne è disponibile.",
+  "example": "Quando molti vogliono la stessa pozione e ce ne sono poche, il prezzo sale."
+ },
+ {
+  "term": "Progressione a livelli",
+  "definition": "Sistema in cui il giocatore avanza per gradini, ciascuno con ricompense e nuove possibilità.",
+  "example": "Raggiunto il livello 10, si sbloccano le missioni di gilda."
+ },
+ {
+  "term": "Maestria delle abilità",
+  "definition": "Crescita di una singola abilità attraverso l'uso ripetuto.",
+  "example": "Dopo cento colpi con l'arco, il personaggio guadagna precisione."
+ },
+ {
+  "term": "Blocco tramite abilità",
+  "definition": "Ostacolo che si supera solo ottenendo una capacità specifica, tipico dei giochi di esplorazione non lineare.",
+  "example": "Il muro di ghiaccio resta intransitabile finché il giocatore non ottiene l'abilità del fuoco."
+ },
+ {
+  "term": "Chiave e serratura",
+  "definition": "Schema di progettazione in cui un oggetto o un'abilità trovati in un luogo servono a sbloccare un altro.",
+  "example": "La chiave dorata trovata nelle fogne apre il portone del castello."
+ },
+ {
+  "term": "Salto di sequenza",
+  "definition": "Superamento di una parte di gioco in modo non previsto, accedendo prima del tempo ad aree o abilità.",
+  "example": "Un giocatore esperto usa un salto preciso per aggirare il boss e ottenere il potere prima."
+ },
+ {
+  "term": "Briciole di pane",
+  "definition": "Piccoli elementi disposti lungo un percorso per guidare il giocatore senza istruzioni esplicite.",
+  "example": "Una scia di monete e lanterne conduce alla porta nascosta."
+ },
+ {
+  "term": "Weenie",
+  "definition": "Elemento visivo molto alto o riconoscibile che attira lo sguardo e indica un obiettivo lontano.",
+  "example": "La torre luminosa visibile da ogni angolo è la meta della prossima missione."
+ },
+ {
+  "term": "Linee guida visive",
+  "definition": "Elementi di scena, come strade o travi, che indirizzano lo sguardo verso un punto.",
+  "example": "Il corridoio con luci che convergono porta lo sguardo alla porta del boss."
+ },
+ {
+  "term": "Luce come guida",
+  "definition": "Uso dell'illuminazione per orientare il giocatore, spesso verso uscite o punti d'interesse.",
+  "example": "Dal fondo del corridoio buio arriva un bagliore caldo che invita ad avanzare."
+ },
+ {
+  "term": "Imbuto",
+  "definition": "Struttura che restringe progressivamente lo spazio per dirigere il giocatore verso un punto.",
+  "example": "La caverna si restringe fino a una fessura che porta nella sala del tesoro."
+ },
+ {
+  "term": "Rivelazione di spazio",
+  "definition": "Momento in cui un ambiente si mostra per la prima volta in tutta la sua ampiezza, dopo uno spazio ristretto.",
+  "example": "Usciti dal tunnel, il giocatore vede una valle immensa con la città in lontananza."
+ },
+ {
+  "term": "Panorama",
+  "definition": "Vista ampia su un ambiente lontano, usata per orientare e dare senso di scala.",
+  "example": "Dalla cima della collina si vedono i luoghi che verranno visitati più avanti."
+ },
+ {
+  "term": "Soglia",
+  "definition": "Elemento che segna il passaggio da un'area a un'altra, anche per ritmo e atmosfera.",
+  "example": "Il cancello di pietra annuncia l'ingresso nella foresta."
+ },
+ {
+  "term": "Compressione e rilascio",
+  "definition": "Alternanza di spazi stretti e tesi con spazi ampi e liberi, per regolare tensione e respiro.",
+  "example": "Dopo le gallerie, la grande sala dà respiro al giocatore."
+ },
+ {
+  "term": "Gruppo ritmico",
+  "definition": "Sequenza di sfide ripetute con variazioni, che costruisce il ritmo di un livello.",
+  "example": "Tre salti simili con crescente difficoltà formano un gruppo ritmico."
+ },
+ {
+  "term": "Struttura a mozzo e raggi",
+  "definition": "Organizzazione in cui un'area centrale collega vari percorsi indipendenti.",
+  "example": "Dalla piazza si accede a quattro dungeon, ciascuno affrontabile in ordine libero."
+ },
+ {
+  "term": "Livello lineare",
+  "definition": "Livello con un unico percorso principale, che segue una sequenza controllata.",
+  "example": "Il giocatore attraversa la nave da prua a poppa senza scelte di percorso."
+ },
+ {
+  "term": "Livello aperto",
+  "definition": "Livello in cui il giocatore sceglie liberamente l'ordine di obiettivi e itinerari.",
+  "example": "Nel quartiere si può affrontare la missione da tre direzioni diverse."
+ },
+ {
+  "term": "Livello semi-aperto",
+  "definition": "Livello con percorso principale guidato ma con aree o varianti da esplorare in libertà.",
+  "example": "La via principale è chiara, ma stanze laterali nascondono segreti."
+ },
+ {
+  "term": "Struttura ramificata",
+  "definition": "Organizzazione che offre percorsi diversi che si separano e possono riunirsi più avanti.",
+  "example": "Dopo il ponte il giocatore sceglie tra il sentiero in alto e il tunnel in basso."
+ },
+ {
+  "term": "Backtracking",
+  "definition": "Ritorno in aree già visitate, di solito per sfruttare nuove abilità o raggiungere oggetti inaccessibili prima.",
+  "example": "Con il doppio salto il giocatore torna alla prima caverna e raggiunge il forziere in alto."
+ },
+ {
+  "term": "Progettazione degli scontri",
+  "definition": "Disegno delle situazioni di combattimento: nemici, spazio, ritmo e ricompense.",
+  "example": "Nella stanza, due tiratori coprono un nemico corazzato, costringendo il giocatore a muoversi."
+ },
+ {
+  "term": "Arena di combattimento",
+  "definition": "Spazio delimitato progettato per uno scontro, con coperture e vie di fuga calibrate.",
+  "example": "La piazza circolare con quattro colonne offre copertura e spazio per aggirare i nemici."
+ },
+ {
+  "term": "Imboscata",
+  "definition": "Scontro iniziato a sorpresa, con nemici che appaiono quando il giocatore entra in una zona.",
+  "example": "Aprendo il portone, i banditi escono da dietro le casse e circondano il giocatore."
+ },
+ {
+  "term": "Scena madre",
+  "definition": "Sequenza memorabile e fortemente scriptata, pensata per spettacolarità o emozione.",
+  "example": "Il crollo del ponte durante l'inseguimento è la scena madre del livello."
+ },
+ {
+  "term": "Stanza del boss",
+  "definition": "Area appositamente progettata per un combattimento importante, con spazio e ostacoli calibrati.",
+  "example": "L'arena ha un pavimento che crolla a fasi, riducendo lo spazio disponibile."
+ },
+ {
+  "term": "Stanza sicura",
+  "definition": "Spazio in cui il giocatore può riposare senza essere attaccato.",
+  "example": "Nella locanda si possono salvare, riparare e acquistare senza minacce."
+ },
+ {
+  "term": "Punto di riposo",
+  "definition": "Luogo in cui ripristinare salute e risorse, spesso a costo di riattivare i nemici.",
+  "example": "Riposando al falò, il giocatore recupera le cure ma i nemici riappaiono."
+ },
+ {
+  "term": "Easter egg",
+  "definition": "Contenuto celato dagli sviluppatori come omaggio o curiosità, trovabile con ricerca attenta.",
+  "example": "Dietro una parete si nasconde una stanza con i nomi degli sviluppatori."
+ },
+ {
+  "term": "Passaggio nascosto",
+  "definition": "Via alternativa non evidente, accessibile con osservazione o abilità particolari.",
+  "example": "La parete crepata si abbatte con una bomba e rivela un corridoio segreto."
+ },
+ {
+  "term": "Pericolo ambientale",
+  "definition": "Elemento del livello, come lava o trappole, che danneggia o ostacola il giocatore.",
+  "example": "Il pavimento di spuntoni obbliga a cronometrare il passaggio."
+ },
+ {
+  "term": "Scala dell'ambiente",
+  "definition": "Dimensione degli spazi in rapporto al personaggio, che influenza sensazioni e leggibilità.",
+  "example": "Le colonne altissime fanno sentire il personaggio minuscolo nel tempio."
+ },
+ {
+  "term": "Metriche del personaggio",
+  "definition": "Insieme di dimensioni di riferimento, come altezza del salto, ampiezza dei passi e portata, su cui costruire il livello.",
+  "example": "Il salto massimo è di 3 metri, quindi nessun burrone orizzontale supera quella misura."
+ },
+ {
+  "term": "Metrica del livello",
+  "definition": "Unità di misura standard usata nella costruzione per garantire coerenza, per esempio larghezza delle porte.",
+  "example": "Tutte le porte sono larghe 1,2 metri e le scale alte 2,8 metri."
+ },
+ {
+  "term": "Mappa nel gioco",
+  "definition": "Rappresentazione dell'ambiente consultabile dal giocatore, con livelli di dettaglio e informazioni.",
+  "example": "La mappa si compila man mano che si esplora, indicando porte chiuse e tesori."
+ },
+ {
+  "term": "Minimappa",
+  "definition": "Piccola mappa sempre visibile che mostra l'area attorno al giocatore.",
+  "example": "In basso a sinistra, il radar segna i nemici vicini."
+ },
+ {
+  "term": "Bussola",
+  "definition": "Indicatore direzionale che mostra orientamento e obiettivi, spesso in alto sullo schermo.",
+  "example": "La bussola mostra una piccola icona a nord-est dove si trova l'obiettivo."
+ },
+ {
+  "term": "Indicatore di obiettivo",
+  "definition": "Segnalazione di dove si trova la meta di una missione, a schermo o nel mondo.",
+  "example": "Un marcatore giallo indica la direzione della prossima missione."
+ },
+ {
+  "term": "Viaggio rapido",
+  "definition": "Possibilità di spostarsi istantaneamente tra luoghi già visitati.",
+  "example": "Dal menu mappa il giocatore torna alla città senza attraversare di nuovo la palude."
+ },
+ {
+  "term": "Punto di viaggio",
+  "definition": "Luogo da cui si può avviare il viaggio rapido, spesso da scoprire.",
+  "example": "Raggiungendo la torre sulla collina si sblocca il punto di viaggio."
+ },
+ {
+  "term": "Punto di non ritorno",
+  "definition": "Momento oltre il quale non si può tornare indietro, avvisato o meno.",
+  "example": "Dopo aver attraversato il portale, non si può più tornare nella città."
+ },
+ {
+  "term": "Struttura in tre atti",
+  "definition": "Schema narrativo che divide la storia in introduzione, confronto e risoluzione, con due snodi principali.",
+  "example": "Il gioco presenta il mondo nel primo atto, aumenta la posta nel secondo e culmina in uno scontro finale."
+ },
+ {
+  "term": "Viaggio dell'eroe",
+  "definition": "Schema di Campbell e Vogler in cui il protagonista lascia il mondo ordinario, affronta prove e ritorna trasformato.",
+  "example": "Il pastore riceve una chiamata, rifiuta, trova un mentore e affronta le prove fino al ritorno."
+ },
+ {
+  "term": "Incidente scatenante",
+  "definition": "Evento che interrompe l'equilibrio iniziale e mette in moto la trama.",
+  "example": "Il villaggio viene incendiato e il protagonista parte alla ricerca dei responsabili."
+ },
+ {
+  "term": "Punto di non ritorno narrativo",
+  "definition": "Snodo della trama dopo il quale il protagonista non può più tornare alla situazione iniziale.",
+  "example": "Tradito il suo ordine, il cavaliere non può più rientrare al castello."
+ },
+ {
+  "term": "Climax",
+  "definition": "Momento di massima tensione della storia, in cui il conflitto principale raggiunge il suo culmine.",
+  "example": "Sulla cima della torre, il protagonista affronta l'antagonista."
+ },
+ {
+  "term": "Scioglimento",
+  "definition": "Fase finale che segue il climax e mostra le conseguenze degli eventi.",
+  "example": "Dopo la battaglia, il giocatore vede il villaggio ricostruito."
+ },
+ {
+  "term": "Antagonista",
+  "definition": "Personaggio o forza che si oppone ai desideri del protagonista, generando conflitto.",
+  "example": "Il regnante corrotto ostacola ogni tentativo del protagonista di scoprire la verità."
+ },
+ {
+  "term": "Personaggio contrasto",
+  "definition": "Personaggio che per differenza mette in risalto qualità del protagonista.",
+  "example": "L'assistente prudente evidenzia l'audacia dell'esploratore."
+ },
+ {
+  "term": "Mentore",
+  "definition": "Personaggio che guida e istruisce il protagonista, trasmettendogli conoscenze o abilità.",
+  "example": "Il vecchio fabbro insegna al protagonista a forgiare la spada."
+ },
+ {
+  "term": "Dissonanza ludonarrativa",
+  "definition": "Contrasto fra ciò che la storia racconta e ciò che il gioco fa fare al giocatore.",
+  "example": "Il protagonista è presentato come pacifico ma stermina centinaia di nemici senza conseguenze."
+ },
+ {
+  "term": "Armonia ludonarrativa",
+  "definition": "Coerenza tra storia e meccaniche, per cui le azioni del giocatore rafforzano il racconto.",
+  "example": "In un gioco sulla fragilità, il personaggio si muove lento e ogni ferita rallenta il gioco."
+ },
+ {
+  "term": "Ramificazione e collo di bottiglia",
+  "definition": "Struttura in cui scelte diverse portano a percorsi separati che poi convergono in scene comuni.",
+  "example": "Dopo due strade diverse, entrambe portano al banchetto del re."
+ },
+ {
+  "term": "Narrazione emergente",
+  "definition": "Storia che nasce dall'interazione tra regole, sistemi e scelte del giocatore, senza una trama scritta.",
+  "example": "Il colono si ammala, la sua amica si ribella, e il giocatore racconta la storia della colonia."
+ },
+ {
+  "term": "Narrazione procedurale",
+  "definition": "Generazione algoritmica di eventi o trame, spesso a partire da elementi scritti e regole di combinazione.",
+  "example": "Il gioco crea incarichi unici combinando un committente, un luogo e una complicazione."
+ },
+ {
+  "term": "Storylet",
+  "definition": "Unità narrativa modulare con condizioni di accesso, che il sistema seleziona in base allo stato del mondo.",
+  "example": "Se il giocatore ha il debito e il nemico è vivo, compare lo storylet del ricatto."
+ },
+ {
+  "term": "Narrazione basata sulle qualità",
+  "definition": "Sistema in cui la storia è guidata da variabili numeriche che sbloccano o precludono contenuti.",
+  "example": "La qualità Sospetto a 5 attiva la conversazione con l'ispettore."
+ },
+ {
+  "term": "Flavor text",
+  "definition": "Frasi descrittive di oggetti e luoghi che rafforzano l'atmosfera senza essere essenziali alle meccaniche.",
+  "example": "La descrizione dell'elmo racconta chi lo indossava e come è stato perso."
+ },
+ {
+  "term": "Audio log",
+  "definition": "Registrazione ascoltabile, trovata nel mondo di gioco, che rivela retroscena o storie secondarie.",
+  "example": "Il giocatore trova un registratore con la voce dell'ingegnere che avvisa del malfunzionamento."
+ },
+ {
+  "term": "Rottura della quarta parete",
+  "definition": "Momento in cui il gioco riconosce il giocatore come tale, uscendo dalla finzione.",
+  "example": "Il personaggio chiede al giocatore di non chiudere il gioco."
+ },
+ {
+  "term": "Protagonista muto",
+  "definition": "Personaggio giocabile che non parla, lasciando al giocatore il compito di proiettarsi in lui.",
+  "example": "Il protagonista non pronuncia mai parola e il giocatore sceglie le risposte da una lista."
+ },
+ {
+  "term": "Avatar",
+  "definition": "Rappresentazione del giocatore nel mondo di gioco, personalizzabile o predefinita.",
+  "example": "Il giocatore sceglie aspetto, voce e nome del personaggio all'inizio."
+ },
+ {
+  "term": "Compagno",
+  "definition": "Personaggio non giocante che accompagna il protagonista e interagisce con lui durante l'avventura.",
+  "example": "Il cane segnala nemici nascosti e commenta le scelte del giocatore."
+ },
+ {
+  "term": "Relazione romantica",
+  "definition": "Legame sentimentale con un personaggio, sviluppato attraverso dialoghi, scelte e missioni.",
+  "example": "Dopo molte missioni insieme, il personaggio rivela di provare qualcosa."
+ },
+ {
+  "term": "Sistema di relazioni",
+  "definition": "Meccanica che misura il rapporto tra personaggi, influenzando dialoghi e comportamenti.",
+  "example": "Dopo un regalo gradito l'alleato sale di un livello di fiducia e rivela un segreto."
+ },
+ {
+  "term": "Sistema morale",
+  "definition": "Meccanica che classifica le azioni come buone o cattive e ne registra gli effetti sul personaggio o sul mondo.",
+  "example": "Risparmiare un nemico fa salire la reputazione; ucciderlo ferito la fa scendere."
+ },
+ {
+  "term": "Sistema di fazioni",
+  "definition": "Meccanica che registra la posizione del giocatore verso gruppi con interessi diversi.",
+  "example": "Aiutando i ribelli, la gilda dei mercanti diventa ostile."
+ },
+ {
+  "term": "Reputazione",
+  "definition": "Valore che indica come un gruppo o il mondo considera il giocatore, influenzando prezzi e accessi.",
+  "example": "Con buona reputazione, i commercianti offrono sconti e accesso a merci riservate."
+ },
+ {
+  "term": "Ruota del dialogo",
+  "definition": "Interfaccia che presenta le risposte in cerchio, spesso collegate al tono più che al testo esatto.",
+  "example": "La ruota mostra icone di Gentile, Sarcastico, Aggressivo, e il personaggio improvvisa la frase."
+ },
+ {
+  "term": "Prova di abilità nel dialogo",
+  "definition": "Meccanica che richiede una soglia di statistica o un tiro per riuscire a convincere o ingannare un personaggio.",
+  "example": "Il giocatore tenta di persuadere la guardia, ma serve carisma 8."
+ },
+ {
+  "term": "Prova passiva",
+  "definition": "Controllo automatico di una statistica che sblocca informazioni o opzioni senza intervento del giocatore.",
+  "example": "Con alta percezione, il personaggio nota la trappola prima di calpestarla."
+ },
+ {
+  "term": "Evento a tempo rapido",
+  "definition": "Sequenza in cui il giocatore deve premere un comando mostrato a schermo entro tempi stretti.",
+  "example": "Durante la fuga, appare il pulsante X e il giocatore ha mezzo secondo per premerlo."
+ },
+ {
+  "term": "Colpo di scena",
+  "definition": "Svolta imprevista che cambia il significato di eventi precedenti.",
+  "example": "Il mentore rivela di essere stato dalla parte del nemico fin dall'inizio."
+ },
+ {
+  "term": "Fucile di Cechov",
+  "definition": "Principio per cui un elemento introdotto nella storia deve avere una funzione successiva.",
+  "example": "L'arma appesa nella prima scena viene usata nel finale."
+ },
+ {
+  "term": "Cliffhanger",
+  "definition": "Conclusione di un episodio o capitolo che lascia sospesa la risoluzione, per spingere a proseguire.",
+  "example": "Il capitolo termina con il protagonista che apre la porta e vede una figura nota."
+ },
+ {
+  "term": "Racconto a cornice",
+  "definition": "Struttura in cui una storia ne contiene altre, narrate da un personaggio.",
+  "example": "Il locandiere racconta tre leggende e ogni livello le rappresenta."
+ },
+ {
+  "term": "Narrazione non lineare",
+  "definition": "Struttura in cui gli eventi non seguono l'ordine cronologico.",
+  "example": "Il gioco alterna capitoli dal passato e dal presente, e solo alla fine si ricompone la storia."
+ },
+ {
+  "term": "Flashback",
+  "definition": "Scena che mostra eventi passati, spesso giocabile, per spiegare il presente.",
+  "example": "Il giocatore rivive la notte dell'incendio dal punto di vista del bambino."
+ },
+ {
+  "term": "In medias res",
+  "definition": "Tecnica di iniziare la storia nel mezzo dell'azione, ricostruendo gli antefatti in seguito.",
+  "example": "Il gioco inizia con la fuga dalla prigione e rivela solo dopo come il personaggio ci sia finito."
+ },
+ {
+  "term": "Epilogo",
+  "definition": "Parte finale che mostra il destino dei personaggi dopo la conclusione della trama.",
+  "example": "Dopo i titoli di coda, brevi scene mostrano cosa è accaduto agli alleati."
+ },
+ {
+  "term": "Sistema magico",
+  "definition": "Insieme di regole che governano la magia in un mondo di fantasia, con limiti e costi definiti.",
+  "example": "La magia richiede nomi veri delle cose e consuma energia vitale a ogni incantesimo."
+ },
+ {
+  "term": "Magia rigida e magia morbida",
+  "definition": "Distinzione tra sistemi magici con regole precise e prevedibili e sistemi misteriosi, usati per atmosfera.",
+  "example": "In un mondo con magia rigida, ogni incantesimo ha un costo; con magia morbida, resta un miracolo."
+ },
+ {
+  "term": "Livello tecnologico",
+  "definition": "Grado di sviluppo tecnico di una civiltà in un mondo di finzione, che determina strumenti e società.",
+  "example": "La città ha treni a vapore ma non ancora elettricità, e il livello tecnologico guida le armi disponibili."
+ },
+ {
+  "term": "Ambientazione",
+  "definition": "Tempo, luogo e contesto in cui si svolge la storia.",
+  "example": "Il gioco è ambientato in una città portuale degli anni Venti, tra contrabbandieri e polizia."
+ },
+ {
+  "term": "Bibbia del mondo",
+  "definition": "Documento che raccoglie regole, storia e personaggi di un mondo narrativo, per mantenere coerenza.",
+  "example": "Il documento dettaglia mappe, cronologia, famiglie nobili e religioni."
+ },
+ {
+  "term": "Scheda del personaggio narrativo",
+  "definition": "Descrizione di aspetto, carattere, storia e obiettivi di un personaggio, per guidare scrittura e design.",
+  "example": "La scheda indica che il mercante è avaro per un passato di miseria e parla sempre di prezzi."
+ },
+ {
+  "term": "Movente del personaggio",
+  "definition": "Ragione profonda per cui un personaggio agisce, che rende le sue scelte comprensibili.",
+  "example": "Il ladro ruba per pagare le cure della sorella."
+ },
+ {
+  "term": "Voce del personaggio",
+  "definition": "Modo di parlare distintivo, fatto di lessico, ritmo e tono, che identifica il personaggio.",
+  "example": "Il capitano parla a frasi brevi e secche, il medico con lunghe digressioni."
+ },
+ {
+  "term": "Retroscena",
+  "definition": "Eventi e informazioni antecedenti all'inizio del gioco, utili a spiegare il presente.",
+  "example": "La rivalità tra le due famiglie nasce da un tradimento di tre generazioni fa."
+ },
+ {
+  "term": "Convenzioni di genere",
+  "definition": "Elementi attesi dal pubblico di un genere, che l'autore può rispettare o sovvertire.",
+  "example": "Nel noir il detective è cinico e la città piove sempre, e l'autore lavora con queste attese."
+ },
+ {
+  "term": "Bibbia del tono",
+  "definition": "Guida che definisce atmosfera, registro e limiti di ironia e drammaticità di un'opera.",
+  "example": "Il documento stabilisce che l'umorismo è sottile e che le scene tragiche non vengono mai sdrammatizzate."
+ },
+ {
+  "term": "Illusione di scelta",
+  "definition": "Situazione in cui le opzioni sembrano alterare la storia ma portano a risultati sostanzialmente uguali.",
+  "example": "Entrambe le risposte portano alla stessa scena, con una sola frase diversa."
+ },
+ {
+  "term": "Dilemma morale",
+  "definition": "Scelta fra opzioni che hanno costi etici significativi, senza una soluzione chiaramente giusta.",
+  "example": "Salvare cento abitanti sacrificando cinque compagni."
+ },
+ {
+  "term": "Ambiguità morale",
+  "definition": "Situazione narrativa in cui le azioni e i personaggi non sono chiaramente buoni o cattivi.",
+  "example": "Il ribelle che combatte l'oppressore usa metodi crudeli."
+ },
+ {
+  "term": "Vero finale",
+  "definition": "Conclusione sbloccata da condizioni particolari, considerata la più completa o canonica.",
+  "example": "Solo chi ha raccolto tutti i frammenti vede il vero finale."
+ },
+ {
+  "term": "Leitmotiv",
+  "definition": "Riproposizione di un motivo o di un'immagine in momenti diversi per rafforzare il significato.",
+  "example": "La melodia della ninna nanna ritorna nella scena finale."
+ },
+ {
+  "term": "Scala classificata",
+  "definition": "Sistema di divisioni ordinate, come Bronzo, Argento e Oro, in cui il giocatore sale o scende secondo i risultati.",
+  "example": "Dopo dieci vittorie il giocatore passa da Argento a Oro e affronta avversari più forti."
+ },
+ {
+  "term": "Placement match",
+  "definition": "Serie iniziale di partite che stabilisce il livello di partenza di un giocatore in una scala classificata.",
+  "example": "Con le dieci partite di piazzamento il giocatore viene assegnato alla divisione Platino."
+ },
+ {
+  "term": "Rating di abbinamento",
+  "definition": "Valore nascosto o visibile con cui il sistema stima la forza di un giocatore per formare partite equilibrate.",
+  "example": "Il rating nascosto sale di dodici punti a ogni vittoria contro avversari più forti."
+ },
+ {
+  "term": "Smurf",
+  "definition": "Giocatore esperto che usa un account nuovo o di basso livello per affrontare avversari meno forti.",
+  "example": "Un veterano crea un secondo account e domina contro i principianti."
+ },
+ {
+  "term": "Serie di vittorie",
+  "definition": "Sequenza di partite vinte di fila, spesso premiata con bonus o evidenziata dal sistema.",
+  "example": "Dopo cinque vittorie consecutive, il giocatore riceve un bonus di punti."
+ },
+ {
+  "term": "Tilt",
+  "definition": "Stato emotivo negativo che porta a giocare peggio dopo una sconfitta o un evento frustrante.",
+  "example": "Dopo tre sconfitte in fila, il giocatore diventa impulsivo e gioca ancora peggio."
+ },
+ {
+  "term": "Metagioco",
+  "definition": "Insieme di strategie, personaggi e scelte più efficaci in un dato momento, definito dalla comunità competitiva.",
+  "example": "Nel metagioco attuale, il mago ghiaccio è preferito perché controlla bene la mappa."
+ },
+ {
+  "term": "Ciclo di aggiornamento",
+  "definition": "Cadenza con cui uno studio rilascia correzioni di bilanciamento, nuovi contenuti e modifiche.",
+  "example": "Ogni due settimane una patch modifica statistiche e abilità dei personaggi."
+ },
+ {
+  "term": "Nerf",
+  "definition": "Modifica che riduce la potenza di un elemento ritenuto troppo forte.",
+  "example": "La velocità d'attacco del personaggio scende dell'8% dopo mesi di dominanza."
+ },
+ {
+  "term": "Buff",
+  "definition": "Modifica che aumenta la potenza di un elemento ritenuto troppo debole.",
+  "example": "Il cecchino riceve più danno ai colpi alla testa e ritorna competitivo."
+ },
+ {
+  "term": "Fase di divieto e scelta",
+  "definition": "Fase prima della partita in cui ciascuna squadra vieta e sceglie personaggi, in turni alternati.",
+  "example": "La squadra blu bandisce l'eroe più forte e sceglie il suo supporto preferito."
+ },
+ {
+  "term": "Coda per ruolo",
+  "definition": "Matchmaking che richiede ai giocatori di scegliere uno o più ruoli, per garantire composizioni equilibrate.",
+  "example": "Il giocatore si mette in coda come difensore e riceve una squadra con un curatore e due attaccanti."
+ },
+ {
+  "term": "Composizione di squadra",
+  "definition": "Insieme di ruoli e personaggi scelti da una squadra, che ne determina punti di forza e debolezze.",
+  "example": "La composizione con due difensori e un guaritore è lenta ma resistente."
+ },
+ {
+  "term": "Rotazione delle mappe",
+  "definition": "Elenco variabile di mappe giocabili in un periodo, per variare l'esperienza.",
+  "example": "Ogni settimana tre mappe escono dalla rotazione e ne entrano altre tre."
+ },
+ {
+  "term": "Simmetria della mappa",
+  "definition": "Struttura in cui il campo è speculare tra le due squadre, garantendo equità.",
+  "example": "Le due basi sono identiche, specchiate rispetto al centro."
+ },
+ {
+  "term": "Mappa asimmetrica",
+  "definition": "Mappa in cui le due squadre affrontano condizioni diverse, bilanciate nell'insieme.",
+  "example": "Gli attaccanti hanno più strade, i difensori più copertura e posizioni elevate."
+ },
+ {
+  "term": "Camping",
+  "definition": "Pratica di restare fermi in un punto per sorprendere gli avversari che arrivano.",
+  "example": "Il giocatore resta vicino al punto di rinascita nemico e colpisce chi appare."
+ },
+ {
+  "term": "Protezione alla rinascita",
+  "definition": "Breve invulnerabilità dopo la rinascita, per evitare di essere colpiti subito.",
+  "example": "Per tre secondi dopo la rinascita il giocatore non subisce danni."
+ },
+ {
+  "term": "Griefing",
+  "definition": "Comportamento deliberato di disturbo ai compagni di squadra o agli avversari, senza finalità di gioco.",
+  "example": "Un giocatore blocca la porta per impedire alla squadra di avanzare."
+ },
+ {
+  "term": "Fuoco amico",
+  "definition": "Meccanica per cui i colpi possono danneggiare gli alleati.",
+  "example": "Una granata lanciata male ferisce la squadra."
+ },
+ {
+  "term": "Gilda",
+  "definition": "Gruppo organizzato di giocatori che condividono risorse, obiettivi e una chat.",
+  "example": "La gilda organizza attacchi settimanali ai boss più difficili."
+ },
+ {
+  "term": "Clan",
+  "definition": "Insieme di giocatori affiliati, spesso con nome e simbolo, che partecipano a tornei o competizioni.",
+  "example": "Il clan si iscrive alla lega regionale e porta il suo stemma in ogni partita."
+ },
+ {
+  "term": "Scaling cooperativo",
+  "definition": "Adattamento della difficoltà al numero di giocatori presenti in una partita cooperativa.",
+  "example": "Giocando in quattro, i nemici hanno il triplo della salute e sono più numerosi."
+ },
+ {
+  "term": "Entrata e uscita libera",
+  "definition": "Possibilità di unirsi o lasciare una partita in corso senza interromperla.",
+  "example": "Un amico entra in missione e il gioco lo aggiunge al gruppo senza ricominciare."
+ },
+ {
+  "term": "Rianimazione",
+  "definition": "Meccanica che permette a un alleato di riportare in gioco un compagno abbattuto.",
+  "example": "Il giocatore a terra resta cosciente per trenta secondi e può essere rianimato."
+ },
+ {
+  "term": "Sistema di segnalazione",
+  "definition": "Strumento che permette di indicare luoghi o oggetti agli alleati senza usare la voce.",
+  "example": "Un tasto fa comparire un marcatore Nemico qui, visibile a tutta la squadra."
+ },
+ {
+  "term": "Torneo a eliminazione diretta",
+  "definition": "Formato in cui chi perde esce dalla competizione, fino alla finale.",
+  "example": "Sedici squadre partono, otto superano il primo turno e così via fino a una finale."
+ },
+ {
+  "term": "Eliminazione doppia",
+  "definition": "Formato in cui un concorrente esce solo dopo due sconfitte, grazie a un tabellone dei ripescaggi.",
+  "example": "Chi perde in semifinale scende nel tabellone dei perdenti e può ancora arrivare in finale."
+ },
+ {
+  "term": "Girone all'italiana",
+  "definition": "Formato in cui ogni concorrente affronta tutti gli altri, e vince chi totalizza più punti.",
+  "example": "In un girone da sei squadre ciascuna gioca cinque partite."
+ },
+ {
+  "term": "Sistema svizzero",
+  "definition": "Formato in cui i concorrenti si affrontano in turni, abbinati per punteggio simile, senza eliminazioni.",
+  "example": "Dopo ogni turno i vincitori si scontrano tra loro e i perdenti tra loro."
+ },
+ {
+  "term": "Teste di serie",
+  "definition": "Assegnazione delle posizioni di partenza in un tabellone per evitare incontri tra i più forti troppo presto.",
+  "example": "Le due favorite sono teste di serie e non si incontrano prima della finale."
+ },
+ {
+  "term": "Formato al meglio delle serie",
+  "definition": "Struttura in cui un incontro si decide su più partite, e vince chi ne ottiene per primo una maggioranza.",
+  "example": "In una serie al meglio delle cinque, chi vince tre partite passa al turno."
+ },
+ {
+  "term": "Opzione dominata",
+  "definition": "Scelta superata in ogni aspetto da un'altra e quindi mai conveniente.",
+  "example": "Un'arma che costa di più e fa meno danno di un'altra non ha ragione di essere scelta."
+ },
+ {
+  "term": "Frontiera di Pareto",
+  "definition": "Insieme di opzioni in cui non si può migliorare un aspetto senza peggiorarne un altro.",
+  "example": "Le armi della frontiera hanno chi più danno e meno velocità, chi il contrario."
+ },
+ {
+  "term": "Albero di gioco",
+  "definition": "Rappresentazione delle mosse possibili e delle loro conseguenze, usata per analizzare strategie.",
+  "example": "Nel tris l'albero di gioco mostra tutte le sequenze possibili di mosse."
+ },
+ {
+  "term": "Minimax",
+  "definition": "Algoritmo che sceglie la mossa migliore ipotizzando che l'avversario risponda nel modo più dannoso.",
+  "example": "L'IA degli scacchi valuta le risposte dell'avversario per tre mosse e sceglie la più sicura."
+ },
+ {
+  "term": "Fattore di ramificazione",
+  "definition": "Numero medio di mosse possibili in ogni posizione, indice della complessità di un gioco.",
+  "example": "Gli scacchi hanno circa trenta mosse per posizione, il Go circa duecentocinquanta."
+ },
+ {
+  "term": "Gioco risolto",
+  "definition": "Gioco di cui si conosce l'esito con gioco perfetto da entrambe le parti.",
+  "example": "Il tris è risolto: con gioco perfetto finisce sempre in pareggio."
+ },
+ {
+  "term": "Simulazione Monte Carlo",
+  "definition": "Metodo che stima probabilità eseguendo molte simulazioni con elementi casuali.",
+  "example": "Il designer simula centomila partite per verificare che la fazione rossa vinca il 50%."
+ },
+ {
+  "term": "Catena di Markov",
+  "definition": "Modello di processo casuale in cui lo stato futuro dipende solo da quello attuale.",
+  "example": "La pedina si muove nel tabellone e la sua posizione dopo un tiro dipende solo da quella di partenza."
+ },
+ {
+  "term": "Tasso di vittoria per personaggio",
+  "definition": "Percentuale di partite vinte con un personaggio, usata per valutarne l'equilibrio.",
+  "example": "Un personaggio al 56% di vittorie è probabilmente troppo forte."
+ },
+ {
+  "term": "Tasso di scelta",
+  "definition": "Percentuale di partite in cui un personaggio o un'arma viene selezionata.",
+  "example": "Un'arma scelta nell'1% delle partite probabilmente è poco attraente."
+ },
+ {
+  "term": "Tasso di divieto",
+  "definition": "Percentuale di partite in cui un personaggio viene escluso nella fase di scelta, indice di forza percepita.",
+  "example": "Il personaggio viene vietato nel 70% delle partite classificate."
+ },
+ {
+  "term": "Platform",
+  "definition": "Genere in cui si controlla un personaggio che salta tra piattaforme, evita pericoli e raggiunge una meta.",
+  "example": "In Super Mario Bros. si corre e salta su blocchi e nemici fino alla bandiera di fine livello."
+ },
+ {
+  "term": "Sparatutto in prima persona",
+  "definition": "Genere in cui il giocatore vede il mondo dagli occhi del personaggio e combatte soprattutto con armi da fuoco.",
+  "example": "Il giocatore si muove in un corridoio e mira con il mirino al centro dello schermo."
+ },
+ {
+  "term": "Sparatutto in terza persona",
+  "definition": "Genere di tiro in cui la camera mostra il personaggio da dietro o di lato, con coperture e mira.",
+  "example": "Il personaggio si appoggia al muro e spunta per sparare ai nemici."
+ },
+ {
+  "term": "Sparatutto a scorrimento",
+  "definition": "Genere in cui un'astronave avanza su un percorso scorrevole e spara a ondate di nemici.",
+  "example": "Lo schermo scorre verso l'alto e l'astronave evita proiettili mentre spara."
+ },
+ {
+  "term": "Bullet hell",
+  "definition": "Sottogenere di sparatutto con schemi di proiettili fitti, da schivare con precisione.",
+  "example": "Il boss riempie lo schermo con centinaia di proiettili che formano spirali."
+ },
+ {
+  "term": "Twin-stick shooter",
+  "definition": "Sparatutto in cui uno stick muove il personaggio e l'altro ne dirige il fuoco.",
+  "example": "Con lo stick sinistro il giocatore evita gli zombi e con il destro spara in cerchio."
+ },
+ {
+  "term": "Picchiaduro a scorrimento",
+  "definition": "Genere in cui un personaggio avanza lungo il livello combattendo ondate di nemici con colpi semplici.",
+  "example": "Il giocatore percorre la strada colpendo teppisti e raccogliendo cibo che ripristina la salute."
+ },
+ {
+  "term": "Gioco di combattimento",
+  "definition": "Genere di duelli uno contro uno con mosse speciali, combo e difese.",
+  "example": "Due lottatori si affrontano in round e il primo a esaurire la salute dell'altro vince."
+ },
+ {
+  "term": "Hack and slash",
+  "definition": "Genere d'azione in cui si affrontano molti nemici in tempo reale con armi da mischia e abilità.",
+  "example": "Il guerriero abbatte decine di scheletri con ampi fendenti prima di raccogliere il bottino."
+ },
+ {
+  "term": "Gioco di ruolo",
+  "definition": "Genere in cui il giocatore guida personaggi che crescono con esperienza, equipaggiamento e scelte narrative.",
+  "example": "Il giocatore assume il ruolo di un mago, esplora un regno e sceglie le sue alleanze."
+ },
+ {
+  "term": "JRPG",
+  "definition": "Sottogenere di gioco di ruolo di origine giapponese, con narrazione lineare, party fisso e combattimenti a turni.",
+  "example": "Un gruppo di eroi affronta un impero malvagio con battaglie a turni e filmati drammatici."
+ },
+ {
+  "term": "CRPG",
+  "definition": "Gioco di ruolo per computer di tradizione occidentale, con ampie scelte, dialoghi e sistemi complessi.",
+  "example": "Il giocatore risolve una quest persuadendo il capo, rubando la chiave o uccidendo la guardia."
+ },
+ {
+  "term": "Gioco di ruolo d'azione",
+  "definition": "Sottogenere che unisce progressione di ruolo e combattimento in tempo reale.",
+  "example": "Il personaggio colpisce con la spada in tempo reale e sale di livello per ottenere abilità."
+ },
+ {
+  "term": "Soulslike",
+  "definition": "Sottogenere d'azione caratterizzato da difficoltà elevata, combattimento ponderato e perdita di risorse alla morte.",
+  "example": "Dopo la morte il giocatore perde le anime e deve recuperarle dal punto in cui è caduto."
+ },
+ {
+  "term": "Roguelite",
+  "definition": "Genere con livelli generati casualmente e progressi permanenti tra una partita e l'altra.",
+  "example": "Dopo ogni morte, il giocatore spende monete per ottenere miglioramenti permanenti."
+ },
+ {
+  "term": "Dungeon crawler",
+  "definition": "Genere in cui si esplorano labirinti sotterranei, combattendo mostri e raccogliendo tesori.",
+  "example": "Il gruppo scende di piano in piano, mappando corridoi e aprendo bauli."
+ },
+ {
+  "term": "Gioco di sopravvivenza",
+  "definition": "Genere in cui si gestiscono fame, sete, rifugio e pericoli in un ambiente ostile.",
+  "example": "Il giocatore raccoglie legna, costruisce un rifugio e si protegge dal freddo durante la notte."
+ },
+ {
+  "term": "Survival horror",
+  "definition": "Genere che unisce risorse scarse, tensione e atmosfera inquietante.",
+  "example": "Il giocatore ha pochi proiettili e deve decidere se combattere o fuggire dal mostro."
+ },
+ {
+  "term": "Gioco stealth",
+  "definition": "Genere in cui si evita di essere visti, usando ombre, silenzio e distrazioni.",
+  "example": "Il personaggio si muove lungo il muro e aggira la guardia senza essere notato."
+ },
+ {
+  "term": "Immersive sim",
+  "definition": "Genere con sistemi interconnessi e situazioni risolvibili in molti modi, che premiano l'inventiva.",
+  "example": "Per entrare nell'edificio si può forzare la porta, passare dai condotti o hackerare un ascensore."
+ },
+ {
+  "term": "Simulatore di camminata",
+  "definition": "Genere che privilegia esplorazione e narrazione ambientale, con poche o nessuna sfida di abilità.",
+  "example": "Il giocatore percorre una casa abbandonata, ascolta frammenti di storia e ricompone il passato."
+ },
+ {
+  "term": "Visual novel",
+  "definition": "Genere narrativo con testo, immagini fisse e scelte che ramificano la storia.",
+  "example": "Le scelte nei dialoghi decidono con quale personaggio il protagonista finirà."
+ },
+ {
+  "term": "Punta e clicca",
+  "definition": "Genere d'avventura in cui si interagisce con il mondo cliccando su oggetti e personaggi per risolvere enigmi.",
+  "example": "Il giocatore combina una chiave rotta e un chewing-gum per aprire un cassetto."
+ },
+ {
+  "term": "Avventura testuale",
+  "definition": "Genere in cui si interagisce con il mondo digitando comandi e leggendo descrizioni.",
+  "example": "Il giocatore scrive vai a nord e il gioco descrive la nuova stanza."
+ },
+ {
+  "term": "Narrativa interattiva",
+  "definition": "Forma di storia in cui le scelte del lettore influenzano gli eventi e il finale.",
+  "example": "Il lettore decide se aprire la porta e il testo prosegue di conseguenza."
+ },
+ {
+  "term": "Puzzle a combinazione",
+  "definition": "Genere in cui si allineano o abbinano elementi per eliminarli, ottenendo punti.",
+  "example": "Allineando tre gemme dello stesso colore, queste scompaiono e fanno cadere quelle superiori."
+ },
+ {
+  "term": "Blocchi cadenti",
+  "definition": "Genere in cui pezzi scendono e vanno disposti per formare righe complete.",
+  "example": "Ruotando i pezzi a incastro, il giocatore completa una riga e la elimina."
+ },
+ {
+  "term": "Gioco musicale",
+  "definition": "Genere in cui si premono comandi a ritmo con la musica.",
+  "example": "Le note scendono sullo schermo e il giocatore le preme a tempo."
+ },
+ {
+  "term": "Simulatore di guida",
+  "definition": "Genere che riproduce con realismo il comportamento di veicoli, circuiti e regole di gara.",
+  "example": "Il giocatore regola pressione delle gomme, assetto e carburante prima della gara."
+ },
+ {
+  "term": "Corse arcade",
+  "definition": "Genere di guida con fisica semplificata, velocità e spettacolarità.",
+  "example": "Le auto derapano in curva a 200 km/h senza perdere il controllo."
+ },
+ {
+  "term": "Simulatore sportivo",
+  "definition": "Genere che riproduce sport reali con regole, squadre e giocatori.",
+  "example": "Il giocatore gestisce una squadra di calcio e disputa un campionato intero."
+ },
+ {
+  "term": "Costruttore di città",
+  "definition": "Genere in cui si pianificano e sviluppano insediamenti, bilanciando servizi e risorse.",
+  "example": "Il giocatore traccia strade, zone residenziali e centrali elettriche."
+ },
+ {
+  "term": "Magnate",
+  "definition": "Genere gestionale in cui si guida un'impresa fino a diventare il leader di un settore.",
+  "example": "Il giocatore costruisce un parco divertimenti e ne regola i prezzi per massimizzare i profitti."
+ },
+ {
+  "term": "Strategia in tempo reale",
+  "definition": "Genere in cui si comandano unità ed economia contemporaneamente, senza turni.",
+  "example": "Il giocatore raccoglie risorse, costruisce un esercito e attacca la base nemica."
+ },
+ {
+  "term": "Strategia a turni",
+  "definition": "Genere in cui si pianificano mosse a turno, con attenzione a tattica e gestione.",
+  "example": "A ogni turno si sposta ogni unità e si decide cosa produrre."
+ },
+ {
+  "term": "Grande strategia",
+  "definition": "Genere con gestione di una nazione intera su lungo periodo, tra diplomazia, economia e guerra.",
+  "example": "Il giocatore guida un impero per secoli, stringendo alleanze e dichiarando guerre."
+ },
+ {
+  "term": "4X",
+  "definition": "Sottogenere strategico basato su esplorare, espandere, sfruttare e sterminare.",
+  "example": "Il giocatore esplora la mappa, fonda nuove città, sviluppa tecnologie e conquista i rivali."
+ },
+ {
+  "term": "MOBA",
+  "definition": "Genere competitivo di squadra in cui ogni giocatore guida un eroe in una mappa con corsie e basi.",
+  "example": "Due squadre da cinque si affrontano per distruggere la base nemica, aiutate da unità minori."
+ },
+ {
+  "term": "Auto battler",
+  "definition": "Genere in cui il giocatore dispone unità tra un turno e l'altro, mentre il combattimento si svolge da solo.",
+  "example": "Tra un round e l'altro il giocatore acquista e posiziona unità, poi guarda lo scontro."
+ },
+ {
+  "term": "Difesa a torri",
+  "definition": "Genere in cui si piazzano strutture per fermare ondate di nemici lungo un percorso.",
+  "example": "Il giocatore posiziona balestre agli angoli per fermare gli orchi."
+ },
+ {
+  "term": "Gioco di carte collezionabili",
+  "definition": "Genere in cui ciascun giocatore costruisce un mazzo con le proprie carte e lo usa in duelli.",
+  "example": "Ogni giocatore porta un mazzo da quaranta carte e le gioca contro l'avversario."
+ },
+ {
+  "term": "Costruttore di mazzi",
+  "definition": "Genere in cui si migliora il mazzo scegliendo nuove carte tra una partita e l'altra.",
+  "example": "Dopo ogni combattimento si aggiunge una carta e si può scartare una vecchia."
+ },
+ {
+  "term": "Clicker",
+  "definition": "Genere minimalista in cui l'azione principale è cliccare per ottenere risorse e acquistare miglioramenti.",
+  "example": "Ogni clic produce un biscotto e le monete servono per comprare cuochi automatici."
+ },
+ {
+  "term": "Simulatore agricolo",
+  "definition": "Genere in cui si coltivano campi, si allevano animali e si gestisce una fattoria.",
+  "example": "Il giocatore semina, annaffia e raccoglie, vende le verdure e compra attrezzi."
+ },
+ {
+  "term": "Simulatore di vita",
+  "definition": "Genere in cui si guidano le vicende quotidiane di un personaggio, tra lavoro, relazioni e casa.",
+  "example": "Il personaggio si sveglia, lavora, stringe amicizie e arreda la casa."
+ },
+ {
+  "term": "Gioco di deduzione sociale",
+  "definition": "Genere in cui alcuni giocatori hanno ruoli segreti e il gruppo deve scoprirli attraverso la discussione.",
+  "example": "Dopo ogni round i giocatori votano chi eliminare, sospettando un impostore."
+ },
+ {
+  "term": "Hidden object",
+  "definition": "Genere in cui si cercano elementi in una scena affollata.",
+  "example": "Il giocatore trova dieci chiavi nascoste nell'illustrazione di una soffitta."
+ },
+ {
+  "term": "Escape room",
+  "definition": "Genere o esperienza in cui si risolvono enigmi per uscire da uno spazio entro un tempo limite.",
+  "example": "La squadra ha sessanta minuti per decifrare indizi e aprire l'ultima serratura."
+ },
+ {
+  "term": "Hero shooter",
+  "definition": "Sottogenere di sparatutto di squadra in cui ogni eroe ha abilità uniche.",
+  "example": "Ciascun giocatore sceglie un eroe con una mossa speciale e collabora con la squadra."
+ },
+ {
+  "term": "Looter shooter",
+  "definition": "Sottogenere che unisce combattimento a sparatutto e raccolta di equipaggiamento casuale.",
+  "example": "Dopo il boss, il giocatore raccoglie un fucile con proprietà casuali."
+ },
+ {
+  "term": "Battle royale a squadre",
+  "definition": "Variante in cui squadre di più giocatori si sfidano fino a restare l'ultima in gioco.",
+  "example": "Venti squadre da tre si lanciano sull'isola e le zone sicure si restringono."
+ },
+ {
+  "term": "Gioco di ruolo da tavolo",
+  "definition": "Gioco di narrazione condivisa in cui i partecipanti interpretano personaggi guidati da un narratore.",
+  "example": "Il gruppo si siede, un giocatore guida la storia e gli altri descrivono le azioni dei personaggi."
+ },
+ {
+  "term": "Master",
+  "definition": "Giocatore che guida una partita di ruolo, descrive il mondo e arbitra le regole.",
+  "example": "Il master descrive la caverna e il tiro di dado determina se la trappola scatta."
+ },
+ {
+  "term": "Sessione zero",
+  "definition": "Incontro preliminare di un gruppo di ruolo in cui si stabiliscono tono, limiti e personaggi.",
+  "example": "Prima di iniziare la campagna, il gruppo concorda temi da evitare e crea i personaggi insieme."
+ },
+ {
+  "term": "Campagna",
+  "definition": "Serie di sessioni di gioco collegate in una storia di lungo periodo.",
+  "example": "La campagna dura un anno, con una sessione a settimana e una trama continua."
+ },
+ {
+  "term": "One-shot",
+  "definition": "Partita di ruolo conclusa in una sola sessione, con storia autonoma.",
+  "example": "Una serata per esplorare un dungeon e tornare a casa col tesoro."
+ },
+ {
+  "term": "Eurogame",
+  "definition": "Gioco da tavolo che privilegia strategia, gestione di risorse e scarsa interazione diretta.",
+  "example": "I giocatori competono per costruire la miglior fattoria senza attaccarsi direttamente."
+ },
+ {
+  "term": "Wargame",
+  "definition": "Gioco di simulazione di conflitti, con regole dettagliate su unità, terreno e logistica.",
+  "example": "Il giocatore guida una divisione per conquistare un ponte, considerando rifornimenti e meteo."
+ },
+ {
+  "term": "Interfaccia diegetica",
+  "definition": "Interfaccia presente nel mondo di gioco, visibile e comprensibile anche ai personaggi.",
+  "example": "Il contatore delle munizioni è inciso sull'arma stessa e si legge guardandola."
+ },
+ {
+  "term": "Interfaccia non diegetica",
+  "definition": "Elementi grafici sovrapposti allo schermo che appartengono solo al giocatore, non al mondo.",
+  "example": "La barra della salute in alto è visibile solo a chi gioca."
+ },
+ {
+  "term": "Interfaccia spaziale",
+  "definition": "Elementi grafici posizionati nello spazio 3D del gioco, che i personaggi non vedono.",
+  "example": "Un'icona sopra la porta indica che si può interagire, e ruota con la camera."
+ },
+ {
+  "term": "Interfaccia meta",
+  "definition": "Elementi che rappresentano gli effetti sul personaggio, come sangue sullo schermo per il danno.",
+  "example": "Quando la salute è bassa, i bordi dello schermo diventano rossi."
+ },
+ {
+  "term": "Divulgazione progressiva",
+  "definition": "Principio per cui si mostrano le informazioni e le funzioni in modo graduale, man mano che servono.",
+  "example": "Il menu di crafting compare solo dopo la prima raccolta di materiali."
+ },
+ {
+  "term": "Tutorial al momento giusto",
+  "definition": "Spiegazione fornita nel momento in cui il giocatore ne ha bisogno, non prima.",
+  "example": "Quando si trova la prima chiave, compare il suggerimento su come usarla."
+ },
+ {
+  "term": "Ciclo di apprendimento",
+  "definition": "Struttura in tre fasi: introduzione di una regola, pratica sicura e verifica con una sfida.",
+  "example": "Il giocatore vede un salto lungo, lo prova senza rischi, poi lo affronta sopra la lava."
+ },
+ {
+  "term": "Fallimento sicuro",
+  "definition": "Situazione in cui l'errore non ha conseguenze gravi, permettendo di sperimentare.",
+  "example": "Nella stanza di prova cadere porta soltanto all'inizio del breve percorso."
+ },
+ {
+  "term": "Stanza di addestramento",
+  "definition": "Spazio dedicato a provare comandi e abilità senza pressione.",
+  "example": "Nel dojo il giocatore prova le combo contro manichini che non reagiscono."
+ },
+ {
+  "term": "Suggerimento contestuale",
+  "definition": "Messaggio che appare in base alla situazione, per spiegare un'azione disponibile.",
+  "example": "Vicino a una cassa compare Premi E per aprire."
+ },
+ {
+  "term": "Stato di fallimento",
+  "definition": "Condizione che determina la sconfitta o l'interruzione di un tentativo.",
+  "example": "Se la salute arriva a zero, il livello riparte dall'ultimo checkpoint."
+ },
+ {
+  "term": "Penalità di morte",
+  "definition": "Conseguenza della sconfitta, come perdere oggetti o tempo, che incide sul rischio.",
+  "example": "Alla morte il giocatore perde il 10% delle monete."
+ },
+ {
+  "term": "Rinascita",
+  "definition": "Rientro in gioco del personaggio dopo la morte, nello stesso luogo o in uno stabilito.",
+  "example": "Dopo la sconfitta, il personaggio rinasce al falò più vicino."
+ },
+ {
+  "term": "Vite",
+  "definition": "Numero limitato di tentativi concessi prima del game over.",
+  "example": "Con tre vite, ogni errore ne toglie una e a zero si ricomincia."
+ },
+ {
+  "term": "Continua",
+  "definition": "Opzione di proseguire dopo una sconfitta, spesso con costo o penalità.",
+  "example": "Inserendo una moneta, il giocatore riprende dal punto in cui è morto."
+ },
+ {
+  "term": "Morte permanente",
+  "definition": "Regola per cui la morte del personaggio è definitiva e cancella i progressi della partita.",
+  "example": "Se il personaggio muore, la partita finisce e si ricomincia da zero."
+ },
+ {
+  "term": "Salvataggio rapido",
+  "definition": "Funzione che salva con un solo comando in qualsiasi momento.",
+  "example": "Con F5 il giocatore salva prima di aprire una porta sospetta."
+ },
+ {
+  "term": "Annulla azione",
+  "definition": "Funzione che permette di cancellare l'ultima mossa, tipica di giochi di logica.",
+  "example": "Dopo aver spinto il blocco nell'angolo, il giocatore preme annulla e lo riporta indietro."
+ },
+ {
+  "term": "Riavvolgimento del tempo",
+  "definition": "Meccanica che permette di tornare indietro di pochi secondi per correggere un errore.",
+  "example": "Dopo una caduta, il giocatore riavvolge e ritenta il salto."
+ },
+ {
+  "term": "Game feel",
+  "definition": "Qualità tattile delle azioni, determinata da risposta, animazioni e feedback.",
+  "example": "Il salto reagisce subito, con un leggero rimbalzo e un suono secco: la sensazione è ottima."
+ },
+ {
+  "term": "Contrasto cromatico",
+  "definition": "Differenza di colore usata per distinguere elementi o evidenziare ciò che è importante.",
+  "example": "I nemici sono arancioni su uno sfondo blu, quindi si vedono subito."
+ },
+ {
+  "term": "Linguaggio dei colori",
+  "definition": "Associazione coerente tra colori e significati nel gioco.",
+  "example": "Il rosso indica pericolo, il verde guarigione e l'azzurro interazione."
+ },
+ {
+  "term": "Feedback sonoro",
+  "definition": "Suono che conferma un'azione o un evento, aiutando la comprensione.",
+  "example": "Un tintinnio acuto segnala che il colpo ha infranto lo scudo."
+ },
+ {
+  "term": "Feedback visivo",
+  "definition": "Segnale grafico che informa su azioni o stati, come lampi o numeri di danno.",
+  "example": "I numeri di danno salgono dal bersaglio e diventano più grandi per i colpi critici."
+ },
+ {
+  "term": "Numeri di danno",
+  "definition": "Valori che compaiono sul bersaglio per mostrare l'entità del danno inflitto.",
+  "example": "Il colpo mostra 124 in giallo, mentre il critico mostra 248 in rosso."
+ },
+ {
+  "term": "Barra della salute",
+  "definition": "Indicatore grafico che mostra quanta vita resta a un personaggio.",
+  "example": "La barra rossa si accorcia a ogni colpo e lampeggia sotto il 20%."
+ },
+ {
+  "term": "Barra del boss",
+  "definition": "Indicatore ampio che mostra la salute di un nemico principale.",
+  "example": "A fondo schermo, la lunga barra del boss si svuota in tre fasi."
+ },
+ {
+  "term": "Indicatore di danno direzionale",
+  "definition": "Indicatore che mostra da che direzione arriva un attacco.",
+  "example": "Un arco rosso compare a sinistra quando il nemico spara da lì."
+ },
+ {
+  "term": "Indicatore di mira",
+  "definition": "Elemento grafico che aiuta a puntare, come mirino o linea di traiettoria.",
+  "example": "Il mirino si allarga quando il personaggio si muove, mostrando la dispersione."
+ },
+ {
+  "term": "Limite di peso",
+  "definition": "Regola che impedisce di trasportare più di un certo carico, con penalità se superato.",
+  "example": "Oltre 80 chili il personaggio rallenta e non può correre."
+ },
+ {
+  "term": "Slot rapido",
+  "definition": "Spazio dell'interfaccia in cui assegnare oggetti o abilità per usarli velocemente.",
+  "example": "La pozione è sul tasto 3 e si beve senza aprire il menu."
+ },
+ {
+  "term": "Ruota delle armi",
+  "definition": "Menu circolare che permette di selezionare oggetti o armi con un movimento della levetta.",
+  "example": "Tenendo premuto un tasto, il giocatore sposta lo stick verso il fucile e lo equipaggia."
+ },
+ {
+  "term": "Menu contestuale",
+  "definition": "Menu che mostra solo le azioni disponibili per l'elemento selezionato.",
+  "example": "Cliccando su un oggetto compaiono Usa, Lascia ed Esamina."
+ },
+ {
+  "term": "Confronto degli oggetti",
+  "definition": "Funzione che mostra le differenze tra un oggetto posseduto e uno nuovo.",
+  "example": "Il tooltip evidenzia in verde +4 danno e in rosso -2 velocità."
+ },
+ {
+  "term": "Gioco casual",
+  "definition": "Giochi pensati per un pubblico ampio, con regole semplici, partite brevi e bassa barriera d'ingresso.",
+  "example": "Il puzzle si gioca con un dito, in sessioni di pochi minuti."
+ },
+ {
+  "term": "Gioco hardcore",
+  "definition": "Giochi rivolti a chi cerca sfide complesse, regole profonde e molto tempo da dedicare.",
+  "example": "Il simulatore di volo ha centinaia di comandi e richiede ore di addestramento."
+ },
+ {
+  "term": "Barriera d'ingresso",
+  "definition": "Quantità di sforzo, conoscenza o risorse necessarie per iniziare a giocare.",
+  "example": "Il gioco richiede di leggere un manuale di cento pagine, e molti smettono subito."
+ },
+ {
+  "term": "Modalità storia",
+  "definition": "Impostazione che riduce la difficoltà per permettere di seguire la narrazione senza ostacoli.",
+  "example": "In modalità storia i nemici infliggono la metà del danno."
+ },
+ {
+  "term": "Opzioni di assistenza",
+  "definition": "Impostazioni che il giocatore può attivare per facilitare l'esperienza, come mira assistita o tempo rallentato.",
+  "example": "Il giocatore rallenta il gioco al 70% per superare le sezioni più rapide."
+ },
+ {
+  "term": "Difficoltà selezionabile",
+  "definition": "Possibilità di scegliere il livello di sfida a inizio partita o in qualsiasi momento.",
+  "example": "Dal menu si passa da Facile a Difficile senza ricominciare."
+ },
+ {
+  "term": "FTUE",
+  "definition": "Momento iniziale decisivo, in cui il giocatore forma l'opinione sul gioco.",
+  "example": "Dopo trenta secondi si controlla già il personaggio e si combatte."
+ },
+ {
+  "term": "Pensare ad alta voce",
+  "definition": "Metodo di test in cui il giocatore commenta ciò che pensa e fa mentre gioca, rivelando dubbi e aspettative.",
+  "example": "Il tester dice Non so cosa fare con questa chiave e il designer annota il punto di confusione."
+ },
+ {
+  "term": "Osservazione silenziosa",
+  "definition": "Tecnica in cui il ricercatore guarda giocare senza intervenire, per vedere i comportamenti spontanei.",
+  "example": "Il designer resta dietro il giocatore e annota dove si ferma senza dare consigli."
+ },
+ {
+  "term": "Mago di Oz",
+  "definition": "Tecnica di prova in cui una funzione non ancora realizzata viene simulata da una persona nascosta.",
+  "example": "Un designer, dietro le quinte, fa muovere il nemico a mano mentre il tester crede che sia l'IA."
+ },
+ {
+  "term": "Questionario di usabilità",
+  "definition": "Insieme di domande standard con cui i giocatori valutano facilità d'uso e soddisfazione.",
+  "example": "Dopo la sessione i tester compilano il questionario SUS e la media indica un punteggio di 72."
+ },
+ {
+  "term": "Questionario sull'esperienza di gioco",
+  "definition": "Strumento standardizzato che misura sensazioni come immersione, tensione e competenza dopo una sessione.",
+  "example": "Il tester valuta da 0 a 4 quanto si è sentito competente e coinvolto."
+ },
+ {
+  "term": "Eye tracking",
+  "definition": "Tecnica che registra dove guarda il giocatore sullo schermo, per capire attenzione e leggibilità.",
+  "example": "La mappa di sguardo mostra che nessuno nota il pulsante di salvataggio in alto a destra."
+ },
+ {
+  "term": "Misure biometriche",
+  "definition": "Rilevazioni fisiologiche, come battito cardiaco o conduttanza della pelle, per stimare lo stato emotivo.",
+  "example": "Il battito sale durante il boss, confermando la tensione desiderata."
+ },
+ {
+  "term": "Persona del giocatore",
+  "definition": "Profilo fittizio ma basato su dati che rappresenta un gruppo di utenti, con obiettivi e abitudini.",
+  "example": "Marta, 35 anni, gioca quindici minuti sul tram e vuole sessioni brevi."
+ },
+ {
+  "term": "Test di cinque secondi",
+  "definition": "Prova in cui si mostra una schermata per pochi secondi e si chiede cosa si ricorda.",
+  "example": "Dopo cinque secondi sul menu, i tester ricordano solo il pulsante Gioca."
+ },
+ {
+  "term": "Test di comprensione",
+  "definition": "Verifica che il giocatore capisca regole, obiettivi e interfaccia dopo averli incontrati.",
+  "example": "Si chiede ai tester di spiegare a parole come si ottengono punti."
+ },
+ {
+  "term": "Test del cieco",
+  "definition": "Prova con giocatori che non conoscono il gioco né il team, per ottenere reazioni autentiche.",
+  "example": "Dieci estranei giocano senza istruzioni e rivelano dove si bloccano."
+ },
+ {
+  "term": "Sessione di test in remoto",
+  "definition": "Prova svolta a distanza, con giocatori che usano il proprio dispositivo e vengono osservati o registrati.",
+  "example": "I tester scaricano la build e inviano un video con le loro reazioni."
+ },
+ {
+  "term": "Ipotesi di design",
+  "definition": "Affermazione verificabile su come una modifica influirà sull'esperienza del giocatore.",
+  "example": "Se aggiungiamo un checkpoint, il tasso di abbandono nel livello 3 scenderà sotto il 20%."
+ },
+ {
+  "term": "Iterazione",
+  "definition": "Ciclo di creare, provare, valutare e migliorare, ripetuto più volte.",
+  "example": "Ogni settimana il team modifica il salto, lo prova e lo corregge."
+ },
+ {
+  "term": "Debito di design",
+  "definition": "Problemi di progettazione accumulati rimandando decisioni, che rendono difficile cambiare in seguito.",
+  "example": "Meccaniche sovrapposte senza coerenza complicano ogni nuovo livello."
+ },
+ {
+  "term": "Principi guida del gioco",
+  "definition": "Poche frasi che sintetizzano l'esperienza voluta e guidano le decisioni di design.",
+  "example": "Il principio Ogni scelta ha un costo guida il crafting e il combattimento."
+ },
+ {
+  "term": "Fantasia del giocatore",
+  "definition": "Ruolo o sensazione che il gioco permette al giocatore di vivere.",
+  "example": "Essere il cecchino silenzioso che ribalta la battaglia da un tetto lontano."
+ },
+ {
+  "term": "Promessa del gioco",
+  "definition": "Impegno implicito verso il giocatore su ciò che il gioco offre, base del marketing e della progettazione.",
+  "example": "Il trailer promette libertà di esplorare ogni isola, quindi il gioco deve mantenerla."
+ },
+ {
+  "term": "Documento di visione",
+  "definition": "Testo che riassume obiettivi, pubblico e caratteristiche principali di un progetto.",
+  "example": "Il documento spiega che il gioco è un'avventura di dieci ore per giocatori adulti."
+ },
+ {
+  "term": "Free-to-play con acquisti",
+  "definition": "Modello in cui il gioco si scarica gratis e si guadagna vendendo oggetti, valuta o vantaggi.",
+  "example": "Il gioco è gratuito, ma il giocatore può comprare costumi e velocizzare le attese."
+ },
+ {
+  "term": "Acquisto una tantum",
+  "definition": "Modello in cui il giocatore paga una volta per ottenere il gioco completo.",
+  "example": "Con 20 euro il giocatore compra tutto il contenuto e non ha altre spese."
+ },
+ {
+  "term": "Abbonamento",
+  "definition": "Modello in cui si paga periodicamente per accedere a un gioco o a un servizio.",
+  "example": "Con 10 euro al mese il giocatore accede a tutti i giochi del catalogo."
+ },
+ {
+  "term": "Pagamento per vincere",
+  "definition": "Modello in cui gli acquisti danno vantaggi diretti in partita, a scapito di chi non spende.",
+  "example": "Un giocatore acquista un'arma potente che gli altri non possono ottenere."
+ },
+ {
+  "term": "Cosmetici",
+  "definition": "Oggetti puramente estetici, che non influenzano le meccaniche di gioco.",
+  "example": "Una skin cambia l'aspetto dell'arma ma non il suo danno."
+ },
+ {
+  "term": "Valuta doppia",
+  "definition": "Sistema con una valuta guadagnabile giocando e una acquistabile con denaro.",
+  "example": "Le monete si ottengono giocando, le gemme solo acquistandole."
+ },
+ {
+  "term": "Offerta limitata",
+  "definition": "Proposta di acquisto disponibile per poco tempo, per stimolare la decisione.",
+  "example": "Il pacchetto con sconto del 50% scade tra due ore."
+ },
+ {
+  "term": "Starter pack",
+  "definition": "Offerta speciale che incoraggia il primo acquisto di un utente con un prezzo molto basso.",
+  "example": "Al primo acquisto, un pacchetto di gemme costa 1 euro invece di 5."
+ },
+ {
+  "term": "Pubblicità a ricompensa",
+  "definition": "Annunci che il giocatore sceglie di guardare in cambio di un bonus.",
+  "example": "Il giocatore guarda un video da 30 secondi e ottiene una vita extra."
+ },
+ {
+  "term": "Annunci interstiziali",
+  "definition": "Pubblicità a schermo intero mostrate tra due momenti di gioco.",
+  "example": "Dopo ogni livello compare un annuncio prima della schermata dei risultati."
+ },
+ {
+  "term": "Balena",
+  "definition": "Giocatori che spendono somme molto elevate in giochi con acquisti, sostenendo gran parte dei ricavi.",
+  "example": "Il 2% dei giocatori genera metà delle entrate."
+ },
+ {
+  "term": "Valuta intermedia",
+  "definition": "Valuta acquistata con denaro vero, che nasconde il prezzo reale degli oggetti.",
+  "example": "Il costume costa 750 gemme, e il giocatore non sa subito quanti euro siano."
+ },
+ {
+  "term": "Confezione di oggetti casuali",
+  "definition": "Acquisto che dà un oggetto o gruppo scelto a caso da un insieme di possibilità.",
+  "example": "La confezione contiene tre carte e una può essere rara."
+ },
+ {
+  "term": "Pass a tempo",
+  "definition": "Accesso premium a un percorso di ricompense per un periodo limitato.",
+  "example": "Il pass dura 90 giorni e offre 100 ricompense per chi lo completa."
+ },
+ {
+  "term": "Analisi della concorrenza",
+  "definition": "Studio di giochi simili per capire punti di forza, debolezze e opportunità.",
+  "example": "Si analizzano tre rivali per vedere quali meccaniche funzionano e quali no."
+ },
+ {
+  "term": "Differenziazione",
+  "definition": "Elemento che distingue un gioco dagli altri simili, giustificando la scelta del giocatore.",
+  "example": "A differenza dei concorrenti, questo gioco permette di costruire ponti con la fisica."
+ },
+ {
+  "term": "Proposta di valore",
+  "definition": "Sintesi di cosa un gioco offre e perché sia desiderabile per un certo pubblico.",
+  "example": "Un gioco di strategia che si completa in venti minuti per chi ha poco tempo."
+ },
+ {
+  "term": "Gestione della mano",
+  "definition": "Meccanica in cui la scelta di quali carte tenere, giocare o scartare è parte centrale della strategia.",
+  "example": "Il giocatore tiene una carta forte per il turno successivo anziché giocarla subito."
+ },
+ {
+  "term": "Poteri variabili dei giocatori",
+  "definition": "Meccanica in cui ogni giocatore ha abilità o regole proprie, che rendono unici i loro approcci.",
+  "example": "Una fazione ottiene risorse extra, un'altra muove le unità più lontano."
+ },
+ {
+  "term": "Tabellone modulare",
+  "definition": "Plancia composta da tessere ricombinabili, che cambia a ogni partita.",
+  "example": "Le sei tessere si dispongono in modo diverso ogni volta, e la mappa cambia."
+ },
+ {
+  "term": "Take that",
+  "definition": "Carta che danneggia direttamente un avversario, sottraendogli risorse o rovinandogli i piani.",
+  "example": "Il giocatore gioca una carta che fa scartare due carte al vicino."
+ },
+ {
+  "term": "Tira e scrivi",
+  "definition": "Meccanica in cui si tirano dadi e si segnano i risultati su un foglio, spesso condiviso da tutti.",
+  "example": "Ogni turno si sceglie un dado e si annerisce una casella del proprio foglio."
+ },
+ {
+  "term": "Costruzione di tableau",
+  "definition": "Meccanica in cui si costruisce davanti a sé un insieme di carte che offrono effetti permanenti.",
+  "example": "Ogni carta giocata aggiunge un'abilità, e il tableau diventa un motore di produzione."
+ },
+ {
+  "term": "Costruzione di rete",
+  "definition": "Meccanica in cui si collegano nodi per creare percorsi o sistemi.",
+  "example": "Il giocatore collega le città con ferrovie per consegnare merci."
+ },
+ {
+  "term": "Raccogli e consegna",
+  "definition": "Meccanica in cui si prelevano beni in un luogo e si portano in un altro per ottenere punti.",
+  "example": "Il corriere ritira pacchi al porto e li porta al mercato."
+ },
+ {
+  "term": "Rondel",
+  "definition": "Struttura circolare di azioni, in cui si sceglie fino a dove avanzare, con costi per saltare caselle.",
+  "example": "Il giocatore sposta il segnalino sulla ruota e svolge l'azione indicata."
+ },
+ {
+  "term": "Draft chiuso",
+  "definition": "Draft in cui le carte scelte restano nascoste agli avversari.",
+  "example": "Ciascuno sceglie una carta dal pacchetto e la nasconde nel proprio mazzo."
+ },
+ {
+  "term": "Draft aperto",
+  "definition": "Draft in cui le carte disponibili sono visibili e scegliere una carta rivela l'intenzione.",
+  "example": "Cinque carte scoperte al centro: chi sceglie per primo sceglie la migliore."
+ },
+ {
+  "term": "Ordine di turno variabile",
+  "definition": "Struttura in cui l'ordine dei giocatori cambia in base alle scelte compiute.",
+  "example": "Chi sceglie l'azione più potente agisce per ultimo il turno successivo."
+ },
+ {
+  "term": "Obiettivo segreto",
+  "definition": "Compito assegnato in segreto a un giocatore, che dà punti o condizioni di vittoria personali.",
+  "example": "La carta nascosta richiede di collegare due città lontane."
+ },
+ {
+  "term": "Memoria",
+  "definition": "Meccanica che richiede di ricordare informazioni viste in precedenza.",
+  "example": "Il giocatore ricorda dove ha visto la carta uguale a quella appena girata."
+ },
+ {
+  "term": "Riconoscimento di schemi",
+  "definition": "Meccanica in cui si individuano disposizioni o combinazioni di elementi.",
+  "example": "Il giocatore forma una sequenza di tessere dello stesso colore."
+ },
+ {
+  "term": "Tiro di salvezza",
+  "definition": "Prova che il personaggio supera per evitare o ridurre un effetto dannoso.",
+  "example": "Il mago tira un dado per non essere paralizzato dalla trappola."
+ },
+ {
+  "term": "Classe armatura",
+  "definition": "Valore che indica quanto è difficile colpire un personaggio in combattimento.",
+  "example": "Con classe armatura 16, il nemico deve ottenere almeno 16 per colpire."
+ },
+ {
+  "term": "Vantaggio e svantaggio",
+  "definition": "Meccanica in cui si tirano due dadi e si usa il migliore o il peggiore, per rappresentare condizioni favorevoli o sfavorevoli.",
+  "example": "Con vantaggio, il giocatore tira due volte e tiene il risultato più alto."
+ },
+ {
+  "term": "Bonus di competenza",
+  "definition": "Valore che si aggiunge alle prove in cui il personaggio è addestrato.",
+  "example": "Il ladro aggiunge +3 alla prova di scasso perché è competente."
+ },
+ {
+  "term": "Slot degli incantesimi",
+  "definition": "Numero limitato di incantesimi lanciabili tra due riposi, divisi per livello.",
+  "example": "Il mago ha tre slot di terzo livello e li usa nel combattimento decisivo."
+ },
+ {
+  "term": "Concentrazione",
+  "definition": "Regola per cui alcuni incantesimi durano finché il lanciatore mantiene l'attenzione e non subisce interruzioni.",
+  "example": "Se il mago viene ferito, deve superare una prova o l'incantesimo termina."
+ },
+ {
+  "term": "Riposo breve e riposo lungo",
+  "definition": "Pause che permettono di recuperare risorse del personaggio, di durata e capacità di recupero diverse.",
+  "example": "Dopo un riposo breve si recuperano alcune abilità, dopo uno lungo tutta la salute."
+ },
+ {
+  "term": "Allineamento",
+  "definition": "Classificazione morale e comportamentale di un personaggio, come legale buono o caotico neutrale.",
+  "example": "Il paladino è legale buono e rifiuta di rubare anche per una buona causa."
+ },
+ {
+  "term": "Dado a venti facce",
+  "definition": "Dado usato in molti giochi di ruolo per le prove principali, con risultato da 1 a 20.",
+  "example": "Per colpire il drago serve ottenere 15 o più sul dado a venti facce."
+ },
+ {
+  "term": "Prova di abilità",
+  "definition": "Tiro di dado per stabilire se un personaggio riesce in un'azione incerta.",
+  "example": "Per scalare il muro il giocatore tira il dado e aggiunge il suo bonus di atletica."
+ },
+ {
+  "term": "Grado di difficoltà",
+  "definition": "Soglia numerica che un tiro deve raggiungere per avere successo.",
+  "example": "Aprire la serratura ha grado di difficoltà 15."
+ },
+ {
+  "term": "Punti ferita",
+  "definition": "Valore che rappresenta la capacità di resistere ai danni prima di cadere.",
+  "example": "Il guerriero ha 40 punti ferita e ne perde 12 per il colpo dell'orco."
+ },
+ {
+  "term": "Dadi vita",
+  "definition": "Dadi usati per determinare i punti ferita o recuperarli durante i riposi.",
+  "example": "Ad ogni livello, il personaggio tira un dado vita e aggiunge il risultato."
+ },
+ {
+  "term": "Livello del personaggio",
+  "definition": "Indicatore complessivo della progressione di un personaggio nei giochi di ruolo.",
+  "example": "Al livello 5 il personaggio ottiene un attacco aggiuntivo."
+ },
+ {
+  "term": "Tabella casuale",
+  "definition": "Elenco di esiti associati a risultati di dadi, usato per generare incontri o tesori.",
+  "example": "Tirando due dadi a dieci facce, si consulta la tabella per sapere quale mostro compare."
+ },
+ {
+  "term": "Incontro casuale",
+  "definition": "Evento imprevisto generato da tabelle, che interrompe l'esplorazione.",
+  "example": "Viaggiando nella foresta, il gruppo incontra una banda di briganti."
+ },
+ {
+  "term": "Hexcrawl",
+  "definition": "Struttura di avventura in cui la mappa è divisa in esagoni da esplorare uno per volta.",
+  "example": "Il gruppo entra nell'esagono della palude e ne scopre il contenuto."
+ },
+ {
+  "term": "Sandbox di campagna",
+  "definition": "Campagna in cui i giocatori scelgono liberamente dove andare e cosa fare, senza una trama prestabilita.",
+  "example": "Il master prepara una regione e i giocatori decidono se esplorare le rovine o la città."
+ },
+ {
+  "term": "Railroading",
+  "definition": "Avventura in cui la trama obbliga i giocatori a seguire una sequenza prevista, con poche scelte.",
+  "example": "Qualunque cosa facciano, i personaggi finiscono comunque al castello."
+ },
+ {
+  "term": "Tiro nascosto",
+  "definition": "Tiro di dado eseguito in segreto dal master, per mantenere incertezza.",
+  "example": "Il master tira per vedere se il personaggio nota l'imboscata, senza dirlo al giocatore."
+ },
+ {
+  "term": "Inquadratura della scena",
+  "definition": "Tecnica in cui il master salta da un momento all'altro, evitando tempi morti.",
+  "example": "Si salta dal viaggio alla città, senza giocare ogni giorno di cammino."
+ },
+ {
+  "term": "Roleplaying",
+  "definition": "Recitazione del ruolo da parte del giocatore, con voce, scelte e atteggiamenti coerenti.",
+  "example": "Il giocatore parla con tono pomposo perché il suo nobile è arrogante."
+ },
+ {
+  "term": "Gioco senza master",
+  "definition": "Gioco di ruolo in cui la funzione di guida è distribuita fra i giocatori o gestita dalle regole.",
+  "example": "Ogni partecipante, a turno, descrive la scena e propone una complicazione."
+ },
+ {
+  "term": "Gioco narrativo",
+  "definition": "Gioco che privilegia la costruzione condivisa della storia rispetto alla simulazione delle regole.",
+  "example": "Il sistema chiede ai giocatori di inventare dettagli del mondo mentre giocano."
+ },
+ {
+  "term": "Punto eroe",
+  "definition": "Risorsa che consente azioni straordinarie o la correzione di un fallimento.",
+  "example": "Spendendo un punto eroe, il personaggio sopravvive a un colpo mortale."
+ },
+ {
+  "term": "Ingombro",
+  "definition": "Regole sul peso o ingombro degli oggetti trasportabili, che condizionano le scelte dei giocatori.",
+  "example": "Il personaggio ha dieci spazi, e una spada occupa due."
+ },
+ {
+  "term": "Tabella del tesoro",
+  "definition": "Elenco ordinato di ricompense da assegnare in base al livello dell'incontro.",
+  "example": "Dopo aver sconfitto il mostro, si tira sulla tabella tesoro per scoprire il bottino."
+ },
+ {
+  "term": "Raid",
+  "definition": "Contenuto cooperativo per molti giocatori, con boss difficili e ricompense speciali, tipico dei giochi online di massa.",
+  "example": "Venti giocatori si coordinano per sconfiggere il drago, ciascuno con un ruolo preciso."
+ },
+ {
+  "term": "Cercatore di gruppi",
+  "definition": "Strumento che mette in contatto giocatori per formare squadre per attività cooperative.",
+  "example": "Il giocatore si mette in coda come curatore e il sistema lo abbina a quattro compagni."
+ },
+ {
+  "term": "DKP",
+  "definition": "Metodo in cui i partecipanti accumulano punti con cui riscattare ricompense di una guilda.",
+  "example": "Ogni boss sconfitto dà punti, e chi ne ha di più sceglie per primo il bottino."
+ },
+ {
+  "term": "Mondo persistente",
+  "definition": "Ambiente di gioco che continua a esistere e a cambiare anche quando i giocatori sono disconnessi.",
+  "example": "Mentre il giocatore dorme, la città ricostruisce le mura distrutte."
+ },
+ {
+  "term": "Meta-progressione",
+  "definition": "Struttura in cui sbloccare miglioramenti permanenti dopo ogni tentativo, rendendo più semplici quelli successivi.",
+  "example": "Dopo la morte, il giocatore spende le gemme per iniziare con un'arma migliore."
+ },
+ {
+  "term": "Sfida giornaliera",
+  "definition": "Sfida giornaliera con le stesse condizioni per tutti, che permette di confrontare i risultati.",
+  "example": "Ogni giorno il gioco propone un dungeon con il seme del giorno e una classifica."
+ },
+ {
+  "term": "Run",
+  "definition": "Singolo tentativo completo in un gioco a morte permanente o a corsa, dall'inizio alla fine o alla sconfitta.",
+  "example": "Questa corsa è durata quaranta minuti e il giocatore è arrivato al quarto livello."
+ },
+ {
+  "term": "Sblocco permanente",
+  "definition": "Elemento, come personaggio o oggetto, che resta disponibile nelle partite successive dopo essere stato ottenuto.",
+  "example": "Sconfiggendo il primo boss, si sblocca per sempre il nuovo personaggio."
+ },
+ {
+  "term": "Pool di oggetti",
+  "definition": "Insieme di oggetti che possono comparire durante una partita, da cui il gioco estrae quelli proposti.",
+  "example": "Il pool contiene sessanta oggetti, e ne appaiono quattro per stanza."
+ },
+ {
+  "term": "Sinergia tra oggetti",
+  "definition": "Interazione per cui due oggetti insieme producono un effetto maggiore della somma dei singoli.",
+  "example": "Con arco infuocato e frecce multiple, ogni freccia incendia i nemici."
+ },
+ {
+  "term": "Build rotta",
+  "definition": "Combinazione talmente potente da rendere banale il gioco, spesso apprezzata nei giochi con casualità.",
+  "example": "Con l'oggetto giusto, il giocatore diventa invincibile e supera tutto con un colpo."
+ },
+ {
+  "term": "Sistema emergente",
+  "definition": "Insieme di regole semplici le cui interazioni producono comportamenti complessi e non previsti.",
+  "example": "Il fuoco si propaga sull'erba secca e il vento lo spinge verso il villaggio."
+ },
+ {
+  "term": "Equilibrio dinamico",
+  "definition": "Stato in cui forze opposte si bilanciano mentre il sistema continua a muoversi.",
+  "example": "Predatori e prede oscillano senza che nessuna specie scompaia."
+ },
+ {
+  "term": "Simulazione sistemica",
+  "definition": "Struttura di gioco basata su oggetti e regole che interagiscono in modo coerente.",
+  "example": "Un barile esplosivo, colpito da un fulmine, incendia l'edificio accanto."
+ },
+ {
+  "term": "Profondità",
+  "definition": "Quantità di strategie significative disponibili in un gioco, che cresce con la padronanza.",
+  "example": "Il gioco si impara in un minuto ma offre tecniche avanzate dopo cento ore."
+ },
+ {
+  "term": "Complessità accidentale",
+  "definition": "Complessità non necessaria introdotta da regole mal progettate o eccezioni inutili.",
+  "example": "Una regola richiede tre eccezioni per funzionare, e confonde i giocatori."
+ },
+ {
+  "term": "Casi limite",
+  "definition": "Situazioni insolite che mettono alla prova le regole, da prevedere nel design.",
+  "example": "Cosa succede se due giocatori pescano insieme l'ultima carta?"
+ },
+ {
+  "term": "Pressione temporale",
+  "definition": "Elemento che costringe a decidere in fretta, aumentando tensione e rischio d'errore.",
+  "example": "Il timer di sessanta secondi obbliga a disinnescare la bomba senza riflettere a lungo."
+ },
+ {
+  "term": "Tensione e rilascio",
+  "definition": "Alternanza di momenti di pericolo e di calma, fondamentale per il ritmo dell'esperienza.",
+  "example": "Dopo lo scontro con il boss, il giocatore può riposare in un villaggio sicuro."
+ },
+ {
+  "term": "Fantasia di potere",
+  "definition": "Piacere di sentirsi forti o capaci, tipico di giochi che fanno sentire il giocatore potente.",
+  "example": "Il personaggio sconfigge un esercito di nemici con un solo attacco."
+ },
+ {
+  "term": "Lunga coda",
+  "definition": "Fenomeno per cui giochi di nicchia, nel complesso, raggiungono molti utenti nel tempo.",
+  "example": "Un gioco poco noto continua a vendere piccole quantità per anni."
+ },
+ {
+  "term": "Game as a service",
+  "definition": "Gioco pensato per essere aggiornato e monetizzato per anni, anziché venduto una sola volta.",
+  "example": "Dopo il lancio, il team rilascia stagioni, eventi e nuovi personaggi."
+ },
+ {
+  "term": "Endgame",
+  "definition": "Insieme di attività disponibili dopo la storia principale, che mantengono i giocatori nel gioco.",
+  "example": "Dopo il finale, si sbloccano modalità difficili e sfide settimanali."
+ },
+ {
+  "term": "Level cap",
+  "definition": "Livello più alto raggiungibile dal personaggio, dopo il quale la progressione cambia forma.",
+  "example": "Raggiunto il livello 60, si cerca equipaggiamento migliore anziché esperienza."
+ },
+ {
+  "term": "Reversal",
+  "definition": "Mossa eseguita al primo frame utile dopo essersi rialzati o aver subito un colpo, che interrompe la pressione avversaria.",
+  "example": "Appena rialzato, il lottatore lancia l'uppercut di rinascita e batte l'avversario che era avanzato."
+ },
+ {
+  "term": "Counter hit",
+  "definition": "Colpo che raggiunge un avversario nel mezzo di una sua azione, con più danno o stordimento.",
+  "example": "Il pugno veloce interrompe la mossa lenta e infligge il bonus di contrattacco."
+ },
+ {
+  "term": "Whiff punish",
+  "definition": "Risposta immediata a un attacco mancato dell'avversario, sfruttando il suo tempo di recupero.",
+  "example": "Il calcio lungo manca di poco, e il giocatore risponde con una combo completa."
+ },
+ {
+  "term": "Frame trap",
+  "definition": "Sequenza di attacchi con un piccolo intervallo che punisce chi prova a reagire o a colpire a sua volta.",
+  "example": "Il giocatore lascia un varco di due frame dopo il pugno: chi lo sfrutta incassa un colpo in contrattacco."
+ },
+ {
+  "term": "Cross-up",
+  "definition": "Attacco in salto che passa sopra l'avversario e lo colpisce da dietro, invertendo la direzione di parata.",
+  "example": "Il lottatore salta oltre l'avversario e il colpo va parato nella direzione opposta."
+ },
+ {
+  "term": "Okizeme",
+  "definition": "Pressione esercitata su un avversario appena rialzato, quando ha poche opzioni di difesa.",
+  "example": "Dopo la proiezione, il giocatore si prepara a scegliere tra colpo alto e presa."
+ },
+ {
+  "term": "Sicurezza sulla parata",
+  "definition": "Proprietà di una mossa che, anche se parata, non permette all'avversario di punire.",
+  "example": "Il calcio è sicuro alla parata e il giocatore può proseguire senza rischio."
+ },
+ {
+  "term": "Input di movimento",
+  "definition": "Sequenza di direzioni e pulsanti, come un quarto di cerchio, che attiva una mossa speciale.",
+  "example": "Il quarto di cerchio avanti più pugno lancia la sfera di energia."
+ },
+ {
+  "term": "Input a carica",
+  "definition": "Comando che richiede di tenere premuta una direzione per un certo tempo prima di rilasciarla con un attacco.",
+  "example": "Tenendo indietro per un secondo e premendo avanti, il personaggio lancia il colpo sonico."
+ },
+ {
+  "term": "Bordo negativo",
+  "definition": "Tecnica che consente di attivare una mossa rilasciando un pulsante, oltre che premendolo.",
+  "example": "Rilasciando il pulsante al termine della sequenza, la mossa esce con un input più comodo."
+ },
+ {
+  "term": "Armatura da super",
+  "definition": "Proprietà di una mossa che assorbe un colpo senza interrompersi, ma subendone il danno.",
+  "example": "Il gigante avanza con il pugno e assorbe un attacco leggero senza fermarsi."
+ },
+ {
+  "term": "Esplosione difensiva",
+  "definition": "Mossa difensiva che spinge via l'avversario, usabile anche durante una combo subita, a un costo.",
+  "example": "Quando sta subendo una combo, il giocatore spende la barra e fa esplodere un'onda che respinge l'avversario."
+ },
+ {
+  "term": "Hit confirm",
+  "definition": "Capacità di riconoscere in pochi frame se il primo attacco è andato a segno, per proseguire solo in quel caso.",
+  "example": "Il giocatore conferma il pugno prima di continuare con la combo, e passa alla difesa se è parato."
+ },
+ {
+  "term": "Option select",
+  "definition": "Input che copre due situazioni diverse con una sola azione, risolvendo la risposta adatta.",
+  "example": "Con un solo comando il personaggio schiva la presa e, se non c'è presa, esegue un colpo."
+ },
+ {
+  "term": "Rialzo rapido",
+  "definition": "Tecnica per rialzarsi subito dopo una caduta, riducendo la vulnerabilità.",
+  "example": "Premendo un tasto all'impatto, il personaggio si rialza in meno tempo."
+ },
+ {
+  "term": "Presa",
+  "definition": "Attacco che supera la parata ma può essere schivato o evitato con la contromossa adatta.",
+  "example": "La presa afferra l'avversario in guardia, ma è lenta e si può schivare saltando."
+ },
+ {
+  "term": "Pushblock",
+  "definition": "Mossa che allontana l'avversario dopo una parata, riducendone la pressione.",
+  "example": "Premendo i pulsanti in parata, il personaggio lo spinge indietro e riguadagna lo spazio."
+ },
+ {
+  "term": "Legge di Lanchester",
+  "definition": "Modello matematico del combattimento tra forze, secondo cui la potenza cresce col quadrato del numero di unità nello scontro di massa.",
+  "example": "Con il doppio delle unità, l'esercito vince subendo poche perdite grazie al fattore quadratico."
+ },
+ {
+  "term": "Sasso-carta-forbici",
+  "definition": "Struttura di controsistemi in cui ogni opzione batte una e perde contro un'altra.",
+  "example": "I lancieri battono i cavalieri, i cavalieri battono gli arcieri, gli arcieri battono i lancieri."
+ },
+ {
+  "term": "Composizione dell'esercito",
+  "definition": "Mix di unità scelto da un giocatore per affrontare l'avversario.",
+  "example": "Il giocatore costruisce metà fanteria e metà arcieri per coprire più situazioni."
+ },
+ {
+  "term": "Attacco a tempo",
+  "definition": "Strategia in cui si colpisce nel momento preciso in cui si ha un vantaggio temporaneo.",
+  "example": "Il giocatore attacca al decimo minuto, quando ha completato l'aggiornamento e l'avversario no."
+ },
+ {
+  "term": "Tutto per tutto",
+  "definition": "Strategia in cui si investe ogni risorsa in un attacco decisivo, rinunciando alla difesa.",
+  "example": "Il giocatore spende tutto per costruire unità aeree e attaccare la base prima che il nemico risponda."
+ },
+ {
+  "term": "Cheese",
+  "definition": "Piano poco ortodosso che funziona solo se l'avversario non lo conosce.",
+  "example": "Costruire cannoni vicino alla base nemica può dare vittoria immediata, ma fallisce se scoperto."
+ },
+ {
+  "term": "Ultimo colpo",
+  "definition": "Atto di infliggere il colpo che uccide un'unità per ottenere il bonus di oro.",
+  "example": "Il giocatore aspetta che la creatura sia quasi morta e la finisce per guadagnare monete."
+ },
+ {
+  "term": "Negazione",
+  "definition": "Azione di eliminare un'unità alleata prima che il nemico ottenga il bonus per la sua uccisione.",
+  "example": "Il giocatore colpisce l'unità debole per negare il guadagno all'avversario."
+ },
+ {
+  "term": "Corsia",
+  "definition": "Percorso della mappa che collega le basi, su cui si scontrano unità e giocatori.",
+  "example": "La squadra manda un eroe nella corsia superiore e due in quella centrale."
+ },
+ {
+  "term": "Giungla",
+  "definition": "Area della mappa tra le corsie, con mostri neutrali che danno risorse.",
+  "example": "Il giocatore uccide mostri nella giungla per salire di livello senza affrontare nemici."
+ },
+ {
+  "term": "Imboscata di corsia",
+  "definition": "Attacco a sorpresa a un nemico isolato in corsia, da parte di un alleato proveniente da un'altra zona.",
+  "example": "L'eroe della giungla sbuca alle spalle e abbatte l'avversario con l'aiuto dell'alleato."
+ },
+ {
+  "term": "Spinta divisa",
+  "definition": "Strategia in cui un membro della squadra attacca una struttura lontana per costringere i nemici a dividersi.",
+  "example": "Mentre gli altri difendono, un giocatore spinge la corsia laterale e abbatte una torre."
+ },
+ {
+  "term": "Scontro di squadra",
+  "definition": "Combattimento tra più giocatori di entrambe le squadre, che spesso decide l'esito della partita.",
+  "example": "Nello scontro al drago, la squadra con più abilità di gruppo ottiene il vantaggio."
+ },
+ {
+  "term": "Picco di potenza",
+  "definition": "Momento in cui un personaggio o una squadra diventa molto più forte, per livello o oggetto ottenuto.",
+  "example": "Al livello sei, la suprema è disponibile e il personaggio domina lo scontro."
+ },
+ {
+  "term": "Personaggio a crescita",
+  "definition": "Personaggio debole all'inizio che diventa fortissimo nelle fasi tarde della partita.",
+  "example": "Il mago è fragile nei primi minuti ma nelle fasi finali elimina intere squadre."
+ },
+ {
+  "term": "Controllo della visione",
+  "definition": "Gestione di aree visibili tramite oggetti o abilità, per raccogliere informazioni sul nemico.",
+  "example": "La squadra piazza lanterne nel bosco per vedere chi arriva."
+ },
+ {
+  "term": "Rotazioni",
+  "definition": "Spostamenti coordinati di giocatori da una zona della mappa a un'altra per rispondere a eventi.",
+  "example": "Quando il nemico attacca a sud, due compagni ruotano per aiutare."
+ },
+ {
+  "term": "Sbirciare",
+  "definition": "Tecnica di sporgersi da un riparo per guardare o sparare, tornando subito al coperto.",
+  "example": "Il giocatore sbircia l'angolo e spara un colpo, poi rientra al riparo."
+ },
+ {
+  "term": "Movimento laterale",
+  "definition": "Spostamento a destra e sinistra per rendere più difficile essere colpiti.",
+  "example": "Il giocatore si muove lateralmente durante lo scontro per evitare il fuoco."
+ },
+ {
+  "term": "Salto a coniglio",
+  "definition": "Tecnica di concatenare salti per conservare e aumentare la velocità.",
+  "example": "Saltando con il tempismo giusto, il personaggio accelera oltre la velocità di corsa."
+ },
+ {
+  "term": "Salto con il razzo",
+  "definition": "Tecnica di sparare un razzo ai propri piedi per essere lanciati in aria.",
+  "example": "Il giocatore spara il razzo a terra e raggiunge la piattaforma alta."
+ },
+ {
+  "term": "Scambio di uccisioni",
+  "definition": "Situazione in cui due giocatori si eliminano a vicenda, o una squadra vendica un compagno subito.",
+  "example": "Il compagno cade e l'altro uccide subito il nemico: uno scambio alla pari."
+ },
+ {
+  "term": "Situazione decisiva",
+  "definition": "Momento in cui un giocatore rimane da solo contro più avversari e deve vincere.",
+  "example": "Rimasto uno contro tre, il giocatore vince il round con una serie di colpi."
+ },
+ {
+  "term": "Round economico",
+  "definition": "Round in cui una squadra risparmia denaro anziché acquistare equipaggiamento costoso.",
+  "example": "La squadra perde il round di proposito per poter comprare armi migliori dopo."
+ },
+ {
+  "term": "Fase di acquisto",
+  "definition": "Periodo prima del round in cui i giocatori scelgono armi e attrezzature con il denaro disponibile.",
+  "example": "Durante la fase di acquisto, ognuno compra fucile e granate."
+ },
+ {
+  "term": "Posizionamento del mirino",
+  "definition": "Abitudine di tenere il mirino all'altezza della testa dei punti dove possono apparire nemici.",
+  "example": "Il giocatore tiene il mirino all'altezza del volto mentre gira l'angolo."
+ },
+ {
+  "term": "Schema di rinculo",
+  "definition": "Traiettoria prevedibile con cui il mirino si sposta durante il fuoco automatico.",
+  "example": "Il fucile sale e devia a destra, e il giocatore compensa tirando il mouse verso il basso."
+ },
+ {
+  "term": "Dispersione progressiva",
+  "definition": "Aumento dell'imprecisione dei colpi con il fuoco continuo.",
+  "example": "Dopo dieci colpi, i proiettili si disperdono in un cono più ampio."
+ },
+ {
+  "term": "Mira con il mirino",
+  "definition": "Modalità in cui il personaggio porta l'arma all'occhio, più precisa ma più lenta nei movimenti.",
+  "example": "Con la mira attiva, il giocatore ha maggiore precisione ma rallenta."
+ },
+ {
+  "term": "Fuoco dall'anca",
+  "definition": "Sparare senza usare il mirino, più veloce ma meno preciso.",
+  "example": "A distanza ravvicinata il giocatore spara dall'anca per reagire più in fretta."
+ },
+ {
+  "term": "Serie di uccisioni",
+  "definition": "Premio ottenuto eliminando più avversari senza morire, come attacchi aerei o bonus.",
+  "example": "Dopo cinque uccisioni di fila, il giocatore ottiene il bombardamento."
+ },
+ {
+  "term": "Vantaggio del personaggio",
+  "definition": "Capacità aggiuntiva selezionabile prima della partita, come ricarica più veloce.",
+  "example": "Con il vantaggio Fantasma il giocatore non compare sul radar nemico."
+ },
+ {
+  "term": "Accessori dell'arma",
+  "definition": "Componenti applicabili a un'arma per cambiarne caratteristiche, come mirino o silenziatore.",
+  "example": "Aggiungendo un silenziatore, il fucile diventa meno rumoroso ma meno potente."
+ },
+ {
+  "term": "Archetipi delle armi",
+  "definition": "Categorie di armi con ruoli distinti, come fucile d'assalto, mitra o cecchino.",
+  "example": "Il mitra è forte da vicino, il cecchino da lontano."
+ },
+ {
+  "term": "Danno nel tempo",
+  "definition": "Effetto che infligge danno in modo continuativo, come veleno o fuoco.",
+  "example": "L'incendio infligge 10 danni al secondo per cinque secondi."
+ },
+ {
+  "term": "Cura nel tempo",
+  "definition": "Effetto che ripristina salute gradualmente.",
+  "example": "La rigenerazione restituisce 5 punti ogni secondo."
+ },
+ {
+  "term": "Danno ad area",
+  "definition": "Attacco che colpisce tutti i bersagli in una zona.",
+  "example": "L'esplosione danneggia ogni nemico entro cinque metri."
+ },
+ {
+  "term": "Danno a bersaglio singolo",
+  "definition": "Attacco che colpisce un solo bersaglio, spesso più efficace contro nemici singoli.",
+  "example": "La lancia concentra tutta la forza su un solo nemico."
+ },
+ {
+  "term": "Danno a raffica",
+  "definition": "Grande quantità di danno inflitta in poco tempo, tipica di abilità potenti.",
+  "example": "In tre secondi il mago infligge 800 danni con una sequenza di incantesimi."
+ },
+ {
+  "term": "Danno sostenuto",
+  "definition": "Danno costante inflitto a lungo, tipico di attacchi ripetuti.",
+  "example": "L'arciere infligge 90 danni al secondo per tutto il combattimento."
+ },
+ {
+  "term": "Chance di parata",
+  "definition": "Probabilità percentuale di bloccare un colpo, che annulla o riduce il danno.",
+  "example": "Con il 20% di chance di parata, un colpo su cinque viene bloccato."
+ },
+ {
+  "term": "Furto di vita",
+  "definition": "Effetto che trasforma parte del danno inflitto in salute per chi attacca.",
+  "example": "Il vampiro recupera il 10% del danno inflitto ogni volta che colpisce."
+ },
+ {
+  "term": "Spine",
+  "definition": "Effetto che riflette parte del danno ricevuto contro l'attaccante.",
+  "example": "L'armatura di spine restituisce il 15% del danno al nemico."
+ },
+ {
+  "term": "Scudo assorbente",
+  "definition": "Barriera temporanea che assorbe un certo quantitativo di danno prima della salute.",
+  "example": "Lo scudo assorbe 200 danni e poi svanisce."
+ },
+ {
+  "term": "Immunità",
+  "definition": "Condizione in cui il personaggio è totalmente protetto da un tipo di danno o effetto.",
+  "example": "Il golem di pietra è immune al veleno."
+ },
+ {
+  "term": "Vulnerabilità elementale",
+  "definition": "Debolezza a un elemento, che moltiplica il danno ricevuto.",
+  "example": "Il mostro di ghiaccio subisce il doppio del danno dal fuoco."
+ },
+ {
+  "term": "Speedrun",
+  "definition": "Completamento di un gioco nel minor tempo possibile, con regole stabilite dalla comunità.",
+  "example": "Il giocatore completa l'avventura in 1 ora e 20 minuti sfruttando scorciatoie e movimenti precisi."
+ },
+ {
+  "term": "Any%",
+  "definition": "Categoria di speedrun in cui conta solo finire il gioco, con qualsiasi mezzo consentito dalle regole.",
+  "example": "Nella categoria Any% sono ammessi salti di sezione e glitch, purché si raggiunga i titoli di coda."
+ },
+ {
+  "term": "Completamento al cento per cento",
+  "definition": "Categoria in cui si devono raccogliere o completare tutti gli elementi previsti dal gioco.",
+  "example": "Il giocatore deve trovare ogni oggetto e missione prima di vedere il finale."
+ },
+ {
+  "term": "Glitch",
+  "definition": "Errore di programmazione o di fisica che produce un effetto non previsto, talvolta sfruttato dai giocatori.",
+  "example": "Il personaggio attraversa il muro per un difetto della collisione."
+ },
+ {
+  "term": "TAS",
+  "definition": "Ripetizione di input registrati frame per frame per ottenere partite perfette, usata in categorie dedicate.",
+  "example": "Il giocatore registra ogni comando e rallenta il gioco per eseguire un salto impossibile a mano."
+ },
+ {
+  "term": "Challenge run",
+  "definition": "Modo di giocare con restrizioni autoimposte, per aumentare la difficoltà o creare nuove regole.",
+  "example": "Il giocatore completa il gioco senza subire danni né usare oggetti curativi."
+ },
+ {
+  "term": "Nuzlocke",
+  "definition": "Sfida in cui ogni creatura sconfitta è considerata perduta e si può catturare solo la prima di ogni area.",
+  "example": "Dopo la sconfitta, il giocatore deve liberare il suo animale e non può usarlo più."
+ },
+ {
+  "term": "Pacifist run",
+  "definition": "Modalità in cui si completa il gioco senza uccidere, spesso ottenendo un finale diverso.",
+  "example": "Il giocatore supera i nemici con dialoghi e furtività, senza mai attaccare."
+ },
+ {
+  "term": "Randomizzatore",
+  "definition": "Versione modificata che mescola in modo casuale oggetti o luoghi di un gioco, per renderlo di nuovo imprevedibile.",
+  "example": "La spada ora si trova in una cassa nel deserto e il giocatore deve cercare nuovi percorsi."
+ },
+ {
+  "term": "Supporto ai mod",
+  "definition": "Possibilità per i giocatori di modificare il gioco con strumenti e formati documentati.",
+  "example": "Il gioco include un editor che permette di creare nuove armi."
+ },
+ {
+  "term": "Divano cooperativo",
+  "definition": "Gioco cooperativo in cui più giocatori usano lo stesso dispositivo nella stessa stanza.",
+  "example": "Due amici giocano sul divano con un controller ciascuno."
+ },
+ {
+  "term": "Schermo diviso",
+  "definition": "Modalità in cui lo schermo è suddiviso per mostrare la vista di ciascun giocatore.",
+  "example": "Quattro giocatori occupano ognuno un quarto dello schermo."
+ },
+ {
+  "term": "Partita asincrona",
+  "definition": "Modalità in cui i giocatori compiono le mosse in momenti diversi, senza essere connessi insieme.",
+  "example": "Il giocatore fa la mossa al mattino e l'avversario risponde la sera."
+ },
+ {
+  "term": "Passa e gioca",
+  "definition": "Modalità in cui più persone condividono uno stesso dispositivo, passandolo a turno.",
+  "example": "I giocatori si passano il telefono a ogni turno."
+ },
+ {
+  "term": "Cross-save",
+  "definition": "Funzione che permette di continuare lo stesso progresso su console, PC e telefono.",
+  "example": "Il giocatore inizia sul PC e prosegue sul telefono."
+ },
+ {
+  "term": "Housing",
+  "definition": "Area personale che il giocatore può arredare e personalizzare.",
+  "example": "Il giocatore decora il soggiorno con trofei raccolti nelle avventure."
+ },
+ {
+  "term": "Personalizzazione estetica",
+  "definition": "Possibilità di modificare l'aspetto di personaggio, oggetti o ambienti senza effetti sul gioco.",
+  "example": "Cambia il colore dell'armatura e aggiunge un mantello rosso."
+ },
+ {
+  "term": "Emote",
+  "definition": "Gesto o animazione che il giocatore può usare per esprimersi con gli altri.",
+  "example": "Dopo la vittoria, il giocatore balla con l'emote celebrativo."
+ },
+ {
+  "term": "Cambio d'aspetto",
+  "definition": "Funzione che permette di mostrare l'aspetto di un oggetto sopra le statistiche di un altro.",
+  "example": "Il giocatore indossa l'armatura più bella ma mantiene le statistiche di quella più forte."
+ },
+ {
+  "term": "Comportamento tossico",
+  "definition": "Atteggiamenti offensivi o ostili verso altri giocatori, come insulti o sabotaggi.",
+  "example": "Un giocatore insulta i compagni per ogni errore e viene segnalato."
+ },
+ {
+  "term": "Sistema di encomi",
+  "definition": "Funzione con cui i giocatori premiano compagni gentili o collaborativi.",
+  "example": "A fine partita si assegna un encomio al compagno più utile."
+ },
+ {
+  "term": "Hub sociale",
+  "definition": "Area comune in cui i giocatori si incontrano, scambiano e si preparano alle attività.",
+  "example": "Prima della missione tutti si riuniscono alla piazza per cambiare equipaggiamento e chiacchierare."
+ },
+ {
+  "term": "Banca di gilda",
+  "definition": "Deposito condiviso in cui i membri di una gilda conservano risorse comuni.",
+  "example": "I membri versano materiali nella banca e i responsabili li distribuiscono."
+ },
+ {
+  "term": "Gacha",
+  "definition": "Meccanica di estrazione casuale di personaggi o oggetti con una valuta, derivata dai distributori di capsule giapponesi.",
+  "example": "Con dieci gemme il giocatore fa un'estrazione e ottiene un personaggio raro."
+ },
+ {
+  "term": "Banner di estrazione",
+  "definition": "Insieme limitato di personaggi o oggetti con probabilità maggiorata, disponibile per un periodo.",
+  "example": "Lo stendardo della settimana aumenta la possibilità di ottenere l'eroe di fuoco."
+ },
+ {
+  "term": "Duplicato",
+  "definition": "Copia di un oggetto o personaggio già posseduto, spesso convertita in risorse o potenziamenti.",
+  "example": "Ottenere di nuovo il personaggio dà un frammento per potenziarlo."
+ },
+ {
+  "term": "Frammenti",
+  "definition": "Parti raccolte che servono per sbloccare o migliorare un personaggio o un oggetto.",
+  "example": "Servono cinquanta frammenti per sbloccare l'eroe."
+ },
+ {
+  "term": "Valutazione a stelle",
+  "definition": "Sistema che assegna da una a tre stelle in base alle prestazioni in un livello.",
+  "example": "Finire il livello senza perdere vite dà tre stelle."
+ },
+ {
+  "term": "Valuta soft",
+  "definition": "Valuta di uso comune, facile da ottenere giocando.",
+  "example": "Con le monete morbide si comprano oggetti base."
+ },
+ {
+  "term": "Valuta hard",
+  "definition": "Valuta rara, ottenibile in piccole quantità giocando o con acquisti.",
+  "example": "Con le monete dure si ottengono oggetti esclusivi."
+ },
+ {
+  "term": "Timer skip",
+  "definition": "Opzione per completare subito un'attività a tempo, pagando con valuta.",
+  "example": "Pagando cinque gemme, la costruzione termina subito."
+ },
+ {
+  "term": "Ruota giornaliera",
+  "definition": "Meccanica di ricompensa quotidiana tramite una ruota che assegna un premio casuale.",
+  "example": "Ogni giorno il giocatore gira la ruota e ottiene monete o un oggetto."
+ },
+ {
+  "term": "Scaffolding",
+  "definition": "Aiuti temporanei forniti a chi sta imparando, che si riducono gradualmente con la competenza.",
+  "example": "All'inizio compare la traiettoria del salto e poi scompare."
+ },
+ {
+  "term": "Momento didattico",
+  "definition": "Istante in cui il giocatore è più disposto a imparare una regola, perché ne ha appena bisogno.",
+  "example": "Dopo essere caduto in un buco, il gioco spiega come usare la corda."
+ },
+ {
+  "term": "Apprendimento per trasferimento",
+  "definition": "Applicazione di una competenza acquisita in un contesto a una situazione nuova.",
+  "example": "Il giocatore usa lo scatto imparato nel tutorial per superare un burrone."
+ },
+ {
+  "term": "Chunking",
+  "definition": "Suddivisione di un contenuto complesso in piccole parti più facili da assimilare.",
+  "example": "Il tutorial spiega un comando alla volta, non tutti insieme."
+ },
+ {
+  "term": "Ciclo di impegno",
+  "definition": "Struttura che mantiene il giocatore coinvolto con azioni, ricompense e nuove possibilità.",
+  "example": "Giocare porta ricompense, che sbloccano nuove azioni, che spingono a giocare ancora."
+ },
+ {
+  "term": "Ciclo compulsivo",
+  "definition": "Struttura che stimola a ripetere un'azione per ricompense frequenti, spesso criticata per le implicazioni.",
+  "example": "Il giocatore apre scrigni uno dopo l'altro sperando in un oggetto raro."
+ },
+ {
+  "term": "Cicli annidati",
+  "definition": "Struttura in cui cicli brevi di azioni sono contenuti in cicli più lunghi di progressione.",
+  "example": "Combattere porta oggetti, gli oggetti sbloccano missioni, le missioni portano nuove zone."
+ },
+ {
+  "term": "Metaciclo",
+  "definition": "Ciclo di livello superiore che collega più sessioni e dà senso alla progressione a lungo termine.",
+  "example": "Dopo ogni missione si torna alla base per migliorare la squadra."
+ },
+ {
+  "term": "Verbo di gioco",
+  "definition": "Azione fondamentale che il giocatore può compiere, come saltare, sparare o costruire.",
+  "example": "I verbi principali sono correre, arrampicarsi e planare."
+ },
+ {
+  "term": "Progettazione per verbi",
+  "definition": "Metodo che parte dalle azioni che il giocatore può compiere e costruisce il resto attorno a esse.",
+  "example": "Il team definisce prima il rampino e poi progetta livelli in cui usarlo."
+ },
+ {
+  "term": "Strategia degenerata",
+  "definition": "Approccio che sfrutta una falla delle regole per vincere in modo noioso o scorretto.",
+  "example": "Il giocatore si nasconde in un angolo irraggiungibile e vince per timeout."
+ },
+ {
+  "term": "Sfruttamento di un difetto",
+  "definition": "Uso di un errore del gioco per ottenere un vantaggio non previsto.",
+  "example": "Duplicando l'oggetto con un errore, il giocatore ottiene monete infinite."
+ },
+ {
+  "term": "Meccanica di deduzione",
+  "definition": "Sistema in cui il giocatore combina indizi per arrivare a una conclusione, senza che il gioco la fornisca.",
+  "example": "Il giocatore collega tre prove sulla lavagna e accusa il sospettato."
+ },
+ {
+  "term": "Lavagna delle prove",
+  "definition": "Interfaccia in cui si collegano indizi e informazioni per risolvere un caso.",
+  "example": "Sulla lavagna le foto sono unite da fili per mostrare le relazioni."
+ },
+ {
+  "term": "Interrogatorio",
+  "definition": "Meccanica di dialogo in cui il giocatore pone domande e valuta le risposte per ottenere informazioni.",
+  "example": "Il detective fa pressione sul testimone mostrandogli una contraddizione."
+ },
+ {
+  "term": "Jump scare",
+  "definition": "Spavento improvviso generato da un suono o un'immagine inattesa, usato nei giochi horror.",
+  "example": "Una figura compare dallo specchio con un suono forte e fa sobbalzare il giocatore."
+ },
+ {
+  "term": "Valle perturbante",
+  "definition": "Sensazione di disagio provocata da figure quasi umane ma non del tutto convincenti.",
+  "example": "Il volto del robot è così realistico ma privo di vita da risultare inquietante."
+ },
+ {
+  "term": "Slow burn",
+  "definition": "Costruzione graduale dell'ansia con segnali sottili, senza ricorrere subito all'azione.",
+  "example": "Il rumore dietro la porta cresce per minuti prima di mostrare il mostro."
+ },
+ {
+  "term": "Toy",
+  "definition": "Oggetto o meccanica divertente da manipolare anche senza obiettivi, base di molti giochi progettati partendo dal gioco libero.",
+  "example": "Muovere il rampino nello spazio è già piacevole prima ancora che compaiano missioni."
+ },
+ {
+  "term": "Comandi a carro armato",
+  "definition": "Schema di controllo in cui lo stick o i tasti ruotano il personaggio e avanzano o arretrano rispetto a dove guarda.",
+  "example": "Nel survival horror classico, premere su fa avanzare il personaggio nella direzione in cui è orientato."
+ },
+ {
+  "term": "Camera fissa",
+  "definition": "Inquadratura predefinita che cambia da una stanza all'altra e non è controllata dal giocatore.",
+  "example": "Entrando nel corridoio, la camera passa a un'angolazione dall'alto per dare tensione."
+ },
+ {
+  "term": "Camera sopra la spalla",
+  "definition": "Inquadratura da dietro e leggermente di lato al personaggio, tipica dei giochi di tiro in terza persona.",
+  "example": "La camera si sposta sopra la spalla destra quando il giocatore mira."
+ },
+ {
+  "term": "Vista dall'alto",
+  "definition": "Inquadratura che mostra la scena da sopra, adatta a strategia, azione tattica e gestione.",
+  "example": "Il giocatore guida il personaggio osservandolo dall'alto in un labirinto."
+ },
+ {
+  "term": "Movimento relativo alla camera",
+  "definition": "Schema di controllo in cui la direzione dello stick corrisponde alla direzione sullo schermo, non a quella del personaggio.",
+  "example": "Spingendo lo stick a destra, il personaggio va a destra dello schermo, anche se guarda altrove."
+ },
+ {
+  "term": "Mira automatica",
+  "definition": "Sistema che corregge leggermente la mira verso i bersagli vicini, per compensare l'imprecisione dei controlli.",
+  "example": "Il mirino scatta sul nemico più vicino quando si preme il grilletto."
+ },
+ {
+  "term": "Blocco morbido",
+  "definition": "Assistenza che orienta il personaggio verso un bersaglio vicino, senza fissarlo del tutto.",
+  "example": "Colpendo in direzione approssimativa, il personaggio si gira verso il nemico più vicino."
+ },
+ {
+  "term": "Tocco per muovere",
+  "definition": "Controllo mobile in cui si tocca un punto dello schermo per far andare il personaggio.",
+  "example": "Toccando la porta, il personaggio la raggiunge da solo."
+ },
+ {
+  "term": "Joystick virtuale",
+  "definition": "Controllo disegnato su schermo tattile, che simula uno stick fisico.",
+  "example": "Il pollice sinistro sposta il personaggio con il cerchio disegnato a sinistra."
+ },
+ {
+  "term": "Scorrimento rapido",
+  "definition": "Gesto con cui si trascina il dito sullo schermo per eseguire un'azione.",
+  "example": "Con uno swipe verso l'alto, il personaggio salta."
+ },
+ {
+  "term": "Pressione prolungata",
+  "definition": "Gesto di toccare e tenere premuto per attivare una funzione.",
+  "example": "Tenendo premuto sull'oggetto, compare il menu delle azioni."
+ },
+ {
+  "term": "Pitch deck",
+  "definition": "Insieme di slide che spiega idea, pubblico, mercato e piano di un progetto a finanziatori o editori.",
+  "example": "Lo studio mostra un video del prototipo e un piano di sviluppo di diciotto mesi."
+ },
+ {
+  "term": "Vincolo di progettazione",
+  "definition": "Limite, tecnico o creativo, che il design deve rispettare e che spesso stimola soluzioni originali.",
+  "example": "Il gioco funziona con un solo pulsante, quindi ogni meccanica ruota attorno al tempismo."
+ },
+ {
+  "term": "Valutazione euristica",
+  "definition": "Metodo in cui esperti esaminano un'interfaccia in base a principi di usabilità riconosciuti.",
+  "example": "Due valutatori trovano che il menu non dà conferma dopo l'eliminazione di un oggetto."
+ },
+ {
+  "term": "Percorso cognitivo guidato",
+  "definition": "Metodo di valutazione che simula passo per passo il ragionamento di un utente nuovo per trovare ostacoli.",
+  "example": "Gli esperti ripercorrono la schermata iniziale chiedendosi se un nuovo giocatore capirebbe cosa premere."
+ },
+ {
+  "term": "Legge di Fitts",
+  "definition": "Principio per cui il tempo per raggiungere un bersaglio dipende da distanza e dimensione, quindi i pulsanti importanti vanno resi grandi e vicini.",
+  "example": "Il pulsante Conferma è ampio e vicino al pollice, così si preme senza errori."
+ },
+ {
+  "term": "Legge di Hick",
+  "definition": "Principio per cui il tempo di scelta cresce con il numero di opzioni presentate.",
+  "example": "Con quattro voci nel menu, la scelta è immediata; con quaranta serve molto più tempo."
+ },
+ {
+  "term": "Legge di Miller",
+  "definition": "Principio che indica che la memoria a breve termine tiene pochi elementi alla volta, di solito intorno a sette.",
+  "example": "Il gioco mostra al massimo cinque statistiche per volta."
+ },
+ {
+  "term": "Principi della Gestalt",
+  "definition": "Regole di percezione secondo cui l'occhio raggruppa elementi per vicinanza, somiglianza e continuità.",
+  "example": "Le icone vicine e dello stesso colore sono percepite come un gruppo."
+ },
+ {
+  "term": "Modello mentale",
+  "definition": "Idea che il giocatore si forma su come funziona il gioco, in base a esperienza e indizi.",
+  "example": "Il giocatore pensa che il fuoco bruci le casse di legno, e il gioco lo conferma."
+ },
+ {
+  "term": "Attrito",
+  "definition": "Qualsiasi ostacolo, utile o indesiderato, che rende un'azione più lenta o faticosa per il giocatore.",
+  "example": "Dover confermare tre volte l'acquisto è un attrito eccessivo."
+ },
+ {
+  "term": "Tempo al divertimento",
+  "definition": "Intervallo tra l'avvio del gioco e il primo momento piacevole.",
+  "example": "Dopo venti secondi il giocatore sta già saltando e combattendo."
+ },
+ {
+  "term": "Time to first reward",
+  "definition": "Intervallo che passa prima che il giocatore ottenga il primo premio significativo.",
+  "example": "Nel primo minuto il giocatore ottiene la sua prima arma."
+ },
+ {
+  "term": "Condizionamento operante",
+  "definition": "Teoria per cui un comportamento si rafforza o si riduce in base alle conseguenze che ha.",
+  "example": "Il giocatore ripete l'azione che porta monete e smette di usare quella che lo danneggia."
+ },
+ {
+  "term": "Rinforzo a rapporto fisso",
+  "definition": "Schema in cui la ricompensa arriva dopo un numero stabilito di azioni.",
+  "example": "Ogni dieci nemici sconfitti si ottiene una moneta."
+ },
+ {
+  "term": "Rinforzo a intervallo variabile",
+  "definition": "Schema in cui la ricompensa arriva dopo un tempo imprevedibile, se l'azione continua.",
+  "example": "Un pesce abbocca dopo un tempo diverso a ogni lancio."
+ },
+ {
+  "term": "Estinzione",
+  "definition": "Calo di un comportamento quando smette di essere premiato.",
+  "example": "Se il bonus giornaliero sparisce, i giocatori smettono di aprire il gioco ogni giorno."
+ },
+ {
+  "term": "Habit loop",
+  "definition": "Struttura in quattro passaggi che porta a ripetere un comportamento: segnale, desiderio, risposta e ricompensa.",
+  "example": "La notifica fa venire voglia di aprire il gioco, che premia con un bonus."
+ },
+ {
+  "term": "Modello Hooked",
+  "definition": "Schema di coinvolgimento in quattro fasi: innesco, azione, ricompensa variabile e investimento.",
+  "example": "Il giocatore riceve un avviso, apre il gioco, ottiene un premio casuale e personalizza il suo personaggio."
+ },
+ {
+  "term": "Confronto sociale",
+  "definition": "Tendenza a valutarsi paragonandosi agli altri, sfruttata in classifiche e profili.",
+  "example": "Il giocatore vede che l'amico è al livello 40 e vuole raggiungerlo."
+ },
+ {
+  "term": "Status",
+  "definition": "Posizione percepita rispetto agli altri, che i giocatori possono cercare tramite rango, oggetti o titoli.",
+  "example": "Un cappello raro mostra a tutti che il giocatore ha completato la sfida più difficile."
+ },
+ {
+  "term": "Scarsità",
+  "definition": "Limitazione della disponibilità di un oggetto o di un'opportunità, che ne aumenta il valore percepito.",
+  "example": "La skin è disponibile solo per una settimana."
+ },
+ {
+  "term": "Impegno e coerenza",
+  "definition": "Tendenza a comportarsi in modo coerente con le scelte già compiute.",
+  "example": "Dopo aver speso tempo a personalizzare l'eroe, il giocatore tende a continuare con lui."
+ },
+ {
+  "term": "Loss framing",
+  "definition": "Presentazione di un'opzione in termini di ciò che si perde invece di ciò che si guadagna.",
+  "example": "Non perdere la serie di dieci giorni, invece di Ottieni un bonus."
+ },
+ {
+  "term": "Effetto ancoraggio",
+  "definition": "Influenza di un valore iniziale sul giudizio di valori successivi.",
+  "example": "Mostrando prima un pacchetto da cento euro, quello da venti sembra conveniente."
+ },
+ {
+  "term": "Bias di conferma",
+  "definition": "Tendenza a cercare informazioni che confermano ciò che già si crede.",
+  "example": "Il giocatore ricorda solo le volte in cui la sua tattica ha funzionato."
+ },
+ {
+  "term": "Effetto di inquadramento",
+  "definition": "Cambiamento di scelta a seconda di come un'informazione viene presentata.",
+  "example": "Il 90% di successo sembra più sicuro del 10% di fallimento, pur essendo identico."
+ },
+ {
+  "term": "Sfida opzionale",
+  "definition": "Prova non necessaria per completare il gioco, che offre premi o soddisfazione a chi la sceglie.",
+  "example": "Il tempio nascosto offre un'armatura rara a chi riesce a superarlo."
+ },
+ {
+  "term": "Obiettivo secondario",
+  "definition": "Compito aggiuntivo non indispensabile alla progressione principale.",
+  "example": "Oltre a raggiungere l'uscita, il giocatore può salvare tre civili."
+ },
+ {
+  "term": "Sistema di medaglie",
+  "definition": "Valutazione per fasce, come bronzo, argento e oro, in base ai risultati ottenuti.",
+  "example": "Il tempo di 50 secondi vale l'oro, 70 l'argento e 90 il bronzo."
+ },
+ {
+  "term": "Punteggio",
+  "definition": "Valore numerico che misura il rendimento del giocatore in una partita.",
+  "example": "Ogni nemico vale 100 punti e il bonus di velocità ne aggiunge altri."
+ },
+ {
+  "term": "Moltiplicatore di punteggio",
+  "definition": "Fattore che aumenta i punti ottenuti in base a una condizione, come una serie di colpi riusciti.",
+  "example": "Dopo dieci colpi consecutivi senza errori, ogni nemico vale il doppio."
+ },
+ {
+  "term": "Tabella dei punteggi",
+  "definition": "Elenco ordinato dei migliori risultati, locale o globale.",
+  "example": "Il giocatore vede il proprio nome al terzo posto nella classifica del giorno."
+ },
+ {
+  "term": "Modalità sfida",
+  "definition": "Modalità con obiettivi speciali e regole particolari, separata dal gioco principale.",
+  "example": "La sfida del giorno richiede di completare il livello con un solo colpo."
+ },
+ {
+  "term": "Modalità libera",
+  "definition": "Modalità senza obiettivi o limiti, in cui il giocatore costruisce o esplora a piacere.",
+  "example": "Nella modalità libera il giocatore dispone di risorse infinite per costruire."
+ },
+ {
+  "term": "Modalità allenamento",
+  "definition": "Modalità per esercitarsi senza rischi, spesso con strumenti di analisi o ripetizione.",
+  "example": "Il giocatore prova una combo su un manichino che mostra i frame di ogni mossa."
+ },
+ {
+  "term": "Modalità arcade",
+  "definition": "Modalità tipica dei giochi di combattimento con una serie di avversari e un finale.",
+  "example": "Il giocatore sconfigge otto avversari di fila e poi affronta il boss."
+ },
+ {
+  "term": "Sistema formale",
+  "definition": "Insieme di elementi e regole che definiscono come i componenti di un gioco interagiscono, senza ambiguità.",
+  "example": "Gli scacchi sono un sistema formale: pezzi, scacchiera e regole definiscono ogni mossa legale."
+ },
+ {
+  "term": "Regole costitutive",
+  "definition": "Regole fondamentali che definiscono la logica di un gioco, come la matematica che lo governa.",
+  "example": "La regola che dice che il re è catturato per scacco matto è costitutiva."
+ },
+ {
+  "term": "Regole operative",
+  "definition": "Istruzioni che spiegano ai giocatori come giocare, come il manuale o le indicazioni a schermo.",
+  "example": "Il manuale spiega di pescare due carte all'inizio del turno."
+ },
+ {
+  "term": "Regole implicite",
+  "definition": "Norme non scritte che i giocatori rispettano, come la correttezza o i tempi di attesa.",
+  "example": "Nessuna regola vieta di rimuginare dieci minuti, ma il gruppo si aspetta mosse rapide."
+ },
+ {
+  "term": "Spazio delle possibilità",
+  "definition": "Insieme di tutte le azioni e situazioni che un gioco permette ai giocatori.",
+  "example": "Con le tessere e le regole date, il gioco consente milioni di configurazioni."
+ },
+ {
+  "term": "Casualità in ingresso",
+  "definition": "Elemento aleatorio introdotto prima della decisione del giocatore, che lo costringe ad adattarsi.",
+  "example": "Si tira il dado e poi si decide come usarlo."
+ },
+ {
+  "term": "Casualità in uscita",
+  "definition": "Elemento aleatorio che interviene dopo la decisione e ne determina il risultato.",
+  "example": "Il giocatore sceglie di attaccare, poi il dado dice se il colpo è andato a segno."
+ },
+ {
+  "term": "Gioco deterministico",
+  "definition": "Gioco in cui lo stesso insieme di scelte produce sempre lo stesso risultato.",
+  "example": "Negli scacchi, una mossa ha sempre le stesse conseguenze."
+ },
+ {
+  "term": "Gioco stocastico",
+  "definition": "Gioco in cui il caso influisce sugli esiti, con probabilità note o ignote.",
+  "example": "Nel backgammon la mossa dipende dal tiro dei dadi."
+ },
+ {
+  "term": "Informazione completa",
+  "definition": "Condizione in cui tutti i giocatori conoscono le regole, le posizioni e gli obiettivi di tutti.",
+  "example": "Nel Go ciascuno vede l'intero tavolo e conosce tutte le mosse precedenti."
+ },
+ {
+  "term": "Interazione diretta",
+  "definition": "Dinamica in cui le azioni di un giocatore influiscono immediatamente sugli altri.",
+  "example": "Il giocatore attacca la fortezza di un avversario e ne riduce le difese."
+ },
+ {
+  "term": "Interazione indiretta",
+  "definition": "Dinamica in cui i giocatori si influenzano tramite risorse o posizioni condivise, senza attaccarsi.",
+  "example": "Prendendo la risorsa migliore, un giocatore lascia agli altri solo opzioni peggiori."
+ },
+ {
+  "term": "Tempo morto",
+  "definition": "Periodo in cui un giocatore non può agire perché attende il turno degli altri.",
+  "example": "Con sei giocatori, ciascuno aspetta molti minuti tra un turno e il successivo."
+ },
+ {
+  "term": "Scalabilità dei giocatori",
+  "definition": "Capacità di un gioco di funzionare bene con numeri diversi di partecipanti.",
+  "example": "Il gioco si adatta da due a cinque giocatori, cambiando solo alcune regole."
+ },
+ {
+  "term": "Eliminazione dei giocatori",
+  "definition": "Regola per cui chi perde esce dal gioco prima della fine, con il rischio di annoiarsi.",
+  "example": "Il primo giocatore eliminato assiste agli altri per quaranta minuti."
+ },
+ {
+  "term": "Rete di sicurezza",
+  "definition": "Meccanismo che evita che un errore porti a conseguenze irreparabili.",
+  "example": "Se il giocatore resta senza risorse, riceve una piccola somma per ripartire."
+ },
+ {
+  "term": "Strategia mista",
+  "definition": "In teoria dei giochi, scelta casuale tra diverse mosse con certe probabilità, per non essere prevedibili.",
+  "example": "Il giocatore alterna a caso sasso, carta e forbici con pari probabilità."
+ },
+ {
+  "term": "Caccia al cervo",
+  "definition": "Gioco di cooperazione in cui un esito migliore richiede fiducia reciproca, mentre una scelta sicura è meno redditizia.",
+  "example": "Due cacciatori possono catturare insieme il cervo, ma uno può preferire la lepre sicura."
+ },
+ {
+  "term": "Gioco del pollo",
+  "definition": "Gioco in cui due parti rischiano uno scontro rovinoso e perde chi cede per primo.",
+  "example": "Due auto vanno una contro l'altra e chi sterza per primo perde."
+ },
+ {
+  "term": "Gioco dell'ultimatum",
+  "definition": "Gioco in cui un giocatore propone una divisione e l'altro può accettarla o rifiutare, annullando il premio per entrambi.",
+  "example": "Proporre 9 a 1 spesso viene rifiutato, perché l'altro la considera ingiusta."
+ },
+ {
+  "term": "Asta in busta chiusa",
+  "definition": "Asta in cui le offerte sono segrete e vince quella più alta.",
+  "example": "Ciascun giocatore scrive la propria offerta e le rivelano tutte insieme."
+ },
+ {
+  "term": "Asta all'inglese",
+  "definition": "Asta in cui le offerte crescono pubblicamente finché nessuno rilancia.",
+  "example": "Il prezzo sale da 10 a 80 e il giocatore che offre 80 vince."
+ },
+ {
+  "term": "Asta olandese",
+  "definition": "Asta in cui il prezzo parte alto e scende finché qualcuno accetta.",
+  "example": "Il prezzo cala da 100 e il primo che dice Prendo vince."
+ },
+ {
+  "term": "Maledizione del vincitore",
+  "definition": "Fenomeno per cui chi vince un'asta tende a pagare più del valore reale.",
+  "example": "Dopo una gara di rilanci, il giocatore paga 60 per un oggetto che ne vale 40."
+ },
+ {
+  "term": "Effetto traino",
+  "definition": "Tendenza a seguire ciò che fa la maggioranza, rafforzando le scelte più diffuse.",
+  "example": "Tutti scelgono lo stesso eroe perché lo vedono dominare."
+ },
+ {
+  "term": "Coalizione",
+  "definition": "Alleanza temporanea tra giocatori per un obiettivo comune, in giochi con più di due partecipanti.",
+  "example": "Due giocatori si alleano per fermare quello in testa."
+ },
+ {
+  "term": "Negoziazione",
+  "definition": "Meccanica in cui i giocatori trattano per scambiarsi risorse, promesse o favori.",
+  "example": "Il giocatore offre grano in cambio di legno e promette di non attaccare per tre turni."
+ },
+ {
+  "term": "Diplomazia",
+  "definition": "Sistema di relazioni e accordi tra giocatori o fazioni, che influisce su alleanze e conflitti.",
+  "example": "Il giocatore firma un trattato di pace, ma l'avversario può romperlo."
+ },
+ {
+  "term": "Voto",
+  "definition": "Meccanica in cui i giocatori scelgono insieme tra opzioni, con regole di maggioranza.",
+  "example": "Dopo la discussione, tutti votano chi espellere."
+ },
+ {
+  "term": "Tradimento",
+  "definition": "Atto con cui un giocatore rompe un'alleanza o una promessa, tipico dei giochi sociali.",
+  "example": "Dopo aver promesso aiuto, il giocatore attacca alle spalle l'alleato."
+ },
+ {
+  "term": "Maggioranza e minoranza",
+  "definition": "Struttura in cui chi controlla più elementi ottiene vantaggio, ma la minoranza può ribaltare la situazione.",
+  "example": "Con più truppe in un territorio si ottiene il controllo, ma il secondo può bloccare."
+ },
+ {
+  "term": "Punti vittoria",
+  "definition": "Valore numerico accumulato che determina il vincitore in molti giochi da tavolo.",
+  "example": "Il giocatore con più punti vittoria dopo dieci turni vince la partita."
+ }
+]

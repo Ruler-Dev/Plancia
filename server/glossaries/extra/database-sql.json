@@ -1,0 +1,3912 @@
+[
+  {
+    "term": "Algebra relazionale",
+    "definition": "Insieme di operatori formali che trasformano relazioni in altre relazioni e costituiscono il fondamento teorico di SQL.",
+    "example": "Selezione, proiezione e join combinano le relazioni Clienti e Ordini per ottenere i clienti con ordini aperti."
+  },
+  {
+    "term": "Selezione relazionale",
+    "definition": "Operatore che mantiene le sole tuple che soddisfano un predicato, corrispondente alla clausola WHERE.",
+    "example": "σ(città = 'Torino')(Clienti) restituisce solo i clienti residenti a Torino."
+  },
+  {
+    "term": "Proiezione relazionale",
+    "definition": "Operatore che mantiene solo alcuni attributi e elimina i duplicati risultanti.",
+    "example": "π(nome, email)(Clienti) produce una relazione con due colonne."
+  },
+  {
+    "term": "Prodotto cartesiano",
+    "definition": "Operatore che combina ogni tupla di una relazione con ogni tupla di un'altra.",
+    "example": "Tre taglie per quattro colori danno dodici combinazioni possibili."
+  },
+  {
+    "term": "Theta join",
+    "definition": "Join definito da una condizione arbitraria di confronto tra attributi, non necessariamente di uguaglianza.",
+    "example": "Si uniscono Fasce e Prodotti con la condizione prezzo BETWEEN minimo AND massimo."
+  },
+  {
+    "term": "Equi-join",
+    "definition": "Join in cui la condizione è un'uguaglianza tra attributi di due relazioni.",
+    "example": "Ordini.cliente_id = Clienti.id collega ogni ordine al proprio cliente."
+  },
+  {
+    "term": "Join naturale",
+    "definition": "Join che unisce automaticamente le relazioni sugli attributi con lo stesso nome, eliminando le colonne ripetute.",
+    "example": "Due tabelle con la colonna comune codice_prodotto vengono unite su di essa."
+  },
+  {
+    "term": "Divisione relazionale",
+    "definition": "Operatore che trova le tuple di una relazione associate a tutte le tuple di un'altra.",
+    "example": "Gli studenti che hanno superato tutti gli esami obbligatori si ottengono con una divisione."
+  },
+  {
+    "term": "Operatore di rinomina",
+    "definition": "Operatore che cambia il nome di una relazione o dei suoi attributi.",
+    "example": "ρ(Manager)(Dipendenti) permette di unire la tabella a se stessa nel self join."
+  },
+  {
+    "term": "Logica a tre valori",
+    "definition": "Sistema di valutazione in cui un predicato può essere vero, falso o sconosciuto, a causa di NULL.",
+    "example": "Il confronto 5 = NULL risulta sconosciuto, non falso."
+  },
+  {
+    "term": "Modello concettuale",
+    "definition": "Descrizione ad alto livello dei dati e delle loro relazioni, indipendente dal sistema di gestione scelto.",
+    "example": "Il diagramma entità-relazione mostra clienti, ordini e prodotti senza tabelle né chiavi."
+  },
+  {
+    "term": "Modello logico",
+    "definition": "Rappresentazione dello schema nel modello dei dati adottato, come tabelle e chiavi relazionali.",
+    "example": "Il modello concettuale viene tradotto in tabelle con chiavi primarie ed esterne."
+  },
+  {
+    "term": "Modello fisico",
+    "definition": "Descrizione di come i dati sono memorizzati: tipi, indici, partizioni e spazio su disco.",
+    "example": "Si sceglie un indice B-tree su data_ordine e una partizione mensile."
+  },
+  {
+    "term": "Diagramma entità-relazione",
+    "definition": "Rappresentazione grafica di entità, attributi e associazioni usata nella progettazione concettuale.",
+    "example": "Il rettangolo Cliente è collegato da una relazione «effettua» al rettangolo Ordine."
+  },
+  {
+    "term": "Attributo composto",
+    "definition": "Attributo costituito da più componenti con significato proprio.",
+    "example": "L'indirizzo è composto da via, civico, CAP e città."
+  },
+  {
+    "term": "Attributo multivalore",
+    "definition": "Attributo che può assumere più valori per la stessa istanza di entità.",
+    "example": "Un cliente può avere più numeri di telefono."
+  },
+  {
+    "term": "Attributo derivato",
+    "definition": "Attributo il cui valore si calcola da altri dati e non è memorizzato come informazione indipendente.",
+    "example": "L'età si ricava dalla data di nascita e dalla data odierna."
+  },
+  {
+    "term": "Cardinalità minima e massima",
+    "definition": "Coppia che indica il numero minimo e massimo di istanze di un'entità che partecipano a un'associazione.",
+    "example": "Un ordine ha cardinalità (1, N) con le righe: almeno una e potenzialmente molte."
+  },
+  {
+    "term": "Partecipazione totale",
+    "definition": "Vincolo per cui ogni istanza di un'entità deve partecipare ad almeno un'associazione.",
+    "example": "Ogni ordine deve appartenere a un cliente."
+  },
+  {
+    "term": "Partecipazione parziale",
+    "definition": "Vincolo che consente a istanze di un'entità di non partecipare all'associazione.",
+    "example": "Un cliente può non avere ancora alcun ordine."
+  },
+  {
+    "term": "Associazione ricorsiva",
+    "definition": "Associazione che coinvolge più volte la stessa entità con ruoli diversi.",
+    "example": "Un dipendente ha come responsabile un altro dipendente."
+  },
+  {
+    "term": "Associazione ternaria",
+    "definition": "Associazione che coinvolge simultaneamente tre entità.",
+    "example": "Docente, corso e aula sono legati in una lezione programmata."
+  },
+  {
+    "term": "Attributo di associazione",
+    "definition": "Attributo che descrive l'associazione stessa e non una delle entità coinvolte.",
+    "example": "La quantità appartiene all'associazione tra Ordine e Prodotto."
+  },
+  {
+    "term": "Identificatore esterno",
+    "definition": "Identificazione di un'entità che richiede anche la chiave di un'entità collegata.",
+    "example": "Il numero di riga d'ordine è univoco solo insieme all'ordine di appartenenza."
+  },
+  {
+    "term": "Generalizzazione",
+    "definition": "Astrazione che raccoglie le caratteristiche comuni di più entità in un'entità più generale.",
+    "example": "Cliente privato e Cliente azienda sono specializzazioni di Cliente."
+  },
+  {
+    "term": "Specializzazione",
+    "definition": "Definizione di sottoentità che ereditano gli attributi di un'entità più generale e aggiungono i propri.",
+    "example": "Manager e Tecnico estendono Dipendente con attributi specifici."
+  },
+  {
+    "term": "Specializzazione disgiunta",
+    "definition": "Gerarchia in cui un'istanza può appartenere a una sola sottoentità.",
+    "example": "Un veicolo è auto oppure moto, non entrambe."
+  },
+  {
+    "term": "Specializzazione sovrapposta",
+    "definition": "Gerarchia in cui un'istanza può appartenere a più sottoentità contemporaneamente.",
+    "example": "Una persona può essere sia studente sia docente."
+  },
+  {
+    "term": "Specializzazione totale",
+    "definition": "Gerarchia in cui ogni istanza dell'entità generale appartiene ad almeno una sottoentità.",
+    "example": "Ogni pagamento è con carta oppure con bonifico."
+  },
+  {
+    "term": "Eliminazione delle generalizzazioni",
+    "definition": "Passo di ristrutturazione che traduce le gerarchie in tabelle, tramite accorpamento verso l'alto o verso il basso.",
+    "example": "La gerarchia Veicolo viene realizzata con una sola tabella e una colonna tipo."
+  },
+  {
+    "term": "Analisi delle ridondanze",
+    "definition": "Valutazione dei dati derivabili da altri, per decidere se mantenerli o eliminarli.",
+    "example": "Si decide se conservare il totale d'ordine o calcolarlo dalle righe."
+  },
+  {
+    "term": "Anomalia di inserimento",
+    "definition": "Impossibilità di registrare un dato se non ne esiste un altro non correlato, per cattiva progettazione.",
+    "example": "In una tabella unica di corsi e docenti non si può inserire un docente senza corso."
+  },
+  {
+    "term": "Anomalia di cancellazione",
+    "definition": "Perdita involontaria di informazioni quando si elimina un dato legato ad altri.",
+    "example": "Cancellando l'ultimo corso di un docente scompaiono anche i suoi dati anagrafici."
+  },
+  {
+    "term": "Anomalia di modifica",
+    "definition": "Incoerenza dovuta al dover aggiornare lo stesso dato in più righe.",
+    "example": "Cambiando l'indirizzo di un fornitore in una riga ma non nelle altre, il dato diventa contraddittorio."
+  },
+  {
+    "term": "Superchiave",
+    "definition": "Insieme di attributi che identifica univocamente le tuple, anche con attributi superflui.",
+    "example": "La coppia (id, email) è superchiave, anche se id da solo basterebbe."
+  },
+  {
+    "term": "Attributo primo",
+    "definition": "Attributo che fa parte di almeno una chiave candidata.",
+    "example": "In una tabella con chiave (ordine, prodotto), entrambi sono attributi primi."
+  },
+  {
+    "term": "Assiomi di Armstrong",
+    "definition": "Regole di inferenza (riflessività, aumento, transitività) che permettono di derivare tutte le dipendenze funzionali.",
+    "example": "Da A→B e B→C si deduce A→C per transitività."
+  },
+  {
+    "term": "Chiusura di un insieme di attributi",
+    "definition": "Insieme di tutti gli attributi determinati funzionalmente da un dato insieme.",
+    "example": "Con la chiusura di {codice} si trovano nome e prezzo se codice li determina."
+  },
+  {
+    "term": "Copertura minimale",
+    "definition": "Insieme equivalente e ridotto di dipendenze funzionali, senza ridondanze.",
+    "example": "Si eliminano le dipendenze derivabili dalle altre prima di decomporre lo schema."
+  },
+  {
+    "term": "Decomposizione senza perdita",
+    "definition": "Scomposizione di una relazione tale che la ricomposizione tramite join restituisca esattamente la relazione originale.",
+    "example": "Dividendo Ordini in Ordini e Clienti, il join ricostruisce tutte e sole le righe iniziali."
+  },
+  {
+    "term": "Conservazione delle dipendenze",
+    "definition": "Proprietà di una decomposizione per cui tutte le dipendenze originarie restano verificabili sulle relazioni risultanti.",
+    "example": "Dopo la scomposizione, ogni dipendenza può essere controllata senza join."
+  },
+  {
+    "term": "Dipendenza multivalore",
+    "definition": "Situazione in cui due insiemi di attributi indipendenti dipendono dallo stesso attributo, generando combinazioni ridondanti.",
+    "example": "Un docente ha più materie e più libri indipendenti; la tabella unica ripete tutte le combinazioni."
+  },
+  {
+    "term": "Quarta forma normale (4NF)",
+    "definition": "Forma normale che richiede l'assenza di dipendenze multivalore non banali in aggiunta alla BCNF.",
+    "example": "La tabella docente-materie-libri si divide in due tabelle indipendenti."
+  },
+  {
+    "term": "Quinta forma normale (5NF)",
+    "definition": "Forma normale che elimina le dipendenze di join non implicate dalle chiavi candidate.",
+    "example": "Una relazione ternaria che si ricompone da tre proiezioni viene suddivisa in tre tabelle."
+  },
+  {
+    "term": "Schema a stella",
+    "definition": "Schema dimensionale con una tabella dei fatti centrale collegata a tabelle delle dimensioni denormalizzate.",
+    "example": "La tabella Vendite si collega a Prodotto, Cliente, Tempo e Negozio."
+  },
+  {
+    "term": "Schema a fiocco di neve",
+    "definition": "Variante dello schema a stella in cui le dimensioni sono normalizzate in più tabelle.",
+    "example": "La dimensione Prodotto si divide in Prodotto, Categoria e Reparto."
+  },
+  {
+    "term": "Tabella dei fatti",
+    "definition": "Tabella centrale di un modello dimensionale con misure numeriche e chiavi verso le dimensioni.",
+    "example": "Ogni riga registra quantità e importo di una vendita."
+  },
+  {
+    "term": "Tabella delle dimensioni",
+    "definition": "Tabella descrittiva che fornisce il contesto per analizzare i fatti.",
+    "example": "La dimensione Tempo contiene giorno, mese, trimestre e anno."
+  },
+  {
+    "term": "Granularità della tabella dei fatti",
+    "definition": "Livello di dettaglio rappresentato da una riga di fatti.",
+    "example": "Una riga per ogni riga di scontrino, non per scontrino intero."
+  },
+  {
+    "term": "Misura additiva",
+    "definition": "Misura che può essere sommata lungo tutte le dimensioni.",
+    "example": "L'importo venduto si somma per giorno, negozio o prodotto."
+  },
+  {
+    "term": "Misura semi-additiva",
+    "definition": "Misura sommabile solo rispetto ad alcune dimensioni.",
+    "example": "Il saldo di conto si somma tra conti ma non tra mesi."
+  },
+  {
+    "term": "Dimensione a variazione lenta",
+    "definition": "Dimensione i cui attributi cambiano raramente e di cui si decide se conservare la storia.",
+    "example": "Il cliente cambia città e si decide se mantenere l'indirizzo precedente."
+  },
+  {
+    "term": "SCD tipo 2",
+    "definition": "Strategia che conserva la storia aggiungendo una nuova riga a ogni cambiamento, con date di validità.",
+    "example": "Il cliente ha due righe: Milano fino al 2023 e Torino da allora."
+  },
+  {
+    "term": "SCD tipo 1",
+    "definition": "Strategia che sovrascrive il valore precedente senza conservare la storia.",
+    "example": "Una correzione ortografica del nome sostituisce il valore errato."
+  },
+  {
+    "term": "Chiave surrogata della dimensione",
+    "definition": "Identificativo artificiale usato nelle dimensioni al posto delle chiavi del sistema sorgente.",
+    "example": "Ogni versione del cliente ha un proprio id numerico generato dal data warehouse."
+  },
+  {
+    "term": "Dimensione degenerata",
+    "definition": "Attributo identificativo, come un numero documento, mantenuto nella tabella dei fatti senza una tabella di dimensione.",
+    "example": "Il numero di scontrino resta come colonna nella tabella Vendite."
+  },
+  {
+    "term": "Data vault",
+    "definition": "Metodologia di modellazione per data warehouse basata su hub, link e satelliti, orientata alla storicizzazione e all'integrazione.",
+    "example": "L'hub Cliente contiene la chiave di business, il satellite la storia degli attributi."
+  },
+  {
+    "term": "Ereditarietà a tabella unica",
+    "definition": "Mappatura di una gerarchia in una sola tabella con colonna discriminante e campi facoltativi.",
+    "example": "Tutti i veicoli sono in una tabella con colonna tipo e campi nulli quando non pertinenti."
+  },
+  {
+    "term": "Ereditarietà per classe",
+    "definition": "Mappatura che usa una tabella per la classe base e una per ogni sottoclasse, collegate dalla chiave.",
+    "example": "Persona contiene i dati comuni e Docente i soli campi specifici."
+  },
+  {
+    "term": "Ereditarietà per classe concreta",
+    "definition": "Mappatura che crea una tabella completa per ogni sottoclasse, senza una tabella della classe base.",
+    "example": "Auto e Moto hanno ciascuna tutte le colonne necessarie."
+  },
+  {
+    "term": "Lista di adiacenza",
+    "definition": "Rappresentazione di una gerarchia in cui ogni riga contiene il riferimento al padre.",
+    "example": "Categorie(id, padre_id) permette di costruire l'albero con una CTE ricorsiva."
+  },
+  {
+    "term": "Percorso materializzato",
+    "definition": "Rappresentazione di una gerarchia che memorizza per ogni nodo il percorso completo dalla radice.",
+    "example": "La categoria ha percorso /1/4/9/ e i discendenti si trovano con LIKE '/1/4/%'."
+  },
+  {
+    "term": "Insiemi annidati",
+    "definition": "Rappresentazione gerarchica con numeri sinistro e destro che delimitano i discendenti di ogni nodo.",
+    "example": "Un nodo con (2, 9) contiene tutti i nodi con valori compresi fra 2 e 9."
+  },
+  {
+    "term": "Tabella di chiusura",
+    "definition": "Tabella che memorizza tutte le coppie antenato-discendente di una gerarchia.",
+    "example": "Ogni nodo ha una riga per ciascun suo antenato, con la profondità."
+  },
+  {
+    "term": "Associazione polimorfica",
+    "definition": "Riferimento che può puntare a tabelle diverse tramite una colonna tipo e una colonna id, senza vincolo referenziale.",
+    "example": "Un commento può riferirsi a un articolo o a un prodotto indicandone tipo e id."
+  },
+  {
+    "term": "Modello bitemporale",
+    "definition": "Modello che conserva sia la validità di un fatto nel mondo reale sia il momento in cui il sistema lo ha registrato.",
+    "example": "Si ricostruisce che cosa sapevamo il 1° marzo sul prezzo valido dal 15 febbraio."
+  },
+  {
+    "term": "Dizionario dei dati",
+    "definition": "Documentazione di tabelle, colonne, tipi, vincoli e significato di business dei dati.",
+    "example": "Per la colonna stato_ordine elenca i valori ammessi e il loro significato."
+  },
+  {
+    "term": "Convenzione di nomenclatura",
+    "definition": "Regole per assegnare nomi coerenti a tabelle, colonne e vincoli.",
+    "example": "Le tabelle sono al plurale, le chiavi esterne hanno il suffisso _id."
+  },
+  {
+    "term": "Cardinalità di relazione e tabella ponte",
+    "definition": "Scelta di introdurre una tabella ponte quando una relazione molti-a-molti ha attributi propri.",
+    "example": "Iscrizioni(studente_id, corso_id, voto) collega studenti e corsi e porta il voto."
+  },
+  {
+    "term": "Calcolo relazionale",
+    "definition": "Linguaggio dichiarativo basato sulla logica dei predicati, che descrive il risultato desiderato senza indicare i passi per ottenerlo.",
+    "example": "L'espressione «le tuple t di Clienti con t.città = Roma» elenca i clienti romani senza specificare come cercarli."
+  },
+  {
+    "term": "INTEGER e SMALLINT",
+    "definition": "Tipi numerici interi a larghezza fissa, rispettivamente di 4 e 2 byte nella maggior parte dei sistemi.",
+    "example": "SMALLINT basta per il numero di figli; INTEGER per le quantità di magazzino."
+  },
+  {
+    "term": "BIGINT",
+    "definition": "Tipo intero a 8 byte, adatto a identificativi e contatori molto grandi.",
+    "example": "Gli id di una tabella di eventi con miliardi di righe sono BIGINT."
+  },
+  {
+    "term": "NUMERIC e DECIMAL",
+    "definition": "Tipi numerici esatti con precisione e scala dichiarate, adatti a importi monetari.",
+    "example": "NUMERIC(12,2) memorizza fino a 10 cifre intere e 2 decimali senza errori di arrotondamento."
+  },
+  {
+    "term": "FLOAT e DOUBLE PRECISION",
+    "definition": "Tipi numerici approssimati in virgola mobile, adatti a misure scientifiche ma non a importi.",
+    "example": "Sommando 0,1 dieci volte con FLOAT si può ottenere 0,9999999."
+  },
+  {
+    "term": "CHAR e VARCHAR",
+    "definition": "Tipi per stringhe: CHAR ha lunghezza fissa con riempimento, VARCHAR lunghezza variabile fino a un massimo.",
+    "example": "CHAR(2) per la sigla della provincia, VARCHAR(100) per il cognome."
+  },
+  {
+    "term": "TEXT",
+    "definition": "Tipo per stringhe di lunghezza non prefissata, usato per descrizioni e contenuti lunghi.",
+    "example": "La colonna note usa TEXT perché non ha un limite pratico di caratteri."
+  },
+  {
+    "term": "BOOLEAN",
+    "definition": "Tipo logico con valori vero, falso o sconosciuto (NULL).",
+    "example": "attivo BOOLEAN DEFAULT TRUE segna se l'utente è abilitato."
+  },
+  {
+    "term": "DATE",
+    "definition": "Tipo che memorizza una data di calendario senza orario.",
+    "example": "data_nascita DATE contiene 1990-05-12."
+  },
+  {
+    "term": "TIME",
+    "definition": "Tipo che memorizza un orario senza data.",
+    "example": "apertura TIME contiene 08:30:00."
+  },
+  {
+    "term": "TIMESTAMP",
+    "definition": "Tipo che memorizza data e ora, senza informazioni sul fuso orario.",
+    "example": "creato_il TIMESTAMP registra 2025-03-14 09:30:00."
+  },
+  {
+    "term": "TIMESTAMP WITH TIME ZONE",
+    "definition": "Tipo che rappresenta un istante assoluto, normalizzato rispetto al fuso orario.",
+    "example": "Un evento registrato a Roma e uno a New York si confrontano correttamente nel tempo reale."
+  },
+  {
+    "term": "INTERVAL",
+    "definition": "Tipo che rappresenta una durata, come giorni, ore o mesi.",
+    "example": "data_ordine + INTERVAL '30 days' calcola la scadenza del pagamento."
+  },
+  {
+    "term": "UUID come tipo",
+    "definition": "Tipo nativo per identificativi a 128 bit, più compatto e rapido della stringa equivalente.",
+    "example": "La chiave primaria id UUID viene generata dall'applicazione."
+  },
+  {
+    "term": "BLOB",
+    "definition": "Tipo per grandi oggetti binari, come immagini o documenti.",
+    "example": "Un PDF di contratto è memorizzato in una colonna BLOB."
+  },
+  {
+    "term": "JSONB",
+    "definition": "Tipo di PostgreSQL che memorizza JSON in forma binaria indicizzabile.",
+    "example": "Un indice GIN su attributi JSONB velocizza la ricerca per chiave."
+  },
+  {
+    "term": "Tipo ARRAY",
+    "definition": "Tipo che memorizza un elenco di valori in una singola colonna.",
+    "example": "tag TEXT[] contiene {'sport','offerta'}."
+  },
+  {
+    "term": "Tipo ENUM",
+    "definition": "Tipo che limita i valori a un insieme di etichette predefinite.",
+    "example": "stato ENUM('nuovo','pagato','spedito') impedisce valori non previsti."
+  },
+  {
+    "term": "Collation",
+    "definition": "Insieme di regole per confrontare e ordinare le stringhe, con sensibilità a maiuscole, accenti e lingua.",
+    "example": "Con collation italiana, «è» viene ordinato vicino a «e»."
+  },
+  {
+    "term": "Set di caratteri",
+    "definition": "Insieme di caratteri e codifica con cui il database memorizza i testi.",
+    "example": "UTF-8 consente di memorizzare lettere accentate e ideogrammi."
+  },
+  {
+    "term": "Tipo dominio definito dall'utente",
+    "definition": "Tipo derivato da uno esistente con vincoli e valore predefinito riutilizzabili.",
+    "example": "CREATE DOMAIN codice_fiscale AS CHAR(16) CHECK (...) uniforma il controllo su tutte le colonne."
+  },
+  {
+    "term": "Colonna generata",
+    "definition": "Colonna il cui valore è calcolato automaticamente da altre colonne della stessa riga.",
+    "example": "totale GENERATED ALWAYS AS (quantita * prezzo) STORED."
+  },
+  {
+    "term": "Colonna identity",
+    "definition": "Colonna numerica che genera automaticamente valori crescenti all'inserimento.",
+    "example": "id INTEGER GENERATED ALWAYS AS IDENTITY assegna 1, 2, 3 senza intervento dell'applicazione."
+  },
+  {
+    "term": "AUTO_INCREMENT",
+    "definition": "Attributo di MySQL che assegna automaticamente valori crescenti a una colonna chiave.",
+    "example": "Dopo l'ultimo id 120, il nuovo inserimento riceve 121."
+  },
+  {
+    "term": "Vincolo di esclusione",
+    "definition": "Vincolo di PostgreSQL che impedisce che due righe abbiano valori in conflitto secondo un operatore.",
+    "example": "Impedisce che due prenotazioni sulla stessa sala abbiano intervalli sovrapposti."
+  },
+  {
+    "term": "Vincolo differibile",
+    "definition": "Vincolo che può essere verificato alla fine della transazione anziché a ogni istruzione.",
+    "example": "Si inseriscono due righe che si riferiscono a vicenda e il controllo avviene al commit."
+  },
+  {
+    "term": "CONSTRAINT con nome",
+    "definition": "Definizione di un vincolo con un nome esplicito, utile per messaggi e modifiche successive.",
+    "example": "CONSTRAINT ck_prezzo_positivo CHECK (prezzo > 0) si riconosce negli errori."
+  },
+  {
+    "term": "ALTER TABLE ADD COLUMN",
+    "definition": "Istruzione che aggiunge una colonna a una tabella esistente.",
+    "example": "ALTER TABLE clienti ADD COLUMN telefono VARCHAR(20)."
+  },
+  {
+    "term": "ALTER TABLE DROP COLUMN",
+    "definition": "Istruzione che elimina una colonna e i suoi dati.",
+    "example": "ALTER TABLE clienti DROP COLUMN fax rimuove un campo non più usato."
+  },
+  {
+    "term": "ALTER COLUMN TYPE",
+    "definition": "Istruzione che cambia il tipo di una colonna, con eventuale conversione dei dati.",
+    "example": "ALTER TABLE prodotti ALTER COLUMN prezzo TYPE NUMERIC(12,2)."
+  },
+  {
+    "term": "RENAME COLUMN",
+    "definition": "Istruzione che cambia il nome di una colonna senza alterarne i dati.",
+    "example": "ALTER TABLE ordini RENAME COLUMN data TO data_ordine."
+  },
+  {
+    "term": "CREATE TABLE AS",
+    "definition": "Istruzione che crea una tabella a partire dal risultato di una query.",
+    "example": "CREATE TABLE ordini_2024 AS SELECT * FROM ordini WHERE anno = 2024."
+  },
+  {
+    "term": "CREATE TEMPORARY TABLE",
+    "definition": "Istruzione che crea una tabella visibile solo alla sessione e rimossa alla sua chiusura.",
+    "example": "Una tabella temporanea contiene risultati intermedi di un'elaborazione lunga."
+  },
+  {
+    "term": "IF NOT EXISTS",
+    "definition": "Clausola che evita errori se l'oggetto da creare esiste già.",
+    "example": "CREATE TABLE IF NOT EXISTS log_accessi (...) è sicuro da rieseguire."
+  },
+  {
+    "term": "CREATE SCHEMA",
+    "definition": "Istruzione che crea uno spazio di nomi per raggruppare tabelle e oggetti.",
+    "example": "Lo schema contabilita contiene le tabelle fatture e pagamenti."
+  },
+  {
+    "term": "Search path",
+    "definition": "Elenco ordinato di schemi in cui il database cerca gli oggetti non qualificati.",
+    "example": "SET search_path TO contabilita, public consente di scrivere SELECT * FROM fatture."
+  },
+  {
+    "term": "Nome qualificato",
+    "definition": "Riferimento a un oggetto con schema e nome.",
+    "example": "contabilita.fatture identifica con precisione la tabella."
+  },
+  {
+    "term": "Identificatore tra virgolette",
+    "definition": "Nome racchiuso tra virgolette doppie che ne mantiene maiuscole e caratteri speciali.",
+    "example": "\"Data Ordine\" è un nome valido ma obbliga a scriverlo sempre allo stesso modo."
+  },
+  {
+    "term": "Commento su oggetto",
+    "definition": "Annotazione descrittiva associata a tabelle o colonne, consultabile dal catalogo.",
+    "example": "COMMENT ON COLUMN ordini.stato IS 'Stato di avanzamento'."
+  },
+  {
+    "term": "Information schema",
+    "definition": "Insieme standard di viste che descrivono tabelle, colonne e vincoli del database.",
+    "example": "SELECT column_name FROM information_schema.columns WHERE table_name = 'ordini'."
+  },
+  {
+    "term": "Catalogo di sistema",
+    "definition": "Tabelle interne in cui il DBMS conserva i metadati degli oggetti.",
+    "example": "pg_class elenca tabelle e indici in PostgreSQL."
+  },
+  {
+    "term": "Sequenza",
+    "definition": "Oggetto che genera numeri progressivi, usabile da più tabelle.",
+    "example": "CREATE SEQUENCE numero_fattura START 1000 produce 1000, 1001, 1002."
+  },
+  {
+    "term": "nextval e currval",
+    "definition": "Funzioni che restituiscono il prossimo e l'ultimo valore ottenuto da una sequenza nella sessione.",
+    "example": "SELECT nextval('numero_fattura') assegna il numero a una nuova fattura."
+  },
+  {
+    "term": "Tabella partizionata dichiarativa",
+    "definition": "Tabella suddivisa in partizioni definite in modo esplicito per intervallo, lista o hash.",
+    "example": "CREATE TABLE eventi PARTITION BY RANGE (data) separa i dati per mese."
+  },
+  {
+    "term": "Tabella ereditata",
+    "definition": "Tabella che eredita colonne e struttura da un'altra, caratteristica di PostgreSQL.",
+    "example": "La tabella log_errori eredita da log e aggiunge il campo stack."
+  },
+  {
+    "term": "Tabella esterna",
+    "definition": "Tabella che espone come righe dati residenti fuori dal database, ad esempio in un file o in un altro server.",
+    "example": "Una tabella esterna legge un CSV senza importarlo."
+  },
+  {
+    "term": "Tabella senza log",
+    "definition": "Tabella che non scrive nel registro delle transazioni, più veloce ma non recuperabile dopo un crash.",
+    "example": "Una tabella di staging ricreabile è definita UNLOGGED."
+  },
+  {
+    "term": "Comando DROP CASCADE",
+    "definition": "Eliminazione di un oggetto insieme a tutti quelli che ne dipendono.",
+    "example": "DROP TABLE clienti CASCADE rimuove anche le chiavi esterne che la riferiscono."
+  },
+  {
+    "term": "Comando RESTRICT",
+    "definition": "Opzione che impedisce di eliminare un oggetto se altri dipendono da esso.",
+    "example": "DROP TABLE clienti RESTRICT fallisce se esistono ordini collegati."
+  },
+  {
+    "term": "Ordine di creazione degli oggetti",
+    "definition": "Sequenza con cui creare tabelle e vincoli in modo che i riferimenti esistano già.",
+    "example": "Si crea Clienti prima di Ordini, che ha una chiave esterna verso Clienti."
+  },
+  {
+    "term": "Script di creazione dello schema",
+    "definition": "File SQL versionato che ricrea la struttura del database da zero.",
+    "example": "schema.sql viene eseguito in un database vuoto per l'ambiente di test."
+  },
+  {
+    "term": "Valore predefinito calcolato",
+    "definition": "Default ottenuto da un'espressione o funzione al momento dell'inserimento.",
+    "example": "creato_il TIMESTAMP DEFAULT CURRENT_TIMESTAMP registra l'istante di creazione."
+  },
+  {
+    "term": "CURRENT_TIMESTAMP",
+    "definition": "Funzione che restituisce data e ora correnti della transazione.",
+    "example": "INSERT INTO log (evento, quando) VALUES ('login', CURRENT_TIMESTAMP)."
+  },
+  {
+    "term": "Colonna di versione di riga",
+    "definition": "Colonna incrementata a ogni modifica, usata per rilevare aggiornamenti concorrenti.",
+    "example": "UPDATE ... WHERE id = 5 AND versione = 3 fallisce se un altro ha già modificato."
+  },
+  {
+    "term": "Campi di audit standard",
+    "definition": "Colonne ricorrenti che registrano creazione e ultima modifica di una riga.",
+    "example": "creato_il, creato_da, modificato_il e modificato_da su ogni tabella principale."
+  },
+  {
+    "term": "Eliminazione logica con indice parziale",
+    "definition": "Combinazione di cancellazione logica e indice che considera solo le righe attive.",
+    "example": "UNIQUE (email) WHERE eliminato_il IS NULL permette di riusare l'email dopo l'eliminazione."
+  },
+  {
+    "term": "Chiave esterna composta",
+    "definition": "Chiave esterna formata da più colonne che riferisce una chiave composta.",
+    "example": "(ordine_id, riga) in Consegne riferisce (ordine_id, riga) in RigheOrdine."
+  },
+  {
+    "term": "Chiave esterna autoreferenziale",
+    "definition": "Chiave esterna che punta alla stessa tabella in cui è definita.",
+    "example": "Dipendenti.responsabile_id riferisce Dipendenti.id."
+  },
+  {
+    "term": "Riferimento a una chiave non primaria",
+    "definition": "Chiave esterna che punta a una colonna con vincolo UNIQUE e non alla chiave primaria.",
+    "example": "Ordini.codice_cliente riferisce Clienti.codice, che è unico."
+  },
+  {
+    "term": "Cicli di dipendenza tra tabelle",
+    "definition": "Situazione in cui due tabelle si riferiscono a vicenda con chiavi esterne, complicando inserimenti ed eliminazioni.",
+    "example": "Reparti.direttore_id e Dipendenti.reparto_id si richiamano a vicenda."
+  },
+  {
+    "term": "Cardinalità imposta da vincoli",
+    "definition": "Uso di UNIQUE e NOT NULL per garantire che un'associazione sia effettivamente uno-a-uno.",
+    "example": "UNIQUE su profilo.utente_id assicura un solo profilo per utente."
+  },
+  {
+    "term": "Numero massimo di colonne",
+    "definition": "Limite tecnico del DBMS sul numero di colonne di una tabella.",
+    "example": "Una tabella con centinaia di colonne è spesso segno di cattiva normalizzazione."
+  },
+  {
+    "term": "Larghezza di riga",
+    "definition": "Dimensione totale in byte di una riga, che incide su pagine, cache e prestazioni.",
+    "example": "Spostare le colonne grandi in un'altra tabella mantiene le righe principali leggere."
+  },
+  {
+    "term": "TOAST",
+    "definition": "Meccanismo di PostgreSQL che memorizza i valori molto grandi fuori dalla pagina principale.",
+    "example": "Un testo di 1 MB è compresso e salvato in un'area separata, richiamata solo quando serve."
+  },
+  {
+    "term": "Ordine logico di valutazione di una query",
+    "definition": "Sequenza concettuale con cui si valutano le clausole: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.",
+    "example": "Per questo un alias definito in SELECT non è utilizzabile in WHERE, ma lo è spesso in ORDER BY."
+  },
+  {
+    "term": "SELECT *",
+    "definition": "Selezione di tutte le colonne di una tabella, comoda in esplorazione ma fragile nel codice applicativo.",
+    "example": "Aggiungere una colonna con dati pesanti rallenta ogni query che usa SELECT *."
+  },
+  {
+    "term": "Alias di colonna",
+    "definition": "Nome alternativo assegnato a un'espressione nel risultato.",
+    "example": "SELECT prezzo * quantita AS totale_riga FROM righe."
+  },
+  {
+    "term": "DISTINCT ON",
+    "definition": "Estensione di PostgreSQL che mantiene la prima riga di ciascun gruppo in base all'ordinamento indicato.",
+    "example": "SELECT DISTINCT ON (cliente_id) * FROM ordini ORDER BY cliente_id, data DESC restituisce l'ultimo ordine di ogni cliente."
+  },
+  {
+    "term": "UNION ALL",
+    "definition": "Operatore che concatena i risultati di due query mantenendo i duplicati, più veloce di UNION.",
+    "example": "Si uniscono gli ordini del 2023 e del 2024 senza il costo dell'eliminazione dei duplicati."
+  },
+  {
+    "term": "FETCH FIRST",
+    "definition": "Clausola standard che limita il numero di righe restituite.",
+    "example": "FETCH FIRST 10 ROWS ONLY dopo ORDER BY restituisce i primi dieci risultati."
+  },
+  {
+    "term": "TOP",
+    "definition": "Clausola di SQL Server che limita il numero di righe restituite.",
+    "example": "SELECT TOP 5 nome FROM prodotti ORDER BY prezzo DESC."
+  },
+  {
+    "term": "NULLS FIRST e NULLS LAST",
+    "definition": "Opzioni di ordinamento che stabiliscono dove collocare i valori NULL.",
+    "example": "ORDER BY scadenza ASC NULLS LAST mette per ultimi gli impegni senza scadenza."
+  },
+  {
+    "term": "ILIKE",
+    "definition": "Operatore di PostgreSQL per confronti di pattern senza distinzione tra maiuscole e minuscole.",
+    "example": "nome ILIKE 'mar%' trova Marco, MARIA e marta."
+  },
+  {
+    "term": "Carattere ESCAPE in LIKE",
+    "definition": "Opzione che permette di cercare letteralmente i caratteri jolly % e _.",
+    "example": "LIKE '50\\%%' ESCAPE '\\' trova le stringhe che iniziano con «50%»."
+  },
+  {
+    "term": "Espressioni regolari in SQL",
+    "definition": "Operatori che confrontano stringhe con pattern regolari, come ~ in PostgreSQL o REGEXP in MySQL.",
+    "example": "email ~ '^[a-z0-9._-]+@[a-z.-]+$' filtra gli indirizzi con un formato plausibile."
+  },
+  {
+    "term": "ANY e ALL",
+    "definition": "Operatori che confrontano un valore con ciascun elemento di un insieme, richiedendo che uno o tutti soddisfino il confronto.",
+    "example": "prezzo > ALL (SELECT prezzo FROM prodotti WHERE categoria = 'A') seleziona i più cari della categoria A."
+  },
+  {
+    "term": "Trappola di NOT IN con NULL",
+    "definition": "Comportamento per cui NOT IN restituisce nessuna riga se l'elenco contiene un NULL.",
+    "example": "NOT IN (SELECT codice FROM esclusi) non restituisce nulla se esclusi.codice contiene NULL."
+  },
+  {
+    "term": "Anti-join",
+    "definition": "Query che restituisce le righe di una tabella prive di corrispondenza in un'altra, tipicamente con NOT EXISTS o LEFT JOIN ... IS NULL.",
+    "example": "I clienti senza ordini si ottengono con NOT EXISTS su Ordini."
+  },
+  {
+    "term": "Semi-join",
+    "definition": "Query che restituisce le righe di una tabella per cui esiste almeno una corrispondenza in un'altra, senza duplicarle.",
+    "example": "WHERE EXISTS (SELECT 1 FROM ordini ...) restituisce ogni cliente una sola volta."
+  },
+  {
+    "term": "LATERAL",
+    "definition": "Costrutto che permette a una sottoquery in FROM di riferirsi alle colonne delle tabelle precedenti.",
+    "example": "Per ogni cliente, una sottoquery LATERAL recupera i suoi tre ordini più recenti."
+  },
+  {
+    "term": "CROSS APPLY",
+    "definition": "Operatore di SQL Server che applica una funzione o sottoquery a ogni riga di una tabella, come LATERAL.",
+    "example": "CROSS APPLY richiama una funzione che restituisce le righe di dettaglio per ogni ordine."
+  },
+  {
+    "term": "Clausola USING",
+    "definition": "Forma abbreviata di join che unisce sulla base di colonne con lo stesso nome.",
+    "example": "FROM ordini JOIN clienti USING (cliente_id)."
+  },
+  {
+    "term": "Join con condizione non di uguaglianza",
+    "definition": "Join che usa disuguaglianze o intervalli anziché l'uguaglianza.",
+    "example": "Si associa ogni vendita alla fascia di sconto con quantita BETWEEN da AND a."
+  },
+  {
+    "term": "Ordine di valutazione dei join",
+    "definition": "Sequenza con cui l'ottimizzatore combina le tabelle, che incide sul costo ma non sul risultato per i join interni.",
+    "example": "Con tre tabelle, partire da quella filtrata riduce i risultati intermedi."
+  },
+  {
+    "term": "COUNT(*) e COUNT(colonna)",
+    "definition": "COUNT(*) conta tutte le righe, COUNT(colonna) conta solo i valori non nulli.",
+    "example": "Se 3 clienti su 10 non hanno telefono, COUNT(telefono) restituisce 7."
+  },
+  {
+    "term": "Aggregazione con FILTER",
+    "definition": "Clausola che limita le righe considerate da una funzione di aggregazione.",
+    "example": "COUNT(*) FILTER (WHERE stato = 'pagato') conta solo gli ordini pagati."
+  },
+  {
+    "term": "ARRAY_AGG",
+    "definition": "Funzione di aggregazione che raccoglie i valori di un gruppo in un array.",
+    "example": "ARRAY_AGG(nome ORDER BY nome) restituisce l'elenco dei prodotti per categoria."
+  },
+  {
+    "term": "JSON_AGG",
+    "definition": "Funzione che aggrega le righe di un gruppo in un array JSON.",
+    "example": "Ogni ordine viene restituito con le sue righe come array JSON annidato."
+  },
+  {
+    "term": "STDDEV e VARIANCE",
+    "definition": "Funzioni di aggregazione statistica per deviazione standard e varianza.",
+    "example": "STDDEV(importo) misura la dispersione degli importi di vendita."
+  },
+  {
+    "term": "Percentile e mediana",
+    "definition": "Funzioni che restituiscono il valore sotto cui cade una data frazione dei dati, come PERCENTILE_CONT(0.5).",
+    "example": "PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY stipendio) restituisce lo stipendio mediano."
+  },
+  {
+    "term": "Funzione di correlazione",
+    "definition": "Funzione statistica che misura la relazione lineare tra due colonne numeriche, come CORR.",
+    "example": "CORR(prezzo, vendite) segnala che a prezzi più alti corrispondono meno vendite."
+  },
+  {
+    "term": "NTILE",
+    "definition": "Funzione finestra che divide le righe ordinate in un numero fisso di gruppi di dimensioni quasi uguali.",
+    "example": "NTILE(4) assegna ogni cliente a un quartile di spesa."
+  },
+  {
+    "term": "PERCENT_RANK e CUME_DIST",
+    "definition": "Funzioni finestra che esprimono la posizione relativa di una riga come frazione dell'insieme.",
+    "example": "PERCENT_RANK mostra che un risultato è nel 90 per cento superiore."
+  },
+  {
+    "term": "NTH_VALUE",
+    "definition": "Funzione finestra che restituisce il valore della riga in una posizione specifica della finestra.",
+    "example": "NTH_VALUE(prezzo, 2) OVER (...) restituisce il secondo prezzo più alto."
+  },
+  {
+    "term": "ROWS e RANGE nel frame",
+    "definition": "ROWS si basa sulla posizione fisica delle righe, RANGE sui valori di ordinamento con eventuali pari merito.",
+    "example": "ROWS BETWEEN 2 PRECEDING AND CURRENT ROW considera esattamente tre righe."
+  },
+  {
+    "term": "Frame GROUPS",
+    "definition": "Frame che considera gruppi di righe con pari valore di ordinamento.",
+    "example": "GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW include le righe del giorno corrente e del precedente."
+  },
+  {
+    "term": "Somma cumulativa",
+    "definition": "Totale progressivo calcolato con una funzione finestra ordinata.",
+    "example": "SUM(importo) OVER (ORDER BY data) mostra l'incasso cumulato giorno per giorno."
+  },
+  {
+    "term": "Media mobile",
+    "definition": "Media calcolata su una finestra scorrevole di righe adiacenti.",
+    "example": "AVG(vendite) OVER (ORDER BY giorno ROWS 6 PRECEDING) calcola la media degli ultimi sette giorni."
+  },
+  {
+    "term": "Gaps and islands",
+    "definition": "Problema classico di individuare sequenze consecutive e interruzioni in una serie ordinata.",
+    "example": "Si trovano i periodi consecutivi di accesso di un utente sottraendo ROW_NUMBER dalla data."
+  },
+  {
+    "term": "Top-N per gruppo",
+    "definition": "Selezione dei primi N elementi di ogni gruppo, di solito con ROW_NUMBER e un filtro.",
+    "example": "I tre prodotti più venduti di ogni categoria si ottengono con ROW_NUMBER() OVER (PARTITION BY categoria ...)."
+  },
+  {
+    "term": "Deduplicazione con ROW_NUMBER",
+    "definition": "Eliminazione dei duplicati mantenendo una sola riga per chiave, scelta con un criterio di ordinamento.",
+    "example": "Si numerano le righe con stessa email e si eliminano quelle con numero maggiore di 1."
+  },
+  {
+    "term": "Sessionizzazione",
+    "definition": "Raggruppamento di eventi in sessioni in base a intervalli di inattività.",
+    "example": "Eventi dello stesso utente separati da più di 30 minuti iniziano una nuova sessione."
+  },
+  {
+    "term": "generate_series",
+    "definition": "Funzione che produce una sequenza di numeri o date da usare come tabella.",
+    "example": "generate_series('2025-01-01', '2025-01-31', '1 day') produce tutti i giorni di gennaio."
+  },
+  {
+    "term": "Tabella calendario",
+    "definition": "Tabella di supporto con una riga per ogni data e attributi come settimana, festività e trimestre.",
+    "example": "Si fa LEFT JOIN con il calendario per mostrare anche i giorni senza vendite."
+  },
+  {
+    "term": "CTE ricorsiva per gerarchie",
+    "definition": "Uso di una CTE ricorsiva per percorrere strutture ad albero come organigrammi o categorie.",
+    "example": "Partendo dal direttore, ogni passo aggiunge i dipendenti subordinati."
+  },
+  {
+    "term": "CTE ricorsiva per grafi",
+    "definition": "Uso di CTE ricorsive per esplorare percorsi in un grafo, con controllo dei cicli.",
+    "example": "Si trovano i collegamenti tra città con al massimo tre tappe, evitando di tornare su nodi già visitati."
+  },
+  {
+    "term": "Data-modifying CTE",
+    "definition": "CTE che contiene INSERT, UPDATE o DELETE, usabile per concatenare modifiche in una sola istruzione.",
+    "example": "Si elimina una riga e si inserisce la copia in una tabella di archivio con un unico comando."
+  },
+  {
+    "term": "RETURNING",
+    "definition": "Clausola che restituisce le righe inserite, aggiornate o eliminate dall'istruzione.",
+    "example": "INSERT INTO ordini (...) VALUES (...) RETURNING id restituisce il nuovo identificativo."
+  },
+  {
+    "term": "INSERT ... ON CONFLICT",
+    "definition": "Costrutto di PostgreSQL che gestisce i conflitti su vincoli di unicità, ignorando o aggiornando la riga.",
+    "example": "ON CONFLICT (email) DO UPDATE SET nome = EXCLUDED.nome esegue un upsert."
+  },
+  {
+    "term": "INSERT multiriga",
+    "definition": "Inserimento di più righe con una sola istruzione, più efficiente di tante istruzioni singole.",
+    "example": "INSERT INTO tag (nome) VALUES ('a'), ('b'), ('c')."
+  },
+  {
+    "term": "UPDATE con FROM",
+    "definition": "Aggiornamento che usa altre tabelle per determinare le righe e i valori da modificare.",
+    "example": "UPDATE ordini SET stato = 'chiuso' FROM spedizioni WHERE ... aggiorna in base alle spedizioni consegnate."
+  },
+  {
+    "term": "DELETE con USING",
+    "definition": "Eliminazione che usa altre tabelle per determinare le righe da rimuovere.",
+    "example": "DELETE FROM ordini USING clienti WHERE ... elimina gli ordini dei clienti disattivati."
+  },
+  {
+    "term": "SELECT FOR UPDATE",
+    "definition": "Lettura che blocca le righe selezionate fino alla fine della transazione.",
+    "example": "SELECT * FROM conti WHERE id = 7 FOR UPDATE impedisce ad altri di modificare il saldo prima del commit."
+  },
+  {
+    "term": "SKIP LOCKED",
+    "definition": "Opzione che salta le righe già bloccate, utile per code di lavoro implementate su tabelle.",
+    "example": "Ogni worker preleva una riga libera con FOR UPDATE SKIP LOCKED."
+  },
+  {
+    "term": "NOWAIT",
+    "definition": "Opzione che fa fallire subito l'istruzione se le righe sono già bloccate, invece di attendere.",
+    "example": "SELECT ... FOR UPDATE NOWAIT restituisce errore se la riga è occupata."
+  },
+  {
+    "term": "VALUES come tabella",
+    "definition": "Costrutto che definisce una tabella inline con righe di valori costanti.",
+    "example": "FROM (VALUES (1,'A'), (2,'B')) AS t(id, nome)."
+  },
+  {
+    "term": "TABLESAMPLE",
+    "definition": "Clausola che restituisce un campione casuale di righe di una tabella.",
+    "example": "TABLESAMPLE BERNOULLI (1) estrae circa l'1 per cento delle righe."
+  },
+  {
+    "term": "Tabella derivata",
+    "definition": "Sottoquery nella clausola FROM trattata come una tabella con un alias.",
+    "example": "FROM (SELECT cliente_id, SUM(importo) AS totale FROM ordini GROUP BY cliente_id) t."
+  },
+  {
+    "term": "Sottoquery nella lista di selezione",
+    "definition": "Sottoquery scalare nell'elenco delle colonne che restituisce un solo valore per riga.",
+    "example": "SELECT nome, (SELECT COUNT(*) FROM ordini o WHERE o.cliente_id = c.id) AS n_ordini FROM clienti c."
+  },
+  {
+    "term": "Divisione relazionale in SQL",
+    "definition": "Query che trova le entità collegate a tutti gli elementi di un insieme, di solito con doppio NOT EXISTS o conteggi.",
+    "example": "Si trovano gli studenti iscritti a tutti i corsi obbligatori confrontando i conteggi."
+  },
+  {
+    "term": "Pivot con CASE",
+    "definition": "Trasformazione delle righe in colonne usando aggregazioni condizionali.",
+    "example": "SUM(CASE WHEN mese = 'gen' THEN importo END) produce una colonna per gennaio."
+  },
+  {
+    "term": "Unpivot",
+    "definition": "Trasformazione di colonne in righe, per normalizzare dati in forma larga.",
+    "example": "Le colonne q1, q2, q3 diventano righe con trimestre e valore."
+  },
+  {
+    "term": "UNNEST",
+    "definition": "Funzione che espande un array in righe.",
+    "example": "SELECT UNNEST(tag) FROM articoli restituisce una riga per ogni tag."
+  },
+  {
+    "term": "JSON_TABLE",
+    "definition": "Funzione standard che trasforma un documento JSON in righe e colonne relazionali.",
+    "example": "Un array di righe d'ordine in JSON diventa una tabella interrogabile."
+  },
+  {
+    "term": "Percorso JSON",
+    "definition": "Espressione che seleziona un elemento all'interno di un documento JSON.",
+    "example": "$.indirizzo.cap estrae il CAP dall'oggetto indirizzo."
+  },
+  {
+    "term": "Ricerca full-text nel database",
+    "definition": "Funzionalità che indicizza e interroga testi in base a parole e radici, con ordinamento per rilevanza.",
+    "example": "to_tsvector e to_tsquery trovano articoli che contengono «consegna» e «ritardo»."
+  },
+  {
+    "term": "Indice trigramma",
+    "definition": "Indice che scompone le stringhe in sequenze di tre caratteri per ricerche per similarità e LIKE.",
+    "example": "Consente di trovare «Pizzeria» anche con la ricerca «piceria»."
+  },
+  {
+    "term": "Funzione REPLACE e REGEXP_REPLACE",
+    "definition": "Funzioni che sostituiscono sottostringhe, con o senza espressioni regolari.",
+    "example": "REGEXP_REPLACE(telefono, '[^0-9]', '', 'g') lascia solo le cifre."
+  },
+  {
+    "term": "Funzioni di stringa",
+    "definition": "Funzioni che manipolano testi, come SUBSTRING, TRIM, UPPER e CONCAT.",
+    "example": "TRIM(UPPER(cognome)) normalizza lo spazio e le maiuscole del cognome."
+  },
+  {
+    "term": "Funzioni numeriche",
+    "definition": "Funzioni matematiche come ROUND, CEIL, FLOOR e MOD.",
+    "example": "ROUND(importo * 1.22, 2) calcola l'importo con IVA arrotondato."
+  },
+  {
+    "term": "Divisione intera",
+    "definition": "Operazione in cui il quoziente di due interi è troncato in alcuni sistemi.",
+    "example": "5 / 2 restituisce 2 in alcuni dialetti, quindi si converte un operando in NUMERIC."
+  },
+  {
+    "term": "EXTRACT",
+    "definition": "Funzione che estrae una parte di una data, come anno o mese.",
+    "example": "EXTRACT(YEAR FROM data_ordine) restituisce 2025."
+  },
+  {
+    "term": "DATE_TRUNC",
+    "definition": "Funzione che tronca una data o un timestamp a una certa precisione.",
+    "example": "DATE_TRUNC('month', data) raggruppa gli ordini per mese."
+  },
+  {
+    "term": "Differenza tra date",
+    "definition": "Calcolo dell'intervallo tra due date, con sintassi diversa nei vari sistemi.",
+    "example": "data_consegna - data_ordine restituisce i giorni di attesa."
+  },
+  {
+    "term": "Aritmetica sugli intervalli",
+    "definition": "Somma o sottrazione di intervalli a date e timestamp.",
+    "example": "CURRENT_DATE - INTERVAL '7 days' individua la stessa data della settimana scorsa."
+  },
+  {
+    "term": "Concatenazione e NULL",
+    "definition": "Comportamento per cui concatenare una stringa con NULL usando l'operatore standard dà NULL, mentre CONCAT ignora i NULL in alcuni sistemi.",
+    "example": "Se secondo_nome è NULL, la concatenazione standard di nome e secondo_nome restituisce NULL."
+  },
+  {
+    "term": "Identificativo di transazione",
+    "definition": "Numero assegnato dal motore a ogni transazione, usato per stabilire quali versioni di riga sono visibili.",
+    "example": "Una riga creata dalla transazione 5012 non è visibile a chi ha iniziato prima di essa."
+  },
+  {
+    "term": "Visibilità delle versioni di riga",
+    "definition": "Insieme di regole con cui il motore decide quale versione di una riga una transazione può vedere.",
+    "example": "Una lettura REPEATABLE READ continua a vedere la versione presente all'inizio, anche se altri hanno già fatto commit."
+  },
+  {
+    "term": "Versione morta (dead tuple)",
+    "definition": "Versione obsoleta di una riga che nessuna transazione attiva può più vedere, ma che occupa ancora spazio.",
+    "example": "Dopo un UPDATE la vecchia versione resta nella pagina finché VACUUM non la rimuove."
+  },
+  {
+    "term": "VACUUM",
+    "definition": "Operazione di PostgreSQL che recupera lo spazio delle versioni morte e aggiorna le mappe di visibilità.",
+    "example": "Un VACUUM periodico impedisce che le tabelle molto aggiornate si gonfino."
+  },
+  {
+    "term": "Autovacuum",
+    "definition": "Processo in background che avvia automaticamente VACUUM e ANALYZE in base all'attività delle tabelle.",
+    "example": "Dopo molti UPDATE, l'autovacuum ripulisce la tabella ordini senza intervento manuale."
+  },
+  {
+    "term": "Bloat di tabella e indice",
+    "definition": "Spazio sprecato da versioni morte e pagine semivuote che rallenta letture e backup.",
+    "example": "Una tabella di 2 GB ne occupa 10 perché non viene ripulita da mesi."
+  },
+  {
+    "term": "HOT update",
+    "definition": "Aggiornamento di PostgreSQL che non modifica colonne indicizzate e riusa la stessa pagina, evitando nuove voci negli indici.",
+    "example": "Aggiornare l'ultimo accesso di un utente senza indici su quel campo è un HOT update."
+  },
+  {
+    "term": "Wraparound degli identificativi di transazione",
+    "definition": "Rischio che il contatore a 32 bit dei transaction id si esaurisca, rendendo invisibili dati vecchi se non gestito.",
+    "example": "VACUUM FREEZE evita che le righe più vecchie sembrino future."
+  },
+  {
+    "term": "Undo log",
+    "definition": "Registro che conserva i valori precedenti delle modifiche, per annullare transazioni e ricostruire versioni passate.",
+    "example": "Se la transazione fa ROLLBACK, il motore ripristina i valori dallo undo."
+  },
+  {
+    "term": "Redo log",
+    "definition": "Registro delle modifiche già eseguite, usato per rifare operazioni dopo un crash.",
+    "example": "Dopo un riavvio improvviso il redo riapplica le modifiche non ancora scritte nei file dati."
+  },
+  {
+    "term": "Lock escalation",
+    "definition": "Conversione di molti lock di riga in un lock di tabella, per ridurre la memoria impiegata dal gestore dei lock.",
+    "example": "Un UPDATE su 100.000 righe in SQL Server può bloccare l'intera tabella."
+  },
+  {
+    "term": "Lock timeout",
+    "definition": "Tempo massimo di attesa per ottenere un lock, scaduto il quale l'istruzione fallisce.",
+    "example": "SET lock_timeout = '3s' evita che una migrazione attenda indefinitamente."
+  },
+  {
+    "term": "Gap lock",
+    "definition": "Lock su un intervallo tra valori di indice, che impedisce inserimenti nel vuoto.",
+    "example": "In InnoDB, una lettura con FOR UPDATE su un intervallo impedisce di inserire nuove righe in esso."
+  },
+  {
+    "term": "Next-key lock",
+    "definition": "Combinazione di lock su una riga di indice e sull'intervallo che la precede, usata da InnoDB per prevenire i fantasmi.",
+    "example": "Bloccando id = 10, si blocca anche lo spazio fra 5 e 10."
+  },
+  {
+    "term": "Lock predicativo",
+    "definition": "Lock su una condizione logica anziché su righe esistenti, che impedisce che nuove righe la soddisfino.",
+    "example": "Nessuno può inserire un ordine con stato 'aperto' per il cliente 7 mentre la lettura è protetta."
+  },
+  {
+    "term": "Advisory lock",
+    "definition": "Lock applicativo gestito dal database ma con significato deciso dall'applicazione.",
+    "example": "pg_advisory_lock(42) garantisce che un solo processo esegua la riconciliazione."
+  },
+  {
+    "term": "Conflitto tra lock",
+    "definition": "Situazione in cui due richieste non possono essere soddisfatte insieme e una deve attendere.",
+    "example": "Un lock esclusivo sulla stessa riga blocca qualsiasi altro lock, condiviso o esclusivo."
+  },
+  {
+    "term": "Convoglio di lock",
+    "definition": "Fenomeno in cui molte transazioni si accodano dietro a un lock tenuto a lungo, creando ritardi a catena.",
+    "example": "Una transazione lenta su una riga popolare fa attendere decine di richieste."
+  },
+  {
+    "term": "Grafo delle attese",
+    "definition": "Grafo che collega le transazioni in attesa a quelle che detengono i lock; un ciclo indica un deadlock.",
+    "example": "A attende B e B attende A: il motore rileva il ciclo e annulla una delle due."
+  },
+  {
+    "term": "Vittima del deadlock",
+    "definition": "Transazione scelta dal motore per essere annullata e sciogliere un deadlock.",
+    "example": "La transazione che ha fatto meno lavoro viene annullata con errore di deadlock."
+  },
+  {
+    "term": "Ordinamento dei lock",
+    "definition": "Pratica di acquisire i lock sempre nello stesso ordine per prevenire i deadlock.",
+    "example": "Il trasferimento blocca sempre prima il conto con id minore."
+  },
+  {
+    "term": "Ritentativo dopo errore di serializzazione",
+    "definition": "Strategia in cui l'applicazione ripete la transazione annullata per conflitto di concorrenza.",
+    "example": "Dopo l'errore 40001, il codice riprova la transazione fino a tre volte."
+  },
+  {
+    "term": "SELECT FOR SHARE",
+    "definition": "Lettura che impedisce ad altri di modificare le righe, ma consente letture e altri lock condivisi.",
+    "example": "Si blocca la riga del prodotto per assicurarsi che non venga eliminata durante l'inserimento di un ordine."
+  },
+  {
+    "term": "Isolamento read committed snapshot",
+    "definition": "Variante di READ COMMITTED basata su versioni di riga, che evita che le letture blocchino le scritture.",
+    "example": "In SQL Server RCSI elimina molti blocchi tra lettori e scrittori."
+  },
+  {
+    "term": "Transazione in sola lettura",
+    "definition": "Transazione dichiarata come non modificante, che consente al motore ottimizzazioni e riduce i conflitti.",
+    "example": "Un report usa START TRANSACTION READ ONLY per una lettura coerente."
+  },
+  {
+    "term": "Transazione autonoma",
+    "definition": "Transazione indipendente avviata all'interno di un'altra, che si conferma o annulla a prescindere dalla chiamante.",
+    "example": "Un log di errori viene scritto anche se la transazione principale fa rollback."
+  },
+  {
+    "term": "Transazione preparata",
+    "definition": "Transazione portata allo stato «pronta al commit» e conservata fino alla decisione del coordinatore.",
+    "example": "PREPARE TRANSACTION 'tx-77' precede COMMIT PREPARED in un commit a due fasi."
+  },
+  {
+    "term": "XA",
+    "definition": "Standard per coordinare transazioni distribuite tra più risorse tramite un gestore di transazioni.",
+    "example": "Un'applicazione Java conferma insieme database e coda di messaggi con una transazione XA."
+  },
+  {
+    "term": "Group commit",
+    "definition": "Tecnica che raggruppa più commit in un'unica scrittura su disco del log, aumentando il throughput.",
+    "example": "Cento transazioni concluse nello stesso istante condividono un solo fsync."
+  },
+  {
+    "term": "fsync",
+    "definition": "Chiamata di sistema che forza la scrittura dei dati dal buffer del sistema operativo al disco.",
+    "example": "Il commit è considerato durevole solo dopo che il log è stato sincronizzato con fsync."
+  },
+  {
+    "term": "Commit sincrono e asincrono",
+    "definition": "Scelta tra confermare dopo la scrittura durevole del log o subito, accettando di perdere gli ultimi commit in caso di crash.",
+    "example": "synchronous_commit = off accelera gli inserimenti di log non critici."
+  },
+  {
+    "term": "Numero di sequenza del log",
+    "definition": "Posizione monotona nel registro delle transazioni, usata per ripristino e replica.",
+    "example": "Una replica indica di aver applicato il log fino all'LSN 0/3A000120."
+  },
+  {
+    "term": "Segmento del WAL",
+    "definition": "File di dimensione fissa che compone il registro write-ahead.",
+    "example": "PostgreSQL ruota i segmenti da 16 MB e archivia quelli completati."
+  },
+  {
+    "term": "Checkpoint fuzzy",
+    "definition": "Checkpoint eseguito senza fermare le transazioni, che registra lo stato corrente delle pagine sporche.",
+    "example": "Il motore scrive gradualmente le pagine su disco mentre le richieste proseguono."
+  },
+  {
+    "term": "Pagina sporca",
+    "definition": "Pagina in memoria modificata ma non ancora scritta su disco.",
+    "example": "Dopo un UPDATE la pagina è sporca finché il checkpoint non la scrive."
+  },
+  {
+    "term": "Pagina strappata",
+    "definition": "Scrittura di una pagina interrotta a metà da un guasto, che lascia contenuto incoerente.",
+    "example": "Con page size del database maggiore del blocco del disco, un crash può lasciare una pagina parzialmente scritta."
+  },
+  {
+    "term": "Full page writes",
+    "definition": "Scrittura dell'intera pagina nel log alla prima modifica dopo un checkpoint, per riparare pagine strappate.",
+    "example": "Dopo il checkpoint, la prima modifica registra la pagina completa nel WAL."
+  },
+  {
+    "term": "ARIES",
+    "definition": "Algoritmo di ripristino basato su analisi, redo e undo, con write-ahead logging e checkpoint.",
+    "example": "Dopo un crash il sistema analizza il log, rifà tutto ciò che manca e annulla le transazioni incomplete."
+  },
+  {
+    "term": "Politica steal e no-force",
+    "definition": "Politica per cui il buffer può scrivere pagine non confermate (steal) e non è obbligato a scriverle al commit (no-force).",
+    "example": "Il commit scrive solo il log, mentre le pagine vengono scritte più tardi."
+  },
+  {
+    "term": "Transazione inattiva in sospeso",
+    "definition": "Sessione che ha iniziato una transazione e non l'ha chiusa, trattenendo lock e impedendo la pulizia.",
+    "example": "Una sessione «idle in transaction» da ore blocca VACUUM e fa crescere la tabella."
+  },
+  {
+    "term": "Pooling in modalità transazione",
+    "definition": "Modalità di un pooler di connessioni in cui la connessione è assegnata solo per la durata di una transazione.",
+    "example": "PgBouncer in modalità transaction permette a migliaia di client di condividere poche connessioni."
+  },
+  {
+    "term": "Linearizzabilità",
+    "definition": "Garanzia per cui ogni operazione appare istantanea e rispetta l'ordine reale delle operazioni.",
+    "example": "Dopo che una scrittura ha restituito OK, ogni lettura successiva la vede."
+  },
+  {
+    "term": "Serializzabilità stretta",
+    "definition": "Combinazione di serializzabilità e ordine reale: le transazioni appaiono in un ordine seriale coerente con il tempo.",
+    "example": "Una transazione che inizia dopo il commit di un'altra la vede sempre."
+  },
+  {
+    "term": "Controllo ottimistico della concorrenza",
+    "definition": "Approccio in cui le transazioni procedono senza lock e verificano i conflitti al commit.",
+    "example": "Se due transazioni hanno modificato la stessa riga, la seconda fallisce e va ripetuta."
+  },
+  {
+    "term": "Ordinamento per timestamp",
+    "definition": "Metodo di controllo della concorrenza che ordina le operazioni secondo i timestamp delle transazioni.",
+    "example": "Una scrittura con timestamp 12 viene rifiutata se la riga è già stata letta da una transazione con timestamp 15."
+  },
+  {
+    "term": "Riga calda",
+    "definition": "Riga aggiornata molto frequentemente da molte transazioni, che diventa un collo di bottiglia per i lock.",
+    "example": "Un contatore globale di visite aggiornato a ogni richiesta serializza tutte le richieste."
+  },
+  {
+    "term": "Contatore a più slot",
+    "definition": "Tecnica che divide un contatore in più righe aggiornate in parallelo e sommate in lettura.",
+    "example": "Il totale delle visite è la somma di 16 righe, scelte a caso a ogni aggiornamento."
+  },
+  {
+    "term": "Tabella usata come coda",
+    "definition": "Uso di una tabella per accodare lavori, con prelievo concorrente sicuro grazie a SKIP LOCKED.",
+    "example": "Ogni worker marca come «in corso» la prima riga libera e la elabora."
+  },
+  {
+    "term": "Lock di metadati",
+    "definition": "Lock che protegge la struttura di una tabella mentre è usata da query o modifiche allo schema.",
+    "example": "Una ALTER TABLE attende che finiscano le transazioni che usano la tabella e blocca quelle successive."
+  },
+  {
+    "term": "ACCESS EXCLUSIVE",
+    "definition": "Modalità di lock più restrittiva di PostgreSQL, che blocca ogni altro accesso alla tabella.",
+    "example": "ALTER TABLE ... DROP COLUMN richiede ACCESS EXCLUSIVE per un istante."
+  },
+  {
+    "term": "Migrazione con lock_timeout",
+    "definition": "Pratica di impostare un timeout breve nelle modifiche di schema, per non bloccare il traffico in coda.",
+    "example": "La migrazione fallisce dopo 2 secondi invece di far accumulare le richieste dietro al lock."
+  },
+  {
+    "term": "CREATE INDEX CONCURRENTLY",
+    "definition": "Creazione di un indice che non blocca le scritture sulla tabella, a costo di più tempo.",
+    "example": "Si crea l'indice su una tabella in produzione senza fermare gli inserimenti."
+  },
+  {
+    "term": "Online schema change",
+    "definition": "Tecniche per modificare tabelle grandi copiando i dati in una nuova struttura mentre il sistema è in uso.",
+    "example": "Strumenti come pt-online-schema-change creano una copia, sincronizzano e poi scambiano i nomi."
+  },
+  {
+    "term": "Insert intention lock",
+    "definition": "Lock di InnoDB che segnala l'intenzione di inserire in un gap, compatibile con altri inserimenti non conflittuali.",
+    "example": "Due transazioni inseriscono id diversi nello stesso gap senza attendersi."
+  },
+  {
+    "term": "Lettura coerente",
+    "definition": "Lettura basata su uno snapshot, che non acquisisce lock sulle righe lette.",
+    "example": "SELECT semplice in InnoDB legge la versione visibile all'inizio della transazione."
+  },
+  {
+    "term": "Snapshot troppo vecchio",
+    "definition": "Errore che si verifica quando uno snapshot richiede versioni già eliminate dal sistema.",
+    "example": "Un report lungo fallisce con «snapshot too old» perché le versioni sono state ripulite."
+  },
+  {
+    "term": "Read skew",
+    "definition": "Anomalia in cui una transazione legge due dati correlati in momenti diversi e li vede incoerenti.",
+    "example": "Si legge il saldo del conto A prima di un trasferimento e quello del conto B dopo."
+  },
+  {
+    "term": "Anomalia di inserimento fantasma su vincoli",
+    "definition": "Violazione di una regola globale causata da inserimenti concorrenti che non vedono le reciproche modifiche.",
+    "example": "Due transazioni creano prenotazioni sovrapposte perché ciascuna controlla prima dell'altra."
+  },
+  {
+    "term": "Ordine di commit",
+    "definition": "Sequenza con cui le transazioni diventano visibili, che può differire da quella di inizio.",
+    "example": "La transazione avviata dopo può confermare prima e comparire per prima."
+  },
+  {
+    "term": "Timeout dell'istruzione e della transazione",
+    "definition": "Limiti distinti per la durata di una singola query e per l'intera transazione.",
+    "example": "La query ha un limite di 5 secondi, la transazione di 30."
+  },
+  {
+    "term": "Retry con idempotenza",
+    "definition": "Combinazione di ritentativi e identificativi univoci per garantire che una transazione ripetuta non produca doppi effetti.",
+    "example": "Un inserimento con chiave univoca viene ripetuto senza creare due pagamenti."
+  },
+  {
+    "term": "Contesa sui lock",
+    "definition": "Misura di quanto le transazioni si attendono a vicenda per acquisire lock.",
+    "example": "Il monitoraggio mostra che il 30 per cento del tempo di una richiesta è passato in attesa."
+  },
+  {
+    "term": "Matrice di compatibilità dei lock",
+    "definition": "Tabella che indica quali modalità di lock sono compatibili tra loro.",
+    "example": "Due lock condivisi coesistono, un lock condiviso e uno esclusivo no."
+  },
+  {
+    "term": "B+tree",
+    "definition": "Variante dell'albero bilanciato in cui i valori sono nelle foglie, collegate tra loro, e i nodi interni guidano la ricerca.",
+    "example": "Una ricerca per intervallo di date scende alla prima foglia e poi percorre quelle adiacenti."
+  },
+  {
+    "term": "Fillfactor",
+    "definition": "Percentuale di riempimento delle pagine, che lascia spazio libero per futuri aggiornamenti.",
+    "example": "Un fillfactor di 80 riduce gli spostamenti di righe in una tabella molto aggiornata."
+  },
+  {
+    "term": "Page split",
+    "definition": "Divisione di una pagina di indice piena in due, necessaria per inserire un nuovo valore.",
+    "example": "Inserire chiavi casuali provoca molte divisioni e frammenta l'indice."
+  },
+  {
+    "term": "Indice GIN",
+    "definition": "Indice invertito adatto a valori composti come array, documenti JSON e testi.",
+    "example": "Un indice GIN su una colonna di tag trova rapidamente gli articoli con il tag «sql»."
+  },
+  {
+    "term": "Indice GiST",
+    "definition": "Indice generalizzato per dati geometrici, intervalli e ricerche per prossimità.",
+    "example": "Un indice GiST accelera la ricerca dei locali entro 500 metri da un punto."
+  },
+  {
+    "term": "Indice BRIN",
+    "definition": "Indice compatto che memorizza riassunti per blocchi di pagine, efficace su dati correlati con l'ordine fisico.",
+    "example": "Su una tabella di log ordinata per data, BRIN occupa pochi kilobyte invece di gigabyte."
+  },
+  {
+    "term": "Indice bitmap",
+    "definition": "Indice che usa bitmap per rappresentare le righe con un dato valore, adatto a colonne a bassa cardinalità.",
+    "example": "In un data warehouse, l'indice bitmap su «regione» accelera filtri combinati."
+  },
+  {
+    "term": "Bitmap heap scan",
+    "definition": "Piano in cui più indici producono una mappa di pagine da leggere, visitate poi in ordine fisico.",
+    "example": "Il filtro su due colonne combina due indici e legge ogni pagina una sola volta."
+  },
+  {
+    "term": "Index-only scan",
+    "definition": "Scansione che risponde alla query usando solo l'indice, senza leggere la tabella.",
+    "example": "SELECT email FROM utenti WHERE email LIKE 'a%' usa un indice che contiene già la colonna."
+  },
+  {
+    "term": "Mappa di visibilità",
+    "definition": "Struttura che indica quali pagine contengono solo righe visibili a tutti, consentendo di evitare accessi alla tabella.",
+    "example": "Dopo VACUUM, molte pagine sono segnate «all-visible» e le index-only scan diventano efficaci."
+  },
+  {
+    "term": "Colonne INCLUDE",
+    "definition": "Colonne aggiunte a un indice solo per essere restituite, senza partecipare all'ordinamento.",
+    "example": "CREATE INDEX ON ordini (cliente_id) INCLUDE (totale) copre la query che legge il totale."
+  },
+  {
+    "term": "Prefisso sinistro dell'indice",
+    "definition": "Regola per cui un indice composito è utile solo per condizioni sul primo o sui primi campi, in ordine.",
+    "example": "Un indice su (cliente, data) aiuta la ricerca per cliente ma non quella per sola data."
+  },
+  {
+    "term": "Ordine delle colonne nell'indice",
+    "definition": "Scelta della sequenza dei campi, in base a selettività, uguaglianze e ordinamenti richiesti.",
+    "example": "Si mettono prima le colonne confrontate per uguaglianza e poi quella usata per l'intervallo."
+  },
+  {
+    "term": "Indice discendente",
+    "definition": "Indice con ordinamento decrescente, utile quando le query richiedono i valori più recenti per primi.",
+    "example": "ORDER BY creato_il DESC LIMIT 20 sfrutta un indice con creato_il DESC."
+  },
+  {
+    "term": "Indice su chiave esterna",
+    "definition": "Indice sulla colonna che riferisce un'altra tabella, utile per join ed eliminazioni.",
+    "example": "Senza indice su ordini.cliente_id, cancellare un cliente richiede una scansione dell'intera tabella ordini."
+  },
+  {
+    "term": "Costo di manutenzione degli indici",
+    "definition": "Rallentamento di inserimenti, aggiornamenti ed eliminazioni dovuto alla necessità di aggiornare ogni indice.",
+    "example": "Una tabella con dodici indici è molto più lenta in scrittura di una con tre."
+  },
+  {
+    "term": "Indice inutilizzato",
+    "definition": "Indice mai scelto dal planner, che costa spazio e scritture senza benefici.",
+    "example": "Le statistiche mostrano zero scansioni in 90 giorni per idx_ordini_note."
+  },
+  {
+    "term": "Indice duplicato",
+    "definition": "Indice identico o contenuto in un altro, ridondante.",
+    "example": "Esistono sia un indice su (cliente_id) sia uno su (cliente_id, data): il primo è superfluo."
+  },
+  {
+    "term": "REINDEX",
+    "definition": "Operazione che ricostruisce un indice, per eliminare frammentazione o danneggiamenti.",
+    "example": "REINDEX INDEX CONCURRENTLY riduce un indice da 12 a 4 GB."
+  },
+  {
+    "term": "Indice con operatore di classe",
+    "definition": "Indice con una classe di operatori che abilita confronti specifici, come i prefissi di stringa.",
+    "example": "text_pattern_ops permette di usare l'indice per LIKE 'abc%' con collation non C."
+  },
+  {
+    "term": "Indice funzionale sul testo normalizzato",
+    "definition": "Indice su LOWER(colonna) per ricerche senza distinzione tra maiuscole e minuscole.",
+    "example": "CREATE INDEX ON utenti (LOWER(email)) rende veloce WHERE LOWER(email) = 'a@b.it'."
+  },
+  {
+    "term": "Operatori JSONB per indici",
+    "definition": "Classi di operatori che specializzano gli indici GIN per ricerche su chiavi o percorsi.",
+    "example": "jsonb_path_ops accelera la contenenza @> con meno spazio."
+  },
+  {
+    "term": "ANALYZE",
+    "definition": "Comando che raccoglie statistiche sui dati per aiutare il planner a stimare i costi.",
+    "example": "Dopo un caricamento massivo si esegue ANALYZE per evitare piani basati su stime vecchie."
+  },
+  {
+    "term": "Istogramma delle statistiche",
+    "definition": "Distribuzione approssimata dei valori di una colonna, usata per stimare la selettività di un filtro.",
+    "example": "Con l'istogramma il planner stima quante righe hanno prezzo tra 10 e 20."
+  },
+  {
+    "term": "Valori più comuni",
+    "definition": "Elenco dei valori più frequenti di una colonna e delle loro frequenze, usato dal planner.",
+    "example": "Se il 40 per cento degli ordini ha stato «chiuso», il planner preferirà una scansione completa per quel filtro."
+  },
+  {
+    "term": "Statistiche estese",
+    "definition": "Statistiche su gruppi di colonne correlate, per migliorare le stime di condizioni combinate.",
+    "example": "CREATE STATISTICS su (città, CAP) evita di sottostimare le righe con entrambe le condizioni."
+  },
+  {
+    "term": "Errore di stima delle righe",
+    "definition": "Differenza tra il numero di righe previsto dal planner e quello reale, causa frequente di piani scadenti.",
+    "example": "Il piano stima 10 righe ma ne escono 500.000 e sceglie un nested loop sbagliato."
+  },
+  {
+    "term": "Piano generico e piano personalizzato",
+    "definition": "Piano riusabile per qualunque parametro contro piano ricalcolato per i valori specifici.",
+    "example": "Un valore molto raro e uno molto comune possono richiedere piani diversi."
+  },
+  {
+    "term": "Parameter sniffing",
+    "definition": "Fenomeno per cui il piano viene creato in base ai primi parametri visti e riusato anche quando non è adatto.",
+    "example": "Una procedura funziona bene per un cliente piccolo e male per uno con milioni di ordini."
+  },
+  {
+    "term": "Regressione di piano",
+    "definition": "Peggioramento delle prestazioni di una query a causa di un cambio di piano di esecuzione.",
+    "example": "Dopo l'aggiornamento delle statistiche, una query passa da 50 ms a 20 secondi."
+  },
+  {
+    "term": "EXPLAIN con buffer",
+    "definition": "Opzione di analisi che mostra anche le pagine lette dalla cache e dal disco.",
+    "example": "EXPLAIN (ANALYZE, BUFFERS) rivela che il 90 per cento dei blocchi proviene dal disco."
+  },
+  {
+    "term": "Righe stimate e reali",
+    "definition": "Confronto nel piano di esecuzione tra il numero di righe previsto e quello effettivamente prodotto.",
+    "example": "Un divario di mille volte indica statistiche inadeguate."
+  },
+  {
+    "term": "Costo di accesso casuale",
+    "definition": "Parametro che modella quanto sia più costosa una lettura casuale rispetto a una sequenziale.",
+    "example": "Su SSD si riduce random_page_cost per favorire l'uso degli indici."
+  },
+  {
+    "term": "work_mem",
+    "definition": "Memoria disponibile a ogni operazione di ordinamento o hash prima di usare il disco.",
+    "example": "Aumentare work_mem evita un ordinamento su disco di una query di report."
+  },
+  {
+    "term": "shared_buffers",
+    "definition": "Area di memoria condivisa in cui PostgreSQL mantiene le pagine lette di frequente.",
+    "example": "Si destina circa un quarto della RAM ai buffer condivisi."
+  },
+  {
+    "term": "Dimensione della cache effettiva",
+    "definition": "Stima della memoria totale disponibile per la cache, usata dal planner per valutare l'uso degli indici.",
+    "example": "effective_cache_size indica al planner quanta parte dei dati è probabilmente in cache."
+  },
+  {
+    "term": "Top-N heapsort",
+    "definition": "Metodo di ordinamento che mantiene solo le prime N righe in memoria.",
+    "example": "ORDER BY punteggio DESC LIMIT 10 non ordina l'intera tabella."
+  },
+  {
+    "term": "Ordinamento esterno",
+    "definition": "Ordinamento che scrive file temporanei su disco perché non entra in memoria.",
+    "example": "Il piano mostra «Sort Method: external merge Disk: 800MB»."
+  },
+  {
+    "term": "Hash aggregate e group aggregate",
+    "definition": "Due modi di eseguire un GROUP BY: con tabella hash in memoria o su dati già ordinati.",
+    "example": "Con un indice sulla colonna di raggruppamento si può evitare l'hash."
+  },
+  {
+    "term": "Query parallela",
+    "definition": "Esecuzione della stessa query con più processi che elaborano parti diverse dei dati.",
+    "example": "Una scansione di una tabella da 100 GB usa quattro worker e un nodo Gather."
+  },
+  {
+    "term": "Potatura delle partizioni",
+    "definition": "Esclusione delle partizioni che non possono contenere righe pertinenti, in base al filtro.",
+    "example": "Una query su marzo 2025 legge solo la partizione corrispondente."
+  },
+  {
+    "term": "Predicate pushdown",
+    "definition": "Spostamento dei filtri il più vicino possibile alla sorgente dei dati, per ridurre le righe elaborate.",
+    "example": "Il filtro su data viene applicato alla tabella prima del join."
+  },
+  {
+    "term": "Eliminazione dei join",
+    "definition": "Rimozione di un join non necessario dal piano, perché non influisce sul risultato.",
+    "example": "Un LEFT JOIN su colonna unica non usata nel SELECT viene eliminato."
+  },
+  {
+    "term": "Appiattimento delle sottoquery",
+    "definition": "Trasformazione di una sottoquery in un join per consentire all'ottimizzatore più alternative.",
+    "example": "WHERE id IN (SELECT ...) viene eseguito come semi-join."
+  },
+  {
+    "term": "Inlining delle CTE",
+    "definition": "Inserimento della CTE nella query principale, invece di materializzarla, per consentire ottimizzazioni.",
+    "example": "Dal 12 PostgreSQL integra le CTE semplici nella query chiamante."
+  },
+  {
+    "term": "Condizione sargable",
+    "definition": "Condizione scritta in modo che il motore possa usare un indice per valutarla.",
+    "example": "data >= '2025-01-01' è sargable, mentre YEAR(data) = 2025 impedisce l'uso dell'indice."
+  },
+  {
+    "term": "Conversione implicita di tipo",
+    "definition": "Conversione automatica che può impedire l'uso di un indice o cambiare il risultato.",
+    "example": "Confrontare una colonna VARCHAR con un numero costringe a convertire ogni riga."
+  },
+  {
+    "term": "OR contro UNION",
+    "definition": "Riscrittura di condizioni in OR su colonne diverse come UNION di query che usano indici distinti.",
+    "example": "WHERE a = 1 OR b = 2 diventa due SELECT unite, ciascuna con il proprio indice."
+  },
+  {
+    "term": "Costo di OFFSET elevato",
+    "definition": "Rallentamento della paginazione con OFFSET grandi, perché il motore scarta tutte le righe precedenti.",
+    "example": "OFFSET 1000000 legge e scarta un milione di righe prima di restituire la pagina."
+  },
+  {
+    "term": "Paginazione con keyset nel database",
+    "definition": "Paginazione basata sull'ultimo valore chiave letto, che usa l'indice senza scartare righe.",
+    "example": "WHERE (data, id) < (:ultima_data, :ultimo_id) ORDER BY data DESC, id DESC LIMIT 50."
+  },
+  {
+    "term": "Conteggio approssimato",
+    "definition": "Stima del numero di righe da statistiche anziché da una scansione completa.",
+    "example": "SELECT reltuples FROM pg_class restituisce una stima immediata del totale."
+  },
+  {
+    "term": "Cache dei risultati delle query",
+    "definition": "Memorizzazione del risultato di una query per riusarlo finché i dati non cambiano.",
+    "example": "Una query di classifica viene mantenuta in cache per un minuto."
+  },
+  {
+    "term": "pg_stat_statements",
+    "definition": "Estensione che raccoglie statistiche cumulative su tutte le query eseguite.",
+    "example": "La classifica per tempo totale mostra che una sola query consuma il 40 per cento del tempo."
+  },
+  {
+    "term": "Eventi di attesa",
+    "definition": "Informazioni sul tipo di risorsa su cui una sessione sta aspettando, come lock, I/O o rete.",
+    "example": "Molte sessioni in attesa di «IO:DataFileRead» indicano un collo di bottiglia sul disco."
+  },
+  {
+    "term": "Rapporto di successo della cache",
+    "definition": "Percentuale di letture soddisfatte dalla memoria invece che dal disco.",
+    "example": "Un rapporto del 99 per cento indica che quasi tutti i dati richiesti sono in cache."
+  },
+  {
+    "term": "Saturazione dell'I/O",
+    "definition": "Condizione in cui il sottosistema di storage non riesce a soddisfare le richieste, aumentando le latenze.",
+    "example": "I tempi di risposta crescono quando la coda del disco supera la sua capacità."
+  },
+  {
+    "term": "Picchi di checkpoint",
+    "definition": "Aumento temporaneo del carico di scrittura quando molte pagine sporche vengono scaricate su disco.",
+    "example": "Le latenze salgono ogni cinque minuti, in coincidenza con il checkpoint."
+  },
+  {
+    "term": "Costo di connessione",
+    "definition": "Risorse necessarie per aprire e mantenere ogni connessione al database.",
+    "example": "Cinquecento connessioni inattive consumano memoria e rallentano il server."
+  },
+  {
+    "term": "Problema N+1 nelle query",
+    "definition": "Esecuzione di una query principale seguita da una query per ogni riga restituita.",
+    "example": "Elencare 200 ordini e leggere il cliente di ciascuno con 200 query separate."
+  },
+  {
+    "term": "Query di aggregazione precalcolata",
+    "definition": "Uso di tabelle di riepilogo o viste materializzate per evitare di ricalcolare totali ad ogni richiesta.",
+    "example": "La dashboard legge i totali giornalieri precalcolati invece di sommare milioni di righe."
+  },
+  {
+    "term": "Denormalizzazione selettiva",
+    "definition": "Duplicazione controllata di pochi dati per eliminare join costosi nei percorsi più critici.",
+    "example": "Si copia il nome del cliente nella tabella ordini per l'elenco principale."
+  },
+  {
+    "term": "Riscrittura con EXISTS",
+    "definition": "Sostituzione di IN o join con EXISTS per esprimere la sola presenza, spesso con piani più efficienti.",
+    "example": "EXISTS interrompe la ricerca al primo ordine trovato per ogni cliente."
+  },
+  {
+    "term": "Limite della dimensione dei risultati",
+    "definition": "Restrizione sul numero di righe restituite per evitare sovraccarichi di rete e memoria.",
+    "example": "L'API non restituisce mai più di 1.000 righe per richiesta."
+  },
+  {
+    "term": "Test di prestazioni su dati realistici",
+    "definition": "Misura delle query su volumi e distribuzioni simili alla produzione.",
+    "example": "Un indice che sembra efficace su 1.000 righe può essere ignorato su 50 milioni."
+  },
+  {
+    "term": "Linea di base prestazionale",
+    "definition": "Misure di riferimento raccolte nel tempo, con cui confrontare cambiamenti e regressioni.",
+    "example": "Il p95 normale delle query di ricerca è 40 ms; oggi è 400."
+  },
+  {
+    "term": "Iniezione SQL",
+    "definition": "Attacco in cui input non neutralizzato viene interpretato come codice SQL, alterando la query prevista.",
+    "example": "Il parametro ' OR '1'='1 inserito in un campo di login fa restituire tutti gli utenti se la query è concatenata."
+  },
+  {
+    "term": "Query parametrizzata nel driver",
+    "definition": "Invio separato di testo SQL e valori, così che i dati non siano mai interpretati come comandi.",
+    "example": "Il driver invia SELECT * FROM utenti WHERE email = $1 e il valore come parametro distinto."
+  },
+  {
+    "term": "Ruolo PUBLIC",
+    "definition": "Ruolo implicito a cui appartengono tutti gli utenti, i cui privilegi vanno controllati con attenzione.",
+    "example": "Revocare CREATE su schema public a PUBLIC impedisce a chiunque di creare tabelle."
+  },
+  {
+    "term": "Privilegi predefiniti",
+    "definition": "Impostazione che assegna automaticamente certi privilegi agli oggetti creati in futuro.",
+    "example": "ALTER DEFAULT PRIVILEGES concede SELECT al ruolo report su ogni nuova tabella dello schema."
+  },
+  {
+    "term": "Ereditarietà dei ruoli",
+    "definition": "Meccanismo per cui un ruolo acquisisce i privilegi dei ruoli di cui è membro.",
+    "example": "L'utente anna eredita i permessi del gruppo contabilita."
+  },
+  {
+    "term": "SET ROLE",
+    "definition": "Comando che assume temporaneamente i privilegi di un altro ruolo nella sessione.",
+    "example": "Un amministratore usa SET ROLE app_readonly per verificare cosa vede un utente limitato."
+  },
+  {
+    "term": "SECURITY DEFINER",
+    "definition": "Opzione per cui una funzione viene eseguita con i privilegi del proprietario e non del chiamante.",
+    "example": "Una funzione SECURITY DEFINER consente di modificare una tabella senza concedere UPDATE diretto."
+  },
+  {
+    "term": "Policy di sicurezza di riga",
+    "definition": "Regola associata a una tabella che stabilisce quali righe un ruolo può leggere o modificare.",
+    "example": "CREATE POLICY ON ordini USING (cliente_id = current_setting('app.cliente')::int)."
+  },
+  {
+    "term": "File di autenticazione dei client",
+    "definition": "Configurazione che stabilisce chi può connettersi, da dove e con quale metodo.",
+    "example": "pg_hba.conf accetta connessioni solo dalla rete privata dell'applicazione."
+  },
+  {
+    "term": "SCRAM",
+    "definition": "Meccanismo di autenticazione con password che evita di trasmettere o conservare la password in chiaro.",
+    "example": "Il server usa scram-sha-256 e memorizza solo l'hash salato."
+  },
+  {
+    "term": "Autenticazione con certificato",
+    "definition": "Metodo in cui il client si autentica al database con un certificato TLS.",
+    "example": "Il servizio di batch si collega presentando un certificato emesso dalla CA aziendale."
+  },
+  {
+    "term": "Connessione cifrata al database",
+    "definition": "Uso di TLS tra applicazione e database per proteggere credenziali e dati in transito.",
+    "example": "sslmode=verify-full verifica anche il nome del server oltre al certificato."
+  },
+  {
+    "term": "Esposizione di rete del database",
+    "definition": "Insieme di porte e indirizzi da cui il database è raggiungibile, da ridurre al minimo.",
+    "example": "Il database accetta connessioni solo dalla subnet dei server applicativi."
+  },
+  {
+    "term": "Transparent data encryption",
+    "definition": "Cifratura trasparente dei file di dati a riposo, senza modifiche all'applicazione.",
+    "example": "Il disco copiato da un furto non rivela i contenuti senza la chiave del database."
+  },
+  {
+    "term": "Cifratura di colonna",
+    "definition": "Cifratura selettiva di singole colonne sensibili, con chiavi distinte.",
+    "example": "Il numero del documento è cifrato e solo il servizio anagrafico può decifrarlo."
+  },
+  {
+    "term": "Mascheramento statico dei dati",
+    "definition": "Creazione di una copia del database con dati sensibili sostituiti da valori fittizi.",
+    "example": "L'ambiente di sviluppo usa una copia in cui nomi ed email sono generati."
+  },
+  {
+    "term": "Tokenizzazione nel database",
+    "definition": "Sostituzione di dati sensibili con token, conservando la mappatura in un archivio protetto.",
+    "example": "La tabella ordini contiene un token al posto del numero di carta."
+  },
+  {
+    "term": "pgaudit",
+    "definition": "Estensione di PostgreSQL che registra in dettaglio le operazioni sulle sessioni e sugli oggetti.",
+    "example": "Registra ogni SELECT su pazienti eseguito dagli amministratori."
+  },
+  {
+    "term": "Audit dei login",
+    "definition": "Registrazione dei tentativi di accesso, riusciti o falliti, al database.",
+    "example": "Il log mostra dieci tentativi falliti dall'indirizzo 203.0.113.9 in un minuto."
+  },
+  {
+    "term": "Audit dei comandi DDL",
+    "definition": "Registrazione delle modifiche alla struttura del database.",
+    "example": "Si traccia chi ha eliminato la tabella fatture e in quale momento."
+  },
+  {
+    "term": "Separazione dei compiti degli amministratori",
+    "definition": "Distribuzione dei ruoli di amministrazione, sicurezza e audit su persone diverse.",
+    "example": "Chi amministra il database non può cancellare i log di audit."
+  },
+  {
+    "term": "Accesso di emergenza al database",
+    "definition": "Procedura controllata e registrata per ottenere privilegi elevati in situazioni critiche.",
+    "example": "Il reperibile ottiene per 30 minuti un ruolo con più permessi, e ogni comando è registrato."
+  },
+  {
+    "term": "Rotazione delle credenziali del database",
+    "definition": "Cambio periodico o automatico delle password degli account applicativi.",
+    "example": "Il vault ruota la password ogni 30 giorni e aggiorna le applicazioni senza interruzioni."
+  },
+  {
+    "term": "Credenziali nella stringa di connessione",
+    "definition": "Rischio di conservare password dentro i parametri di connessione in file o repository.",
+    "example": "La stringa con password in chiaro finisce nel controllo di versione e nei log."
+  },
+  {
+    "term": "Catalogo dei dati personali",
+    "definition": "Inventario delle colonne e tabelle che contengono dati personali, con la relativa classificazione.",
+    "example": "Il catalogo segnala che clienti.email e clienti.telefono sono dati personali."
+  },
+  {
+    "term": "Cancellazione dei dati personali nel database",
+    "definition": "Rimozione o anonimizzazione dei dati di una persona in tutte le tabelle e copie in cui compaiono.",
+    "example": "Alla richiesta di cancellazione, si anonimizzano profilo e ordini, conservando i totali contabili."
+  },
+  {
+    "term": "Job di conservazione",
+    "definition": "Procedura periodica che elimina o archivia i dati oltre il periodo stabilito.",
+    "example": "Ogni notte si eliminano i log più vecchi di 13 mesi."
+  },
+  {
+    "term": "Data owner",
+    "definition": "Persona o funzione responsabile del significato, della qualità e dell'uso autorizzato di un insieme di dati.",
+    "example": "Il responsabile finanziario è il titolare dei dati di fatturazione."
+  },
+  {
+    "term": "Data steward",
+    "definition": "Figura che cura la qualità e la coerenza dei dati secondo le regole di governance.",
+    "example": "Il steward corregge duplicati e valori non conformi nell'anagrafica prodotti."
+  },
+  {
+    "term": "Catalogo dati",
+    "definition": "Strumento che raccoglie metadati, descrizioni, responsabili e relazioni tra dataset.",
+    "example": "Un analista cerca «vendite» e trova tabelle, definizioni e referenti."
+  },
+  {
+    "term": "Regola di qualità dei dati",
+    "definition": "Controllo automatico su completezza, validità, unicità o coerenza dei dati.",
+    "example": "Ogni ordine deve avere un cliente esistente e un importo positivo."
+  },
+  {
+    "term": "Profilazione dei dati",
+    "definition": "Analisi statistica delle colonne per capire distribuzione, valori nulli e anomalie.",
+    "example": "Il profilo mostra che il 12 per cento dei CAP è vuoto."
+  },
+  {
+    "term": "Master data management",
+    "definition": "Insieme di processi per mantenere una versione unica e affidabile delle entità di riferimento aziendali.",
+    "example": "Un sistema consolida le anagrafiche clienti provenienti da CRM, e-commerce e fatturazione."
+  },
+  {
+    "term": "Golden record",
+    "definition": "Versione consolidata e verificata di un'entità, che sostituisce le copie discordanti.",
+    "example": "Tre schede dello stesso cliente vengono unite in un solo record."
+  },
+  {
+    "term": "Dati di riferimento",
+    "definition": "Tabelle relativamente stabili usate per codificare valori, come paesi, valute o stati.",
+    "example": "La tabella stati_ordine elenca i valori ammessi e le relative descrizioni."
+  },
+  {
+    "term": "Contratto sui dati",
+    "definition": "Accordo formale tra chi produce e chi usa un dataset su struttura, qualità e tempi di aggiornamento.",
+    "example": "Il contratto specifica che la tabella vendite è aggiornata entro le 6:00 e non cambia colonne senza preavviso."
+  },
+  {
+    "term": "Blocco legale dei dati",
+    "definition": "Sospensione della cancellazione di dati rilevanti per un procedimento o un'indagine.",
+    "example": "Le email di un cliente non vengono eliminate finché dura la controversia."
+  },
+  {
+    "term": "Backup immutabile",
+    "definition": "Copia che non può essere modificata o cancellata per un periodo definito, protezione contro ransomware.",
+    "example": "Il backup su storage WORM resta intatto anche se un attaccante ottiene credenziali amministrative."
+  },
+  {
+    "term": "Monitoraggio della replica",
+    "definition": "Controllo continuo del ritardo e dello stato delle repliche.",
+    "example": "Un allarme scatta se il ritardo supera 30 secondi."
+  },
+  {
+    "term": "Monitoraggio dello spazio su disco",
+    "definition": "Controllo dell'occupazione dello storage per evitare l'arresto del database.",
+    "example": "Un avviso arriva all'80 per cento, un allarme critico all'90."
+  },
+  {
+    "term": "Patching del database",
+    "definition": "Applicazione di aggiornamenti correttivi di sicurezza e stabilità al motore.",
+    "example": "Le patch sono applicate prima alle repliche e poi, dopo uno switchover, al primario."
+  },
+  {
+    "term": "Aggiornamento di versione maggiore",
+    "definition": "Passaggio a una nuova versione del DBMS che può cambiare formato dei dati e comportamento.",
+    "example": "pg_upgrade --link aggiorna un cluster di grandi dimensioni in pochi minuti."
+  },
+  {
+    "term": "Replica logica",
+    "definition": "Replica che trasferisce le modifiche a livello di righe e tabelle, consentendo anche versioni diverse.",
+    "example": "Una sola tabella viene replicata in un database di analisi."
+  },
+  {
+    "term": "Replica fisica",
+    "definition": "Replica che copia le modifiche a livello di blocchi tramite il registro delle transazioni.",
+    "example": "La replica in streaming è una copia identica del primario."
+  },
+  {
+    "term": "Replication slot",
+    "definition": "Meccanismo che impedisce al primario di eliminare i log ancora necessari a una replica.",
+    "example": "Se una replica è ferma da giorni, lo slot accumula WAL e può riempire il disco."
+  },
+  {
+    "term": "Archiviazione del WAL",
+    "definition": "Copia continua dei segmenti del registro verso un deposito, necessaria per il ripristino a un punto nel tempo.",
+    "example": "I segmenti completati vengono caricati ogni minuto nello storage a oggetti."
+  },
+  {
+    "term": "Base backup",
+    "definition": "Copia completa del cluster da cui, insieme ai log, è possibile ripristinare il database.",
+    "example": "Il base backup di domenica più il WAL ricostruisce lo stato di mercoledì alle 15:20."
+  },
+  {
+    "term": "Snapshot dello storage",
+    "definition": "Copia istantanea del volume su cui risiede il database, coerente se coordinata con il DBMS.",
+    "example": "Prima dello snapshot si forza un checkpoint per ridurre il tempo di ripristino."
+  },
+  {
+    "term": "Verifica del backup",
+    "definition": "Controllo periodico che un backup sia leggibile e ripristinabile, non solo che esista.",
+    "example": "Ogni settimana un ambiente di prova ripristina l'ultimo backup e controlla i conteggi."
+  },
+  {
+    "term": "Tempo di ripristino misurato",
+    "definition": "Durata reale del ripristino, confrontata con l'obiettivo di tempo.",
+    "example": "Il ripristino del database da 2 TB richiede 3 ore, oltre l'RTO di 2."
+  },
+  {
+    "term": "Dump logico parallelo",
+    "definition": "Esportazione logica che usa più processi per accelerare grandi database.",
+    "example": "pg_dump -j 8 divide il lavoro tra otto processi."
+  },
+  {
+    "term": "Formato di esportazione",
+    "definition": "Scelta del formato di dump, come SQL testuale, binario compresso o CSV, in base a portabilità e velocità.",
+    "example": "Il formato custom permette di ripristinare solo alcune tabelle."
+  },
+  {
+    "term": "COPY",
+    "definition": "Comando per importare ed esportare grandi quantità di dati in modo molto più veloce degli INSERT.",
+    "example": "COPY clienti FROM 'clienti.csv' CSV HEADER carica milioni di righe in pochi secondi."
+  },
+  {
+    "term": "LOAD DATA INFILE",
+    "definition": "Comando di MySQL per caricare rapidamente dati da un file di testo in una tabella.",
+    "example": "LOAD DATA INFILE 'ordini.csv' INTO TABLE ordini FIELDS TERMINATED BY ','."
+  },
+  {
+    "term": "Tabella di staging",
+    "definition": "Tabella temporanea in cui si caricano i dati grezzi prima di validarli e trasferirli alle tabelle definitive.",
+    "example": "Gli ordini importati dal CSV vengono controllati in staging e poi inseriti."
+  },
+  {
+    "term": "Scambio di partizione",
+    "definition": "Sostituzione veloce di una partizione con una tabella già caricata, senza copiare i dati.",
+    "example": "Il mese appena caricato viene collegato alla tabella principale con un'unica operazione."
+  },
+  {
+    "term": "Finestra di caricamento",
+    "definition": "Intervallo in cui i processi batch aggiornano il database, spesso fuori dall'orario di maggiore uso.",
+    "example": "L'importazione notturna termina entro le 5:00."
+  },
+  {
+    "term": "Switchover",
+    "definition": "Passaggio controllato del ruolo di primario a una replica, senza perdita di dati.",
+    "example": "Si promuove la replica in una finestra di manutenzione e il vecchio primario diventa replica."
+  },
+  {
+    "term": "Fencing del nodo",
+    "definition": "Isolamento di un nodo ritenuto guasto per evitare che continui a scrivere dopo un failover.",
+    "example": "Il vecchio primario viene spento prima di promuovere la replica."
+  },
+  {
+    "term": "Connessione tramite endpoint stabile",
+    "definition": "Uso di un indirizzo o nome fisso che punta sempre al primario corrente.",
+    "example": "Dopo il failover, l'applicazione si riconnette allo stesso nome DNS."
+  },
+  {
+    "term": "Gestione dei carichi di lettura",
+    "definition": "Instradamento delle query di sola lettura verso le repliche per alleggerire il primario.",
+    "example": "I report usano la replica; le scritture restano sul primario."
+  },
+  {
+    "term": "Ritardo accettabile della replica",
+    "definition": "Soglia di ritardo entro la quale una replica può servire letture senza dati troppo vecchi.",
+    "example": "Le pagine pubbliche tollerano 5 secondi di ritardo, il saldo conto no."
+  },
+  {
+    "term": "Controllo dell'integrità dei dati",
+    "definition": "Verifica periodica di checksum o corruzione nei file e nelle pagine del database.",
+    "example": "I checksum di pagina segnalano un blocco danneggiato dopo un guasto del disco."
+  },
+  {
+    "term": "Runbook del database",
+    "definition": "Guida operativa con i passi per gestire eventi tipici come failover, ripristino o blocco dei lock.",
+    "example": "Il runbook spiega come individuare e terminare una sessione che blocca una tabella."
+  },
+  {
+    "term": "PostgreSQL",
+    "definition": "DBMS relazionale open source con ampio supporto dello standard SQL, tipi avanzati ed estensioni.",
+    "example": "Un'applicazione geografica usa PostgreSQL con l'estensione PostGIS per i dati spaziali."
+  },
+  {
+    "term": "Estensione di PostgreSQL",
+    "definition": "Modulo installabile che aggiunge tipi, funzioni, indici o operatori al database.",
+    "example": "CREATE EXTENSION pg_trgm abilita la ricerca per similarità tra stringhe."
+  },
+  {
+    "term": "PostGIS",
+    "definition": "Estensione di PostgreSQL per memorizzare e interrogare dati geografici e geometrici.",
+    "example": "ST_DWithin trova i negozi entro 2 km da una posizione."
+  },
+  {
+    "term": "MySQL",
+    "definition": "DBMS relazionale open source molto diffuso nelle applicazioni web.",
+    "example": "Un sito di e-commerce conserva ordini e clienti in MySQL con motore InnoDB."
+  },
+  {
+    "term": "InnoDB",
+    "definition": "Motore di archiviazione predefinito di MySQL con transazioni, chiavi esterne e MVCC.",
+    "example": "Le tabelle InnoDB supportano rollback e vincoli referenziali, a differenza di MyISAM."
+  },
+  {
+    "term": "MyISAM",
+    "definition": "Vecchio motore di MySQL senza transazioni né chiavi esterne, con blocco a livello di tabella.",
+    "example": "Una tabella MyISAM resta bloccata durante una scrittura e si corrompe più facilmente dopo un crash."
+  },
+  {
+    "term": "Indice clusterizzato di InnoDB",
+    "definition": "Organizzazione in cui la tabella è memorizzata nell'albero della chiave primaria.",
+    "example": "Gli indici secondari di InnoDB contengono la chiave primaria per risalire alla riga."
+  },
+  {
+    "term": "SQL Server",
+    "definition": "DBMS relazionale di Microsoft, con linguaggio T-SQL e strumenti integrati di amministrazione e analisi.",
+    "example": "Un gestionale aziendale usa SQL Server con procedure in T-SQL."
+  },
+  {
+    "term": "T-SQL",
+    "definition": "Dialetto SQL di Microsoft che aggiunge variabili, controllo di flusso e gestione degli errori.",
+    "example": "BEGIN TRY ... END TRY BEGIN CATCH ... END CATCH gestisce gli errori in una procedura."
+  },
+  {
+    "term": "Oracle Database",
+    "definition": "DBMS relazionale commerciale con linguaggio PL/SQL e funzioni avanzate per grandi aziende.",
+    "example": "Una banca gestisce le transazioni su Oracle con partizioni e cluster."
+  },
+  {
+    "term": "PL/SQL",
+    "definition": "Linguaggio procedurale di Oracle integrato con SQL, usato per procedure, funzioni e pacchetti.",
+    "example": "Un pacchetto PL/SQL raggruppa le funzioni di calcolo degli interessi."
+  },
+  {
+    "term": "SQLite",
+    "definition": "Database relazionale incorporato, contenuto in un solo file e senza server separato.",
+    "example": "Un'app mobile conserva i dati locali in un file SQLite."
+  },
+  {
+    "term": "Tipizzazione dinamica di SQLite",
+    "definition": "Caratteristica per cui i valori hanno un tipo proprio e la colonna ne indica solo l'affinità.",
+    "example": "Una colonna INTEGER di SQLite può accettare anche un testo, se non vincolata."
+  },
+  {
+    "term": "Modalità WAL di SQLite",
+    "definition": "Modalità che consente letture mentre un'altra connessione scrive, usando un registro separato.",
+    "example": "PRAGMA journal_mode = WAL migliora la concorrenza tra lettori e scrittore."
+  },
+  {
+    "term": "MariaDB",
+    "definition": "Derivato di MySQL con sviluppo indipendente, compatibile per molte funzioni.",
+    "example": "Molte distribuzioni Linux installano MariaDB al posto di MySQL."
+  },
+  {
+    "term": "CockroachDB",
+    "definition": "Database SQL distribuito con replica automatica e transazioni consistenti su più nodi.",
+    "example": "Un servizio globale replica i dati su tre regioni mantenendo la consistenza forte."
+  },
+  {
+    "term": "Google Spanner",
+    "definition": "Database relazionale distribuito globalmente con consistenza forte, basato su orologi sincronizzati.",
+    "example": "Spanner offre transazioni su dati distribuiti in più continenti."
+  },
+  {
+    "term": "Amazon Aurora",
+    "definition": "Database relazionale gestito compatibile con MySQL e PostgreSQL, con storage distribuito.",
+    "example": "Aurora replica il volume in sei copie su tre zone di disponibilità."
+  },
+  {
+    "term": "Columnar store",
+    "definition": "Archivio che memorizza i dati per colonna anziché per riga, ideale per analisi su molte righe.",
+    "example": "Una query che somma una colonna di un miliardo di righe legge solo quella colonna."
+  },
+  {
+    "term": "Compressione a colonne",
+    "definition": "Riduzione dello spazio sfruttando la somiglianza dei valori della stessa colonna.",
+    "example": "Una colonna con pochi valori distinti si comprime con la codifica a dizionario."
+  },
+  {
+    "term": "Esecuzione vettorizzata",
+    "definition": "Elaborazione di blocchi di valori per volta, anziché riga per riga, per sfruttare meglio la CPU.",
+    "example": "Il motore applica un filtro a 1.024 valori con un'unica istruzione vettoriale."
+  },
+  {
+    "term": "OLTP",
+    "definition": "Elaborazione di transazioni online: molte operazioni brevi e concorrenti di lettura e scrittura.",
+    "example": "Un negozio online registra ordini, pagamenti e giacenze in tempo reale."
+  },
+  {
+    "term": "OLAP",
+    "definition": "Elaborazione analitica online: query complesse su grandi volumi di dati storici.",
+    "example": "Un report calcola le vendite per regione e trimestre negli ultimi cinque anni."
+  },
+  {
+    "term": "Data warehouse",
+    "definition": "Archivio centralizzato e storico di dati integrati da più sorgenti, ottimizzato per l'analisi.",
+    "example": "I dati di ordini, magazzino e CRM confluiscono in un warehouse per i report direzionali."
+  },
+  {
+    "term": "Data lake",
+    "definition": "Archivio di dati grezzi in formati diversi, conservati a basso costo e strutturati al momento dell'uso.",
+    "example": "File JSON, CSV e Parquet sono depositati nello storage a oggetti."
+  },
+  {
+    "term": "Lakehouse",
+    "definition": "Architettura che combina il basso costo del data lake con transazioni e gestione tipiche di un warehouse.",
+    "example": "Tabelle Delta o Iceberg consentono aggiornamenti transazionali sui file del lake."
+  },
+  {
+    "term": "Parquet",
+    "definition": "Formato di file a colonne, compresso, molto usato per l'analisi di grandi dataset.",
+    "example": "L'export giornaliero in Parquet viene letto direttamente dal motore di analisi."
+  },
+  {
+    "term": "Cubo OLAP",
+    "definition": "Struttura multidimensionale che precalcola aggregazioni su più dimensioni.",
+    "example": "Il cubo permette di scorrere le vendite per prodotto, tempo e regione."
+  },
+  {
+    "term": "Drill-down e roll-up",
+    "definition": "Navigazione tra livelli di dettaglio: scendere verso il particolare o salire verso l'aggregato.",
+    "example": "Dal totale annuale si scende al trimestre, al mese e al giorno."
+  },
+  {
+    "term": "Slice e dice",
+    "definition": "Operazioni su un cubo: fissare una dimensione (slice) o selezionare un sotto-cubo (dice).",
+    "example": "Si osservano solo le vendite del 2025 in Italia."
+  },
+  {
+    "term": "ELT",
+    "definition": "Processo che carica i dati grezzi nella destinazione e li trasforma lì, sfruttando la sua potenza di calcolo.",
+    "example": "I dati vengono caricati nel warehouse e trasformati con query SQL."
+  },
+  {
+    "term": "Orchestratore di pipeline",
+    "definition": "Strumento che pianifica ed esegue in ordine le attività di una pipeline dati, gestendo dipendenze e ritentativi.",
+    "example": "Il lavoro di aggregazione parte solo dopo che il caricamento degli ordini è terminato."
+  },
+  {
+    "term": "Caricamento incrementale",
+    "definition": "Importazione solo dei dati nuovi o modificati dall'ultima esecuzione.",
+    "example": "Il job carica gli ordini con aggiornato_il successivo all'ultimo valore elaborato."
+  },
+  {
+    "term": "Watermark di caricamento",
+    "definition": "Valore, come un timestamp, che memorizza fin dove i dati sono stati elaborati.",
+    "example": "Il watermark 2025-03-14 10:00 indica che le righe successive sono da caricare."
+  },
+  {
+    "term": "Cattura delle modifiche tramite log",
+    "definition": "Lettura del registro delle transazioni per riprodurre le modifiche su un altro sistema.",
+    "example": "Debezium legge il log e invia ogni modifica a Kafka."
+  },
+  {
+    "term": "Vista materializzata incrementale",
+    "definition": "Vista materializzata aggiornata applicando solo le variazioni dei dati sorgente.",
+    "example": "Il totale giornaliero è aggiornato a ogni nuovo ordine senza ricalcolare tutto."
+  },
+  {
+    "term": "Query federata",
+    "definition": "Query che combina dati provenienti da database o sistemi diversi, senza copiarli in un unico posto.",
+    "example": "Una query unisce una tabella PostgreSQL e un file Parquet nello storage."
+  },
+  {
+    "term": "Foreign data wrapper",
+    "definition": "Meccanismo che permette di accedere a dati esterni come se fossero tabelle locali.",
+    "example": "Una tabella esterna mostra le righe di un database MySQL remoto."
+  },
+  {
+    "term": "Database di serie temporali",
+    "definition": "Database ottimizzato per dati con timestamp, con funzioni di aggregazione e conservazione per intervalli.",
+    "example": "TimescaleDB memorizza le misure dei sensori e calcola medie orarie."
+  },
+  {
+    "term": "Hypertable",
+    "definition": "Tabella di TimescaleDB partizionata automaticamente nel tempo.",
+    "example": "Le misure sono suddivise in blocchi settimanali trasparenti per l'utente."
+  },
+  {
+    "term": "Database a grafo",
+    "definition": "Database che rappresenta dati come nodi e archi, adatto a relazioni complesse.",
+    "example": "Neo4j trova gli amici degli amici di un utente con una query di percorso."
+  },
+  {
+    "term": "Database documentale",
+    "definition": "Database che memorizza documenti strutturati, in genere JSON, senza schema rigido.",
+    "example": "MongoDB conserva i profili utente come documenti con campi diversi."
+  },
+  {
+    "term": "Database chiave-valore",
+    "definition": "Database che associa una chiave a un valore, con accesso molto rapido.",
+    "example": "Redis memorizza il carrello con chiave carrello:42."
+  },
+  {
+    "term": "Database a colonne larghe",
+    "definition": "Database che organizza i dati per famiglie di colonne, adatto a grandi volumi distribuiti.",
+    "example": "Cassandra conserva eventi con chiave di partizione e clustering."
+  },
+  {
+    "term": "NewSQL",
+    "definition": "Categoria di database relazionali distribuiti che offrono SQL e transazioni su larga scala.",
+    "example": "Un sistema NewSQL scala orizzontalmente mantenendo le transazioni ACID."
+  },
+  {
+    "term": "Teorema CAP nei database",
+    "definition": "Principio per cui in presenza di partizioni di rete un database distribuito sceglie tra consistenza e disponibilità.",
+    "example": "Un database CP rifiuta scritture se non raggiunge la maggioranza dei nodi."
+  },
+  {
+    "term": "Consistenza eventuale nei database",
+    "definition": "Garanzia per cui, in assenza di nuove scritture, tutte le repliche convergono allo stesso valore.",
+    "example": "Dopo alcuni secondi, tutte le repliche mostrano lo stesso stato."
+  },
+  {
+    "term": "Partizionamento orizzontale",
+    "definition": "Suddivisione delle righe di una tabella in più partizioni o nodi in base a una chiave.",
+    "example": "Gli ordini sono distribuiti in quattro nodi in base all'id cliente."
+  },
+  {
+    "term": "Partizionamento verticale",
+    "definition": "Suddivisione delle colonne di una tabella in più tabelle, per separare dati usati di rado.",
+    "example": "La biografia lunga di un autore sta in una tabella separata dai dati principali."
+  },
+  {
+    "term": "Tabella di lookup",
+    "definition": "Tabella piccola e stabile usata per decodificare valori o arricchire altre tabelle.",
+    "example": "La tabella province associa la sigla «TO» al nome «Torino»."
+  },
+  {
+    "term": "Dimensione di cardinalità elevata",
+    "definition": "Colonna con moltissimi valori distinti, che influenza indici, compressione e statistiche.",
+    "example": "L'id dell'utente ha cardinalità molto alta, il paese molto bassa."
+  },
+  {
+    "term": "Dati sparsi",
+    "definition": "Tabelle con molte colonne quasi sempre nulle, gestibili con tipi di colonna sparsa o modelli alternativi.",
+    "example": "Un catalogo con attributi specifici per ogni categoria ha molti NULL."
+  },
+  {
+    "term": "Compressione delle pagine",
+    "definition": "Riduzione dello spazio occupato dalle pagine di dati, a fronte di un costo di CPU.",
+    "example": "La compressione riduce lo spazio del 60 per cento su una tabella storica."
+  },
+  {
+    "term": "Heap di tabella",
+    "definition": "Organizzazione in cui le righe sono memorizzate senza un ordine fisico imposto dalla chiave.",
+    "example": "In PostgreSQL le righe sono in un heap e gli indici puntano alla loro posizione."
+  },
+  {
+    "term": "Pagina con slot",
+    "definition": "Struttura di pagina con una tabella di puntatori che permette di spostare le righe al suo interno.",
+    "example": "Un indice punta a (pagina, slot) anche se la riga viene compattata nella pagina."
+  },
+  {
+    "term": "Intestazione della tupla",
+    "definition": "Metadati di ogni riga, come identificativi di transazione e flag, usati dal MVCC.",
+    "example": "Ogni versione di riga contiene xmin e xmax per stabilirne la visibilità."
+  },
+  {
+    "term": "Free space map",
+    "definition": "Struttura che registra lo spazio libero nelle pagine, per scegliere dove inserire nuove righe.",
+    "example": "Un INSERT cerca nella mappa una pagina con spazio sufficiente."
+  },
+  {
+    "term": "LSM tree",
+    "definition": "Struttura che accumula le scritture in memoria e le fonde periodicamente in file ordinati su disco.",
+    "example": "RocksDB scrive velocemente e compatta in background i file ordinati."
+  },
+  {
+    "term": "Compattazione LSM",
+    "definition": "Processo che unisce file ordinati, eliminando versioni obsolete e cancellazioni.",
+    "example": "Dopo alcune compattazioni, i dati cancellati scompaiono fisicamente."
+  },
+  {
+    "term": "Algoritmo clock sweep",
+    "definition": "Politica di sostituzione delle pagine nel buffer che approssima LRU con un contatore di uso.",
+    "example": "Le pagine usate di rado vengono sostituite per prime."
+  },
+  {
+    "term": "Buffer ring",
+    "definition": "Piccola area di buffer riservata alle scansioni sequenziali grandi, per non svuotare la cache.",
+    "example": "Una scansione completa di una tabella enorme non espelle le pagine usate dalle altre query."
+  },
+  {
+    "term": "Readahead",
+    "definition": "Lettura anticipata di pagine successive in previsione di accessi sequenziali.",
+    "example": "Il sistema operativo legge in anticipo i blocchi mentre il motore scorre la tabella."
+  },
+  {
+    "term": "Direct I/O",
+    "definition": "Accesso al disco che aggira la cache del sistema operativo, lasciando la gestione al database.",
+    "example": "Il DBMS evita la doppia memorizzazione delle stesse pagine in due cache."
+  },
+  {
+    "term": "Controllo delle versioni dello schema",
+    "definition": "Registrazione ordinata delle migrazioni applicate a ciascun ambiente.",
+    "example": "La tabella schema_version indica che il database è alla migrazione 0042."
+  },
+  {
+    "term": "Flyway",
+    "definition": "Strumento di migrazione che applica script SQL numerati e ne registra l'esecuzione.",
+    "example": "V12__aggiungi_telefono.sql viene eseguito una sola volta in ogni ambiente."
+  },
+  {
+    "term": "Liquibase",
+    "definition": "Strumento di migrazione che descrive i cambiamenti in file strutturati, con supporto a più database.",
+    "example": "Un changeset aggiunge una colonna e può essere annullato con il rollback definito."
+  },
+  {
+    "term": "PL/pgSQL",
+    "definition": "Linguaggio procedurale di PostgreSQL che aggiunge variabili, cicli, condizioni ed eccezioni a SQL.",
+    "example": "Una funzione PL/pgSQL calcola lo sconto leggendo le righe dell'ordine e aggiorna il totale."
+  },
+  {
+    "term": "Funzione scalare",
+    "definition": "Funzione che restituisce un singolo valore per chiamata.",
+    "example": "calcola_iva(importo) restituisce 22 su un importo di 100."
+  },
+  {
+    "term": "Funzione che restituisce una tabella",
+    "definition": "Funzione che produce un insieme di righe, utilizzabile nella clausola FROM.",
+    "example": "SELECT * FROM ordini_cliente(42) restituisce tutti gli ordini del cliente 42."
+  },
+  {
+    "term": "Funzione deterministica",
+    "definition": "Funzione che con gli stessi argomenti restituisce sempre lo stesso risultato, senza effetti collaterali.",
+    "example": "Una funzione IMMUTABLE che normalizza un codice può essere usata in un indice."
+  },
+  {
+    "term": "Volatilità di una funzione",
+    "definition": "Dichiarazione che indica se una funzione è immutabile, stabile o volatile, guidando le ottimizzazioni.",
+    "example": "now() è STABLE nella transazione, random() è VOLATILE."
+  },
+  {
+    "term": "Cursore",
+    "definition": "Oggetto che consente di leggere il risultato di una query riga per riga o a blocchi.",
+    "example": "Una procedura apre un cursore sugli ordini da elaborare e li legge a lotti di 500."
+  },
+  {
+    "term": "Cursore con scorrimento",
+    "definition": "Cursore che permette di muoversi avanti e indietro nel risultato.",
+    "example": "FETCH PRIOR restituisce la riga precedente."
+  },
+  {
+    "term": "Cursore lato server",
+    "definition": "Cursore gestito dal database che evita di trasferire tutti i risultati in memoria al client.",
+    "example": "Un export di milioni di righe legge 10.000 righe alla volta dal cursore."
+  },
+  {
+    "term": "Gestione delle eccezioni in SQL procedurale",
+    "definition": "Blocco che intercetta errori e consente di annullare, registrare o riprovare un'operazione.",
+    "example": "EXCEPTION WHEN unique_violation THEN ... gestisce un inserimento duplicato."
+  },
+  {
+    "term": "RAISE",
+    "definition": "Istruzione che genera messaggi o errori da un blocco procedurale.",
+    "example": "RAISE EXCEPTION 'Saldo insufficiente' interrompe l'operazione."
+  },
+  {
+    "term": "SQL dinamico",
+    "definition": "Costruzione ed esecuzione di istruzioni SQL a partire da testo in fase di esecuzione.",
+    "example": "Una procedura esegue EXECUTE format('ANALYZE %I', nome_tabella) per ogni tabella."
+  },
+  {
+    "term": "Rischio dell'SQL dinamico",
+    "definition": "Possibilità di iniezione quando il testo SQL viene assemblato con input non controllato.",
+    "example": "Concatenare un nome di tabella proveniente dall'utente espone a comandi inattesi."
+  },
+  {
+    "term": "Trigger BEFORE",
+    "definition": "Trigger eseguito prima dell'operazione, che può modificare i valori o impedirla.",
+    "example": "Un trigger BEFORE INSERT converte l'email in minuscolo."
+  },
+  {
+    "term": "Trigger AFTER",
+    "definition": "Trigger eseguito dopo l'operazione, adatto a propagare effetti o registrare eventi.",
+    "example": "Un trigger AFTER UPDATE scrive nel log il vecchio e il nuovo stato."
+  },
+  {
+    "term": "Trigger INSTEAD OF",
+    "definition": "Trigger che sostituisce l'operazione su una vista, rendendola aggiornabile.",
+    "example": "Un INSERT sulla vista clienti_completi viene tradotto in inserimenti su due tabelle."
+  },
+  {
+    "term": "Trigger a livello di riga",
+    "definition": "Trigger eseguito una volta per ciascuna riga interessata.",
+    "example": "Cancellando 100 righe, il trigger viene richiamato 100 volte."
+  },
+  {
+    "term": "Trigger a livello di istruzione",
+    "definition": "Trigger eseguito una sola volta per istruzione, indipendentemente dal numero di righe.",
+    "example": "Un trigger registra che un UPDATE massivo è stato lanciato."
+  },
+  {
+    "term": "Tabelle di transizione",
+    "definition": "Insiemi di righe vecchie e nuove disponibili a un trigger di istruzione.",
+    "example": "Un trigger AFTER esamina tutte le righe modificate con un'unica query."
+  },
+  {
+    "term": "Trigger di evento",
+    "definition": "Trigger attivato da comandi DDL come CREATE o DROP.",
+    "example": "Un trigger di evento registra ogni tabella creata nello schema."
+  },
+  {
+    "term": "Rischi dei trigger",
+    "definition": "Effetti nascosti, cascate di modifiche e difficoltà di debug dovuti a logica eseguita implicitamente.",
+    "example": "Un UPDATE innocuo attiva trigger a catena che modificano altre sette tabelle."
+  },
+  {
+    "term": "Stored procedure con transazioni",
+    "definition": "Procedura che può eseguire COMMIT e ROLLBACK al proprio interno, adatta a elaborazioni a lotti.",
+    "example": "Una procedura elabora un milione di righe confermando ogni 10.000."
+  },
+  {
+    "term": "Parametri OUT e INOUT",
+    "definition": "Parametri che restituiscono valori al chiamante, in uscita o in ingresso e uscita.",
+    "example": "La procedura restituisce il numero di righe eliminate in un parametro OUT."
+  },
+  {
+    "term": "Pacchetto PL/SQL",
+    "definition": "Contenitore Oracle che raggruppa procedure, funzioni e variabili correlate, con interfaccia e corpo.",
+    "example": "Il pacchetto FATTURAZIONE espone solo emetti_fattura e nasconde le funzioni interne."
+  },
+  {
+    "term": "Event scheduler",
+    "definition": "Funzione del database che esegue istruzioni pianificate nel tempo.",
+    "example": "Un evento elimina ogni notte le sessioni scadute."
+  },
+  {
+    "term": "pg_cron",
+    "definition": "Estensione di PostgreSQL che esegue comandi SQL secondo pianificazioni di tipo cron.",
+    "example": "SELECT cron.schedule('0 3 * * *', 'VACUUM ANALYZE') ripulisce il database alle 3."
+  },
+  {
+    "term": "Notifica asincrona del database",
+    "definition": "Meccanismo con cui una sessione segnala eventi ad altre sessioni in ascolto.",
+    "example": "LISTEN nuovi_ordini riceve la notifica inviata da NOTIFY nuovi_ordini."
+  },
+  {
+    "term": "Tabelle ereditate e partizionamento per vincolo",
+    "definition": "Uso di vincoli CHECK per indicare a quali dati si riferisce ciascuna tabella figlia.",
+    "example": "Il planner esclude le tabelle figlie il cui vincolo non è compatibile con il filtro."
+  },
+  {
+    "term": "Vista ricorsiva",
+    "definition": "Vista definita con una query ricorsiva, che espone una struttura gerarchica.",
+    "example": "La vista organigramma restituisce ogni dipendente con tutti i suoi superiori."
+  },
+  {
+    "term": "Vista con opzione di controllo",
+    "definition": "Opzione che impedisce di inserire o modificare tramite la vista righe che essa non mostrerebbe.",
+    "example": "WITH CHECK OPTION rifiuta un cliente con stato diverso da «attivo» nella vista clienti_attivi."
+  },
+  {
+    "term": "Sinonimo",
+    "definition": "Nome alternativo per un oggetto del database, usato per nascondere schema o posizione.",
+    "example": "Il sinonimo fatture punta a contabilita.fatture_2025."
+  },
+  {
+    "term": "Dominio di business nel database",
+    "definition": "Uso di tipi o vincoli per codificare regole di dominio e riutilizzarle.",
+    "example": "Il dominio percentuale accetta solo valori fra 0 e 100."
+  },
+  {
+    "term": "Funzione di aggregazione personalizzata",
+    "definition": "Aggregato definito dall'utente, con funzione di transizione e funzione finale.",
+    "example": "Un aggregato mediana_ponderata calcola il valore centrale pesato."
+  },
+  {
+    "term": "Operatore definito dall'utente",
+    "definition": "Operatore creato per un tipo di dato, con una funzione che ne determina il comportamento.",
+    "example": "L'operatore ## calcola la distanza tra due punti."
+  },
+  {
+    "term": "Tipo composito",
+    "definition": "Tipo che raggruppa più campi con nome, usabile come colonna o parametro.",
+    "example": "Il tipo indirizzo contiene via, civico, CAP e città."
+  },
+  {
+    "term": "Tipo intervallo",
+    "definition": "Tipo che rappresenta un intervallo di valori, con operatori di contenimento e sovrapposizione.",
+    "example": "daterange('2025-01-01', '2025-01-31') rappresenta gennaio."
+  },
+  {
+    "term": "Query con parametri nominati",
+    "definition": "Uso di nomi simbolici per i parametri, che rende le istruzioni più leggibili.",
+    "example": "WHERE cliente_id = :cliente AND stato = :stato."
+  },
+  {
+    "term": "Batch di istruzioni",
+    "definition": "Gruppo di istruzioni inviato insieme al server, per ridurre i viaggi di rete.",
+    "example": "Il driver invia cento INSERT in un solo batch."
+  },
+  {
+    "term": "Pipeline di query",
+    "definition": "Invio di più query senza attendere le risposte, riducendo l'effetto della latenza.",
+    "example": "Il client invia cinque richieste di fila e poi legge le cinque risposte."
+  },
+  {
+    "term": "Prepared statement lato server",
+    "definition": "Istruzione analizzata e pianificata una sola volta dal server e riusata con parametri diversi.",
+    "example": "PREPARE ricerca AS SELECT ... WHERE id = $1, poi EXECUTE ricerca(42)."
+  },
+  {
+    "term": "Scelta del tipo di dato per chiave",
+    "definition": "Valutazione dell'impatto di interi, UUID o stringhe sulla dimensione di indici e join.",
+    "example": "Una chiave BIGINT occupa 8 byte, un UUID 16, una stringa molto di più."
+  },
+  {
+    "term": "Anti-pattern: EAV non controllato",
+    "definition": "Uso estensivo del modello entità-attributo-valore, che perde vincoli, tipi e prestazioni.",
+    "example": "Memorizzare ogni campo come riga rende difficile validare e interrogare i dati."
+  },
+  {
+    "term": "Anti-pattern: campi separati da virgole",
+    "definition": "Memorizzare un elenco in una sola colonna di testo, che impedisce vincoli e ricerche efficienti.",
+    "example": "La colonna tag con «sql,db,api» costringe a LIKE '%db%' ed è soggetta a falsi positivi."
+  },
+  {
+    "term": "Anti-pattern: chiave esterna mancante",
+    "definition": "Assenza di vincoli referenziali dichiarati, che consente dati orfani.",
+    "example": "Esistono ordini che puntano a clienti cancellati."
+  },
+  {
+    "term": "Anti-pattern: SELECT in ciclo",
+    "definition": "Esecuzione di una query per ogni elemento di una lista, invece di una query unica.",
+    "example": "Per 500 ordini si lanciano 500 query sul cliente."
+  },
+  {
+    "term": "Anti-pattern: soft delete ovunque",
+    "definition": "Marcare come eliminate tutte le righe senza una politica di pulizia e senza gestire vincoli e indici.",
+    "example": "Le tabelle crescono all'infinito e ogni query deve ricordare il filtro sullo stato."
+  },
+  {
+    "term": "Anti-pattern: colonne generiche",
+    "definition": "Uso di colonne come campo1, campo2, campo3 senza significato, che compromette la chiarezza dello schema.",
+    "example": "Una tabella con valore1...valore20 non documenta cosa contenga ciascun campo."
+  },
+  {
+    "term": "Anti-pattern: float per il denaro",
+    "definition": "Uso di tipi in virgola mobile per gli importi, con errori di arrotondamento.",
+    "example": "0,1 + 0,2 non è esattamente 0,3 e i bilanci non quadrano."
+  },
+  {
+    "term": "Anti-pattern: UNION di tabelle simili",
+    "definition": "Replica della stessa struttura in tabelle per anno o categoria, anziché usare partizioni o una colonna.",
+    "example": "ordini_2023, ordini_2024 e ordini_2025 richiedono UNION ALL ad ogni report."
+  },
+  {
+    "term": "Anti-pattern: query con funzione sulla colonna",
+    "definition": "Applicare una funzione alla colonna filtrata, che impedisce l'uso dell'indice.",
+    "example": "WHERE LOWER(email) = ... senza indice funzionale causa una scansione completa."
+  },
+  {
+    "term": "Anti-pattern: DISTINCT per nascondere join errati",
+    "definition": "Uso di DISTINCT per eliminare duplicati causati da un join sbagliato.",
+    "example": "Il join senza la condizione completa moltiplica le righe e DISTINCT maschera il problema."
+  },
+  {
+    "term": "Anti-pattern: GROUP BY con colonne inutili",
+    "definition": "Raggruppare per più colonne del necessario, producendo gruppi troppo frammentati.",
+    "example": "Aggiungere il nome del cliente al GROUP BY per id cliente non cambia il risultato ma complica il piano."
+  },
+  {
+    "term": "Join esplosivo",
+    "definition": "Join che produce molte più righe del previsto per condizione assente o relazione molti-a-molti.",
+    "example": "Unire ordini e righe e poi spedizioni moltiplica i totali."
+  },
+  {
+    "term": "Fan-out e chasm trap",
+    "definition": "Errori di analisi in cui join tra tabelle collegate in modi diversi duplicano misure.",
+    "example": "Sommare importi dopo aver unito più tabelle di dettaglio raddoppia i totali."
+  },
+  {
+    "term": "Controllo di coerenza dei totali",
+    "definition": "Confronto tra aggregati di fonti o query diverse per individuare errori di join o duplicazioni.",
+    "example": "Il totale delle vendite del report deve coincidere con il registro contabile."
+  },
+  {
+    "term": "Test dei dati",
+    "definition": "Verifiche automatiche su dati e trasformazioni, come unicità, non nullità e valori ammessi.",
+    "example": "Un test fallisce se id ordine compare due volte nella tabella dei fatti."
+  },
+  {
+    "term": "Dati di test riproducibili",
+    "definition": "Insieme di dati stabile e versionato per eseguire test ripetibili sulle query.",
+    "example": "Un file di seed crea sempre gli stessi clienti e ordini nel database di prova."
+  },
+  {
+    "term": "Revisione delle query",
+    "definition": "Controllo di qualità e prestazioni delle query prima del rilascio, spesso con piano di esecuzione.",
+    "example": "La revisione richiede di allegare EXPLAIN per ogni nuova query critica."
+  },
+  {
+    "term": "Formato di scrittura SQL",
+    "definition": "Convenzioni su maiuscole, rientri e allineamento che rendono leggibili le query.",
+    "example": "Ogni clausola principale va su una nuova riga e i join sono allineati."
+  },
+  {
+    "term": "Commento nelle query",
+    "definition": "Annotazione nel testo SQL che spiega lo scopo di una parte complessa.",
+    "example": "-- esclude gli ordini annullati dopo il 2024 chiarisce il motivo di un filtro."
+  },
+  {
+    "term": "Versionamento delle query",
+    "definition": "Gestione del codice SQL in un repository, con revisione e storia delle modifiche.",
+    "example": "Le query dei report sono file nel repository, soggetti a pull request."
+  },
+  {
+    "term": "Linting di SQL",
+    "definition": "Controllo statico che segnala errori di stile o costrutti rischiosi nel codice SQL.",
+    "example": "Lo strumento segnala SELECT * e UPDATE senza WHERE."
+  },
+  {
+    "term": "Protezione da UPDATE e DELETE senza WHERE",
+    "definition": "Misura o abitudine che previene modifiche massive accidentali.",
+    "example": "Il client è configurato per rifiutare DELETE senza condizione."
+  },
+  {
+    "term": "Esecuzione in transazione delle correzioni manuali",
+    "definition": "Pratica di avvolgere interventi manuali in una transazione, controllando il risultato prima del commit.",
+    "example": "Dopo l'UPDATE si verifica il numero di righe e si fa COMMIT solo se è quello atteso."
+  },
+  {
+    "term": "Piano di rollback per le modifiche ai dati",
+    "definition": "Preparazione di un metodo per annullare modifiche massive, ad esempio con copie o script inversi.",
+    "example": "Prima dell'aggiornamento si salvano le righe originali in una tabella di appoggio."
+  },
+  {
+    "term": "IS DISTINCT FROM",
+    "definition": "Operatore di confronto che tratta NULL come un valore comparabile, restituendo sempre vero o falso.",
+    "example": "a IS DISTINCT FROM b è falso quando entrambi sono NULL, mentre a <> b sarebbe sconosciuto."
+  },
+  {
+    "term": "NOT con valori sconosciuti",
+    "definition": "Comportamento per cui la negazione di un predicato sconosciuto resta sconosciuta e quindi non seleziona righe.",
+    "example": "NOT (telefono = '123') non restituisce le righe con telefono NULL."
+  },
+  {
+    "term": "NULL nelle aggregazioni",
+    "definition": "Regola per cui le funzioni di aggregazione ignorano i NULL, tranne COUNT(*).",
+    "example": "AVG(sconto) calcola la media solo sulle righe che hanno uno sconto."
+  },
+  {
+    "term": "Aggregazione su insieme vuoto",
+    "definition": "Risultato delle aggregazioni quando nessuna riga soddisfa il filtro: COUNT restituisce 0, SUM e AVG restituiscono NULL.",
+    "example": "SUM(importo) su ordini senza risultati dà NULL, da convertire con COALESCE."
+  },
+  {
+    "term": "NULL e vincolo UNIQUE",
+    "definition": "Comportamento per cui, in molti sistemi, più righe con NULL non violano l'unicità.",
+    "example": "Due utenti con email NULL possono coesistere sotto UNIQUE(email)."
+  },
+  {
+    "term": "NULL nel raggruppamento",
+    "definition": "Regola per cui i NULL sono considerati un unico gruppo in GROUP BY e DISTINCT.",
+    "example": "GROUP BY regione crea un solo gruppo per tutte le righe con regione nulla."
+  },
+  {
+    "term": "IFNULL, NVL e ISNULL",
+    "definition": "Funzioni specifiche di alcuni DBMS che sostituiscono un NULL con un valore alternativo.",
+    "example": "NVL(sconto, 0) è l'equivalente Oracle di COALESCE(sconto, 0)."
+  },
+  {
+    "term": "Espressione CASE semplice e ricercata",
+    "definition": "CASE semplice confronta un valore con alternative; CASE ricercata valuta condizioni booleane.",
+    "example": "CASE WHEN totale > 100 THEN 'alto' ELSE 'normale' END è una CASE ricercata."
+  },
+  {
+    "term": "SQL-92",
+    "definition": "Revisione dello standard che definì join espliciti, CASE e altri costrutti diffusi ancora oggi.",
+    "example": "La sintassi JOIN ... ON deriva dal SQL-92."
+  },
+  {
+    "term": "SQL:1999",
+    "definition": "Revisione dello standard che introdusse CTE ricorsive, trigger e tipi strutturati.",
+    "example": "WITH RECURSIVE ha origine in questa versione."
+  },
+  {
+    "term": "SQL:2011 temporale",
+    "definition": "Revisione dello standard che definì le tabelle temporali con periodi di validità e versionamento di sistema.",
+    "example": "PERIOD FOR validita permette di rappresentare l'intervallo di validità di una riga."
+  },
+  {
+    "term": "SQL:2016 JSON",
+    "definition": "Revisione dello standard che introdusse funzioni per generare e interrogare dati JSON.",
+    "example": "JSON_VALUE estrae un valore scalare da un documento JSON."
+  },
+  {
+    "term": "Dialetto SQL",
+    "definition": "Variante di SQL con estensioni e differenze sintattiche specifiche di un DBMS.",
+    "example": "LIMIT in PostgreSQL diventa TOP in SQL Server."
+  },
+  {
+    "term": "Sensibilità alle maiuscole degli identificatori",
+    "definition": "Regola con cui il DBMS tratta maiuscole e minuscole nei nomi di tabelle e colonne.",
+    "example": "PostgreSQL converte in minuscolo i nomi non quotati, mentre alcuni sistemi li mantengono."
+  },
+  {
+    "term": "Apice nelle stringhe",
+    "definition": "Regola che raddoppia l'apice singolo per includerlo in un letterale di testo.",
+    "example": "'L''ordine' rappresenta la stringa L'ordine."
+  },
+  {
+    "term": "Dollar quoting",
+    "definition": "Sintassi di PostgreSQL che delimita stringhe e corpi di funzione senza dover raddoppiare gli apici.",
+    "example": "$$ SELECT 'a''b' $$ evita sequenze di escape complesse."
+  },
+  {
+    "term": "Parole riservate",
+    "definition": "Termini che hanno un significato speciale in SQL e non dovrebbero essere usati come nomi senza virgolette.",
+    "example": "Una colonna chiamata order richiede virgolette perché ORDER è riservata."
+  },
+  {
+    "term": "Separatore di batch GO",
+    "definition": "Comando dei client SQL Server che indica la fine di un gruppo di istruzioni da inviare insieme.",
+    "example": "GO separa la creazione della tabella dalle istruzioni che la usano."
+  },
+  {
+    "term": "Variabile di sessione",
+    "definition": "Valore impostato per la durata della sessione e usabile nelle query.",
+    "example": "SET app.cliente = '42' viene letto da una policy di sicurezza di riga."
+  },
+  {
+    "term": "Variabile di binding",
+    "definition": "Segnaposto nella query il cui valore viene fornito al momento dell'esecuzione.",
+    "example": ":id viene sostituito dal driver con 42 senza modificare il testo della query."
+  },
+  {
+    "term": "Impostazione del fuso orario di sessione",
+    "definition": "Parametro che determina come i timestamp con fuso orario vengono mostrati e interpretati.",
+    "example": "SET TIME ZONE 'Europe/Rome' mostra gli istanti in ora locale."
+  },
+  {
+    "term": "Locale del database",
+    "definition": "Impostazioni di lingua e regione che governano ordinamento e formattazione.",
+    "example": "lc_collate = it_IT.UTF-8 ordina le parole secondo l'italiano."
+  },
+  {
+    "term": "Conversione esplicita di tipo",
+    "definition": "Cambio di tipo richiesto esplicitamente, tramite CAST o operatori specifici.",
+    "example": "CAST('2025-03-14' AS DATE) oppure '2025-03-14'::date."
+  },
+  {
+    "term": "Errore di divisione per zero",
+    "definition": "Eccezione generata da una divisione con denominatore zero.",
+    "example": "Si usa NULLIF(denominatore, 0) per ottenere NULL invece dell'errore."
+  },
+  {
+    "term": "Overflow numerico",
+    "definition": "Errore che si verifica quando un risultato non entra nel tipo numerico scelto.",
+    "example": "Moltiplicare due INTEGER di grandi dimensioni può superare il massimo di circa 2,1 miliardi."
+  },
+  {
+    "term": "Arrotondamento al pari",
+    "definition": "Metodo che arrotonda i valori a metà verso la cifra pari, per ridurre il bias statistico.",
+    "example": "2,5 diventa 2 e 3,5 diventa 4."
+  },
+  {
+    "term": "Spazi finali nei confronti",
+    "definition": "Comportamento per cui alcuni DBMS ignorano gli spazi finali nel confronto tra stringhe CHAR o anche VARCHAR.",
+    "example": "'ciao' e 'ciao ' possono risultare uguali secondo la collation."
+  },
+  {
+    "term": "Collation insensibile alle maiuscole",
+    "definition": "Regola di confronto che non distingue maiuscole da minuscole.",
+    "example": "Con una collation CI, WHERE nome = 'anna' trova anche 'ANNA'."
+  },
+  {
+    "term": "Collation insensibile agli accenti",
+    "definition": "Regola di confronto che considera uguali lettere con e senza accento.",
+    "example": "'perche' e 'perché' risultano uguali in una collation AI."
+  },
+  {
+    "term": "utf8mb4",
+    "definition": "Set di caratteri di MySQL che supporta l'intero Unicode, compresi emoji e caratteri a quattro byte.",
+    "example": "Un campo commento con emoji richiede utf8mb4, non utf8."
+  },
+  {
+    "term": "Lunghezza in caratteri e in byte",
+    "definition": "Distinzione tra numero di caratteri e spazio occupato, rilevante con codifiche multibyte.",
+    "example": "«è» è un carattere ma occupa due byte in UTF-8."
+  },
+  {
+    "term": "Configurazione della ricerca testuale",
+    "definition": "Impostazioni di lingua per tokenizzazione, radici e parole vuote.",
+    "example": "La configurazione italian rimuove articoli e normalizza le forme verbali."
+  },
+  {
+    "term": "Parole vuote",
+    "definition": "Parole molto comuni escluse dall'indicizzazione testuale perché poco informative.",
+    "example": "«il», «di» e «che» non vengono indicizzate."
+  },
+  {
+    "term": "Chiave naturale contro surrogata",
+    "definition": "Scelta tra un identificativo con significato di business e uno artificiale senza significato.",
+    "example": "Il codice fiscale è naturale ma può cambiare o essere errato; un id numerico è stabile."
+  },
+  {
+    "term": "Ordine delle colonne e allineamento",
+    "definition": "Effetto della sequenza delle colonne sullo spazio per via dell'allineamento dei tipi in memoria.",
+    "example": "Mettere prima le colonne a 8 byte riduce il riempimento nelle pagine."
+  },
+  {
+    "term": "Colonna booleana contro tabella di stati",
+    "definition": "Scelta tra un flag semplice e una tabella di riferimento quando i valori possibili possono crescere.",
+    "example": "attivo BOOLEAN va bene per due stati; per cinque stati si usa una tabella o un ENUM."
+  },
+  {
+    "term": "Colonna di stato",
+    "definition": "Colonna che indica la fase di un oggetto nel suo ciclo di vita, vincolata a valori ammessi.",
+    "example": "stato in ('bozza','inviato','pagato','annullato')."
+  },
+  {
+    "term": "Macchina a stati nel database",
+    "definition": "Applicazione delle transizioni ammesse con vincoli, trigger o tabelle di regole.",
+    "example": "Una tabella transizioni elenca da quali stati si può passare a quali."
+  },
+  {
+    "term": "Tabella a versioni",
+    "definition": "Tabella in cui ogni modifica genera una nuova riga con numero di versione e validità.",
+    "example": "Il prezzo di un prodotto ha una riga per ogni periodo di validità."
+  },
+  {
+    "term": "Tabella con versionamento di sistema",
+    "definition": "Tabella temporale in cui il database conserva automaticamente le versioni precedenti delle righe.",
+    "example": "FOR SYSTEM_TIME AS OF '2025-01-01' mostra lo stato a quella data."
+  },
+  {
+    "term": "Tabella di storico",
+    "definition": "Tabella che conserva le versioni passate di righe modificate o eliminate.",
+    "example": "clienti_storico contiene ogni cambio di indirizzo con data di inizio e fine."
+  },
+  {
+    "term": "Change tracking",
+    "definition": "Funzione che registra quali righe sono cambiate dall'ultima sincronizzazione.",
+    "example": "Un client mobile scarica solo le righe modificate dall'ultimo valore di versione."
+  },
+  {
+    "term": "Flashback query",
+    "definition": "Funzione di Oracle che permette di interrogare i dati come erano in un momento passato.",
+    "example": "SELECT ... AS OF TIMESTAMP restituisce lo stato di ieri alle 10."
+  },
+  {
+    "term": "Time travel",
+    "definition": "Capacità di alcuni sistemi di leggere versioni precedenti dei dati entro un periodo di conservazione.",
+    "example": "Una tabella Delta consente di leggere la versione di tre giorni fa."
+  },
+  {
+    "term": "Gap nei numeri di fattura",
+    "definition": "Interruzioni nella numerazione progressiva, non ammesse in alcuni contesti fiscali e quindi da gestire fuori dalle sequenze.",
+    "example": "Si usa una tabella di contatori aggiornata nella stessa transazione per evitare buchi."
+  },
+  {
+    "term": "Numerazione senza buchi",
+    "definition": "Tecnica che assegna numeri consecutivi serializzando l'assegnazione ed evitando perdite dopo un rollback.",
+    "example": "La riga contatore viene bloccata, incrementata e usata dentro la transazione della fattura."
+  },
+  {
+    "term": "Arrotondamento delle somme",
+    "definition": "Differenze di centesimi tra la somma di importi arrotondati e l'arrotondamento della somma.",
+    "example": "Il totale IVA per riga e per documento possono differire di un centesimo."
+  },
+  {
+    "term": "Valuta e cambio",
+    "definition": "Memorizzazione di importi con codice valuta e tasso usato, per ricostruire conversioni nel tempo.",
+    "example": "Un ordine in USD conserva il cambio applicato in quel giorno."
+  },
+  {
+    "term": "Importi in unità minime",
+    "definition": "Memorizzazione di importi come interi in centesimi per evitare ambiguità decimali.",
+    "example": "19,99 euro è registrato come 1999 con valuta EUR."
+  },
+  {
+    "term": "Dati geografici nel database",
+    "definition": "Memorizzazione di punti, linee e aree con tipi e indici spaziali.",
+    "example": "Il campo posizione contiene un punto con latitudine e longitudine."
+  },
+  {
+    "term": "Sistema di riferimento spaziale",
+    "definition": "Codice che definisce il modo in cui le coordinate sono proiettate sulla Terra.",
+    "example": "SRID 4326 indica coordinate geografiche WGS 84."
+  },
+  {
+    "term": "Ricerca per prossimità",
+    "definition": "Interrogazione che trova gli oggetti più vicini a un punto, spesso con indici spaziali.",
+    "example": "I cinque ristoranti più vicini si ottengono ordinando per distanza con un indice GiST."
+  },
+  {
+    "term": "Indice spaziale",
+    "definition": "Indice progettato per interrogazioni geometriche, come intersezioni e distanze.",
+    "example": "Accelera la ricerca dei comuni che intersecano un'area."
+  },
+  {
+    "term": "Tipo XML",
+    "definition": "Tipo di dato che memorizza documenti XML e consente di interrogarli con XPath o XQuery.",
+    "example": "Un campo XML conserva la fattura elettronica e xpath estrae l'importo."
+  },
+  {
+    "term": "Dati binari nel database o nel file system",
+    "definition": "Scelta tra memorizzare file nel database oppure fuori, conservando solo un riferimento.",
+    "example": "Le immagini vengono archiviate in uno storage a oggetti e nel database resta l'URL."
+  },
+  {
+    "term": "Large object",
+    "definition": "Meccanismo per gestire dati binari molto grandi, letti e scritti a blocchi.",
+    "example": "Un video di 2 GB viene scritto in segmenti senza caricarlo tutto in memoria."
+  },
+  {
+    "term": "Compressione delle colonne di testo",
+    "definition": "Compressione automatica o esplicita dei valori lunghi per risparmiare spazio.",
+    "example": "Un campo di log da 1 MB viene compresso prima della memorizzazione."
+  },
+  {
+    "term": "Limite della dimensione di riga",
+    "definition": "Massimo spazio che una riga può occupare, che condiziona il numero e il tipo di colonne.",
+    "example": "In alcuni sistemi la somma delle colonne VARCHAR non può superare circa 64 KB."
+  },
+  {
+    "term": "Numero massimo di connessioni",
+    "definition": "Limite impostato sul server al numero di sessioni contemporanee.",
+    "example": "Con max_connections = 200 la 201ª connessione viene rifiutata."
+  },
+  {
+    "term": "Timeout di inattività della sessione",
+    "definition": "Chiusura automatica delle sessioni rimaste inattive per troppo tempo.",
+    "example": "idle_in_transaction_session_timeout interrompe transazioni dimenticate aperte."
+  },
+  {
+    "term": "Parametri di configurazione del server",
+    "definition": "Impostazioni che regolano memoria, concorrenza, log e comportamento del DBMS.",
+    "example": "Un cambiamento di shared_buffers richiede il riavvio del server."
+  },
+  {
+    "term": "Livello di log delle query",
+    "definition": "Impostazione che determina quali istruzioni vengono registrate, ad esempio solo quelle lente.",
+    "example": "log_min_duration_statement = 500 registra le query oltre 500 millisecondi."
+  },
+  {
+    "term": "Controllo dei piani con query store",
+    "definition": "Archivio integrato che conserva storico di query, piani e prestazioni per individuare regressioni.",
+    "example": "Il query store mostra che dopo un aggiornamento la stessa query usa un nuovo piano più lento."
+  },
+  {
+    "term": "Forzatura del piano",
+    "definition": "Possibilità di fissare un piano di esecuzione noto come valido per una query.",
+    "example": "Si blocca il piano precedente finché non si risolve la regressione."
+  },
+  {
+    "term": "Statistiche sull'uso delle tabelle",
+    "definition": "Contatori su letture, scritture e scansioni di tabelle e indici.",
+    "example": "Le statistiche mostrano che la tabella viene letta in sequenza 50 volte al minuto."
+  },
+  {
+    "term": "Contatori di I/O per tabella",
+    "definition": "Misure delle letture dal disco e dalla cache per ciascuna tabella o indice.",
+    "example": "Una tabella con molte letture da disco è candidata a indici o partizionamento."
+  },
+  {
+    "term": "Tuning iterativo",
+    "definition": "Procedura di miglioramento che misura, modifica una cosa alla volta e verifica l'effetto.",
+    "example": "Si aggiunge un indice, si rieseguono i test e si confronta il tempo con quello precedente."
+  },
+  {
+    "term": "Capacità e crescita dei dati",
+    "definition": "Stima di quanto spazio e prestazioni serviranno nel tempo, in base alla crescita dei volumi.",
+    "example": "La tabella eventi cresce 50 GB al mese; si pianifica un partizionamento."
+  },
+  {
+    "term": "Schema condiviso con tenant_id",
+    "definition": "Modello multi-tenant in cui tutti i clienti usano le stesse tabelle, distinti da una colonna identificativa.",
+    "example": "Ogni tabella ha tenant_id e ogni query lo include nel filtro."
+  },
+  {
+    "term": "Schema per tenant",
+    "definition": "Modello multi-tenant in cui ogni cliente ha uno schema separato nello stesso database.",
+    "example": "Il cliente «acme» usa lo schema acme con le proprie tabelle."
+  },
+  {
+    "term": "Database per tenant",
+    "definition": "Modello multi-tenant con un database separato per ciascun cliente, che offre isolamento maggiore e più gestione.",
+    "example": "I clienti di grandi dimensioni hanno un proprio database e backup indipendenti."
+  },
+  {
+    "term": "Chiave esterna con tenant",
+    "definition": "Vincolo che include l'identificativo del tenant, per impedire riferimenti tra clienti diversi.",
+    "example": "(tenant_id, cliente_id) in Ordini riferisce (tenant_id, id) in Clienti."
+  },
+  {
+    "term": "Partita doppia",
+    "definition": "Principio contabile per cui ogni operazione produce scritture di dare e avere di pari importo.",
+    "example": "Un incasso registra un dare sulla cassa e un avere sul credito verso il cliente."
+  },
+  {
+    "term": "Registro contabile immutabile",
+    "definition": "Tabella di scritture che non vengono mai modificate né eliminate, corrette solo con scritture di storno.",
+    "example": "Un errore viene corretto con una scrittura opposta e una nuova."
+  },
+  {
+    "term": "Saldo derivato",
+    "definition": "Saldo calcolato dalla somma dei movimenti, oppure mantenuto in modo coerente tramite tabelle di riepilogo.",
+    "example": "Il saldo del conto è la somma dei movimenti, con un riepilogo aggiornato nella stessa transazione."
+  },
+  {
+    "term": "Modello di inventario",
+    "definition": "Struttura dati per rappresentare giacenze, movimenti, riserve e disponibilità.",
+    "example": "La disponibilità è giacenza meno quantità riservate dagli ordini aperti."
+  },
+  {
+    "term": "Modello di prenotazione",
+    "definition": "Struttura che gestisce risorse, intervalli di tempo e vincoli di non sovrapposizione.",
+    "example": "Una sala non può avere due prenotazioni con intervalli che si sovrappongono."
+  },
+  {
+    "term": "Tabella di eventi",
+    "definition": "Tabella append-only che registra fatti accaduti, da cui derivare stati e report.",
+    "example": "login_eventi contiene utente, istante e esito di ogni accesso."
+  },
+  {
+    "term": "Tabella dei tag",
+    "definition": "Modello con una tabella di tag e una associativa per classificare elementi in modo flessibile.",
+    "example": "Un articolo può avere i tag «sql», «indici» e «performance»."
+  },
+  {
+    "term": "Commenti gerarchici",
+    "definition": "Struttura per discussioni con risposte annidate, di solito con lista di adiacenza o percorso materializzato.",
+    "example": "Ogni commento ha un padre_id opzionale per costruire il thread."
+  },
+  {
+    "term": "Contatore denormalizzato",
+    "definition": "Valore di conteggio memorizzato per evitare di ricalcolarlo, da mantenere coerente con i dati.",
+    "example": "articoli.numero_commenti viene aggiornato con trigger o nella stessa transazione."
+  },
+  {
+    "term": "Tabella di configurazione",
+    "definition": "Tabella con parametri applicativi modificabili senza rilascio di codice.",
+    "example": "La soglia dell'ordine minimo è una riga nella tabella parametri."
+  },
+  {
+    "term": "Dati multilingua",
+    "definition": "Modellazione di testi tradotti, di solito con una tabella di traduzioni per lingua.",
+    "example": "Prodotto_traduzioni(prodotto_id, lingua, nome, descrizione)."
+  },
+  {
+    "term": "Modello di permessi",
+    "definition": "Struttura relazionale di utenti, ruoli e permessi usata dall'applicazione.",
+    "example": "Le tabelle utenti_ruoli e ruoli_permessi determinano l'accesso alle funzioni."
+  },
+  {
+    "term": "Modello a documento in relazionale",
+    "definition": "Uso di una colonna JSON per dati variabili, mantenendo colonne relazionali per quelli stabili.",
+    "example": "Gli attributi fissi sono colonne; le specifiche opzionali del prodotto stanno in JSONB."
+  },
+  {
+    "term": "Coda di invio",
+    "definition": "Tabella che registra messaggi da inviare, con stato e tentativi.",
+    "example": "Il worker prende le righe con stato 'da_inviare' e le segna come 'inviato'."
+  },
+  {
+    "term": "Tabella di idempotenza",
+    "definition": "Tabella che registra le chiavi di richieste già elaborate, per evitare effetti doppi.",
+    "example": "Un pagamento con la stessa chiave restituisce l'esito già salvato."
+  },
+  {
+    "term": "Mapping relazionale a oggetti",
+    "definition": "Tecnica che associa classi e oggetti di un linguaggio a tabelle e righe.",
+    "example": "La classe Ordine è mappata alla tabella ordini, con le righe come collezione."
+  },
+  {
+    "term": "Disallineamento di impedenza",
+    "definition": "Differenza concettuale tra il modello a oggetti e quello relazionale, che complica la mappatura.",
+    "example": "Una relazione molti-a-molti è semplice in SQL ma richiede una collezione bidirezionale in un oggetto."
+  },
+  {
+    "term": "Caricamento pigro nell'ORM",
+    "definition": "Caricamento di una relazione solo alla prima lettura, con rischio di molte query separate.",
+    "example": "Leggere ordine.cliente in un ciclo produce una query per ogni ordine."
+  },
+  {
+    "term": "Sessione dell'ORM",
+    "definition": "Contesto che traccia gli oggetti caricati e le loro modifiche, scrivendole alla chiusura o al flush.",
+    "example": "Il flush invia al database gli UPDATE degli oggetti modificati."
+  },
+  {
+    "term": "Flush di sessione",
+    "definition": "Invio al database delle modifiche accumulate in memoria, senza necessariamente fare commit.",
+    "example": "Dopo il flush l'id generato è disponibile ma la transazione è ancora aperta."
+  },
+  {
+    "term": "Query nativa nell'ORM",
+    "definition": "Esecuzione di SQL scritto a mano quando l'ORM non permette di esprimere o ottimizzare la query.",
+    "example": "Un report complesso con funzioni finestra viene scritto in SQL e mappato su un DTO."
+  },
+  {
+    "term": "Pool di connessioni lato applicazione",
+    "definition": "Insieme di connessioni riutilizzate dal codice, che limita il costo di apertura e il numero massimo.",
+    "example": "Il pool di 20 connessioni evita di superare il limite del server."
+  },
+  {
+    "term": "Esaurimento del pool",
+    "definition": "Condizione in cui tutte le connessioni sono occupate e le richieste attendono o falliscono.",
+    "example": "Una query lenta trattiene le connessioni e le nuove richieste ricevono timeout."
+  },
+  {
+    "term": "Transazione nel livello applicativo",
+    "definition": "Delimitazione delle transazioni nel codice di servizio, non in ogni singola query.",
+    "example": "Il servizio apre una transazione, esegue tre operazioni e conferma una sola volta."
+  },
+  {
+    "term": "Transazione troppo ampia",
+    "definition": "Transazione che include chiamate lente o attese esterne, trattenendo lock a lungo.",
+    "example": "Una transazione aperta mentre si chiama un servizio di pagamento blocca altre richieste."
+  },
+  {
+    "term": "Letture dopo scritture su repliche",
+    "definition": "Problema per cui una lettura su una replica non mostra una scrittura appena fatta sul primario.",
+    "example": "Dopo il salvataggio, la pagina del profilo legge da una replica in ritardo e mostra il vecchio nome."
+  },
+  {
+    "term": "Instradamento delle query per transazione",
+    "definition": "Strategia che invia alla replica solo le transazioni di sola lettura e al primario le altre.",
+    "example": "Un metodo annotato come read-only viene eseguito su una replica."
+  },
+  {
+    "term": "Database di test effimero",
+    "definition": "Istanza creata per la durata dei test e distrutta alla fine.",
+    "example": "Un container PostgreSQL si avvia con lo schema e i dati di prova prima della suite."
+  },
+  {
+    "term": "Test delle migrazioni",
+    "definition": "Verifica che le migrazioni si applichino correttamente a uno schema vuoto e a uno con dati realistici.",
+    "example": "La pipeline esegue tutte le migrazioni in un database nuovo e poi su una copia anonimizzata."
+  },
+  {
+    "term": "Test di compatibilità tra codice e schema",
+    "definition": "Controllo che il codice vecchio e nuovo funzionino con lo schema intermedio durante un rilascio.",
+    "example": "La versione precedente deve continuare a funzionare dopo l'aggiunta della nuova colonna."
+  },
+  {
+    "term": "Nome stabile delle colonne pubbliche",
+    "definition": "Pratica di non rinominare colonne usate da più sistemi senza un periodo di transizione.",
+    "example": "Si crea la nuova colonna, si copiano i dati e si elimina la vecchia solo dopo la migrazione dei consumatori."
+  },
+  {
+    "term": "Vista come contratto",
+    "definition": "Uso di viste per esporre una struttura stabile ai consumatori, nascondendo modifiche interne.",
+    "example": "I report leggono la vista v_ordini, che mantiene i nomi anche se le tabelle cambiano."
+  },
+  {
+    "term": "Schema di staging e schema di produzione",
+    "definition": "Separazione degli schemi in cui si caricano i dati grezzi e quelli in cui risiedono i dati validati.",
+    "example": "I file CSV arrivano in staging e passano a core dopo i controlli di qualità."
+  },
+  {
+    "term": "Livelli a medaglia",
+    "definition": "Organizzazione dei dati in livelli bronzo, argento e oro, con grezzo, pulito e aggregato.",
+    "example": "I dati grezzi nel bronzo sono puliti nell'argento e aggregati nell'oro per i report."
+  },
+  {
+    "term": "Analisi di coorte",
+    "definition": "Studio di gruppi di utenti accomunati da un evento iniziale, osservati nel tempo.",
+    "example": "Si confronta la permanenza degli iscritti di gennaio con quelli di febbraio."
+  },
+  {
+    "term": "Funnel di conversione",
+    "definition": "Sequenza di passi che un utente compie, con la percentuale di chi passa da uno al successivo.",
+    "example": "Su 1.000 visite al sito, 200 aggiungono al carrello e 50 acquistano."
+  },
+  {
+    "term": "Tasso di retention",
+    "definition": "Percentuale di utenti che tornano dopo un certo periodo dalla prima attività.",
+    "example": "Il 35 per cento degli utenti attivi la settimana 0 è ancora attivo alla settimana 4."
+  },
+  {
+    "term": "Analisi RFM",
+    "definition": "Segmentazione dei clienti per recenza, frequenza e valore monetario degli acquisti.",
+    "example": "I clienti con acquisti recenti, frequenti e di alto valore formano il segmento migliore."
+  },
+  {
+    "term": "Percentuale sul totale",
+    "definition": "Calcolo della quota di una riga rispetto alla somma del gruppo, di solito con SUM() OVER().",
+    "example": "importo / SUM(importo) OVER () mostra il peso di ogni prodotto sulle vendite."
+  },
+  {
+    "term": "Confronto con l'anno precedente",
+    "definition": "Calcolo della variazione di una misura rispetto allo stesso periodo dell'anno prima.",
+    "example": "LAG(vendite, 12) OVER (ORDER BY mese) confronta ogni mese con quello di un anno fa."
+  },
+  {
+    "term": "Riempimento dei buchi in serie temporali",
+    "definition": "Aggiunta delle date mancanti, con valore zero o precedente, per ottenere serie continue.",
+    "example": "Si unisce il calendario alla tabella vendite per mostrare anche i giorni senza ordini."
+  },
+  {
+    "term": "Conteggio distinto approssimato",
+    "definition": "Stima del numero di valori distinti con strutture probabilistiche, molto più economica del calcolo esatto.",
+    "example": "HyperLogLog stima i visitatori unici su miliardi di eventi con errore dell'1 per cento."
+  },
+  {
+    "term": "Campionamento per l'analisi",
+    "definition": "Uso di un sottoinsieme rappresentativo dei dati per ottenere stime rapide.",
+    "example": "Si analizza il 5 per cento degli eventi per esplorare un fenomeno."
+  },
+  {
+    "term": "Aggregati incrementali",
+    "definition": "Totali mantenuti aggiornando solo le differenze, invece di rileggere lo storico.",
+    "example": "Il totale giornaliero si aggiorna a ogni nuovo ordine."
+  },
+  {
+    "term": "Rollup per periodo",
+    "definition": "Aggregazione dei dati dettagliati in intervalli più ampi per ridurre volume e costo delle query.",
+    "example": "Gli eventi al secondo sono riassunti in medie orarie dopo 30 giorni."
+  },
+  {
+    "term": "Cardinalità e join nell'analisi",
+    "definition": "Valutazione di quante righe si ottengono da un join per evitare duplicazioni delle misure.",
+    "example": "Prima di unire ordini e righe si verifica se la chiave è unica in uno dei due lati."
+  },
+  {
+    "term": "Misura derivata",
+    "definition": "Indicatore ottenuto da altre misure, come margine o tasso di conversione, da calcolare dopo aver aggregato.",
+    "example": "Il margine percentuale è somma(ricavi - costi) divisa per somma(ricavi), non la media dei margini."
+  },
+  {
+    "term": "Media delle medie",
+    "definition": "Errore di aggregare medie già calcolate invece dei valori sottostanti pesati.",
+    "example": "La media di due medie di gruppi con numerosità diverse non è la media complessiva."
+  },
+  {
+    "term": "Pari merito nelle classifiche",
+    "definition": "Gestione di valori uguali in un ordinamento, con RANK, DENSE_RANK o ROW_NUMBER.",
+    "example": "Due prodotti con 100 vendite sono entrambi secondi con RANK e il successivo è quarto."
+  },
+  {
+    "term": "Filtro su funzione finestra",
+    "definition": "Necessità di racchiudere la query in una sottoquery o CTE per filtrare sul risultato di una funzione finestra.",
+    "example": "Per tenere solo ROW_NUMBER = 1 si calcola il numero in una CTE e poi si filtra."
+  },
+  {
+    "term": "Intervalli sovrapposti",
+    "definition": "Condizione che verifica se due periodi hanno una parte in comune.",
+    "example": "inizio1 < fine2 AND inizio2 < fine1 individua le prenotazioni in conflitto."
+  },
+  {
+    "term": "Unione di intervalli contigui",
+    "definition": "Operazione che fonde periodi consecutivi o sovrapposti in intervalli più ampi.",
+    "example": "Gli abbonamenti dal 1° al 31 gennaio e dal 1° al 28 febbraio diventano un solo periodo continuo."
+  },
+  {
+    "term": "Chiave di business composita",
+    "definition": "Identificatore di business formato da più campi, da proteggere con un vincolo di unicità.",
+    "example": "La riga di orario è unica per (docente, giorno, ora)."
+  },
+  {
+    "term": "Normalizzazione dei nomi e dei testi",
+    "definition": "Pulizia di spazi, maiuscole e caratteri speciali per rendere confrontabili i valori.",
+    "example": "TRIM e LOWER sull'email prima del confronto evitano duplicati apparenti."
+  },
+  {
+    "term": "Deduplicazione approssimata",
+    "definition": "Individuazione di record quasi uguali con similarità di stringhe e regole di corrispondenza.",
+    "example": "«Mario Rossi, via Roma 1» e «M. Rossi, V. Roma 1» vengono proposti come possibile stesso cliente."
+  },
+  {
+    "term": "Distanza di Levenshtein",
+    "definition": "Numero minimo di modifiche di singoli caratteri necessarie per trasformare una stringa in un'altra.",
+    "example": "La distanza tra «Rossi» e «Rosi» è 1."
+  },
+  {
+    "term": "Fonetica Soundex",
+    "definition": "Algoritmo che associa codici simili a parole con suono simile, usato per ricerche tollerante agli errori.",
+    "example": "«Smith» e «Smyth» producono lo stesso codice."
+  },
+  {
+    "term": "Coerenza tra fuso orario e calendario",
+    "definition": "Attenzione a ora legale e cambi di fuso quando si calcolano durate e si raggruppano per giorno.",
+    "example": "Il giorno del cambio dell'ora legale dura 23 o 25 ore."
+  },
+  {
+    "term": "Conversione del fuso orario nelle query",
+    "definition": "Uso di funzioni per mostrare gli istanti nel fuso orario richiesto prima di raggruppare.",
+    "example": "timestamp AT TIME ZONE 'Europe/Rome' consente di raggruppare per giorno locale."
+  },
+  {
+    "term": "Arrotondamento di timestamp",
+    "definition": "Riduzione dell'istante a una granularità, come minuto o giorno, per analisi aggregate.",
+    "example": "DATE_TRUNC('hour', evento_ts) raggruppa gli eventi per ora."
+  },
+  {
+    "term": "Serie di numeri come tabella ausiliaria",
+    "definition": "Tabella che contiene interi consecutivi, utile per generare righe, intervalli o confronti.",
+    "example": "Una tabella numeri da 1 a 1.000.000 permette di espandere intervalli in singole righe."
+  },
+  {
+    "term": "Chiave di ordinamento stabile",
+    "definition": "Aggiunta di una colonna univoca all'ordinamento, per risultati deterministici nelle paginazioni.",
+    "example": "ORDER BY data DESC, id DESC garantisce un ordine ripetibile con date uguali."
+  },
+  {
+    "term": "Idempotenza di una migrazione dati",
+    "definition": "Proprietà di uno script di dati che può essere rieseguito senza cambiare ulteriormente il risultato.",
+    "example": "Lo script usa condizioni WHERE NOT EXISTS per non duplicare i record."
+  },
+  {
+    "term": "Migrazione dei dati a lotti",
+    "definition": "Elaborazione di molte righe in gruppi, per limitare lock, log e impatto sul sistema.",
+    "example": "Si aggiornano 10.000 righe alla volta con una pausa tra un lotto e l'altro."
+  },
+  {
+    "term": "Verifica a campione dopo la migrazione",
+    "definition": "Controllo di conteggi, somme e righe sorteggiate tra origine e destinazione.",
+    "example": "I conteggi per tabella e la somma degli importi coincidono nei due sistemi."
+  },
+  {
+    "term": "Cutover di un database",
+    "definition": "Momento in cui il traffico passa dal vecchio al nuovo database al termine di una migrazione.",
+    "example": "Dopo l'ultima sincronizzazione, l'applicazione viene puntata sul nuovo cluster."
+  },
+  {
+    "term": "Ottimizzatore basato sui costi",
+    "definition": "Componente che sceglie il piano di esecuzione stimando il costo di alternative equivalenti.",
+    "example": "Per tre tabelle confronta più ordini di join e sceglie quello con meno letture previste."
+  },
+  {
+    "term": "Ottimizzatore basato su regole",
+    "definition": "Approccio che sceglie il piano applicando regole fisse, senza stimare i costi sui dati.",
+    "example": "Una regola preferisce sempre l'indice se esiste, anche quando la tabella è piccola."
+  },
+  {
+    "term": "Stima della cardinalità",
+    "definition": "Previsione del numero di righe prodotte da ogni nodo del piano, base di tutte le altre stime di costo.",
+    "example": "Il planner stima 50 righe dopo il filtro e sceglie un nested loop."
+  },
+  {
+    "term": "Assunzione di indipendenza",
+    "definition": "Ipotesi che le condizioni su colonne diverse siano statisticamente indipendenti, spesso errata.",
+    "example": "Il filtro su città e CAP viene stimato moltiplicando le selettività, sottostimando le righe."
+  },
+  {
+    "term": "Programmazione dinamica dei join",
+    "definition": "Algoritmo che costruisce il miglior ordine di join combinando i migliori sotto-piani.",
+    "example": "L'ottimizzatore valuta tutte le combinazioni di tabelle fino a un certo numero."
+  },
+  {
+    "term": "Ottimizzatore genetico",
+    "definition": "Metodo che usa algoritmi evolutivi per cercare un piano quando le tabelle da unire sono troppe.",
+    "example": "PostgreSQL passa al GEQO oltre dodici tabelle nel join."
+  },
+  {
+    "term": "Ordinamenti interessanti",
+    "definition": "Ordini dei dati intermedi che possono evitare un ordinamento successivo, considerati dall'ottimizzatore.",
+    "example": "Un indice su cliente_id fornisce già l'ordine richiesto da un merge join."
+  },
+  {
+    "term": "Albero di join bushy",
+    "definition": "Piano in cui i join combinano sotto-risultati di altri join, non solo una tabella alla volta.",
+    "example": "Si uniscono (A,B) e (C,D) prima di unire i due risultati."
+  },
+  {
+    "term": "Piano con join sinistro profondo",
+    "definition": "Piano in cui ogni join usa come input sinistro il risultato del precedente e a destra una tabella.",
+    "example": "Si parte da A, poi si unisce B, poi C, poi D."
+  },
+  {
+    "term": "Esecuzione adattiva",
+    "definition": "Capacità del motore di modificare il piano durante l'esecuzione, in base ai dati effettivamente osservati.",
+    "example": "Se il filtro produce più righe del previsto, il motore passa a un hash join."
+  },
+  {
+    "term": "Filtro runtime con Bloom",
+    "definition": "Filtro costruito durante l'esecuzione per scartare presto le righe che non troveranno corrispondenza nel join.",
+    "example": "Dopo aver letto la tabella piccola, il motore scarta quasi tutte le righe inutili della grande."
+  },
+  {
+    "term": "Compilazione JIT delle query",
+    "definition": "Generazione di codice macchina specifico per una query, per velocizzare espressioni e cicli.",
+    "example": "Una query analitica con molte espressioni beneficia della compilazione."
+  },
+  {
+    "term": "Materializzazione tardiva",
+    "definition": "Lettura delle colonne necessarie solo dopo aver applicato i filtri, per leggere meno dati.",
+    "example": "Si filtra sull'indice e si leggono i campi larghi solo per le righe sopravvissute."
+  },
+  {
+    "term": "Zone map",
+    "definition": "Metadati con minimo e massimo di ogni blocco di dati, usati per saltare blocchi che non possono contenere il valore cercato.",
+    "example": "Una query su data = 2025-03-14 salta i blocchi con date diverse."
+  },
+  {
+    "term": "Chiave di clustering",
+    "definition": "Colonna usata per ordinare fisicamente i dati, così da migliorare il salto dei blocchi.",
+    "example": "La tabella eventi è raggruppata per data e cliente."
+  },
+  {
+    "term": "Chiave di distribuzione",
+    "definition": "Colonna che decide su quale nodo di un cluster MPP viene memorizzata ogni riga.",
+    "example": "Ordini e clienti sono distribuiti per cliente_id, rendendo locale il join."
+  },
+  {
+    "term": "Shuffle dei dati",
+    "definition": "Ridistribuzione delle righe tra nodi di un cluster per eseguire join o aggregazioni.",
+    "example": "Le righe vengono inviate ai nodi in base all'hash della chiave di join."
+  },
+  {
+    "term": "Broadcast join",
+    "definition": "Join in cui una tabella piccola viene copiata su tutti i nodi per unirla a una grande senza spostarla.",
+    "example": "La tabella paesi è inviata a ogni nodo che elabora le vendite."
+  },
+  {
+    "term": "Join co-locato",
+    "definition": "Join eseguito senza trasferimenti perché le tabelle hanno la stessa chiave di distribuzione.",
+    "example": "Ordini e righe sono sullo stesso nodo per ogni cliente."
+  },
+  {
+    "term": "Elaborazione massivamente parallela",
+    "definition": "Architettura in cui molti nodi elaborano in parallelo porzioni diverse dei dati.",
+    "example": "Un cluster MPP calcola un'aggregazione su 10 miliardi di righe ripartendo il lavoro su 20 nodi."
+  },
+  {
+    "term": "Squilibrio dei dati",
+    "definition": "Distribuzione disomogenea delle righe fra nodi, che rallenta l'intera query.",
+    "example": "Un nodo riceve il 60 per cento dei dati perché la chiave ha pochi valori molto frequenti."
+  },
+  {
+    "term": "Ricerca nel piano di esecuzione",
+    "definition": "Lettura del piano per individuare nodi costosi, stime errate e scansioni inutili.",
+    "example": "Il nodo con il maggior tempo mostra una scansione sequenziale di 80 milioni di righe."
+  },
+  {
+    "term": "Riscrittura delle viste materializzate",
+    "definition": "Capacità del motore di usare automaticamente una vista materializzata per rispondere a una query.",
+    "example": "Una query sul totale mensile viene soddisfatta dalla vista aggregata senza leggere i dati grezzi."
+  },
+  {
+    "term": "Coda di risorse del warehouse",
+    "definition": "Meccanismo che limita e ordina le query concorrenti in base a priorità e risorse.",
+    "example": "Le query del report mattutino ricevono più memoria rispetto a quelle esplorative."
+  },
+  {
+    "term": "Separazione tra calcolo e archiviazione",
+    "definition": "Architettura in cui calcolo e storage scalano in modo indipendente.",
+    "example": "Si aumenta la potenza per un'analisi pesante senza copiare i dati."
+  },
+  {
+    "term": "Pruning dei file",
+    "definition": "Esclusione dei file di dati che non servono, in base a metadati e statistiche.",
+    "example": "Un filtro su regione legge solo i file che contengono quella regione."
+  },
+  {
+    "term": "Evoluzione dello schema in formato a colonne",
+    "definition": "Aggiunta o modifica di colonne in file e tabelle analitiche, mantenendo la lettura dei dati storici.",
+    "example": "Una nuova colonna appare come NULL nei file scritti prima della modifica."
+  },
+  {
+    "term": "Tabella a formato aperto",
+    "definition": "Tabella i cui dati e metadati sono su file leggibili da più motori, con transazioni.",
+    "example": "Iceberg permette a motori diversi di leggere la stessa tabella."
+  },
+  {
+    "term": "Compattazione dei file piccoli",
+    "definition": "Unione di molti file di dimensioni ridotte in file più grandi per migliorare le letture.",
+    "example": "Un job notturno trasforma 10.000 file da 1 MB in 100 da 100 MB."
+  },
+  {
+    "term": "Z-ordering",
+    "definition": "Tecnica di disposizione dei dati che avvicina valori simili su più colonne per migliorare il salto dei blocchi.",
+    "example": "I dati sono ordinati per paese e data insieme per accelerare filtri su entrambe."
+  },
+  {
+    "term": "Approssimazione con sketch",
+    "definition": "Uso di strutture compatte per stimare conteggi, frequenze o quantili su flussi enormi.",
+    "example": "Un count-min sketch stima gli articoli più cercati senza conservarli tutti."
+  },
+  {
+    "term": "Vista di sola lettura per analisti",
+    "definition": "Vista che espone solo dati autorizzati e aggregati, in un ruolo con permessi limitati.",
+    "example": "Gli analisti accedono a v_vendite_anonime e non alla tabella con i dati personali."
+  },
+  {
+    "term": "Semantic layer",
+    "definition": "Livello che definisce metriche e dimensioni di business in un unico posto, usato da tutti gli strumenti di analisi.",
+    "example": "La metrica «ricavi netti» ha una sola definizione condivisa da dashboard e report."
+  },
+  {
+    "term": "Metrica unica di riferimento",
+    "definition": "Principio per cui ogni indicatore ha una definizione unica e un solo calcolo ufficiale.",
+    "example": "Il «cliente attivo» è sempre chi ha acquistato negli ultimi 90 giorni."
+  },
+  {
+    "term": "Trasformazioni modulari",
+    "definition": "Divisione della logica analitica in piccoli modelli SQL componibili, testati e documentati.",
+    "example": "Un modello pulisce gli ordini, uno calcola i ricavi e uno li aggrega per mese."
+  },
+  {
+    "term": "Modello incrementale",
+    "definition": "Trasformazione che elabora solo i dati nuovi, aggiungendoli al risultato esistente.",
+    "example": "Il modello degli eventi aggiunge ogni giorno solo le righe del giorno precedente."
+  },
+  {
+    "term": "Test di freschezza dei dati",
+    "definition": "Controllo che i dati siano aggiornati entro il tempo previsto.",
+    "example": "Un allarme scatta se l'ultima riga di vendite ha più di due ore."
+  },
+  {
+    "term": "Test di volume dei dati",
+    "definition": "Controllo che il numero di righe caricate sia compatibile con i valori attesi.",
+    "example": "Un carico giornaliero con il 70 per cento di righe in meno segnala un problema nella sorgente."
+  },
+  {
+    "term": "Tabella ponte per relazioni molti-a-molti nelle dimensioni",
+    "definition": "Tabella che collega fatti e dimensioni con relazione molti-a-molti, spesso con pesi.",
+    "example": "Una fattura con più commerciali ripartisce l'importo con una tabella ponte e una percentuale."
+  },
+  {
+    "term": "Dimensione junk",
+    "definition": "Dimensione che raccoglie flag e indicatori a bassa cardinalità, per evitare molte colonne nella tabella dei fatti.",
+    "example": "Una dimensione unisce spedizione espressa, regalo e pagamento in contanti."
+  },
+  {
+    "term": "Fatto senza fatti",
+    "definition": "Tabella dei fatti priva di misure, che registra solo l'avvenimento di un evento.",
+    "example": "Una riga per ogni presenza di uno studente a un corso."
+  },
+  {
+    "term": "Dimensione conformata",
+    "definition": "Dimensione condivisa con lo stesso significato in più tabelle dei fatti, che consente analisi trasversali.",
+    "example": "La dimensione Cliente è la stessa per vendite e assistenza."
+  },
+  {
+    "term": "Tabella dei fatti snapshot periodico",
+    "definition": "Tabella che registra a intervalli regolari lo stato di una misura.",
+    "example": "Ogni sera salva il livello di giacenza di ogni prodotto."
+  },
+  {
+    "term": "Tabella dei fatti accumulating snapshot",
+    "definition": "Tabella con una riga per processo, aggiornata a ogni fase completata.",
+    "example": "Un ordine ha le date di creazione, pagamento, spedizione e consegna nella stessa riga."
+  },
+  {
+    "term": "Bus architecture",
+    "definition": "Approccio che costruisce il data warehouse a partire da dimensioni conformate condivise tra processi di business.",
+    "example": "Vendite, resi e magazzino usano la stessa dimensione Prodotto."
+  },
+  {
+    "term": "Livello di consumo",
+    "definition": "Livello del warehouse pensato per l'uso da parte di analisti e strumenti, con modelli semplici e stabili.",
+    "example": "Le tabelle del livello oro hanno nomi di business e colonne documentate."
+  },
+  {
+    "term": "Costo per query",
+    "definition": "Misura del consumo di risorse o del prezzo di ogni query, rilevante nei servizi a pagamento per utilizzo.",
+    "example": "Una query che scansiona 2 TB costa molto più di una che usa un filtro sulla partizione."
+  },
+  {
+    "term": "Anti-pattern: SELECT * su tabelle a colonne",
+    "definition": "Lettura di tutte le colonne in un archivio colonnare, che annulla il vantaggio di leggerne poche.",
+    "example": "SELECT * su una tabella con cento colonne legge dati inutili e costa di più."
+  },
+  {
+    "term": "Query in due fasi",
+    "definition": "Divisione di una query pesante in una prima fase che isola poche chiavi e una seconda che recupera i dettagli.",
+    "example": "Si trovano gli id degli ordini rilevanti e poi si leggono solo le loro righe."
+  },
+  {
+    "term": "Lettura di snapshot per il report",
+    "definition": "Esecuzione di un report su una versione coerente dei dati, senza bloccare le scritture.",
+    "example": "Il report mensile usa uno snapshot e non vede le modifiche arrivate mentre gira."
+  },
+  {
+    "term": "Materializzazione manuale di risultati intermedi",
+    "definition": "Salvataggio di un risultato costoso in una tabella temporanea riusata in più fasi.",
+    "example": "La tabella temporanea con gli ordini del mese è letta da tre query successive."
+  },
+  {
+    "term": "Hint di ottimizzazione e loro rischi",
+    "definition": "Indicazioni forzate al planner che possono diventare dannose quando dati e carichi cambiano.",
+    "example": "Un hint che impone l'indice è corretto oggi e dannoso dopo che la tabella cresce."
+  },
+  {
+    "term": "Statistiche dopo caricamenti massivi",
+    "definition": "Pratica di aggiornare le statistiche dopo grandi importazioni, per evitare piani basati su dati superati.",
+    "example": "Dopo aver caricato 10 milioni di righe si esegue ANALYZE sulla tabella."
+  },
+  {
+    "term": "Tracciamento della causa di un rallentamento",
+    "definition": "Metodo che confronta piano, statistiche, carico e modifiche recenti per spiegare un peggioramento.",
+    "example": "La query rallenta dopo il rilascio di ieri: un indice è stato eliminato per errore."
+  },
+  {
+    "term": "Finestra con nome",
+    "definition": "Definizione di una finestra riutilizzabile con la clausola WINDOW, per evitare di ripetere PARTITION BY e ORDER BY.",
+    "example": "WINDOW w AS (PARTITION BY reparto ORDER BY stipendio) viene usata da RANK() OVER w e SUM() OVER w."
+  },
+  {
+    "term": "Funzione GROUPING",
+    "definition": "Funzione che distingue le righe di subtotale da quelle con valori NULL reali nei risultati di ROLLUP e CUBE.",
+    "example": "GROUPING(regione) restituisce 1 nella riga del totale generale."
+  },
+  {
+    "term": "Rilevamento dei cicli nelle CTE",
+    "definition": "Clausole o tecniche che evitano cicli infiniti nelle query ricorsive su grafi.",
+    "example": "CYCLE id SET is_cycle USING percorso interrompe la ricorsione quando un nodo ricompare."
+  },
+  {
+    "term": "Ricerca in profondità e in ampiezza",
+    "definition": "Opzioni per ordinare l'attraversamento di una CTE ricorsiva, prima verso il basso o per livelli.",
+    "example": "SEARCH DEPTH FIRST BY id elenca ogni ramo dell'albero fino in fondo prima del successivo."
+  },
+  {
+    "term": "CONNECT BY",
+    "definition": "Costrutto di Oracle per interrogare gerarchie tramite una relazione padre-figlio.",
+    "example": "START WITH padre_id IS NULL CONNECT BY PRIOR id = padre_id percorre l'organigramma."
+  },
+  {
+    "term": "Riconoscimento di pattern sulle righe",
+    "definition": "Funzione standard che individua sequenze di righe corrispondenti a un pattern, con MATCH_RECOGNIZE.",
+    "example": "Si cercano serie di tre rialzi consecutivi del prezzo."
+  },
+  {
+    "term": "FETCH FIRST WITH TIES",
+    "definition": "Opzione che include anche le righe con lo stesso valore di ordinamento dell'ultima restituita.",
+    "example": "Se il decimo e l'undicesimo hanno lo stesso punteggio, entrambi compaiono."
+  },
+  {
+    "term": "OFFSET e FETCH",
+    "definition": "Coppia di clausole standard per saltare righe e limitarne il numero.",
+    "example": "OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY restituisce le righe dalla 21 alla 30."
+  },
+  {
+    "term": "EXCEPT ALL e INTERSECT ALL",
+    "definition": "Varianti degli operatori insiemistici che considerano le molteplicità dei duplicati.",
+    "example": "Se un valore compare tre volte a sinistra e due a destra, EXCEPT ALL lo restituisce una volta."
+  },
+  {
+    "term": "Precedenza degli operatori insiemistici",
+    "definition": "Regola per cui INTERSECT ha priorità su UNION ed EXCEPT, salvo uso di parentesi.",
+    "example": "A UNION B INTERSECT C valuta prima B INTERSECT C."
+  },
+  {
+    "term": "Join con virgola",
+    "definition": "Sintassi antica che elenca le tabelle in FROM separate da virgole e mette la condizione in WHERE.",
+    "example": "FROM ordini o, clienti c WHERE o.cliente_id = c.id equivale a un INNER JOIN."
+  },
+  {
+    "term": "Condizione ON e WHERE in un outer join",
+    "definition": "Differenza per cui un filtro in ON mantiene le righe esterne, mentre in WHERE le può eliminare.",
+    "example": "Un filtro sulla tabella destra in WHERE trasforma un LEFT JOIN in un join interno."
+  },
+  {
+    "term": "Chiavi NULL nei join",
+    "definition": "Comportamento per cui righe con chiave NULL non trovano mai corrispondenza in un join per uguaglianza.",
+    "example": "Gli ordini con cliente_id NULL non compaiono in un INNER JOIN con clienti."
+  },
+  {
+    "term": "ANY_VALUE",
+    "definition": "Funzione di aggregazione che restituisce un valore qualsiasi del gruppo, evitando di raggruppare per colonne non necessarie.",
+    "example": "ANY_VALUE(nome) accompagna l'aggregazione per id quando il nome è identico in tutte le righe."
+  },
+  {
+    "term": "GROUP BY ALL",
+    "definition": "Estensione che raggruppa automaticamente per tutte le colonne non aggregate della SELECT.",
+    "example": "SELECT regione, SUM(importo) ... GROUP BY ALL evita di ripetere regione."
+  },
+  {
+    "term": "QUALIFY",
+    "definition": "Clausola di alcuni motori analitici che filtra sul risultato di funzioni finestra, dopo il calcolo.",
+    "example": "QUALIFY ROW_NUMBER() OVER (PARTITION BY cliente ORDER BY data DESC) = 1 mantiene l'ultimo ordine per cliente."
+  },
+  {
+    "term": "MERGE con righe solo nella sorgente",
+    "definition": "Opzioni di MERGE per gestire righe presenti nella sorgente e non nella destinazione, e viceversa.",
+    "example": "WHEN NOT MATCHED THEN INSERT inserisce le nuove righe; WHEN MATCHED aggiorna quelle esistenti."
+  },
+  {
+    "term": "TRUNCATE contro DELETE",
+    "definition": "TRUNCATE svuota la tabella rapidamente senza esaminare le righe; DELETE rimuove le righe una per una, con trigger e filtri.",
+    "example": "TRUNCATE log_temporanei è istantaneo, mentre DELETE FROM log_temporanei può richiedere minuti."
+  },
+  {
+    "term": "DROP contro DELETE",
+    "definition": "DROP elimina la struttura della tabella insieme ai dati; DELETE rimuove solo le righe.",
+    "example": "DROP TABLE ordini_test elimina anche indici e vincoli della tabella."
+  },
+  {
+    "term": "ON COMMIT nelle tabelle temporanee",
+    "definition": "Opzione che stabilisce se i dati di una tabella temporanea vengono conservati, eliminati o rimossi al commit.",
+    "example": "ON COMMIT DROP elimina la tabella alla fine della transazione."
+  },
+  {
+    "term": "Cursore WITH HOLD",
+    "definition": "Cursore che resta aperto dopo il commit della transazione che l'ha creato.",
+    "example": "Un export lungo continua a leggere i risultati dopo il commit."
+  },
+  {
+    "term": "GRANT OPTION",
+    "definition": "Possibilità, concessa insieme a un privilegio, di trasferirlo ad altri utenti.",
+    "example": "GRANT SELECT ON clienti TO anna WITH GRANT OPTION permette ad Anna di concederlo."
+  },
+  {
+    "term": "Proprietario dell'oggetto",
+    "definition": "Ruolo che possiede un oggetto e può modificarlo ed eliminarlo, oltre a concedere privilegi.",
+    "example": "Solo il proprietario della tabella può eseguire ALTER TABLE, salvo diversa delega."
+  },
+  {
+    "term": "REASSIGN OWNED",
+    "definition": "Comando che trasferisce gli oggetti di un ruolo a un altro, prima di eliminare il ruolo.",
+    "example": "REASSIGN OWNED BY ex_dipendente TO team_dati."
+  },
+  {
+    "term": "SELECT INTO",
+    "definition": "Istruzione che crea una nuova tabella con il risultato di una query, oppure assegna valori a variabili.",
+    "example": "SELECT * INTO ordini_backup FROM ordini copia i dati in una tabella nuova."
+  },
+  {
+    "term": "Tipo SERIAL",
+    "definition": "Scorciatoia che crea una sequenza e un valore predefinito per una colonna intera.",
+    "example": "id SERIAL PRIMARY KEY genera 1, 2, 3 a ogni inserimento."
+  },
+  {
+    "term": "Valore generato per identità sovrascritto",
+    "definition": "Opzione che consente di inserire valori espliciti in una colonna normalmente generata.",
+    "example": "OVERRIDING SYSTEM VALUE serve per importare id esistenti."
+  },
+  {
+    "term": "Cache delle sequenze",
+    "definition": "Preallocazione di blocchi di valori di sequenza in memoria, che migliora le prestazioni ma può creare buchi.",
+    "example": "Con CACHE 50, un riavvio può saltare fino a 49 numeri."
+  },
+  {
+    "term": "Tipo MONEY",
+    "definition": "Tipo specifico per importi monetari in alcuni DBMS, spesso sconsigliato per i limiti su valuta e precisione.",
+    "example": "È preferibile NUMERIC(12,2) più una colonna valuta."
+  },
+  {
+    "term": "Identificatori in Unicode",
+    "definition": "Possibilità di usare lettere accentate e caratteri non ASCII nei nomi, da evitare per portabilità.",
+    "example": "Un nome «città» richiede virgolette in alcuni sistemi e crea problemi di compatibilità."
+  },
+  {
+    "term": "Ordine di valutazione delle espressioni",
+    "definition": "Aspetto per cui lo standard non garantisce quale parte di una condizione sia valutata per prima.",
+    "example": "Una condizione per evitare la divisione per zero può essere valutata dopo la divisione."
+  },
+  {
+    "term": "Sottoquery restituisce più righe",
+    "definition": "Errore che si verifica quando una sottoquery scalare produce più di un risultato.",
+    "example": "Un confronto con (SELECT id FROM clienti WHERE città = 'Roma') fallisce se ci sono molti clienti."
+  },
+  {
+    "term": "Alias obbligatorio per tabelle derivate",
+    "definition": "Regola per cui una sottoquery in FROM deve avere un alias in molti dialetti.",
+    "example": "FROM (SELECT ...) AS t è accettato, mentre FROM (SELECT ...) può fallire."
+  },
+  {
+    "term": "Colonne ambigue",
+    "definition": "Errore causato da un nome di colonna presente in più tabelle senza qualifica.",
+    "example": "SELECT id FROM ordini JOIN clienti ... fallisce perché id esiste in entrambe."
+  },
+  {
+    "term": "Dipendenza funzionale in GROUP BY",
+    "definition": "Regola che consente di selezionare colonne non raggruppate se determinate dalla chiave primaria raggruppata.",
+    "example": "GROUP BY c.id permette di restituire c.nome, perché dipende da c.id."
+  },
+  {
+    "term": "ONLY_FULL_GROUP_BY",
+    "definition": "Modalità di MySQL che rifiuta query con colonne non aggregate e non presenti nel GROUP BY.",
+    "example": "Con questa modalità, SELECT nome, COUNT(*) GROUP BY regione dà errore."
+  },
+  {
+    "term": "Operatore di concatenazione e CONCAT_WS",
+    "definition": "Funzioni per unire stringhe con un separatore, ignorando i valori NULL.",
+    "example": "CONCAT_WS(', ', via, città) produce «Via Roma 1, Torino»."
+  },
+  {
+    "term": "LEFT, RIGHT e SUBSTRING",
+    "definition": "Funzioni per estrarre porzioni di una stringa dalle estremità o da una posizione.",
+    "example": "LEFT(codice, 3) restituisce i primi tre caratteri."
+  },
+  {
+    "term": "POSITION e STRPOS",
+    "definition": "Funzioni che restituiscono la posizione di una sottostringa in un testo.",
+    "example": "POSITION('@' IN email) trova dove inizia il dominio."
+  },
+  {
+    "term": "SPLIT_PART",
+    "definition": "Funzione che restituisce l'ennesimo elemento di un testo diviso da un delimitatore.",
+    "example": "SPLIT_PART(email, '@', 2) estrae il dominio."
+  },
+  {
+    "term": "LPAD e RPAD",
+    "definition": "Funzioni che riempiono una stringa fino a una lunghezza, con un carattere scelto.",
+    "example": "LPAD(numero, 6, '0') trasforma 42 in 000042."
+  },
+  {
+    "term": "Formattazione di numeri e date",
+    "definition": "Funzioni che convertono valori in testo secondo un modello di formato.",
+    "example": "TO_CHAR(data, 'DD/MM/YYYY') produce 14/03/2025."
+  },
+  {
+    "term": "Parsing di date da testo",
+    "definition": "Conversione di stringhe in date secondo un formato dichiarato, per evitare ambiguità.",
+    "example": "TO_DATE('14/03/2025', 'DD/MM/YYYY') restituisce la data corretta."
+  },
+  {
+    "term": "Aritmetica modulare",
+    "definition": "Uso di MOD o % per calcolare resti, utile per turni, bucket e alternanze.",
+    "example": "MOD(id, 10) assegna ogni riga a uno di dieci gruppi."
+  },
+  {
+    "term": "Funzioni trigonometriche e distanza",
+    "definition": "Funzioni matematiche usate per calcolare distanze approssimate tra coordinate.",
+    "example": "La formula di Haversine stima la distanza in chilometri fra due punti."
+  },
+  {
+    "term": "Generazione di valori casuali",
+    "definition": "Funzioni che producono numeri o stringhe casuali, usate per campioni e dati di prova.",
+    "example": "ORDER BY RANDOM() LIMIT 10 estrae dieci righe a caso, ma è costoso su tabelle grandi."
+  },
+  {
+    "term": "Hash di valori nel database",
+    "definition": "Funzioni che calcolano un'impronta di un valore, usate per confronti e partizionamento.",
+    "example": "MD5(testo) o SHA256 permettono di confrontare contenuti senza leggere l'intero valore."
+  },
+  {
+    "term": "Generazione di UUID nel database",
+    "definition": "Funzioni che creano identificativi univoci direttamente in SQL.",
+    "example": "gen_random_uuid() assegna l'id a una nuova riga."
+  },
+  {
+    "term": "Funzioni su array",
+    "definition": "Funzioni per cercare, aggiungere o contare elementi in colonne di tipo array.",
+    "example": "ARRAY_LENGTH(tag, 1) restituisce il numero di tag."
+  },
+  {
+    "term": "Operatore di contenimento",
+    "definition": "Operatore che verifica se un valore o documento contiene un altro, usato con array e JSONB.",
+    "example": "tag @> ARRAY['sql'] seleziona gli articoli con quel tag."
+  },
+  {
+    "term": "Estrazione da JSON con operatori",
+    "definition": "Operatori che ottengono un campo da un documento JSON, come -> e ->>.",
+    "example": "dati->>'città' restituisce il testo del campo città."
+  },
+  {
+    "term": "Aggiornamento parziale di JSONB",
+    "definition": "Modifica di singole chiavi in un documento JSONB senza riscriverlo del tutto dal lato applicativo.",
+    "example": "jsonb_set(dati, '{indirizzo,cap}', '\"10100\"') aggiorna il CAP."
+  },
+  {
+    "term": "Indicizzazione di campi JSON",
+    "definition": "Creazione di indici su percorsi o chiavi di un documento JSON.",
+    "example": "Un indice su (dati->>'email') rende veloce la ricerca per email contenuta nel JSON."
+  },
+  {
+    "term": "Validazione di JSON con vincoli",
+    "definition": "Uso di vincoli CHECK per garantire che i documenti JSON rispettino una forma attesa.",
+    "example": "CHECK (jsonb_typeof(dati) = 'object') rifiuta array e scalari."
+  },
+  {
+    "term": "Colonne virtuali da JSON",
+    "definition": "Colonne calcolate che espongono un campo JSON come colonna indicizzabile.",
+    "example": "La colonna virtuale email_json deriva da dati->>'email' e ha un indice."
+  },
+  {
+    "term": "Query su più schemi",
+    "definition": "Interrogazioni che attraversano schemi diversi del database, con nomi qualificati e permessi appropriati.",
+    "example": "SELECT * FROM vendite.ordini o JOIN anagrafica.clienti c ON ..."
+  },
+  {
+    "term": "Dipendenze tra oggetti",
+    "definition": "Relazioni per cui un oggetto, come una vista, richiede l'esistenza di altri, come tabelle o funzioni.",
+    "example": "Eliminare una colonna usata da una vista richiede prima di aggiornare la vista."
+  },
+  {
+    "term": "Analisi dell'impatto di una modifica di schema",
+    "definition": "Valutazione di quali query, viste, report e applicazioni dipendono da un oggetto che si intende modificare.",
+    "example": "Prima di rinominare una colonna si cerca dove compare nei sorgenti e nelle viste."
+  },
+  {
+    "term": "Documentazione dello schema generata",
+    "definition": "Produzione automatica di diagrammi e descrizioni a partire dal catalogo del database.",
+    "example": "Uno strumento genera il diagramma ER aggiornato a ogni migrazione."
+  },
+  {
+    "term": "Vincolo di integrità a livello di tabella",
+    "definition": "Regola dichiarata sull'intera tabella o su più colonne, che il DBMS verifica a ogni modifica.",
+    "example": "CHECK (data_fine >= data_inizio) impedisce periodi con la fine precedente all'inizio."
+  },
+  {
+    "term": "Esecuzione di uno script con arresto al primo errore",
+    "definition": "Modalità dei client SQL che interrompe lo script quando un'istruzione fallisce, evitando effetti parziali.",
+    "example": "psql -v ON_ERROR_STOP=1 -f migrazione.sql si ferma alla prima istruzione errata."
+  },
+  {
+    "term": "Tabella di appoggio per i confronti",
+    "definition": "Tabella temporanea con chiavi o valori da confrontare con una tabella grande, più efficiente di un lungo elenco IN.",
+    "example": "Si caricano diecimila codici in una tabella temporanea e si fa il join con ordini."
+  },
+  {
+    "term": "Conteggio delle righe interessate",
+    "definition": "Valore restituito da INSERT, UPDATE e DELETE che indica quante righe sono state modificate, utile per i controlli.",
+    "example": "Un UPDATE che deve toccare una sola riga viene annullato se ne modifica due."
+  }
+]

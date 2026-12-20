@@ -1,0 +1,36 @@
+/* LLM Wiki: vista a tutta larghezza e finestra dei documenti. */
+#view-atlante.view{max-width:none}
+@media(min-width:851px){
+ main:has(#view-atlante.on){--pad:14px;--view-h:calc(100vh - 28px)}
+ #view-atlante .atlas-body{grid-template-columns:minmax(0,1fr) clamp(250px,20vw,400px);gap:14px}
+}
+#view-atlante .atlas-head input{margin-left:auto}
+.wiki-docs-open{border-color:var(--wiki-rule)}
+.wiki-docs{width:min(920px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:22px 24px;overflow:auto;color:var(--text);background:#0b0b0d;border:1px solid var(--line-2);border-radius:12px}
+.wiki-docs::backdrop{background:#000a}
+.wiki-docs>header,.wiki-queue,.wiki-folder,.wiki-docs li{display:flex;align-items:center;gap:10px}
+.wiki-docs>header{justify-content:space-between}
+.wiki-docs h3{font-size:20px}
+.wiki-docs h4{margin:0;font-size:14px}
+.wiki-docs .btn.primary{background:var(--wiki-a);border-color:transparent;color:#0b0c0d}
+.wiki-drop{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:20px;color:var(--muted);border:1px dashed var(--line-2);border-radius:10px}
+.wiki-drop.over{border-color:var(--wiki-a);background:var(--wiki-rule)}
+.wiki-queue{min-height:34px;margin-top:14px}
+.wiki-queue p{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}
+.wiki-docs ul{list-style:none;margin:6px 0 20px;padding:0}
+.wiki-docs li{padding:10px 0;border-top:1px solid var(--line)}
+.wiki-docs li>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.wiki-docs li b{display:block;font-weight:550}
+.wiki-docs li small{color:var(--muted)}
+.wiki-docs li small.bad{color:var(--bad)}
+.wiki-docs progress{display:block;width:100%;height:4px;margin-top:7px;accent-color:var(--wiki-a)}
+.wiki-docs section{padding-top:16px;border-top:1px solid var(--line)}
+.wiki-folder input{flex:1;min-width:0;padding:7px 10px;font-family:var(--digits);font-size:12.5px;background:#000;border:1px solid var(--line-2);border-radius:6px}
+.wiki-sources{margin:14px 0;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.wiki-sources b,.wiki-sources span{display:block}
+.wiki-sources b{color:var(--text);font-weight:550}
+@media(max-width:560px){
+ .wiki-docs{padding:16px}
+ .wiki-folder{flex-wrap:wrap}
+ .wiki-folder input{flex-basis:100%}
+}

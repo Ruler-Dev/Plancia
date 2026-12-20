@@ -1,0 +1,3253 @@
+[
+  {
+    "id": "audio-interattivo",
+    "name": "Audio interattivo",
+    "description": "Vocabolario pratico per progettare e integrare il suono che reagisce al gioco: dai fondamenti del segnale fino al collaudo in motore.",
+    "entries": [
+      {
+        "term": "Campione audio (sample)",
+        "definition": "Registrazione digitale di un singolo suono, memorizzata come sequenza di valori numerici che il motore riproduce e manipola.",
+        "example": "Un file 'passo_erba.wav' della durata di 0,4 secondi, usato ogni volta che il personaggio cammina sull'erba."
+      },
+      {
+        "term": "Frequenza di campionamento",
+        "definition": "Numero di misurazioni del segnale al secondo, espresso in Hz; determina la gamma di frequenze riproducibili.",
+        "example": "Registrare a 48 kHz invece che a 22,05 kHz per conservare i suoni acuti di una campanella senza alias."
+      },
+      {
+        "term": "Quantizzazione e bitrate",
+        "definition": "Risoluzione con cui ogni campione viene codificato: più bit, minore rumore di fondo ma file più grandi.",
+        "example": "Comprimere un ambiance da 24 bit a 16 bit per ridurre il peso, accettando un leggero soffio udibile nel silenzio."
+      },
+      {
+        "term": "Loop",
+        "definition": "Riproduzione ripetuta di un segmento; un loop ben fatto unisce fine e inizio senza salti udibili.",
+        "example": "Un brano di 8 battute per la taverna che riparte sempre sullo stesso colpo di tamburo, senza pausa percepibile."
+      },
+      {
+        "term": "Layer (strato sonoro)",
+        "definition": "Più registrazioni sovrapposte che si combinano per arricchire un evento o adattarlo a diverse condizioni.",
+        "example": "Un passo composto da uno strato di scarpa, uno di ghiaia e uno di tessuto, miscelati in base al terreno."
+      },
+      {
+        "term": "Crossfade",
+        "definition": "Dissolvenza incrociata tra due suoni: uno cala mentre l'altro cresce, evitando tagli netti.",
+        "example": "Passare da musica di esplorazione a musica di combattimento in 1,5 secondi quando appare un nemico."
+      },
+      {
+        "term": "Trigger",
+        "definition": "Condizione che avvia, ferma o modifica un suono, come un'azione del giocatore o l'ingresso in una zona.",
+        "example": "Un volume invisibile davanti a una porta che fa partire il cigolio solo se il giocatore si avvicina."
+      },
+      {
+        "term": "Parametro",
+        "definition": "Variabile controllata dal gioco che modifica un suono in tempo reale, come volume, tonalità o intensità.",
+        "example": "Il parametro 'velocita' alza il tono dei passi quando il personaggio passa da camminata a corsa."
+      },
+      {
+        "term": "Attenuazione (falloff)",
+        "definition": "Calo di volume e variazione timbrica con la distanza tra sorgente e ascoltatore.",
+        "example": "Una fontana che si sente piena a 2 metri e diventa un ronzio appena percettibile a 20 metri."
+      },
+      {
+        "term": "Bus e mixer",
+        "definition": "Canali intermedii che raggruppano più suoni per controllarne volume, effetti e bilanciamento complessivo.",
+        "example": "Instradare passi, voci ed effetti su tre bus separati per abbassare tutto l'ambiente durante un dialogo."
+      },
+      {
+        "term": "Zona di riverbero",
+        "definition": "Area che applica un riverbero simulato ai suoni al suo interno, suggerendo la grandezza dello spazio.",
+        "example": "Una cattedrale con coda di riverbero lunga 3 secondi, contro una stanza piccola con coda di 0,3 secondi."
+      },
+      {
+        "term": "Occlusione",
+        "definition": "Attenuazione e filtraggio di un suono quando un ostacolo si frappone tra sorgente e ascoltatore.",
+        "example": "I passi dietro un muro diventano più cupi e deboli, segnalando che la parete li blocca."
+      },
+      {
+        "term": "Effetto DSP",
+        "definition": "Trattamento digitale del segnale, come equalizzazione, compressione o distorsione, applicato a un suono o a un bus.",
+        "example": "Un filtro passa-basso attivato quando il personaggio ha la testa sott'acqua, per smorzare i suoni esterni."
+      },
+      {
+        "term": "Middleware audio",
+        "definition": "Strumento che fa da ponte tra il motore di gioco e i suoni, gestendo eventi, parametri e miscelazione senza riscrivere codice.",
+        "example": "Un designer modifica il dissolvenza di un allarme nel middleware e il gioco lo sente subito, senza ricompilare."
+      },
+      {
+        "term": "Profiling audio",
+        "definition": "Analisi in esecuzione di quali suoni partono, con quali parametri e quanto carico occupano, per trovare errori e sprechi.",
+        "example": "Il profilo mostra 200 passi sovrapposti in un frame: si scopre che il trigger non era stato limitato."
+      },
+      {
+        "term": "Aliasing",
+        "definition": "Artefatto generato quando frequenze superiori alla metà della frequenza di campionamento si ripiegano su frequenze basse non presenti nell'originale.",
+        "example": "Un triangolo acuto campionato a 22 kHz produce un fischio fasullo: si applica un filtro anti-alias prima di campionare."
+      },
+      {
+        "term": "Frequenza di Nyquist",
+        "definition": "Limite massimo di frequenza riproducibile, pari alla metà della frequenza di campionamento.",
+        "example": "A 44,1 kHz la Nyquist è 22,05 kHz, quindi la coda di un piatto sopra quella soglia viene tagliata."
+      },
+      {
+        "term": "Filtro anti-alias",
+        "definition": "Filtro passa-basso applicato prima della conversione analogico-digitale per impedire l'aliasing.",
+        "example": "Il convertitore taglia tutto sopra 21 kHz prima di registrare il flauto, evitando il fischio artefatto."
+      },
+      {
+        "term": "PCM",
+        "definition": "Codifica non compressa in cui ogni campione è memorizzato come valore numerico intero o in virgola mobile.",
+        "example": "Si esporta il tema principale in PCM a 24 bit per l'archivio, poi si comprime per il gioco."
+      },
+      {
+        "term": "Profondità di bit",
+        "definition": "Numero di bit usati per codificare ogni campione; determina la gamma dinamica e il rumore di quantizzazione.",
+        "example": "Passare da 16 a 24 bit elimina i gradini udibili nel riverbero lungo della cattedrale."
+      },
+      {
+        "term": "Dither",
+        "definition": "Rumore minimo aggiunto prima della quantizzazione per rendere casuale l'errore di arrotondamento.",
+        "example": "Si applica dither TPDF quando si converte un master a 16 bit, così il fondo non ha più 'gradini'."
+      },
+      {
+        "term": "Clipping",
+        "definition": "Superamento del livello massimo riproducibile, con taglio netto delle punte del segnale.",
+        "example": "Il colpo di cannone a +3 dBFS va in clipping: si abbassa il guadagno del bus esplosioni di 4 dB."
+      },
+      {
+        "term": "Headroom",
+        "definition": "Margine di sicurezza tra il livello di lavoro e il massimo digitale, usato per assorbire i picchi imprevisti.",
+        "example": "Si mantiene 6 dB di headroom sui bus di combattimento per evitare il clipping quando partono dieci colpi."
+      },
+      {
+        "term": "RMS",
+        "definition": "Valore quadratico medio che rappresenta l'energia sonora media di un segmento nel tempo.",
+        "example": "L'ambiente della foresta ha RMS -24 dBFS: lo si alza di 3 dB per sentirlo sotto i passi."
+      },
+      {
+        "term": "Picco (peak)",
+        "definition": "Livello istantaneo massimo raggiunto da un segnale in un dato intervallo.",
+        "example": "Il picco del battito è a -2 dBFS, mentre il suo RMS resta a -14 dBFS."
+      },
+      {
+        "term": "Gamma dinamica",
+        "definition": "Differenza tra il livello più debole e quello più forte di un suono o di un mix.",
+        "example": "Una scena notturna ha 40 dB di gamma dinamica, compressa a 18 dB per l'ascolto con auricolari."
+      },
+      {
+        "term": "Rapporto segnale-rumore (SNR)",
+        "definition": "Rapporto tra il livello del segnale utile e quello del rumore di fondo, espresso in dB.",
+        "example": "Un registratore con SNR 55 dB lascia udire il fruscio nei dialoghi più silenziosi."
+      },
+      {
+        "term": "dBFS",
+        "definition": "Unità di misura del livello digitale relativa al massimo rappresentabile, che corrisponde a 0 dBFS.",
+        "example": "Il mix finale viene consegnato a -14 dBFS, lasciando 14 dB di margine prima del clip."
+      },
+      {
+        "term": "LUFS",
+        "definition": "Unità di loudness misurata secondo la percezione umana, usata per normalizzare il volume percepito.",
+        "example": "I dialoghi vengono normalizzati a -23 LUFS per rispettare lo standard della piattaforma."
+      },
+      {
+        "term": "True peak",
+        "definition": "Stima del picco massimo anche tra i campioni, misurata in dBTP, più affidabile del picco misurato sui soli campioni.",
+        "example": "Il true peak del tamburo è -1 dBTP benché i campioni siano a -3 dBFS."
+      },
+      {
+        "term": "Normalizzazione di loudness",
+        "definition": "Uniformazione del volume percepito tra più asset o tra più brani.",
+        "example": "Tutti i colpi d'arma vengono normalizzati a -20 LUFS, così nessuno spicca sugli altri."
+      },
+      {
+        "term": "Limiter",
+        "definition": "Compressore con rapporto molto elevato e attacco rapido che impedisce al segnale di superare una soglia.",
+        "example": "Un limiter sul bus master blocca i fuochi d'artificio a -1 dBTP senza gonfiare il resto del mix."
+      },
+      {
+        "term": "Noise floor",
+        "definition": "Livello del rumore intrinseco di una registrazione o di un sistema, udibile quando il segnale manca.",
+        "example": "Il noise floor a -58 dBFS emerge nei silenzi della stanza vuota se si alza troppo il volume."
+      },
+      {
+        "term": "Convertitore A/D",
+        "definition": "Dispositivo che trasforma un segnale analogico in una sequenza di campioni digitali.",
+        "example": "Il microfono passa dal preamp al convertitore A/D a 96 kHz per la registrazione in esterni."
+      },
+      {
+        "term": "Convertitore D/A",
+        "definition": "Dispositivo che ricostruisce un segnale analogico dai campioni digitali per altoparlanti o cuffie.",
+        "example": "L'uscita D/A introduce un ritardo di pochi millisecondi che si compensa nel mixer."
+      },
+      {
+        "term": "Oversampling",
+        "definition": "Campionamento a una frequenza superiore a quella finale, seguito da filtraggio e riduzione della frequenza.",
+        "example": "Il plug-in di distorsione lavora a 4x oversampling per evitare alias sulle chitarre."
+      },
+      {
+        "term": "Decimazione",
+        "definition": "Riduzione della frequenza di campionamento dopo l'oversampling, eliminando le frequenze troppo alte.",
+        "example": "Dopo l'oversampling a 192 kHz si decima a 48 kHz per caricare il suono nel motore."
+      },
+      {
+        "term": "Sample rate conversion",
+        "definition": "Conversione di un segnale da una frequenza di campionamento a un'altra, con risampolamento e filtraggio.",
+        "example": "Un vecchio effetto a 22,05 kHz viene convertito a 48 kHz e perde gli acuti più fini."
+      },
+      {
+        "term": "Jitter",
+        "definition": "Variazione indesiderata dell'istante in cui avviene il campionamento, dovuta a un clock instabile.",
+        "example": "Un clock jitterato rende il riverbero 'sbrodolato' e la localizzazione del suono imprecisa."
+      },
+      {
+        "term": "Segnale mono",
+        "definition": "Segnale a un solo canale, identico su tutte le uscite riproduttive.",
+        "example": "I barks della guardia restano mono per rimanere al centro anche in cuffia."
+      },
+      {
+        "term": "Segnale stereo",
+        "definition": "Segnale a due canali distinti, sinistro e destro, usato per ampiezza e posizione.",
+        "example": "L'ambiente stereo della piazza si riduce a mono per la compatibilità con le casse del televisore."
+      },
+      {
+        "term": "Fase",
+        "definition": "Posizione temporale di un'onda periodica rispetto a un riferimento, misurata in gradi.",
+        "example": "Due microfoni posti a distanze diverse su una cassa sono fuori fase e il suono diventa sottile."
+      },
+      {
+        "term": "Polarità",
+        "definition": "Inversione del segnale elettrico, diversa dalla fase perché non implica uno spostamento nel tempo.",
+        "example": "Si corregge il microfono del rullante invertendo la polarità, non spostandolo di qualche centimetro."
+      },
+      {
+        "term": "Cancellazione per fase",
+        "definition": "Annulamento parziale o totale di due segnali sommati con fase opposta.",
+        "example": "Un riverbero duplicato annulla il suono secco in alcuni punti della stanza."
+      },
+      {
+        "term": "Sommazione",
+        "definition": "Unione di più segnali in un unico canale, con somma delle loro ampiezze.",
+        "example": "Tre strati di passi sommati superano lo 0 dBFS: si abbassano i singoli layer."
+      },
+      {
+        "term": "Field recording",
+        "definition": "Registrazione di suoni reali effettuata sul luogo, senza manipolazioni in studio.",
+        "example": "Si registra il mercato all'alba per usare voci e passi come sottofondo autentico."
+      },
+      {
+        "term": "Room tone",
+        "definition": "Registrazione del rumore ambiente di una stanza vuota, usata per riempire i silenzi tra le battute.",
+        "example": "Si inserisce il room tone sotto il dialogo per evitare il 'buco' percepito tra una frase e l'altra."
+      },
+      {
+        "term": "Wild track",
+        "definition": "Registrazione ambientale continua effettuata sul set, non sincronizzata con le immagini.",
+        "example": "La wild track del vento sul crinale diventa il sottofondo della valle nel gioco."
+      },
+      {
+        "term": "Foley",
+        "definition": "Ricostruzione in studio dei suoni delle azioni dei personaggi, eseguita sincronizzando gli effetti.",
+        "example": "I passi sulla ghiaia si ricreano camminando in una vasca con sassolini davanti al microfono."
+      },
+      {
+        "term": "ADR",
+        "definition": "Registrazione in studio di battute già recitate sul set, per sostituire quelle inutilizzabili.",
+        "example": "L'attore riregistra la frase in ADR perché il vento copriva la voce originale."
+      },
+      {
+        "term": "Microfono a condensatore",
+        "definition": "Microfono con membrana condensatore, sensibile e dettagliato, che richiede alimentazione phantom.",
+        "example": "Un condensatore cattura il fruscio della pergamena meglio di un microfono dinamico."
+      },
+      {
+        "term": "Microfono dinamico",
+        "definition": "Microfono robusto e meno sensibile, adatto a sorgenti molto rumorose.",
+        "example": "Un dinamico riprende il colpo del cannone senza saturare l'ingresso del registratore."
+      },
+      {
+        "term": "Pattern polare",
+        "definition": "Sensibilità direzionale del microfono, che può essere cardioide, omnidirezionale o a figure otto.",
+        "example": "Un cardioide isola la voce del marinaio dal rumore del molo alle sue spalle."
+      },
+      {
+        "term": "Phantom power",
+        "definition": "Alimentazione a 48 V inviata via cavo ai microfoni a condensatore e ai preamp attivi.",
+        "example": "Si attiva il phantom prima di registrare il coro, altrimenti il microfono resta muto."
+      },
+      {
+        "term": "Preamplificatore",
+        "definition": "Stadio che amplifica il debole segnale del microfono portandolo a un livello utilizzabile.",
+        "example": "Un preamp a basso rumore permette di registrare il respiro a -12 dBFS senza fruscio."
+      },
+      {
+        "term": "Guadagno",
+        "definition": "Fattore di amplificazione applicato a un segnale, espresso in dB.",
+        "example": "Si alza il guadagno del microfono finché il picco della voce non raggiunge -6 dBFS."
+      },
+      {
+        "term": "DI box",
+        "definition": "Adattatore che converte l'uscita di uno strumento in segnale bilanciato per ingresso microfono.",
+        "example": "La DI box collega il basso elettrico al registratore eliminando il ronzio di massa."
+      },
+      {
+        "term": "Bilanciamento",
+        "definition": "Trasmissione del segnale su due conduttori con polarità opposta per annullare le interferenze elettromagnetiche.",
+        "example": "Il cavo bilanciato elimina il ronzio quando il microfono passa vicino al monitor."
+      },
+      {
+        "term": "Rumore di massa (ground loop)",
+        "definition": "Ronzio generato da differenze di potenziale elettrico tra due masse collegate.",
+        "example": "Un ronzio a 50 Hz scompare scollegando il cavo USB del computer dal mixer."
+      },
+      {
+        "term": "Windshield",
+        "definition": "Copertura in schiuma o fibra che riduce il rumore del vento sul microfono.",
+        "example": "Con il windshield la registrazione sul crinale non ha più il 'puff' sulle parole con la 'p'."
+      },
+      {
+        "term": "Splash filter",
+        "definition": "Filtro a rete posto davanti al microfono per attenuare i colpi d'aria della voce.",
+        "example": "Il filtro anti-soffio elimina il colpo d'aria davanti alla parola 'porta'."
+      },
+      {
+        "term": "Hit point",
+        "definition": "Istante preciso in cui un evento sonoro deve coincidere con l'azione corrispondente.",
+        "example": "Il passo deve partire quando il piede tocca terra, non due frame prima."
+      },
+      {
+        "term": "Sync",
+        "definition": "Allineamento temporale tra la traccia audio e l'immagine o l'animazione.",
+        "example": "Le labbra si muovono 40 ms prima della voce: si sposta la traccia indietro di 40 ms."
+      },
+      {
+        "term": "Timecode",
+        "definition": "Marcatore temporale che identifica in modo univoco un fotogramma in una registrazione.",
+        "example": "Le due cineprese e il registratore girano a 24 fps con timecode comune per l'ADR."
+      },
+      {
+        "term": "Slate",
+        "definition": "Cartello visivo o sonoro con scena e presa, usato per identificare e sincronizzare una registrazione.",
+        "example": "Lo slate 'scena 4, presa 2' identifica la registrazione del dialogo sul molo."
+      },
+      {
+        "term": "Oscillatore",
+        "definition": "Generatore che produce una forma d'onda periodica a una frequenza stabilita.",
+        "example": "L'oscillatore a dente di sega crea il timbro tagliente della lama elettrica."
+      },
+      {
+        "term": "Forma d'onda",
+        "definition": "Andamento ciclico dell'ampiezza di un segnale, come seno, quadrato, triangolo o dente di sega.",
+        "example": "Una quadra suona vuota, mentre una dente di sega suona brillante e ricca di armoniche."
+      },
+      {
+        "term": "Armonica",
+        "definition": "Componente sinusoidale la cui frequenza è un multiplo intero della frequenza fondamentale.",
+        "example": "La terza armonica dà il carattere metallico al suono della campana."
+      },
+      {
+        "term": "Fondamentale",
+        "definition": "Frequenza più bassa di un suono periodico, che ne determina l'altezza percepita.",
+        "example": "La fondamentale a 110 Hz identifica la nota La, mentre le armoniche ne definiscono il timbro."
+      },
+      {
+        "term": "Spettro",
+        "definition": "Rappresentazione dell'energia di un suono distribuita sulle diverse frequenze.",
+        "example": "Lo spettro del colpo di cannone mostra energia concentrata sotto i 200 Hz."
+      },
+      {
+        "term": "Analisi spettrale",
+        "definition": "Esame delle componenti frequenziali di un segnale per individuarne il contenuto.",
+        "example": "L'analisi spettrale rivela un ronzio a 50 Hz da rimuovere dal dialogo."
+      },
+      {
+        "term": "ADSR",
+        "definition": "Inviluppo standard suddiviso in attacco, decadimento, sustain e rilascio.",
+        "example": "L'ADSR del colpo ha attacco di 5 ms e rilascio di 400 ms, lasciando una coda secca."
+      },
+      {
+        "term": "Attack",
+        "definition": "Fase iniziale dell'inviluppo, tempo impiegato dal suono per raggiungere il livello massimo.",
+        "example": "Un attacco di 0 ms produce il click iniziale del fiammifero che si accende."
+      },
+      {
+        "term": "Decay",
+        "definition": "Fase dell'inviluppo in cui il livello scende dal picco al valore di sustain.",
+        "example": "Il decadimento di 200 ms fa spegnersi il pianoforte subito dopo il tasto premuto."
+      },
+      {
+        "term": "Sustain",
+        "definition": "Livello mantenuto da un suono finché il tasto o il trigger resta attivo.",
+        "example": "Il sustain alto mantiene l'organo costante finché il giocatore tiene premuto."
+      },
+      {
+        "term": "Release",
+        "definition": "Fase finale dell'inviluppo, tempo impiegato dal suono per estinguersi dopo il rilascio.",
+        "example": "Il rilascio lungo lascia la coda del piatto anche dopo lo stop del musicista."
+      },
+      {
+        "term": "Inviluppo",
+        "definition": "Curva che descrive come un parametro di un suono varia nel tempo.",
+        "example": "L'inviluppo del filtro apre gradualmente il suono nei primi 100 ms della nota."
+      },
+      {
+        "term": "Filtro passa-basso",
+        "definition": "Filtro che lascia passare le frequenze basse e attenua quelle sopra la frequenza di taglio.",
+        "example": "Il passa-basso a 800 Hz rende più cupa la voce sentita dietro la porta."
+      },
+      {
+        "term": "Filtro passa-alto",
+        "definition": "Filtro che lascia passare le frequenze alte e attenua quelle sotto la frequenza di taglio.",
+        "example": "Il passa-alto a 90 Hz toglie il ronzio grave registrato dal microfono."
+      },
+      {
+        "term": "Filtro passa-banda",
+        "definition": "Filtro che lascia passare solo una banda di frequenze compresa tra due tagli.",
+        "example": "Il passa-banda isola la gamma 300-3000 Hz per simulare la voce al telefono."
+      },
+      {
+        "term": "Filtro notch",
+        "definition": "Filtro che elimina una banda molto stretta di frequenze attorno a un punto centrale.",
+        "example": "Il notch a 50 Hz rimuove il ronzio della rete elettrica dalla registrazione."
+      },
+      {
+        "term": "Frequenza di taglio",
+        "definition": "Frequenza alla quale un filtro attenua il segnale di 3 dB rispetto al passa-banda.",
+        "example": "La cutoff a 2 kHz rende il rumore del mare ovattato e lontano."
+      },
+      {
+        "term": "Q (risonanza)",
+        "definition": "Parametro che controlla l'entità del picco di ampiezza attorno alla frequenza di taglio di un filtro.",
+        "example": "Un Q alto crea il fischio caratteristico del filtro quando apre la nota."
+      },
+      {
+        "term": "Pendenza del filtro",
+        "definition": "Velocità con cui un filtro attenua le frequenze fuori banda, espressa in dB per ottava.",
+        "example": "Un filtro a 24 dB per ottava taglia più nettamente di uno a 6 dB per ottava."
+      },
+      {
+        "term": "LFO",
+        "definition": "Oscillatore a bassa frequenza usato per modulare periodicamente un parametro di un suono.",
+        "example": "Un LFO a 0,3 Hz fa tremolare il suono della lanterna che si spegne."
+      },
+      {
+        "term": "Modulazione",
+        "definition": "Variazione controllata di un parametro sonoro nel tempo, spesso tramite un altro segnale.",
+        "example": "La modulazione della larghezza d'impulso addolcisce il timbro del synth."
+      },
+      {
+        "term": "Sintesi sottrattiva",
+        "definition": "Tecnica di sintesi che genera suoni filtrando un'onda ricca di armoniche.",
+        "example": "Il sintetizzatore sottrattivo parte da un dente di sega e filtra gli acuti."
+      },
+      {
+        "term": "Sintesi FM",
+        "definition": "Sintesi in cui la frequenza di un oscillatore viene modulata da un altro oscillatore.",
+        "example": "La sintesi FM crea il timbro metallico della campana usando due operatori."
+      },
+      {
+        "term": "Sintesi wavetable",
+        "definition": "Sintesi che riproduce e scorre tra tabelle di forme d'onda memorizzate.",
+        "example": "La wavetable passa da un'onda morbida a una tagliente durante il colpo della spada."
+      },
+      {
+        "term": "Sintesi granulare",
+        "definition": "Sintesi che ricostruisce un suono unendo piccoli frammenti sovrapposti.",
+        "example": "La sintesi granulare allunga il respiro di due secondi senza cambiare l'altezza."
+      },
+      {
+        "term": "Campionatore",
+        "definition": "Strumento o modulo che riproduce registrazioni campionate assegnandole a diverse note.",
+        "example": "Il campionatore assegna il pianoforte registrato a tutta la tastiera virtuale."
+      },
+      {
+        "term": "Pitch shift",
+        "definition": "Trasposizione dell'altezza di un suono senza modificarne la durata.",
+        "example": "Si abbassa di due semitoni il passo per renderlo adatto al personaggio più pesante."
+      },
+      {
+        "term": "Time stretch",
+        "definition": "Modifica della durata di un suono senza alterarne l'altezza percepita.",
+        "example": "Il time stretch allunga il passo da 0,4 a 0,6 secondi per la camminata lenta."
+      },
+      {
+        "term": "Semitone",
+        "definition": "Intervallo musicale pari a un dodicesimo di ottava, minimo scarto nella scala cromatica.",
+        "example": "La variazione di un semitone tra i passi evita l'effetto mitragliatrice dei campioni identici."
+      },
+      {
+        "term": "Ottava",
+        "definition": "Intervallo tra due frequenze il cui rapporto è due a uno.",
+        "example": "Il coro a un'ottava sopra la voce principale dà spessore al canto della taverna."
+      },
+      {
+        "term": "Detune",
+        "definition": "Leggero disaccordo tra due voci o oscillatori, usato per creare spessore.",
+        "example": "Un detune di sette cent fa 'spessore' sul synth del drone."
+      },
+      {
+        "term": "Cent",
+        "definition": "Centesimo di semitone, unità di misura per accordature molto fini.",
+        "example": "Si accorda il secondo oscillatore a più nove cent per ottenere l'effetto coro."
+      },
+      {
+        "term": "Unisono",
+        "definition": "Esecuzione della stessa nota da parte di più oscillatori o voci.",
+        "example": "Tre oscillatori in unisono rendono più potente il colpo della spada."
+      },
+      {
+        "term": "Equalizzazione (EQ)",
+        "definition": "Regolazione selettiva del volume di bande di frequenza di un segnale.",
+        "example": "L'EQ taglia i 300 Hz della voce per eliminare il suono 'scatolato'."
+      },
+      {
+        "term": "Compressore",
+        "definition": "Processore che riduce il livello del segnale quando supera una soglia stabilita.",
+        "example": "Il compressore con rapporto quattro a uno tiene la voce udibile sopra il rumore del motore."
+      },
+      {
+        "term": "Soglia (threshold)",
+        "definition": "Livello oltre il quale un compressore o un gate inizia a intervenire.",
+        "example": "La soglia a -18 dB fa comprimere solo i colpi più forti, lasciando il resto invariato."
+      },
+      {
+        "term": "Ratio",
+        "definition": "Rapporto tra l'eccesso di livello oltre la soglia e la riduzione applicata dal compressore.",
+        "example": "Un rapporto otto a uno appiattisce i picchi del rullante senza toccare il resto."
+      },
+      {
+        "term": "Attack del compressore",
+        "definition": "Tempo impiegato dal compressore per raggiungere la piena riduzione dopo aver superato la soglia.",
+        "example": "L'attacco di 30 ms lascia passare il transiente iniziale del tamburo."
+      },
+      {
+        "term": "Release del compressore",
+        "definition": "Tempo impiegato dal compressore per tornare al livello normale dopo che il segnale è sceso.",
+        "example": "Un rilascio troppo breve fa 'pompare' il sottofondo a ogni colpo."
+      },
+      {
+        "term": "Knee",
+        "definition": "Morbidezza della transizione tra segnale non compresso e segnale compresso attorno alla soglia.",
+        "example": "Il knee morbido evita il taglio netto quando la voce supera la soglia."
+      },
+      {
+        "term": "Sidechain",
+        "definition": "Tecnica in cui il controllo di un effetto è pilotato da un segnale diverso da quello trattato.",
+        "example": "La musica viene abbassata dalla voce del narratore tramite sidechain."
+      },
+      {
+        "term": "Ducking",
+        "definition": "Riduzione automatica del volume di un suono quando ne compare un altro più importante.",
+        "example": "L'ambiente cala di 6 dB durante ogni dialogo per lasciare spazio alle parole."
+      },
+      {
+        "term": "Gate",
+        "definition": "Processore che apre o chiude il passaggio del segnale in base al suo livello.",
+        "example": "Il gate elimina il fruscio tra una frase e l'altra del dialogo."
+      },
+      {
+        "term": "Espansore",
+        "definition": "Processore che aumenta la gamma dinamica attenuando i segnali sotto una soglia.",
+        "example": "L'espansore rende più netto il silenzio tra i passi nel corridoio."
+      },
+      {
+        "term": "Riverbero a convoluzione",
+        "definition": "Riverbero ottenuto combinando il segnale con la risposta impulsiva di un ambiente reale.",
+        "example": "La risposta impulsiva della cattedrale regala la coda lunga alla voce del sacerdote."
+      },
+      {
+        "term": "Risposta impulsiva (IR)",
+        "definition": "Registrazione della coda sonora di un ambiente, usata come impronta per il riverbero a convoluzione.",
+        "example": "Si carica l'IR di una grotta per le urla nella miniera."
+      },
+      {
+        "term": "Riverbero algoritmico",
+        "definition": "Riverbero sintetizzato da una rete di ritardi e filtri, senza usare registrazioni di ambienti.",
+        "example": "Il riverbero algoritmico è più leggero della convoluzione su un dispositivo mobile."
+      },
+      {
+        "term": "Decay time (RT60)",
+        "definition": "Tempo necessario perché il livello del riverbero diminuisca di 60 dB.",
+        "example": "Un RT60 di 2,5 secondi fa sembrare la sala grande e vuota."
+      },
+      {
+        "term": "Pre-delay",
+        "definition": "Intervallo tra il suono diretto e l'arrivo delle prime riflessioni del riverbero.",
+        "example": "Il pre-delay di 30 ms separa la voce dal riverbero, rendendola più intelligibile."
+      },
+      {
+        "term": "Diffusione",
+        "definition": "Addolcimento e mescolamento delle prime riflessioni in un riverbero.",
+        "example": "La diffusione alta evita l'eco metallico nella stanza piccola."
+      },
+      {
+        "term": "Delay",
+        "definition": "Effetto che ripete un suono dopo un intervallo di tempo stabilito.",
+        "example": "Il delay a 375 ms crea l'eco della radio che rimbalza nella valle."
+      },
+      {
+        "term": "Feedback",
+        "definition": "Quantità di segnale di un delay che viene rinviata all'ingresso per ripetersi.",
+        "example": "Il feedback al 40% fa ripetere l'eco tre volte prima che si spenga."
+      },
+      {
+        "term": "Eco",
+        "definition": "Ripetizione distinta e percepibile di un suono, causata da riflessione o da delay.",
+        "example": "L'eco del grido torna dopo 400 ms dalla parete rocciosa."
+      },
+      {
+        "term": "Chorus",
+        "definition": "Effetto che sovrappone al segnale una copia leggermente ritardata e modulata.",
+        "example": "Il chorus dà l'illusione di due voci che cantano insieme nel canto della sirena."
+      },
+      {
+        "term": "Flanger",
+        "definition": "Effetto a ritardo molto breve e modulato, combinato col segnale originale.",
+        "example": "Il flanger crea il suono aereo del treno che passa vicino al microfono."
+      },
+      {
+        "term": "Phaser",
+        "definition": "Effetto basato su un filtro a pettine la cui frequenza viene fatta oscillare.",
+        "example": "Il phaser dà movimento al suono della lama che taglia l'aria."
+      },
+      {
+        "term": "Filtro a pettine",
+        "definition": "Filtro il cui spettro presenta picchi e zeri regolarmente distribuiti.",
+        "example": "Il filtro a pettine crea il timbro metallico del carillon."
+      },
+      {
+        "term": "Distorsione",
+        "definition": "Alterazione deliberata del segnale tramite saturazione o taglio delle punte.",
+        "example": "La distorsione rende più aggressiva la voce del mostro."
+      },
+      {
+        "term": "Overdrive",
+        "definition": "Saturazione morbida che simula il comportamento di un amplificatore a valvole.",
+        "example": "L'overdrive addolcisce il synth nella scena della guida notturna."
+      },
+      {
+        "term": "Bit crusher",
+        "definition": "Effetto che riduce artificialmente profondità di bit e frequenza di campionamento.",
+        "example": "Il bit crusher crea il suono retrò del terminale guasto."
+      },
+      {
+        "term": "Exciter",
+        "definition": "Processore che genera armoniche artificiali per aumentare la brillantezza percepita.",
+        "example": "L'exciter rende più presenti i microfoni dietro il mixer della taverna."
+      },
+      {
+        "term": "Enhancer",
+        "definition": "Processore che esalta i dettagli e la definizione di un segnale senza alterarne il volume.",
+        "example": "L'enhancer fa emergere il fruscio della pergamena nel dialogo."
+      },
+      {
+        "term": "Pitch correction",
+        "definition": "Correzione automatica dell'altezza di una nota vocale verso la scala di riferimento.",
+        "example": "La pitch correction salva la nota stonata nel canto della taverna."
+      },
+      {
+        "term": "Vocoder",
+        "definition": "Sintesi che trasferisce il timbro e gli articoli di una voce su un altro suono.",
+        "example": "Il vocoder fa parlare il robot con la voce registrata dell'attore."
+      },
+      {
+        "term": "Modulazione ad anello",
+        "definition": "Moltiplicazione di due segnali che produce frequenze somma e differenza.",
+        "example": "La modulazione ad anello crea il timbro inquietante del drone ostile."
+      },
+      {
+        "term": "Wave shaping",
+        "definition": "Rimappatura non lineare dell'ampiezza di un segnale per modificarne il timbro.",
+        "example": "Il wave shaping aggiunge calore al basso sintetizzato."
+      },
+      {
+        "term": "Panning",
+        "definition": "Collocazione di un suono tra il canale sinistro e il canale destro.",
+        "example": "Il pan a meno 0,7 mette il passo a sinistra, dove arriva il nemico."
+      },
+      {
+        "term": "Pan law",
+        "definition": "Curva di attenuazione del volume applicata quando un suono viene spostato al centro.",
+        "example": "Con pan law a -3 dB il suono al centro risulta più basso che ai lati."
+      },
+      {
+        "term": "Binaurale",
+        "definition": "Registrazione o mix a due canali pensato per l'ascolto in cuffia con percezione spaziale.",
+        "example": "Il mix binaurale fa sembrare il passo dietro la testa di chi ascolta."
+      },
+      {
+        "term": "HRTF",
+        "definition": "Funzione di trasferimento acustico della testa e delle orecchie, usata per spazializzare i suoni.",
+        "example": "L'HRTF permette di capire se il grido arriva da sopra o da sotto."
+      },
+      {
+        "term": "ITD",
+        "definition": "Differenza di tempo interaurale, indizio per localizzare la direzione di una sorgente.",
+        "example": "Un ITD di 0,6 ms fa percepire il suono più spostato a destra."
+      },
+      {
+        "term": "ILD",
+        "definition": "Differenza di livello interaurale, indizio di direzione basato sull'intensità tra le orecchie.",
+        "example": "L'ILD attenua il suono a sinistra quando la sorgente è a destra."
+      },
+      {
+        "term": "Ambisonics",
+        "definition": "Metodo di codifica spaziale a 360 gradi basato su canali B-format.",
+        "example": "L'ambisonics di primo ordine cattura il paesaggio sonoro della piazza."
+      },
+      {
+        "term": "B-format",
+        "definition": "Formato ambisonico con canali W, X, Y e Z che codificano pressione e direzioni.",
+        "example": "Il B-format registra da che direzione soffia il vento durante la tempesta."
+      },
+      {
+        "term": "Object audio",
+        "definition": "Rappresentazione di un suono come oggetto con posizione e parametri, anziché come canale fisso.",
+        "example": "L'oggetto passo viene spazializzato in base alla posizione del piede del personaggio."
+      },
+      {
+        "term": "Audio spaziale",
+        "definition": "Riproduzione sonora che simula una scena tridimensionale attorno all'ascoltatore.",
+        "example": "L'audio spaziale fa sentire la fontana dietro il muro del giardino."
+      },
+      {
+        "term": "Surround 5.1",
+        "definition": "Configurazione a sei canali con frontale, centrale, laterali e subwoofer.",
+        "example": "Nel surround 5.1 il canale centrale porta i dialoghi e il sub i tuoni."
+      },
+      {
+        "term": "Surround 7.1",
+        "definition": "Configurazione a sette canali che aggiunge due altoparlanti posteriori al 5.1.",
+        "example": "I due canali posteriori riproducono i passi dietro il giocatore."
+      },
+      {
+        "term": "Subwoofer",
+        "definition": "Altoparlante specializzato nella riproduzione delle frequenze più basse.",
+        "example": "Il subwoofer fa percepire il terremoto come vibrazione più che come suono."
+      },
+      {
+        "term": "Canale centrale",
+        "definition": "Canale del surround dedicato ai suoni che devono restare ancorati allo schermo.",
+        "example": "Si instrada la voce del narratore al centrale per fissarla al centro."
+      },
+      {
+        "term": "Canali d'altezza",
+        "definition": "Canali del surround posizionati sopra l'ascoltatore per riprodurre sorgenti elevate.",
+        "example": "I canali d'altezza fanno sentire il corvo che vola sopra la testa."
+      },
+      {
+        "term": "Obstruction",
+        "definition": "Attenuazione parziale di una sorgente sonora quando un oggetto la copre senza bloccarla del tutto.",
+        "example": "L'obstruction attenua la voce quando un tendaggio copre la finestra."
+      },
+      {
+        "term": "Diffrazione",
+        "definition": "Fenomeno per cui le onde sonore aggirano gli ostacoli, permettendo di udire senza vedere.",
+        "example": "La diffrazione fa sentire la voce dietro l'angolo del corridoio."
+      },
+      {
+        "term": "Portale acustico",
+        "definition": "Collegamento virtuale che fa passare il suono tra due spazi con riverberi diversi.",
+        "example": "Il portale acustico tra corridoio e piazza fa entrare il riverbero esterno."
+      },
+      {
+        "term": "Modello di distanza",
+        "definition": "Curva che stabilisce come volume e filtro di una sorgente cambiano con la distanza.",
+        "example": "Il modello di distanza passa da suono pieno a passa-basso oltre gli otto metri."
+      },
+      {
+        "term": "Distanza minima",
+        "definition": "Distanza entro cui il volume di una sorgente non aumenta ulteriormente.",
+        "example": "La distanza minima di un metro evita il boom dell'arma troppo vicino all'orecchio."
+      },
+      {
+        "term": "Distanza massima",
+        "definition": "Distanza oltre la quale una sorgente non viene più riprodotta.",
+        "example": "La distanza massima di 50 metri taglia i passi dei personaggi lontani."
+      },
+      {
+        "term": "Roll-off",
+        "definition": "Curva di attenuazione del volume di una sorgente all'aumentare della distanza.",
+        "example": "Il roll-off lineare attenua più dolcemente di quello con esponente invertito."
+      },
+      {
+        "term": "Effetto Doppler",
+        "definition": "Variazione percepita dell'altezza di un suono quando la sorgente o l'ascoltatore si muove.",
+        "example": "La sirena della moto cala di tono mentre si allontana dal giocatore."
+      },
+      {
+        "term": "Filtrazione per distanza",
+        "definition": "Perdita progressiva delle alte frequenze di un suono con l'aumentare della distanza.",
+        "example": "A 30 metri i passi perdono gli acuti e diventano un cupo 'tuppo'."
+      },
+      {
+        "term": "Localizzazione",
+        "definition": "Capacità dell'ascoltatore di individuare la direzione e la distanza di una sorgente sonora.",
+        "example": "La localizzazione del grido guida il giocatore verso la botola aperta."
+      },
+      {
+        "term": "Cono di direttività",
+        "definition": "Area spaziale in cui una sorgente riproduce il suono con maggiore intensità.",
+        "example": "Il cono dell'altoparlante punta verso il corridoio, non verso la stanza."
+      },
+      {
+        "term": "Direttività della sorgente",
+        "definition": "Variazione del timbro e del livello di un suono in base all'angolo di ascolto.",
+        "example": "La direttività fa sembrare la voce rivolta solo verso il giocatore."
+      },
+      {
+        "term": "Reverb send",
+        "definition": "Invio di una porzione di un canale verso un bus di riverbero condiviso.",
+        "example": "Tutti i passi della stanza inviano al riverbero della cattedrale."
+      },
+      {
+        "term": "Reverb tail",
+        "definition": "Coda sonora del riverbero che prosegue dopo la fine del suono diretto.",
+        "example": "La coda di quattro secondi si interrompe bruscamente quando si chiude la porta."
+      },
+      {
+        "term": "Late reflections",
+        "definition": "Riflessioni tardive e diffuse del riverbero, che danno la sensazione dello spazio.",
+        "example": "Le late reflections suggeriscono la volta alta della navata."
+      },
+      {
+        "term": "Early reflections",
+        "definition": "Prime riflessioni del riverbero, che indicano la vicinanza e la forma delle pareti.",
+        "example": "Early reflections ravvicinate suggeriscono un ripostiglio piccolo."
+      },
+      {
+        "term": "Blending del riverbero",
+        "definition": "Passaggio progressivo tra due zone di riverbero diverse.",
+        "example": "Il blending evita il click del riverbero quando si entra nella galleria."
+      },
+      {
+        "term": "Evento audio",
+        "definition": "Nome logico con cui il gioco richiama un suono, indipendente dal file fisico.",
+        "example": "L'evento 'Play_Footstep' sceglie il campione in base al materiale del terreno."
+      },
+      {
+        "term": "Stato (state)",
+        "definition": "Condizione del gioco che modifica il comportamento di più eventi sonori contemporaneamente.",
+        "example": "Lo stato 'combat' attiva la musica tesa e filtra i passi."
+      },
+      {
+        "term": "Switch",
+        "definition": "Variabile discreta che seleziona una tra più alternative sonore in base a una condizione.",
+        "example": "Lo switch 'superficie' sceglie tra legno, sasso e fango per i passi."
+      },
+      {
+        "term": "RTPC",
+        "definition": "Controllo parametrico in tempo reale con cui il gioco modifica un suono durante la riproduzione.",
+        "example": "Il RTPC 'velocita' modula l'altezza del passo mentre il personaggio accelera."
+      },
+      {
+        "term": "Property",
+        "definition": "Caratteristica modificabile di un evento audio, come volume, tono o priorità.",
+        "example": "La property 'volume' viene portata a 0,4 per il passo furtivo."
+      },
+      {
+        "term": "Return",
+        "definition": "Canale ricevitore che raccoglie i segnali inviati dai send, tipicamente un bus di effetti.",
+        "example": "Il return del riverbero ha un EQ che taglia i bassi per non coprire i dialoghi."
+      },
+      {
+        "term": "Send",
+        "definition": "Invio di una frazione del segnale di un canale verso un altro canale o bus.",
+        "example": "Il send a -12 dB manda la voce al bus del riverbero della stanza."
+      },
+      {
+        "term": "Insert",
+        "definition": "Effetto collocato direttamente nella catena di un canale, anziché inviato a un bus separato.",
+        "example": "L'insert di compressione agisce solo sul bus dei dialoghi."
+      },
+      {
+        "term": "Voice",
+        "definition": "Singola istanza di riproduzione di un suono attiva in un dato momento.",
+        "example": "Dieci voci di passi sovrapposte esauriscono il budget del motore."
+      },
+      {
+        "term": "Voice stealing",
+        "definition": "Interruzione automatica della voce meno importante per liberare risorse per un nuovo suono.",
+        "example": "Il motore interrompe la voce del passo più vecchia per far partire il colpo."
+      },
+      {
+        "term": "Priorità",
+        "definition": "Peso assegnato a una voce audio per decidere quali suoni mantenere quando le risorse scarseggiano.",
+        "example": "L'allarme ha priorità 100 e non viene mai interrotto dai passi."
+      },
+      {
+        "term": "Limitazione delle voci",
+        "definition": "Numero massimo di istanze sonore che il motore può riprodurre contemporaneamente.",
+        "example": "Si limitano a 32 voci per restare dentro il budget della CPU su mobile."
+      },
+      {
+        "term": "Playlist",
+        "definition": "Elenco di suoni tra cui il motore sceglie quando riceve un evento.",
+        "example": "La playlist dei passi contiene tre varianti per non ripetere sempre lo stesso colpo."
+      },
+      {
+        "term": "Randomizzazione",
+        "definition": "Scelta casuale controllata tra più varianti di uno stesso evento sonoro.",
+        "example": "La randomizzazione evita il ritmo identico dei passi a ogni movimento."
+      },
+      {
+        "term": "Round robin",
+        "definition": "Selezione sequenziale e ciclica delle varianti invece che casuale.",
+        "example": "Il round robin alterna sempre tre campioni di passo nell'ordine uno, due, tre."
+      },
+      {
+        "term": "Sequence",
+        "definition": "Riproduzione ordinata di più elementi sonori in una sequenza temporale.",
+        "example": "La sequenza 'apri_porta' suona cerniera, scricchiolio e tonfo."
+      },
+      {
+        "term": "Marker",
+        "definition": "Etichetta temporale posta su una timeline per segnare un evento preciso.",
+        "example": "Il marker 'impatto' allinea l'esplosione al frame 42."
+      },
+      {
+        "term": "Timeline",
+        "definition": "Linea temporale che dispone eventi e transizioni in sequenza.",
+        "example": "La timeline della cutscene allinea musica, passi e colpi al movimento."
+      },
+      {
+        "term": "Transizione",
+        "definition": "Passaggio da uno stato sonoro a un altro secondo regole di tempo e mescolamento.",
+        "example": "La transizione da esplorazione a combattimento dura due battute."
+      },
+      {
+        "term": "Callback",
+        "definition": "Funzione richiamata quando un evento audio termina o raggiunge un punto stabilito.",
+        "example": "Il callback 'fine_esplosione' sblocca il dialogo successivo."
+      },
+      {
+        "term": "Bank",
+        "definition": "Insieme di suoni e metadati caricati in memoria come un'unica unità.",
+        "example": "La bank 'livello_3' viene scaricata quando il giocatore passa al livello 4."
+      },
+      {
+        "term": "Caricamento asincrono",
+        "definition": "Caricamento dei dati audio in background senza interrompere l'esecuzione del gioco.",
+        "example": "La bank si carica mentre il giocatore scende le scale, senza fermate."
+      },
+      {
+        "term": "Streaming audio",
+        "definition": "Riproduzione di file lunghi leggendoli gradualmente dal disco invece che caricandoli in memoria.",
+        "example": "La musica di quattro minuti viene letta in streaming per non occupare la RAM."
+      },
+      {
+        "term": "Pool di streaming",
+        "definition": "Riserva di buffer dedicata alla riproduzione dei file in streaming.",
+        "example": "Un pool di quattro buffer evita che la musica salti durante il caricamento."
+      },
+      {
+        "term": "Buffer",
+        "definition": "Blocco di dati audio preparato in memoria e pronto per essere riprodotto.",
+        "example": "Un buffer da 512 campioni riduce la latenza ma aumenta il carico sulla CPU."
+      },
+      {
+        "term": "Latenza audio",
+        "definition": "Ritardo tra il comando di gioco e l'effettiva riproduzione del suono.",
+        "example": "Una latenza di 20 ms fa sentire il passo in ritardo rispetto al piede."
+      },
+      {
+        "term": "Sample-accurato",
+        "definition": "Allineamento degli eventi sonori con precisione al singolo campione.",
+        "example": "Lo start sample-accurato elimina il ritardo di 3 ms all'inizio del loop."
+      },
+      {
+        "term": "Audio debugger",
+        "definition": "Strumento che mostra in esecuzione quali eventi partono, con quali parametri e quante voci sono attive.",
+        "example": "Il debugger rivela che l'evento 'cigolio' parte due volte per la stessa porta."
+      },
+      {
+        "term": "Log audio",
+        "definition": "Registro cronologico degli eventi sonori e dei loro parametri durante una sessione.",
+        "example": "Il log mostra 500 eventi 'passo' in dieci secondi: il trigger è duplicato."
+      },
+      {
+        "term": "Monitoraggio",
+        "definition": "Ascolto e controllo continuo del mix durante la riproduzione o la registrazione.",
+        "example": "Il monitoraggio in cuffia rivela il clipping che il mixer non mostrava."
+      },
+      {
+        "term": "Bus submix",
+        "definition": "Raggruppamento intermedio di canali prima del bus finale.",
+        "example": "Il submix 'ambiente' raccoglie vento, acqua e uccelli."
+      },
+      {
+        "term": "Master bus",
+        "definition": "Canale finale da cui passa tutto il segnale prima dell'uscita audio.",
+        "example": "Il master bus applica il limiter e il volume globale del gioco."
+      },
+      {
+        "term": "Fader",
+        "definition": "Controllo scorrevole che regola il livello di un canale o di un bus.",
+        "example": "Il fader del bus ambiente scende a -6 dB durante i dialoghi."
+      },
+      {
+        "term": "Mute",
+        "definition": "Disattivazione immediata di un canale o di un evento audio.",
+        "example": "Il mute del fuoco durante il dialogo evita la sovrapposizione di suoni."
+      },
+      {
+        "term": "Solo",
+        "definition": "Isolamento temporaneo di un canale per ascoltarlo senza gli altri.",
+        "example": "Il solo sul bus dei passi aiuta a sentire il difetto del loop."
+      },
+      {
+        "term": "Gain staging",
+        "definition": "Distribuzione dei livelli lungo tutta la catena audio per evitare clipping e rumore.",
+        "example": "Il gain staging mantiene ogni stadio a -12 dBFS per assorbire i picchi."
+      },
+      {
+        "term": "Musica adattativa",
+        "definition": "Musica che cambia in base allo stato del gioco, alle azioni o all'ambiente.",
+        "example": "La musica passa a una versione tesa quando la barra della salute scende sotto il 30%."
+      },
+      {
+        "term": "Stem",
+        "definition": "Traccia musicale parziale, come batteria, basso o archi, separata dalle altre.",
+        "example": "Si attiva lo stem degli archi solo durante la scena di inseguimento."
+      },
+      {
+        "term": "Strato musicale",
+        "definition": "Porzione di musica che può essere sovrapposta ad altre senza alterare il tempo.",
+        "example": "Lo strato dei fiati entra quando il giocatore si addentra nella foresta."
+      },
+      {
+        "term": "Resequenziamento verticale",
+        "definition": "Aggiunta o rimozione di strati musicali mantenendo invariato il tempo di riproduzione.",
+        "example": "Il resequenziamento verticale aggiunge i fiati senza cambiare il battere."
+      },
+      {
+        "term": "Resequenziamento orizzontale",
+        "definition": "Cambio di segmento musicale mantenendo la coincidenza con il tempo corrente.",
+        "example": "Il sistema passa dal tema del villaggio a quello del bosco senza fermarsi."
+      },
+      {
+        "term": "Tempo",
+        "definition": "Velocità della musica, misurata in battiti al minuto.",
+        "example": "Il tempo a 120 BPM si dimezza a 60 per la scena lenta sul molo."
+      },
+      {
+        "term": "BPM",
+        "definition": "Battiti al minuto, unità di misura della velocità di un brano.",
+        "example": "A 140 BPM la musica di combattimento risulta più frenetica rispetto a 100 BPM."
+      },
+      {
+        "term": "Battuta",
+        "definition": "Unità di tempo musicale contenente un numero stabilito di battiti.",
+        "example": "La transizione musicale avviene all'inizio della battuta 9."
+      },
+      {
+        "term": "Metro",
+        "definition": "Schema di accenti ricorrenti, come 4/4 o 3/4.",
+        "example": "Il metro 3/4 dà l'andamento del valzer alla scena del ballo."
+      },
+      {
+        "term": "Accento musicale",
+        "definition": "Colpo forte e evidente all'interno di una battuta.",
+        "example": "L'accento sul primo tempo allinea l'esplosione alla musica."
+      },
+      {
+        "term": "Sincronizzazione al tempo",
+        "definition": "Allineamento di eventi di gioco ai battiti della musica.",
+        "example": "Il passo sul battito due della battuta rende la camminata musicale."
+      },
+      {
+        "term": "Click track",
+        "definition": "Metronomo di riferimento usato durante la registrazione per mantenere il tempo.",
+        "example": "Il click track guida l'orchestra durante la registrazione del tema principale."
+      },
+      {
+        "term": "Sting",
+        "definition": "Breve frase musicale che accompagna e sottolinea un evento specifico.",
+        "example": "Lo sting di tre note suona quando il giocatore trova un tesoro."
+      },
+      {
+        "term": "Loop musicale",
+        "definition": "Frase musicale ripetuta ininterrottamente per tutta la durata di una situazione.",
+        "example": "Il loop di otto battute si ripete per l'intera esplorazione del villaggio."
+      },
+      {
+        "term": "Ponte musicale",
+        "definition": "Segmento che collega due temi diversi mantenendo la continuità del ritmo.",
+        "example": "Il ponte di due battute collega il tema del villaggio a quello del bosco."
+      },
+      {
+        "term": "Armonia",
+        "definition": "Combinazione simultanea di più note che produce un effetto timbrico e strutturale.",
+        "example": "L'armonia in modo minore rende cupa la scena del funerale."
+      }
+    ]
+  },
+  {
+    "id": "level-design",
+    "name": "Level design",
+    "description": "Vocabolario pratico per costruire spazi giocabili: dai fondamenti della forma fino all'iterazione col playtest.",
+    "entries": [
+      {
+        "term": "Graybox (scatola grigia)",
+        "definition": "Versione grezza di un livello fatta con forme semplici e colori neutri, usata per verificare geometria e percorso prima dell'arte.",
+        "example": "Una stanza rettangolare con tre cubi come copri e un corridoio, per provare se la fuga funziona."
+      },
+      {
+        "term": "Blockout",
+        "definition": "Fase di blocco in cui si definiscono volumi, altezze e distanze principali senza dettagli decorativi.",
+        "example": "Decidere che il salto tra due piattaforme sia di 3 metri, poi provarlo con il personaggio."
+      },
+      {
+        "term": "Percorso primario",
+        "definition": "La linea guida che il giocatore segue dall'inizio alla fine del livello, spesso rafforzata da luce e architettura.",
+        "example": "Un sentiero di pietre chiare che attraversa la foresta buia e porta sempre al faro in lontananza."
+      },
+      {
+        "term": "Navmesh (rete di navigazione)",
+        "definition": "Superficie calcolata su cui gli personaggi non giocanti possono camminare, usata per il movimento e l'inseguimento.",
+        "example": "Una rete estesa solo sui corridoi, così un nemico non prova ad arrampicarsi sui muri."
+      },
+      {
+        "term": "Punto di interesse",
+        "definition": "Elemento visivo o sonoro che attira l'attenzione e segnala un'azione, un oggetto o un cambio di direzione.",
+        "example": "Una torre rossa brillante in cima a una collina che invita il giocatore a salire."
+      },
+      {
+        "term": "Collo di bottiglia (choke point)",
+        "definition": "Passaggio stretto che costringe il flusso di gioco a concentrarsi, utile per controllare il ritmo o creare tensione.",
+        "example": "Un ponte stretto tra due roccioni dove il giocatore deve affrontare i nemici uno alla volta."
+      },
+      {
+        "term": "Trigger volume",
+        "definition": "Regione invisibile che, quando attraversata, attiva un evento come una cutscene, un spawn o una porta.",
+        "example": "Un rettangolo davanti all'ascensore che fa scendere la guardia appena il giocatore entra."
+      },
+      {
+        "term": "Leggibilità visiva",
+        "definition": "Chiarezza con cui il giocatore distingue superfici calpestabili, ostacoli, minacce e obiettivi.",
+        "example": "Colorare di giallo solo i davanzali su cui si può saltare, lasciando grigi tutti gli altri."
+      },
+      {
+        "term": "Orientamento (wayfinding)",
+        "definition": "Insieme di indizi che aiutano il giocatore a capire dove si trova e dove andare senza una mappa.",
+        "example": "Una fila di lanterne uguali che conduce dall'ingresso alla sala del trono."
+      },
+      {
+        "term": "Scala e proporzione",
+        "definition": "Rapporto tra dimensioni degli elementi, del personaggio e dello spazio, che comunica importanza e possibilità d'azione.",
+        "example": "Un arco alto il doppio del normale per far sembrare maestosa la porta, anche se il passaggio è stretto."
+      },
+      {
+        "term": "Ritmo (pacing)",
+        "definition": "Alternanza di momenti di calma, tensione e scontro nell'arco del livello per evitare monotonie e affaticamento.",
+        "example": "Due stanze di esplorazione tranquilla, un combattimento, poi una pausa sicura con un salvapartita."
+      },
+      {
+        "term": "Congestionamento",
+        "definition": "Sovraccarico di elementi, nemici o informazioni in uno spazio, che riduce la leggibilità e il controllo.",
+        "example": "Dieci nemici e tre esplosioni in un corridoio stretto rendono impossibile capire chi colpisce."
+      },
+      {
+        "term": "Composizione e inquadratura",
+        "definition": "Disposizione degli elementi nella vista di gioco per guidare lo sguardo e mostrare ciò che conta.",
+        "example": "Incorniciare la fine del corridoio tra due pareti scure per far risaltare l'uscita luminosa."
+      },
+      {
+        "term": "Loop di gioco",
+        "definition": "Sequenza ricorrente di azioni che il livello propone, combinata con varianti per non ripetersi in modo identico.",
+        "example": "Entra in una stanza, risolvi un enigma, apri la porta; la stanza successiva cambia il tipo di enigma."
+      },
+      {
+        "term": "Iterazione e playtest",
+        "definition": "Ciclo di prova, osservazione e modifica del livello basato su come i giocatori si comportano realmente.",
+        "example": "Durante il test nessuno trova l'interruttore: lo si sposta sulla via principale e si riprova."
+      },
+      {
+        "term": "Griglia di snapping",
+        "definition": "Unità di misura dell'editor a cui gli oggetti si allineano automaticamente durante il posizionamento.",
+        "example": "La griglia a 50 cm allinea i muri senza lasciare fessure tra i moduli."
+      },
+      {
+        "term": "Unità di misura",
+        "definition": "Dimensione di riferimento usata per tradurre le distanze del mondo virtuale in metri o unità del motore.",
+        "example": "Un cubo di un'unità equivale a un metro, così il salto di 3 unità è davvero di 3 metri."
+      },
+      {
+        "term": "Capsula del giocatore",
+        "definition": "Volume di collisione approssimato che rappresenta il corpo del personaggio nei calcoli di movimento.",
+        "example": "La capsula alta 1,8 metri non passa sotto l'arco di 1,6 metri."
+      },
+      {
+        "term": "Spazio negativo",
+        "definition": "Area vuota tra gli elementi, usata per dare respiro e isolare ciò che conta.",
+        "example": "Il cortile vuoto tra le due ali del palazzo isola visivamente la fontana."
+      },
+      {
+        "term": "Spazio positivo",
+        "definition": "Area occupata da elementi pieni, che definisce volumi e delimita il movimento.",
+        "example": "I pilastri riempiono la sala e creano ombre che rendono leggibile lo spazio."
+      },
+      {
+        "term": "Linea di vista",
+        "definition": "Tracciato rettilineo tra due punti, usato per verificare cosa può essere visto.",
+        "example": "La linea di vista dal balcone copre l'intera piazza e il cancello."
+      },
+      {
+        "term": "Campo visivo",
+        "definition": "Area complessiva che il giocatore può vedere da una data posizione.",
+        "example": "Il campo visivo di 90 gradi nasconde il nemico dietro la colonna."
+      },
+      {
+        "term": "Silhouette",
+        "definition": "Forma esterna di un oggetto, riconoscibile anche in ombra o a distanza.",
+        "example": "La silhouette del camino identifica la casa anche di notte."
+      },
+      {
+        "term": "Contrasto",
+        "definition": "Differenza visiva di colore, luminosità o forma che separa due elementi.",
+        "example": "Il contrasto tra pietra chiara e ombra scura evidenzia il gradino."
+      },
+      {
+        "term": "Punto focale",
+        "definition": "Elemento che attira lo sguardo grazie a colore, luce o posizione.",
+        "example": "Il punto focale è la porta rossa in fondo al corridoio grigio."
+      },
+      {
+        "term": "Profondità",
+        "definition": "Percezione della distanza costruita con dimensioni, ombre e sovrapposizioni.",
+        "example": "La profondità si crea con alberi vicini, medi e lontani lungo il sentiero."
+      },
+      {
+        "term": "Stratificazione",
+        "definition": "Sovrapposizione di più piani visivi per aumentare la percezione di profondità.",
+        "example": "Rocce, cespugli e nebbia stratificati nascondono la fine del livello."
+      },
+      {
+        "term": "Parallasse",
+        "definition": "Spostamento apparente degli elementi rispetto allo sfondo quando cambia la posizione dell'osservatore.",
+        "example": "Il parallasse tra primo piano e sfondo dà l'impressione di un paesaggio profondo."
+      },
+      {
+        "term": "Vista panoramica",
+        "definition": "Punto da cui si può abbracciare una porzione ampia del livello.",
+        "example": "La vista panoramica dal campanile mostra il percorso da seguire verso il porto."
+      },
+      {
+        "term": "Landmark visivo",
+        "definition": "Elemento riconoscibile usato come riferimento per orientarsi nello spazio.",
+        "example": "Il mulino a vento è il landmark visivo che segna il confine del distretto."
+      },
+      {
+        "term": "Sequenza di ingresso",
+        "definition": "Modo in cui il giocatore entra in una zona, che ne influenza la percezione.",
+        "example": "L'ingresso dal tunnel stretto fa percepire la piazza come enorme."
+      },
+      {
+        "term": "Soglia",
+        "definition": "Passaggio fisico o percettivo tra due spazi distinti.",
+        "example": "La soglia della porta cambia il riverbero e segnala il cambio di zona."
+      },
+      {
+        "term": "Corridoio",
+        "definition": "Spazio lungo e stretto che incanala il movimento in una direzione prevalente.",
+        "example": "Il corridoio di tre metri costringe il giocatore a proseguire verso la sala."
+      },
+      {
+        "term": "Arena",
+        "definition": "Spazio delimitato e progettato per ospitare uno scontro.",
+        "example": "L'arena circolare ha tre copri e due uscite laterali."
+      },
+      {
+        "term": "Camera",
+        "definition": "Stanza chiusa con una funzione precisa nella struttura del livello.",
+        "example": "La camera del tesoro ha un solo ingresso e una finestra alta."
+      },
+      {
+        "term": "Hub",
+        "definition": "Spazio centrale da cui si diramano più percorsi secondari.",
+        "example": "L'hub della stazione collega le tre linee sotterranee."
+      },
+      {
+        "term": "Distretto",
+        "definition": "Area con identità visiva e tematica propria all'interno del livello.",
+        "example": "Il distretto delle officine ha tubi, vapore e luci rosse."
+      },
+      {
+        "term": "Bivio",
+        "definition": "Punto in cui un percorso si divide in due o più direzioni.",
+        "example": "Al bivio il giocatore sceglie tra il ponte e la galleria."
+      },
+      {
+        "term": "Vicolo cieco",
+        "definition": "Percorso che termina senza collegarsi al resto del livello.",
+        "example": "Il vicolo cieco contiene un tesoro nascosto che premia l'esplorazione."
+      },
+      {
+        "term": "Scorciatoia",
+        "definition": "Percorso alternativo che riduce il tempo necessario per raggiungere un punto.",
+        "example": "La scorciatoia dietro la cascina evita di attraversare la palude."
+      },
+      {
+        "term": "Percorso secondario",
+        "definition": "Via alternativa al percorso principale, spesso più lunga ma più ricca.",
+        "example": "Il percorso secondario sul tetto porta alla stessa piazza del percorso principale."
+      },
+      {
+        "term": "Spina (spine)",
+        "definition": "Asse portante che collega le zone principali di un livello.",
+        "example": "La spina del livello è la strada che attraversa tutto il villaggio."
+      },
+      {
+        "term": "Struttura a raggiera",
+        "definition": "Organizzazione spaziale in cui più rami partono da un centro comune.",
+        "example": "La struttura a raggiera della torre porta a cinque piani diversi."
+      },
+      {
+        "term": "Percorso lineare",
+        "definition": "Successione unica di spazi senza scelte di direzione.",
+        "example": "Il percorso lineare del tunnel guida il giocatore senza bivi."
+      },
+      {
+        "term": "Mondo aperto",
+        "definition": "Spazio vasto e continuamente esplorabile con più punti di accesso.",
+        "example": "Nel mondo aperto il giocatore può raggiungere il monte da tre lati diversi."
+      },
+      {
+        "term": "Gating",
+        "definition": "Blocco temporaneo dell'avanzamento fino al compimento di un'azione richiesta.",
+        "example": "Il gating richiede di trovare la chiave prima di aprire la porta."
+      },
+      {
+        "term": "Backtracking",
+        "definition": "Ritorno del giocatore in aree già visitate con nuove abilità o informazioni.",
+        "example": "Il backtracking serve a tornare al pozzo dopo aver trovato la corda."
+      },
+      {
+        "term": "Flusso",
+        "definition": "Continuità del movimento e dell'azione senza fermate innaturali.",
+        "example": "Il flusso si mantiene usando rampe al posto delle scale nei corridoi lunghi."
+      },
+      {
+        "term": "Circuito",
+        "definition": "Percorso chiuso che il giocatore può percorrere ripetutamente.",
+        "example": "Il circuito del mercato permette di girare in tondo senza uscire dalla zona."
+      },
+      {
+        "term": "Segnale visivo",
+        "definition": "Indizio grafico che guida il giocatore verso un'azione o una direzione.",
+        "example": "Le frecce dipinte a terra sono il segnale visivo verso l'uscita."
+      },
+      {
+        "term": "Insegna",
+        "definition": "Cartello o scritta che identifica un luogo o una funzione.",
+        "example": "L'insegna 'Locanda' segnala la zona sicura del villaggio."
+      },
+      {
+        "term": "Luce guida",
+        "definition": "Sorgente luminosa che attira lo sguardo e indica un percorso.",
+        "example": "La luce guida della lanterna porta al sentiero nascosto tra gli alberi."
+      },
+      {
+        "term": "Codice colore",
+        "definition": "Uso coerente dei colori per distinguere zone, pericoli o stati.",
+        "example": "Il codice colore rosso per il pericolo e verde per la sicurezza è mantenuto in tutto il livello."
+      },
+      {
+        "term": "Briciole (breadcrumb)",
+        "definition": "Indizi progressivi e ravvicinati che guidano il giocatore senza una mappa.",
+        "example": "Le briciole di pane portano alla casa nel bosco."
+      },
+      {
+        "term": "Portale di passaggio",
+        "definition": "Varco che collega due zone e ne gestisce il caricamento.",
+        "example": "Il portale di passaggio carica la zona successiva senza mostrare una schermata."
+      },
+      {
+        "term": "Nodo di decisione",
+        "definition": "Punto del livello in cui il giocatore deve scegliere una direzione o un'azione.",
+        "example": "Al nodo di decisione tre strade portano a tre enigmi diversi."
+      },
+      {
+        "term": "Margine di errore",
+        "definition": "Tolleranza strutturale che perdona errori di salto o di tempistica.",
+        "example": "Un margine di errore di 50 cm evita la frustrazione nel salto tra i tetti."
+      },
+      {
+        "term": "Distanza di salto",
+        "definition": "Spazio orizzontale tra due appigli che il personaggio deve superare.",
+        "example": "La distanza di salto di 2,5 metri supera la portata del personaggio base."
+      },
+      {
+        "term": "Altezza del salto",
+        "definition": "Dislivello verticale che il personaggio deve superare con un salto.",
+        "example": "L'altezza del salto di 1,2 metri richiede il potenziamento delle gambe."
+      },
+      {
+        "term": "Piattaforma",
+        "definition": "Superficie stabile su cui il giocatore può poggiare e muoversi.",
+        "example": "La piattaforma mobile collega i due tetti sopra il vicolo."
+      },
+      {
+        "term": "Rampe",
+        "definition": "Superfici inclinate che permettono di cambiare quota senza saltare.",
+        "example": "La rampa permette al carrello di salire al piano del magazzino."
+      },
+      {
+        "term": "Gradino",
+        "definition": "Piccolo dislivello percorribile con una camminata normale.",
+        "example": "Tre gradini di 20 centimetri portano al piedistallo."
+      },
+      {
+        "term": "Asse di simmetria",
+        "definition": "Linea ideale rispetto a cui gli elementi della scena sono disposti in modo speculare.",
+        "example": "L'asse di simmetria della sala del trono mette il trono al centro tra due colonne."
+      },
+      {
+        "term": "Gerarchia visiva",
+        "definition": "Ordinamento degli elementi per importanza percepita, dal più evidente al più secondario.",
+        "example": "La gerarchia visiva mette l'uscita al primo posto, i copri al secondo e i dettagli al terzo."
+      },
+      {
+        "term": "Ritmo visivo",
+        "definition": "Alternanza regolare o intermittente di elementi che guida l'occhio attraverso la scena.",
+        "example": "Il ritmo visivo delle finestre accompagna il giocatore lungo la facciata."
+      },
+      {
+        "term": "Curva di tensione",
+        "definition": "Andamento della tensione percepita nell'arco di un livello o di una sequenza.",
+        "example": "La curva di tensione sale nella grotta e ridiscende alla sorgente luminosa."
+      },
+      {
+        "term": "Escalation",
+        "definition": "Aumento progressivo della difficoltà o dell'intensità degli incontri.",
+        "example": "L'escalation porta il numero di nemici da due a otto entro la fine del corridoio."
+      },
+      {
+        "term": "Pausa (breather)",
+        "definition": "Momento deliberatamente calmo inserito dopo un picco di tensione.",
+        "example": "Dopo il boss c'è una pausa con una fontana e un punto di salvataggio."
+      },
+      {
+        "term": "Picco (climax)",
+        "definition": "Momento di massima intensità di un livello o di una sequenza.",
+        "example": "Il picco è l'inseguimento sul tetto che finisce con il crollo del camino."
+      },
+      {
+        "term": "Raffreddamento (cooldown)",
+        "definition": "Intervallo di recupero lasciato al giocatore dopo uno sforzo intenso.",
+        "example": "Il raffreddamento di 30 secondi prepara il giocatore allo scontro successivo."
+      },
+      {
+        "term": "Intensità",
+        "definition": "Grado di pressione e stimolazione percepita in una situazione di gioco.",
+        "example": "L'intensità dell'allarme cresce con il numero di nemici attivi."
+      },
+      {
+        "term": "Pressione",
+        "definition": "Sensazione di essere incalzati o costretti ad agire rapidamente.",
+        "example": "La pressione cala quando la porta si chiude alle spalle del giocatore."
+      },
+      {
+        "term": "Densità di incontri",
+        "definition": "Numero di scontri o minacce presenti in una data porzione di livello.",
+        "example": "La densità di incontri nel bosco è di uno ogni 20 metri."
+      },
+      {
+        "term": "Zona sicura",
+        "definition": "Area priva di minacce in cui il giocatore può fermarsi e organizzarsi.",
+        "example": "La zona sicura del campeggio permette di cambiare equipaggiamento."
+      },
+      {
+        "term": "Area di salvataggio",
+        "definition": "Punto del livello che memorizza il progresso del giocatore.",
+        "example": "L'area di salvataggio è riconoscibile dal fuoco sempre acceso."
+      },
+      {
+        "term": "Design dell'incontro",
+        "definition": "Pianificazione di posizioni, tempi e comportamenti di uno scontro.",
+        "example": "L'incontro usa due arcieri sul balcone e tre fanti ai piedi della scala."
+      },
+      {
+        "term": "Formazione",
+        "definition": "Disposizione spaziale dei nemici all'inizio di uno scontro.",
+        "example": "La formazione a V costringe il giocatore a entrare al centro."
+      },
+      {
+        "term": "Fiancheggiamento",
+        "definition": "Attacco o movimento che arriva da un lato anziché frontalmente.",
+        "example": "Il fiancheggiamento arriva dal corridoio laterale mentre il giocatore guarda la porta."
+      },
+      {
+        "term": "Copertura",
+        "definition": "Oggetto o elemento architettonico che protegge il giocatore dal fuoco nemico.",
+        "example": "La copertura dietro il carro permette di ricaricare l'arma."
+      },
+      {
+        "term": "Alto terreno",
+        "definition": "Posizione elevata che offre una linea di vista e un vantaggio tattico.",
+        "example": "L'alto terreno del colle domina la strada d'accesso al castello."
+      },
+      {
+        "term": "Zona di uccisione",
+        "definition": "Area in cui il giocatore può essere colpito senza possibilità di schermarsi.",
+        "example": "La zona di uccisione è il ponte stretto privo di copri."
+      },
+      {
+        "term": "Spawn",
+        "definition": "Punto in cui un nemico o un oggetto appare nel livello.",
+        "example": "Lo spawn dietro la porta compare solo dopo che suona il campanello."
+      },
+      {
+        "term": "Onda",
+        "definition": "Gruppo di nemici che entra in scena nello stesso momento.",
+        "example": "La seconda onda contiene due nemici in più della prima."
+      },
+      {
+        "term": "Aggro",
+        "definition": "Stato di attenzione ostile di un nemico nei confronti del giocatore.",
+        "example": "L'aggro scatta quando il giocatore entra nel cono visivo della guardia."
+      },
+      {
+        "term": "Leash",
+        "definition": "Limite di distanza oltre il quale un nemico smette di inseguire e torna alla posizione iniziale.",
+        "example": "Il leash riporta il nemico indietro se il giocatore fugge oltre il ponte."
+      },
+      {
+        "term": "Pattuglia",
+        "definition": "Movimento ripetitivo di un nemico lungo un percorso prestabilito.",
+        "example": "La guardia pattuglia il perimetro del pozzo ogni 12 secondi."
+      },
+      {
+        "term": "Rotta di pattuglia",
+        "definition": "Tracciato specifico che un nemico segue durante la pattuglia.",
+        "example": "La rotta di pattuglia evita di passare dietro il carro, così il giocatore può aggirarlo."
+      },
+      {
+        "term": "Percezione",
+        "definition": "Insieme dei sensi simulati con cui un nemico rileva il giocatore.",
+        "example": "La percezione combina vista, udito e distanza per decidere se allarmarsi."
+      },
+      {
+        "term": "Linea di vista (AI)",
+        "definition": "Visibilità effettiva tra nemico e giocatore, tenendo conto degli ostacoli.",
+        "example": "La linea di vista è bloccata dal muro, quindi il nemico non spara."
+      },
+      {
+        "term": "Cono di visione",
+        "definition": "Area a forma di cono davanti a un nemico entro cui può vedere.",
+        "example": "Il cono di visione di 90 gradi lascia cieco il retro della guardia."
+      },
+      {
+        "term": "Rilevamento uditivo",
+        "definition": "Capacità di un nemico di reagire ai suoni prodotti dal giocatore.",
+        "example": "Il rilevamento uditivo fa girare la guardia verso i passi sulla ghiaia."
+      },
+      {
+        "term": "Navmesh link",
+        "definition": "Collegamento che unisce due porzioni altrimenti separate della rete di navigazione.",
+        "example": "Il navmesh link permette al nemico di attraversare il fosso."
+      },
+      {
+        "term": "Jump link",
+        "definition": "Collegamento specializzato che consente a un nemico di saltare tra due punti.",
+        "example": "Il jump link fa superare il muretto alto un metro."
+      },
+      {
+        "term": "Off-mesh link",
+        "definition": "Collegamento fuori dalla rete di navigazione per azioni come arrampicarsi o scendere.",
+        "example": "L'off-mesh link fa salire il nemico sulla scala a pioli."
+      },
+      {
+        "term": "Raggio dell'agente",
+        "definition": "Raggio del cilindro usato dal motore per verificare se un nemico può passare in uno spazio.",
+        "example": "Il raggio dell'agente di 0,4 metri impedisce al nemico di infilarsi nei buchi."
+      },
+      {
+        "term": "Ostacolo di navigazione",
+        "definition": "Elemento che modifica o blocca la rete di navigazione durante il gioco.",
+        "example": "L'ostacolo di navigazione viene aggiornato quando cade un albero attraverso la strada."
+      },
+      {
+        "term": "Navmesh dinamica",
+        "definition": "Rete di navigazione che viene ricalcolata quando il livello cambia.",
+        "example": "La navmesh dinamica si aggiorna quando si apre il portone del cortile."
+      },
+      {
+        "term": "Pathfinding",
+        "definition": "Calcolo del percorso attraversabile tra due punti del livello.",
+        "example": "Il pathfinding trova la via più breve evitando il fossato."
+      },
+      {
+        "term": "A*",
+        "definition": "Algoritmo di ricerca del percorso che esplora i nodi più promettenti secondo una stima di distanza.",
+        "example": "L'algoritmo A* preferisce il corridoio lungo ma libero al passaggio corto ma bloccato."
+      },
+      {
+        "term": "Waypoint",
+        "definition": "Punto intermediario che un personaggio deve raggiungere durante lo spostamento.",
+        "example": "Il waypoint sul tetto guida il nemico verso la posizione del giocatore."
+      },
+      {
+        "term": "Evitamento",
+        "definition": "Comportamento con cui un personaggio schiva ostacoli e altri personaggi in movimento.",
+        "example": "L'evitamento impedisce a tre nemici di sovrapporsi nello stesso corridoio."
+      },
+      {
+        "term": "Crowd simulation",
+        "definition": "Simulazione del movimento di più agenti contemporaneamente in uno spazio.",
+        "example": "La simulazione di folla fa scorrere i passanti senza urtarsi."
+      },
+      {
+        "term": "Blocco del movimento",
+        "definition": "Impossibilità temporanea di muoversi causata da un evento o da una condizione.",
+        "example": "Il blocco del movimento dura due secondi dopo il colpo subito."
+      },
+      {
+        "term": "Tempo di reazione",
+        "definition": "Ritardo tra la percezione di uno stimolo e l'azione del nemico.",
+        "example": "Un tempo di reazione di mezzo secondo rende il nemico meno letale."
+      },
+      {
+        "term": "Comportamento di inseguimento",
+        "definition": "Logica con cui un nemico segue il giocatore dopo averlo individuato.",
+        "example": "Il comportamento di inseguimento si interrompe se il giocatore si nasconde."
+      },
+      {
+        "term": "Stato di guardia",
+        "definition": "Condizione di vigilanza iniziale di un nemico, privo di minacce immediate.",
+        "example": "Lo stato di guardia fa controllare la porta ogni cinque secondi."
+      },
+      {
+        "term": "Stato di allerta",
+        "definition": "Condizione intermedia in cui il nemico sospetta una presenza ma non ha ancora attaccato.",
+        "example": "Lo stato di allerta fa girare la testa verso il rumore dei passi."
+      },
+      {
+        "term": "Stato di attacco",
+        "definition": "Condizione di combattimento attivo di un nemico.",
+        "example": "Lo stato di attacco permane finché il giocatore resta nel raggio d'azione."
+      },
+      {
+        "term": "Raggio di attacco",
+        "definition": "Distanza massima entro cui un nemico può colpire il giocatore.",
+        "example": "Il raggio di attacco di due metri costringe il giocatore ad avvicinarsi."
+      },
+      {
+        "term": "Telegrafo dell'attacco",
+        "definition": "Segnale visivo o sonoro che avvisa il giocatore prima di un colpo nemico.",
+        "example": "Il telegrafo di 0,8 secondi permette di schivare il fendente."
+      },
+      {
+        "term": "Finestra di parata",
+        "definition": "Breve intervallo in cui il giocatore può parare o schivare un attacco.",
+        "example": "La finestra di parata dura 0,3 secondi dopo il telegrafo."
+      },
+      {
+        "term": "Pattern di attacco",
+        "definition": "Sequenza ricorrente di mosse eseguita da un nemico in combattimento.",
+        "example": "Il pattern di attacco alterna due colpi rapidi e una pausa."
+      },
+      {
+        "term": "Fase di combattimento",
+        "definition": "Suddivisione di uno scontro in parti con comportamenti diversi.",
+        "example": "La seconda fase del boss inizia quando la salute scende a metà."
+      },
+      {
+        "term": "Spawn point del giocatore",
+        "definition": "Posizione in cui il personaggio compare all'inizio del livello o dopo un caricamento.",
+        "example": "Lo spawn point del giocatore è dietro il cancello già aperto."
+      },
+      {
+        "term": "Priorità del bersaglio",
+        "definition": "Ordine con cui un nemico sceglie quale obiettivo attaccare.",
+        "example": "La guardia attacca prima il giocatore in corsa, poi quello fermo."
+      },
+      {
+        "term": "Trigger di prossimità",
+        "definition": "Volume che attiva un evento quando il giocatore si avvicina abbastanza.",
+        "example": "Il trigger di prossimità fa partire il dialogo della guardia a tre metri."
+      },
+      {
+        "term": "Trigger di pressione",
+        "definition": "Volume che si attiva quando il giocatore o un oggetto lo calpesta.",
+        "example": "Il trigger di pressione apre la botola quando si sale sul pedestal."
+      },
+      {
+        "term": "Pulsante",
+        "definition": "Oggetto interattivo che aziona un evento quando viene premuto.",
+        "example": "Il pulsante rosso aziona la saracinesca del magazzino."
+      },
+      {
+        "term": "Leva",
+        "definition": "Oggetto modificabile che cambia stato quando il giocatore lo aziona.",
+        "example": "La leva a destra devia il flusso dell'acqua verso la ruota."
+      },
+      {
+        "term": "Pedestal",
+        "definition": "Basamento che sostiene o segnala la mancanza di un oggetto.",
+        "example": "Il pedestal vuoto indica che manca la statua richiesta dall'enigma."
+      },
+      {
+        "term": "Interruttore",
+        "definition": "Dispositivo che attiva o disattiva un meccanismo.",
+        "example": "L'interruttore sul muro accende le luci della galleria."
+      },
+      {
+        "term": "Porta blindata",
+        "definition": "Porta che richiede un'azione specifica per essere aperta.",
+        "example": "La porta blindata si apre solo con la chiave trovata nel pozzo."
+      },
+      {
+        "term": "Serratura",
+        "definition": "Meccanismo che blocca un passaggio finché non viene risolto o aperto.",
+        "example": "La serratura a tre dischi chiede di allineare i simboli."
+      },
+      {
+        "term": "Chiave",
+        "definition": "Oggetto che sblocca un passaggio o un meccanismo corrispondente.",
+        "example": "La chiave del seminterrato è nel cassetto della cucina."
+      },
+      {
+        "term": "Meccanismo",
+        "definition": "Insieme di parti collegate che producono un effetto visibile quando attivate.",
+        "example": "Il meccanismo del ponte richiede due leve azionate contemporaneamente."
+      },
+      {
+        "term": "Enigma",
+        "definition": "Sfida basata su logica, osservazione o combinazione di indizi.",
+        "example": "L'enigma delle tre statue chiede di ordinare i pesci per dimensione."
+      },
+      {
+        "term": "Indizio",
+        "definition": "Informazione disseminata nel livello che aiuta a risolvere un problema.",
+        "example": "L'indizio è un appunto sul diario: il vecchio pesce precede il giovane."
+      },
+      {
+        "term": "Soluzione",
+        "definition": "Sequenza di azioni corretta che completa un enigma.",
+        "example": "La soluzione è ruotare la statua verso il mare."
+      },
+      {
+        "term": "Conferma dell'azione",
+        "definition": "Feedback che comunica al giocatore che un'azione ha avuto successo.",
+        "example": "Il click della serratura conferma che la porta è sbloccata."
+      },
+      {
+        "term": "Feedback visivo",
+        "definition": "Risposta grafica immediata a un'azione del giocatore.",
+        "example": "Il pulsante si illumina di verde quando viene premuto."
+      },
+      {
+        "term": "Feedback tattile",
+        "definition": "Risposta fisica, come una vibrazione, che conferma un'interazione.",
+        "example": "Il controller vibra quando si apre il forziere."
+      },
+      {
+        "term": "Sequentialità",
+        "definition": "Obbligo di eseguire le azioni in un ordine prestabilito.",
+        "example": "La sequentialità impone di accendere tre fuochi prima che la porta si apra."
+      },
+      {
+        "term": "Azione contestuale",
+        "definition": "Interazione il cui effetto dipende dall'oggetto o dalla situazione.",
+        "example": "L'azione di spingere muove il carrello ma chiude l'armadio."
+      },
+      {
+        "term": "Prompt di interazione",
+        "definition": "Indicazione sullo schermo che segnala la possibilità di interagire.",
+        "example": "Il prompt 'Premi E' appare accanto alla leva."
+      },
+      {
+        "term": "Evidenziazione",
+        "definition": "Tratta visiva che segnala un oggetto interattivo o rilevante.",
+        "example": "L'evidenziazione dorata fa capire che la pergamena è leggibile."
+      },
+      {
+        "term": "Stato dell'oggetto",
+        "definition": "Condizione corrente di un elemento, come chiuso, aperto o rotto.",
+        "example": "Lo stato dell'oggetto passa da 'chiuso' ad 'aperto' dopo la leva."
+      },
+      {
+        "term": "Macchina a stati",
+        "definition": "Modello logico che descrive gli stati di un oggetto e le transizioni tra essi.",
+        "example": "La macchina a stati della porta prevede chiusa, aperta e bloccata."
+      },
+      {
+        "term": "Sequenza scriptata",
+        "definition": "Evento con tempi e posizioni stabiliti in anticipo.",
+        "example": "La sequenza scriptata fa cadere il lampadario quando il giocatore entra."
+      },
+      {
+        "term": "Set piece",
+        "definition": "Momento spettacolare pianificato nel dettaglio, spesso con più sistemi coordinati.",
+        "example": "Il set piece del treno deragliato richiede 40 trigger sincronizzati."
+      },
+      {
+        "term": "Cutscene in motore",
+        "definition": "Scena narrativa girata con il motore di gioco invece che pre-renderizzata.",
+        "example": "La cutscene in motore mantiene lo stesso modello del personaggio del gioco."
+      },
+      {
+        "term": "Checkpoint",
+        "definition": "Punto in cui il progresso viene memorizzato e da cui si riparte dopo un errore.",
+        "example": "Il checkpoint dopo il ponte evita di rifare tutta la grotta."
+      },
+      {
+        "term": "Salvataggio automatico",
+        "definition": "Memorizzazione del progresso senza che il giocatore debba richiederla.",
+        "example": "Il salvataggio automatico avviene ogni due minuti o prima dei boss."
+      },
+      {
+        "term": "Teletrasporto",
+        "definition": "Spostamento istantaneo del giocatore tra due punti del livello.",
+        "example": "Il teletrasporto porta dal piano nobile direttamente in cantina."
+      },
+      {
+        "term": "Transizione di zona",
+        "definition": "Passaggio tra due aree del mondo con gestione del caricamento.",
+        "example": "La transizione di zona usa una dissolvenza per nascondere il caricamento."
+      },
+      {
+        "term": "Dissolvenza",
+        "definition": "Passaggio graduale da un'immagine al nero o a un'altra immagine.",
+        "example": "La dissolvenza nera dura un secondo tra la fine di un capitolo e l'altro."
+      },
+      {
+        "term": "Caricamento in background",
+        "definition": "Caricamento dei dati di una zona mentre il giocatore è ancora in movimento.",
+        "example": "Il caricamento in background avviene mentre si scende la scala lunga."
+      },
+      {
+        "term": "Segreto",
+        "definition": "Oggetto o area nascosto che premia l'esplorazione attenta.",
+        "example": "Il segreto dietro la libreria contiene un potenziamento."
+      },
+      {
+        "term": "Area segreta",
+        "definition": "Spazio non visibile durante il normale percorso, accessibile con un'azione nascosta.",
+        "example": "L'area segreta si apre spingendo due libri in un certo ordine."
+      },
+      {
+        "term": "Collezionabile",
+        "definition": "Oggetto da raccogliere che contribuisce a un obiettivo secondario.",
+        "example": "I venti collezionabili della regione sbloccano un costume alternativo."
+      },
+      {
+        "term": "Ricompensa",
+        "definition": "Premio ottenuto dopo un'azione, un enigma o uno scontro.",
+        "example": "La ricompensa dell'enigma è una chiave antica."
+      },
+      {
+        "term": "Ricompensa ritardata",
+        "definition": "Premio che si manifesta molto tempo dopo l'azione che lo ha generato.",
+        "example": "La ricompensa ritardata è una porta che si apre in un altro livello."
+      },
+      {
+        "term": "Loop di ricompensa",
+        "definition": "Ciclo ricorrente in cui esplorazione e premio si alimentano a vicenda.",
+        "example": "Il loop di ricompensa: esplora, trova, sblocca, esplora ancora."
+      },
+      {
+        "term": "Bottino",
+        "definition": "Oggetti ottenuti sconfiggendo nemici o aprendo contenitori.",
+        "example": "Il bottino del capitano contiene una mappa del tesoro."
+      },
+      {
+        "term": "Nascondiglio",
+        "definition": "Luogo in cui un oggetto o un indizio viene celato.",
+        "example": "Il nascondiglio sotto il letto ospita la lettera compromettente."
+      },
+      {
+        "term": "Uovo di Pasqua",
+        "definition": "Contenuto nascosto e giocoso, spesso un riferimento ironico non necessario al gioco.",
+        "example": "L'uovo di Pasqua è un cartello che cita il motto dello studio di sviluppo."
+      },
+      {
+        "term": "Scoperta",
+        "definition": "Momento in cui il giocatore trova un elemento che cambia la comprensione del livello.",
+        "example": "La scoperta della botola modifica il percorso previsto."
+      },
+      {
+        "term": "Curiosità",
+        "definition": "Spinta esplorativa alimentata da indizi visivi o sonori.",
+        "example": "La curiosità nasce da una luce che filtra da un buco nel muro."
+      },
+      {
+        "term": "Abilità di movimento",
+        "definition": "Potere che modifica le possibilità di spostamento del personaggio.",
+        "example": "L'abilità del doppio salto apre l'accesso al tetto."
+      },
+      {
+        "term": "Gating per abilità",
+        "definition": "Blocco spaziale che può essere superato solo con una specifica abilità.",
+        "example": "Il gating per abilità richiede la corsa per attraversare il ponte rotto."
+      },
+      {
+        "term": "Sblocco",
+        "definition": "Rimozione di un blocco che apre nuove possibilità di percorso.",
+        "example": "Lo sblocco della porticina permette di tornare al punto di partenza."
+      },
+      {
+        "term": "Progresso",
+        "definition": "Avanzamento del giocatore nella struttura del livello.",
+        "example": "Il progresso è misurato dal numero di zone visitate."
+      },
+      {
+        "term": "Coerenza spaziale",
+        "definition": "Rispetto della geografia immaginaria del mondo tra le diverse zone.",
+        "example": "La coerenza spaziale vuole che la piazza si trovi dietro la chiesa."
+      },
+      {
+        "term": "Mappa mentale",
+        "definition": "Rappresentazione interiore che il giocatore costruisce esplorando il livello.",
+        "example": "La mappa mentale si forma ripetendo il percorso del mercato."
+      },
+      {
+        "term": "Ridondanza informativa",
+        "definition": "Presenza di più indizi che comunicano lo stesso messaggio.",
+        "example": "La ridondanza informativa usa freccia, luce e cartello per indicare l'uscita."
+      },
+      {
+        "term": "Sovraccarico informativo",
+        "definition": "Eccesso di segnali che rende difficile distinguere ciò che conta.",
+        "example": "Il sovraccarico informativo nasconde la porta tra dieci insegne luminose."
+      },
+      {
+        "term": "Affordance",
+        "definition": "Proprietà visiva di un oggetto che suggerisce come debba essere usato.",
+        "example": "La maniglia sporgente suggerisce di tirare la porta invece di spingerla."
+      },
+      {
+        "term": "Segnale di pericolo",
+        "definition": "Indizio visivo o sonoro che avvisa della presenza di una minaccia.",
+        "example": "Il sangue sulle pareti è il segnale di pericolo del corridoio."
+      },
+      {
+        "term": "Telegrafo",
+        "definition": "Preavviso visivo che annuncia un evento prima che accada.",
+        "example": "Il telegrafo del crollo è la polvere che cade dal soffitto."
+      },
+      {
+        "term": "Avviso",
+        "definition": "Segnale che comunica al giocatore che qualcosa sta per accadere.",
+        "example": "L'avviso luminoso precede l'arrivo del treno sul binario."
+      },
+      {
+        "term": "Tutorializzazione",
+        "definition": "Insegnamento delle meccaniche attraverso il livello invece che con spiegazioni testuali.",
+        "example": "La tutorializzazione fa saltare un muretto basso senza scrivere alcuna istruzione."
+      },
+      {
+        "term": "Onboarding",
+        "definition": "Prime esperienze guidate che insegnano al giocatore le azioni fondamentali.",
+        "example": "L'onboarding insegna a muoversi in una stanza vuota con una sola porta."
+      },
+      {
+        "term": "Scoperta guidata",
+        "definition": "Apprendimento ottenuto facendo agire il giocatore senza spiegazioni esplicite.",
+        "example": "La scoperta guidata fa premere il pulsante perché è l'unico oggetto luminoso."
+      },
+      {
+        "term": "Carico cognitivo",
+        "definition": "Sforzo mentale richiesto per comprendere e agire in una situazione di gioco.",
+        "example": "Il carico cognitivo sale quando compaiono cinque icone nuove in una volta."
+      },
+      {
+        "term": "Chiarezza",
+        "definition": "Facilità con cui il giocatore capisce dove andare e cosa fare.",
+        "example": "La chiarezza del percorso evita che il giocatore torni indietro al bivio."
+      },
+      {
+        "term": "Comprensibilità",
+        "definition": "Grado in cui un elemento del livello può essere capito senza confusione.",
+        "example": "La comprensibilità dell'enigma migliora aggiungendo un indizio visivo."
+      },
+      {
+        "term": "Feedback immediato",
+        "definition": "Risposta senza ritardo a un'azione del giocatore.",
+        "example": "Il feedback immediato del salto è il suono dei piedi che toccano terra."
+      },
+      {
+        "term": "Consegna visiva",
+        "definition": "Modo in cui un'informazione viene mostrata al giocatore.",
+        "example": "La consegna visiva usa il colore invece del testo per indicare la zona sicura."
+      },
+      {
+        "term": "Contrasto di luminosità",
+        "definition": "Differenza di luce tra due aree o elementi della scena.",
+        "example": "Il contrasto di luminosità tra corridoio scuro e uscita chiara guida il giocatore."
+      },
+      {
+        "term": "Modalità per daltonici",
+        "definition": "Opzione grafica che distingue gli elementi senza affidarsi solo al colore.",
+        "example": "La modalità per daltonici sostituisce il rosso con un motivo a righe."
+      },
+      {
+        "term": "Modalità assist",
+        "definition": "Insieme di opzioni che riducono la difficoltà per il giocatore.",
+        "example": "La modalità assist allarga la finestra di parata di 0,2 secondi."
+      },
+      {
+        "term": "Opzione di difficoltà",
+        "definition": "Scelta che regola il livello di sfida del gioco.",
+        "example": "L'opzione di difficoltà facile riduce di due il numero di nemici."
+      },
+      {
+        "term": "Mal di movimento",
+        "definition": "Disagio fisico causato da movimenti virtuali non corrisposti nel mondo reale.",
+        "example": "Per il mal di movimento si disattiva l'oscillazione della telecamera."
+      },
+      {
+        "term": "Campo visivo (FOV)",
+        "definition": "Ampiezza angolare della vista della telecamera di gioco.",
+        "example": "Il campo visivo a 90 gradi riduce la nausea nei corridoi stretti."
+      },
+      {
+        "term": "Aiuto alla navigazione",
+        "definition": "Strumento opzionale che aiuta il giocatore a trovare la strada.",
+        "example": "L'aiuto alla navigazione mostra una bussola quando il giocatore si ferma a lungo."
+      },
+      {
+        "term": "Segnalazione sonora",
+        "definition": "Suono che guida o avvisa il giocatore riguardo a un evento o una direzione.",
+        "example": "La segnalazione sonora del vento indica la direzione dell'uscita."
+      },
+      {
+        "term": "Playtest guidato",
+        "definition": "Test in cui un osservatore chiede al giocatore di verbalizzare ciò che pensa.",
+        "example": "Il playtest guidato chiede al giocatore di dire ad alta voce dove crede di andare."
+      },
+      {
+        "term": "Test di comprensione",
+        "definition": "Prova mirata a verificare che il giocatore abbia capito un elemento del livello.",
+        "example": "Il test di comprensione chiede dove porta la porta rossa."
+      },
+      {
+        "term": "Mappa di calore (heatmap)",
+        "definition": "Rappresentazione grafica che mostra dove i giocatori si concentrano o si fermano.",
+        "example": "La mappa di calore rivela che tutti si fermano al primo bivio."
+      },
+      {
+        "term": "Telemetria",
+        "definition": "Raccolta automatica di dati sul comportamento dei giocatori nel livello.",
+        "example": "La telemetria conta quanti giocatori trovano il segreto."
+      },
+      {
+        "term": "Tasso di completamento",
+        "definition": "Percentuale di giocatori che portano a termine una stanza o un livello.",
+        "example": "Il tasso di completamento della stanza è solo il 30 per cento."
+      },
+      {
+        "term": "Tasso di abbandono",
+        "definition": "Percentuale di giocatori che smettono di giocare in un certo punto.",
+        "example": "Il tasso di abbandono sale bruscamente alla stanza sei."
+      },
+      {
+        "term": "Tempo di percorrenza",
+        "definition": "Tempo medio impiegato dai giocatori per attraversare una parte di livello.",
+        "example": "Il tempo di percorrenza medio è quattro minuti, troppo per un corridoio."
+      },
+      {
+        "term": "Percorso osservato",
+        "definition": "Tracciamento dei movimenti reali dei giocatori all'interno del livello.",
+        "example": "Il percorso osservato mostra che nessuno usa la scorciatoia."
+      },
+      {
+        "term": "Iterazione rapida",
+        "definition": "Ciclo breve di modifica e nuova prova del livello.",
+        "example": "L'iterazione rapida sposta il cartello e riprova in cinque minuti."
+      },
+      {
+        "term": "Revisione",
+        "definition": "Controllo periodico della qualità, coerenza e leggibilità del livello.",
+        "example": "La revisione settimanale verifica coerenza e leggibilità di tutte le stanze."
+      },
+      {
+        "term": "Passaggio di luce",
+        "definition": "Fase di produzione dedicata alla sistemazione dell'illuminazione.",
+        "example": "Il passaggio di luce rende leggibile il gradino con un fascio laterale."
+      },
+      {
+        "term": "Passaggio di arte",
+        "definition": "Fase in cui i volumi grezzi vengono sostituiti dagli asset definitivi.",
+        "example": "Nel passaggio di arte i cubi diventano muri di pietra."
+      },
+      {
+        "term": "Passaggio di collisione",
+        "definition": "Fase di verifica e correzione delle superfici invisibili di urti.",
+        "example": "Il passaggio di collisione elimina un muro invisibile nel corridoio."
+      },
+      {
+        "term": "Mesh di collisione",
+        "definition": "Geometria semplificata e invisibile usata per calcolare urti e camminabilità.",
+        "example": "La mesh di collisione del carro è un cubo semplice."
+      },
+      {
+        "term": "Proxy",
+        "definition": "Modello grezzo e semplificato usato durante la fase di blocco.",
+        "example": "Il proxy dell'albero è un cilindro verde."
+      },
+      {
+        "term": "Prefab",
+        "definition": "Oggetto riutilizzabile salvato con le sue impostazioni e riattaccato più volte.",
+        "example": "Il prefab della lanterna viene ripetuto in dieci punti del livello."
+      },
+      {
+        "term": "Istanza",
+        "definition": "Copia di un prefab collocata in una posizione specifica della scena.",
+        "example": "Le dieci istanze della lanterna condividono lo stesso materiale."
+      },
+      {
+        "term": "Kit modulare",
+        "definition": "Insieme di pezzi riutilizzabili combinabili per costruire spazi diversi.",
+        "example": "Il kit modulare crea corridoi diversi partendo da tre moduli."
+      },
+      {
+        "term": "Tessera (tile)",
+        "definition": "Porzione ripetibile di pavimento o parete usata per coprire grandi superfici.",
+        "example": "La tessera di pavimento due per due si ripete per tutta la stanza."
+      },
+      {
+        "term": "Spline",
+        "definition": "Curva guida usata per definire tracciati e superfici lunghe.",
+        "example": "La spline definisce il percorso sinuoso del fiume."
+      },
+      {
+        "term": "Scultura del terreno",
+        "definition": "Modellazione digitale del suolo mediante strumenti di sollevamento e abbassamento.",
+        "example": "La scultura del terreno crea la collina con un pennello."
+      },
+      {
+        "term": "Pennello (brush)",
+        "definition": "Strumento dell'editor che modifica il terreno o la geometria con tratti.",
+        "example": "Il pennello solleva il terreno di due metri."
+      },
+      {
+        "term": "Snap",
+        "definition": "Funzione che fa agganciare automaticamente un oggetto alla griglia o ad altri oggetti.",
+        "example": "Lo snap fa coincidere i muri senza sovrapposizioni."
+      },
+      {
+        "term": "Gizmo",
+        "definition": "Strumento visivo dell'editor per spostare, ruotare e scalare gli oggetti.",
+        "example": "Il gizmo di rotazione orienta la porta di 90 gradi."
+      },
+      {
+        "term": "Viewport",
+        "definition": "Finestra dell'editor in cui viene visualizzata la scena in tempo reale.",
+        "example": "Il viewport mostra il livello mentre lo si modifica."
+      },
+      {
+        "term": "Layer",
+        "definition": "Livello organizzativo che raggruppa oggetti con funzioni simili.",
+        "example": "Il layer luce raccoglie tutte le sorgenti luminose della scena."
+      },
+      {
+        "term": "Tag",
+        "definition": "Etichetta associata a un oggetto per identificarlo nei sistemi di gioco.",
+        "example": "Il tag nemico esclude un oggetto dalla rete di navigazione."
+      },
+      {
+        "term": "LOD",
+        "definition": "Livello di dettaglio che riduce la complessità geometrica di un oggetto con la distanza.",
+        "example": "Il LOD riduce il numero di poligoni degli alberi lontani."
+      },
+      {
+        "term": "Occlusion culling",
+        "definition": "Tecnica che evita di disegnare gli oggetti non visibili alla telecamera.",
+        "example": "L'occlusion culling non disegna la stanza dietro il muro."
+      },
+      {
+        "term": "Draw call",
+        "definition": "Comando inviato alla scheda grafica per disegnare un gruppo di geometria.",
+        "example": "Ridurre le draw call unendo i muri in un'unica mesh migliora le prestazioni."
+      }
+    ]
+  },
+  {
+    "id": "narrazione-interattiva",
+    "name": "Narrazione interattiva",
+    "description": "Vocabolario pratico per scrivere storie che il giocatore attraversa: dai concetti base alla gestione del flusso e del collaudo.",
+    "entries": [
+      {
+        "term": "Nodo",
+        "definition": "Unità minima di una história, come una scena o un dialogo, che contiene testo, azioni e collegamenti ad altri nodi.",
+        "example": "Il nodo 'arrivo al porto' mostra due frasi e offre le opzioni 'parla con il marinaio' e 'salì a bordo'."
+      },
+      {
+        "term": "Ramificazione",
+        "definition": "Suddivisione del racconto in percorsi diversi in base alle scelte del giocatore.",
+        "example": "Aprire la lettera porta al dialogo con la sorella; bruciarla porta alla fuga silenziosa."
+      },
+      {
+        "term": "Scelta",
+        "definition": "Opzione presentata al giocatore che indirizza la storia, con conseguenze immediate o differite.",
+        "example": "Dire la verità al capitano guadagna fiducia, ma fa chiudere la via commerciale più tardi."
+      },
+      {
+        "term": "Convergenza",
+        "definition": "Riunione di rami diversi in un unico punto della storia, per controllare la complessità senza annullare le conseguenze.",
+        "example": "Dopo aver parlato con la sorella o essere fuggito, il giocatore arriva comunque alla festa, ma con alleati diversi."
+      },
+      {
+        "term": "Flag (variabile di stato)",
+        "definition": "Dato memorizzato che registra un evento o una scelta e determina quali contenuti appaiono dopo.",
+        "example": "Il flag 'ha_la_chiave' viene attivato dopo il furto e sblocca una battuta diversa col guardiano."
+      },
+      {
+        "term": "Dialogo a bivio",
+        "definition": "Conversazione in cui le battute del personaggio cambiano in base a chi ha parlato prima o a cosa è stato scoperto.",
+        "example": "L'oste saluta 'Di nuovo tu?' solo se il giocatore è già passato dalla taverna."
+      },
+      {
+        "term": "Voce del personaggio",
+        "definition": "Registro linguistico coerente con età, ruolo e stato d'animo, che rende riconoscibile chi parla.",
+        "example": "Il vecchio marinaio usa frasi brevi e parole di mare; la principessa usa periodi lunghi e formali."
+      },
+      {
+        "term": "Mostra, non dire",
+        "definition": "Tecnica che comunica emozioni e fatti attraverso azioni, oggetti e ambienti invece di spiegarli a parole.",
+        "example": "Una tazza rotta e un cappotto sulla sedia raccontano l'assenza del padre senza dirlo."
+      },
+      {
+        "term": "Backstory (storia passata)",
+        "definition": "Eventi accaduti prima dell'inizio del gioco, usati con parsimonia per dare peso alle azioni presenti.",
+        "example": "Una cicatrice sul personaggio e un vecchio diario accennano a un incendio, senza una lunga spiegazione."
+      },
+      {
+        "term": "Battuta narrativa (beat)",
+        "definition": "Momento chiave in cui la storia compie un passo, come una rivelazione, una perdita o una decisione.",
+        "example": "Il beat della scoperta: il giocatore legge il nome del traditore su una lettera e cambia obiettivo."
+      },
+      {
+        "term": "Focus narrativo",
+        "definition": "Ciò che il giocatore deve notare o capire in un dato momento, ottenuto con inquadratura, luce e silenzio.",
+        "example": "Durante il discorso del re, tutti gli altri suoni calano per far emergere una sola frase."
+      },
+      {
+        "term": "Grafo narrativo",
+        "definition": "Mappa visiva di nodi e collegamenti che mostra l'intera struttura della storia e aiuta a trovare buchi o cicli.",
+        "example": "Il grafo rivela un ramo che porta a un vicolo cieco: si aggiunge un collegamento al nodo della festa."
+      },
+      {
+        "term": "Contenuto bloccato (locked content)",
+        "definition": "Testo o scena disponibile solo se si sono verificati determinati flag, evitando contraddizioni nel racconto.",
+        "example": "Il dialogo di addio appare solo se il flag 'ha_salvato_l_amico' è vero."
+      },
+      {
+        "term": "Coerenza causale",
+        "definition": "Rispetto del nesso causa-effetto: ogni evento importante deve avere una ragione e un effetto visibile nella storia.",
+        "example": "Se la porta è chiusa all'inizio, il testo spiega chi l'ha chiusa e mostra una chiave da qualche parte."
+      },
+      {
+        "term": "Tono e registro",
+        "definition": "Atteggiamento complessivo del racconto, che resta stabile anche quando cambiano gli eventi o i personaggi.",
+        "example": "Una storia cupa mantiene frasi asciutte e immagini grigie persino nella scena del banchetto."
+      },
+      {
+        "term": "Playtest narrativo",
+        "definition": "Prova mirata a verificare che le scelte siano comprensibili, le conseguenze credibili e nessun ramo resti inesplorato.",
+        "example": "Un tester sceglie sempre l'opzione silenziosa: si scopre che manca una replica per quel percorso."
+      },
+      {
+        "term": "Trama",
+        "definition": "Successione degli eventi che compongono la storia, considerata nell'ordine cronologico.",
+        "example": "La trama segue il viaggio della coppia dalla capitale verso la costa."
+      },
+      {
+        "term": "Intreccio",
+        "definition": "Modo in cui gli eventi della trama vengono disposti e presentati al pubblico.",
+        "example": "L'intreccio comincia dal naufragio e solo dopo torna alla partenza."
+      },
+      {
+        "term": "Personaggio",
+        "definition": "Essere che agisce nella storia e porta avanti un'arco o un'azione.",
+        "example": "Il personaggio della cartografa guida la spedizione verso le rovine."
+      },
+      {
+        "term": "Ambientazione",
+        "definition": "Luogo, epoca e contesto in cui si svolge la storia.",
+        "example": "L'ambientazione è una città sotterranea nel 2120."
+      },
+      {
+        "term": "Worldbuilding",
+        "definition": "Costruzione coerente delle regole, della storia e della cultura di un mondo immaginario.",
+        "example": "Il worldbuilding definisce le leggi dell'aria, i linguaggi e le gerarchie della colonia."
+      },
+      {
+        "term": "Tema",
+        "definition": "Idea centrale che la storia esplora e sviluppa.",
+        "example": "Il tema del perdono attraversa tutte le scelte del finale."
+      },
+      {
+        "term": "Conflitto",
+        "definition": "Opposizione tra forze, desideri o valori che genera la tensione narrativa.",
+        "example": "Il conflitto tra il capitano e l'equipaggio guida il secondo atto."
+      },
+      {
+        "term": "Posta in gioco",
+        "definition": "Ciò che il personaggio rischia di perdere con le proprie azioni.",
+        "example": "La posta in gioco è la distruzione dell'archivio e di tutti i ricordi."
+      },
+      {
+        "term": "Arco narrativo",
+        "definition": "Trasformazione interna o esterna di un personaggio nel corso della storia.",
+        "example": "L'arco narrativo porta la cartografa da scettica a fiduciosa."
+      },
+      {
+        "term": "Scena",
+        "definition": "Unità drammatica ambientata in un luogo e in un tempo determinati.",
+        "example": "La scena del mercato dura novanta secondi e introduce il personaggio."
+      },
+      {
+        "term": "Sequenza",
+        "definition": "Gruppo di scene legate da un'azione o da un obiettivo comune.",
+        "example": "La sequenza della fuga comprende tre scene consecutive."
+      },
+      {
+        "term": "Atto",
+        "definition": "Grande suddivisione strutturale della storia.",
+        "example": "Il secondo atto termina con la scoperta del tradimento."
+      },
+      {
+        "term": "Premessa",
+        "definition": "Idea di partenza della storia espressa in una frase.",
+        "example": "La premessa: un archivista scopre che tutti i ricordi sono falsi."
+      },
+      {
+        "term": "Logline",
+        "definition": "Sintesi in una frase che contiene protagonista, conflitto e obiettivo.",
+        "example": "La logline: una bibliotecaria deve bruciare i libri per salvare la città."
+      },
+      {
+        "term": "Sinossi",
+        "definition": "Riassunto completo della storia in forma proseguita.",
+        "example": "La sinossi di due pagine copre tutti e tre gli atti."
+      },
+      {
+        "term": "Struttura in tre atti",
+        "definition": "Modello narrativo che divide la storia in partenza, percorso e conclusione.",
+        "example": "La struttura in tre atti separa la partenza dal viaggio e dal ritorno."
+      },
+      {
+        "term": "Viaggio dell'eroe",
+        "definition": "Schema ricorrente di fasi attraversate da un protagonista in una storia d'avventura.",
+        "example": "Il viaggio dell'eroe include la prova difficile nella grotta sotterranea."
+      },
+      {
+        "term": "Inciting incident",
+        "definition": "Evento iniziale che interrompe la situazione di partenza e avvia la storia.",
+        "example": "L'inciting incident è la lettera che convoca l'eroe al palazzo."
+      },
+      {
+        "term": "Giro di vite",
+        "definition": "Evento che cambia bruscamente la direzione o la comprensione della storia.",
+        "example": "Il giro di vite del secondo atto rivela che il mentore ha mentito."
+      },
+      {
+        "term": "Climax narrativo",
+        "definition": "Momento di massima tensione e risoluzione del conflitto principale.",
+        "example": "Il climax è lo scontro davanti all'archivio."
+      },
+      {
+        "term": "Risoluzione",
+        "definition": "Esito che chiude il conflitto principale della storia.",
+        "example": "La risoluzione mostra la città ricostruita dopo l'incendio."
+      },
+      {
+        "term": "Denouement",
+        "definition": "Scioglimento finale che segue il climax e sistema gli ultimi fili.",
+        "example": "Il denouement è la scena silenziosa sul molo al tramonto."
+      },
+      {
+        "term": "Protagonista",
+        "definition": "Personaggio centrale che porta avanti l'azione e l'arco della storia.",
+        "example": "Il protagonista è la bibliotecaria, non il capitano."
+      },
+      {
+        "term": "Antagonista",
+        "definition": "Personaggio o forza che si oppone al protagonista.",
+        "example": "L'antagonista è il direttore che vuole cancellare i ricordi."
+      },
+      {
+        "term": "Personaggio secondario",
+        "definition": "Personaggio che supporta la storia senza esserne il centro.",
+        "example": "Il personaggio secondario è il giovane apprendista della biblioteca."
+      },
+      {
+        "term": "Compagno",
+        "definition": "Personaggio che accompagna il protagonista e commenta le sue scelte.",
+        "example": "Il compagno reagisce con una frase diversa a ogni decisione del giocatore."
+      },
+      {
+        "term": "Narratore inaffidabile",
+        "definition": "Narratore la cui versione dei fatti è parziale, errata o intenzionalmente ingannevole.",
+        "example": "Il narratore inaffidabile racconta una versione falsa del naufragio."
+      },
+      {
+        "term": "Prologo",
+        "definition": "Scena iniziale che precede l'inizio vero della storia.",
+        "example": "Il prologo mostra l'incendio della biblioteca."
+      },
+      {
+        "term": "Epilogo",
+        "definition": "Scena conclusiva che mostra le conseguenze a distanza di tempo.",
+        "example": "L'epilogo mostra il giardino dieci anni dopo."
+      },
+      {
+        "term": "Intervallo narrativo",
+        "definition": "Pausa temporale tra due eventi della storia.",
+        "example": "L'intervallo narrativo tra due capitoli dura una notte."
+      },
+      {
+        "term": "Esposizione",
+        "definition": "Presentazione delle informazioni di contesto necessarie per capire la storia.",
+        "example": "L'esposizione è affidata a una mappa appesa al muro."
+      },
+      {
+        "term": "Infodump",
+        "definition": "Esposizione troppo densa e concentrata in un'unica occasione.",
+        "example": "L'infodump di cinque pagine viene diviso in tre dialoghi più brevi."
+      },
+      {
+        "term": "Sottotesto",
+        "definition": "Significato non dichiarato che sta sotto le parole dei personaggi.",
+        "example": "Il sottotesto della frase tornerò è la paura di morire."
+      },
+      {
+        "term": "Presupposto",
+        "definition": "Elemento che il racconto dà per noto senza spiegarlo.",
+        "example": "Il presupposto è che il lettore conosca già la lingua antica."
+      },
+      {
+        "term": "Continuità narrativa",
+        "definition": "Coerenza degli eventi e delle condizioni nel tempo della storia.",
+        "example": "La continuità narrativa impone che la pioggia prosegua dalla scena precedente."
+      },
+      {
+        "term": "Anacronismo",
+        "definition": "Elemento appartenente a un'epoca diversa da quella della storia.",
+        "example": "L'anacronismo dell'orologio digitale viene corretto nella scena medievale."
+      },
+      {
+        "term": "Retcon",
+        "definition": "Modifica retroattiva di eventi già stabiliti nella storia.",
+        "example": "Il retcon spiega che il fratello era in realtà il padre."
+      },
+      {
+        "term": "Flashback",
+        "definition": "Ritorno narrativo a un evento accaduto prima del momento presente.",
+        "example": "Il flashback mostra la prima volta che l'eroe prese la spada."
+      },
+      {
+        "term": "Flashforward",
+        "definition": "Salto narrativo a un evento futuro rispetto al momento presente.",
+        "example": "Il flashforward mostra la rovina della città tra venti anni."
+      },
+      {
+        "term": "Ellissi",
+        "definition": "Salto temporale che omette parte degli eventi.",
+        "example": "L'ellissi salta tre mesi di viaggio in una sola riga."
+      },
+      {
+        "term": "Montaggio",
+        "definition": "Successione di immagini o scene che condensa il passaggio del tempo.",
+        "example": "Il montaggio delle quattro stagioni dura venti secondi."
+      },
+      {
+        "term": "Ritmo narrativo",
+        "definition": "Velocità con cui la storia presenta gli eventi e le informazioni.",
+        "example": "Il ritmo narrativo rallenta nei momenti di riflessione."
+      },
+      {
+        "term": "Cadenza",
+        "definition": "Andamento ritmico delle frasi e dei periodi.",
+        "example": "La cadenza breve delle frasi accelera la tensione."
+      },
+      {
+        "term": "Ripetizione",
+        "definition": "Ricorrenza deliberata di parole, immagini o situazioni.",
+        "example": "La ripetizione della frase non tornare rafforza il tema."
+      },
+      {
+        "term": "Variazione",
+        "definition": "Modifica di un elemento ripetuto per evitare l'identicità.",
+        "example": "La variazione del tema al pianoforte segnala il cambiamento d'umore."
+      },
+      {
+        "term": "Motivo ricorrente",
+        "definition": "Elemento che torna più volte nel corso della storia con significato crescente.",
+        "example": "Il motivo ricorrente della bussola compare in ogni capitolo."
+      },
+      {
+        "term": "Simbolo",
+        "definition": "Oggetto o immagine che rappresenta un'idea più ampia di sé.",
+        "example": "La chiave spezzata simboleggia la fine dell'alleanza."
+      },
+      {
+        "term": "Metafora",
+        "definition": "Traslato che esprime un concetto tramite un'immagine non letterale.",
+        "example": "La notte senza stelle è metafora della disperazione."
+      },
+      {
+        "term": "Allegoria",
+        "definition": "Racconto il cui significato va oltre la vicenda narrata.",
+        "example": "L'allegoria della città murata parla della paura dello straniero."
+      },
+      {
+        "term": "Ironia",
+        "definition": "Contrasto tra ciò che ci si aspetta e ciò che accade.",
+        "example": "L'ironia: la pace viene firmata proprio mentre inizia la rivolta."
+      },
+      {
+        "term": "Albero di dialogo",
+        "definition": "Struttura ad albero in cui ogni nodo rappresenta una battuta e i rami le risposte possibili.",
+        "example": "L'albero di dialogo ha tre livelli di profondità prima della conclusione."
+      },
+      {
+        "term": "Ruota di dialogo",
+        "definition": "Interfaccia di scelta a opzioni disposte radialmente, spesso con diversi toni.",
+        "example": "La ruota di dialogo mostra gentile, freddo, minaccioso e silenzioso."
+      },
+      {
+        "term": "Opzione di risposta",
+        "definition": "Alternativa presentata al giocatore durante una conversazione.",
+        "example": "L'opzione 'Chiedi della figlia' sblocca una battuta diversa."
+      },
+      {
+        "term": "Risposta del personaggio",
+        "definition": "Battuta pronunciata da un personaggio dopo una scelta del giocatore.",
+        "example": "La risposta del mercante cambia se il giocatore ha già parlato con la guardia."
+      },
+      {
+        "term": "Ramo secondario",
+        "definition": "Percorso di dialogo non principale che porta a informazioni aggiuntive.",
+        "example": "Il ramo secondario del colloquio conduce a un indizio nascosto."
+      },
+      {
+        "term": "Percorso narrativo",
+        "definition": "Sequenza di nodi e scelte attraversata dal giocatore in una partita.",
+        "example": "Il percorso narrativo leale evita qualsiasi tradimento."
+      },
+      {
+        "term": "Finale multiplo",
+        "definition": "Presenza di più conclusioni possibili in base alle scelte compiute.",
+        "example": "I tre finali dipendono dal valore della fiducia accumulata."
+      },
+      {
+        "term": "Finale canonico",
+        "definition": "Conclusione considerata ufficiale o più coerente con l'intenzione autoriale.",
+        "example": "Il finale canonico è quello con la ricostruzione della biblioteca."
+      },
+      {
+        "term": "Stato del mondo",
+        "definition": "Insieme dei valori e dei flag che descrivono la situazione narrativa corrente.",
+        "example": "Lo stato del mondo registra alleanze, tradimenti e oggetti posseduti."
+      },
+      {
+        "term": "Stato persistente",
+        "definition": "Stato narrativo conservato tra sessioni di gioco diverse.",
+        "example": "Lo stato persistente ricorda la scelta del capitolo uno nel capitolo tre."
+      },
+      {
+        "term": "Variabile narrativa",
+        "definition": "Dato che memorizza una scelta o una condizione e influenza il racconto.",
+        "example": "La variabile fiducia parte da zero e cresce con le azioni gentili."
+      },
+      {
+        "term": "Condizione",
+        "definition": "Test logico che determina quale contenuto mostrare in base allo stato.",
+        "example": "La condizione fiducia maggiore di tre sblocca il dialogo finale."
+      },
+      {
+        "term": "Espressione booleana",
+        "definition": "Combinazione di condizioni con operatori logici come e, oppure, non.",
+        "example": "L'espressione ha_chiave e non_ha_allarme apre la porta silenziosamente."
+      },
+      {
+        "term": "Regola narrativa",
+        "definition": "Istruzione generale che genera o modifica il contenuto in base allo stato.",
+        "example": "La regola narrativa: se il personaggio è stanco, usa frasi brevi."
+      },
+      {
+        "term": "Direttore narrativo",
+        "definition": "Sistema che orchestra automaticamente gli eventi della storia durante il gioco.",
+        "example": "Il direttore narrativo attiva il flashback quando il giocatore entra nella stanza."
+      },
+      {
+        "term": "Narrazione procedurale",
+        "definition": "Costruzione della storia a partire da regole e dati invece che da testi fissi.",
+        "example": "La narrazione procedurale genera incontri diversi a ogni partita."
+      },
+      {
+        "term": "Narrazione emergente",
+        "definition": "Storia che nasce dall'interazione tra sistemi e dalle azioni impreviste del giocatore.",
+        "example": "La narrazione emergente nasce quando il giocatore usa un oggetto in modo non previsto."
+      },
+      {
+        "term": "Narrazione sistemica",
+        "definition": "Racconto costruito su sistemi simulati le cui conseguenze emergono nel tempo.",
+        "example": "La narrazione sistemica registra le alleanze tra le fazioni della città."
+      },
+      {
+        "term": "Simulazione",
+        "definition": "Modello che evolve nel tempo secondo regole proprie, indipendentemente dal testo scritto.",
+        "example": "La simulazione della carestia cambia i dialoghi della folla."
+      },
+      {
+        "term": "Generazione",
+        "definition": "Creazione automatica di contenuti narrativi a partire da regole e parametri.",
+        "example": "La generazione produce nuove lettere in base allo stato del mondo."
+      },
+      {
+        "term": "Grammatica narrativa",
+        "definition": "Insieme di regole combinatorie che stabilisce quali eventi possono essere costruiti.",
+        "example": "La grammatica narrativa unisce personaggio, emozione e azione."
+      },
+      {
+        "term": "Vincolo",
+        "definition": "Limitazione imposta al sistema per evitare situazioni contraddittorie.",
+        "example": "Il vincolo impedisce che due personaggi muoiano nello stesso capitolo."
+      },
+      {
+        "term": "Selezione del contenuto",
+        "definition": "Processo con cui il sistema sceglie quale testo o evento mostrare.",
+        "example": "La selezione del contenuto privilegia il ricordo del fratello."
+      },
+      {
+        "term": "Direttore del ritmo",
+        "definition": "Componente che regola la densità e la frequenza degli eventi narrativi.",
+        "example": "Il direttore del ritmo inserisce una pausa dopo due scontri consecutivi."
+      },
+      {
+        "term": "Evento dinamico",
+        "definition": "Evento che compare solo quando si verificano determinate condizioni.",
+        "example": "L'evento dinamico della processione appare solo in caso di pace."
+      },
+      {
+        "term": "Contenuto condizionale",
+        "definition": "Testo o scena mostrati soltanto se una condizione è vera.",
+        "example": "Il contenuto condizionale se hai salvato il gatto appare nell'epilogo."
+      },
+      {
+        "term": "Bivio narrativo",
+        "definition": "Punto della storia in cui il giocatore deve scegliere tra due strade.",
+        "example": "Al bivio narrativo il giocatore sceglie quale porta aprire."
+      },
+      {
+        "term": "Thread narrativo",
+        "definition": "Filo che collega più eventi ed è riconoscibile lungo tutta la storia.",
+        "example": "Il thread narrativo del diario attraversa tutti i capitoli."
+      },
+      {
+        "term": "Intreccio ramificato",
+        "definition": "Trama che si divide in più percorsi e può ricongiungersi.",
+        "example": "L'intreccio ramificato del gioco possiede dodici finali."
+      },
+      {
+        "term": "Convergenza ritardata",
+        "definition": "Riunione di rami diversi che avviene molto dopo la separazione.",
+        "example": "La convergenza ritardata si verifica soltanto nel terzo atto."
+      },
+      {
+        "term": "Ramo morto",
+        "definition": "Percorso narrativo che termina senza portare a un contenuto significativo.",
+        "example": "Il ramo morto porta a una sola frase e va riscritto."
+      },
+      {
+        "term": "Ciclo narrativo",
+        "definition": "Struttura che riporta la storia al punto di partenza con informazioni nuove.",
+        "example": "Il ciclo narrativo riporta il giocatore alla locanda con un indizio in più."
+      },
+      {
+        "term": "Stato di transizione",
+        "definition": "Condizione temporanea tra due eventi o due fasi della storia.",
+        "example": "Lo stato di transizione in viaggio dura tre scene."
+      },
+      {
+        "term": "Trigger narrativo",
+        "definition": "Condizione che fa partire un evento della storia.",
+        "example": "Il trigger narrativo è l'ingresso nella biblioteca."
+      },
+      {
+        "term": "Contatore",
+        "definition": "Variabile che registra il numero di volte in cui si è verificata un'azione.",
+        "example": "Il contatore di bugie supera tre e modifica il finale."
+      },
+      {
+        "term": "Punteggio di fiducia",
+        "definition": "Misura numerica del legame tra il giocatore e un personaggio.",
+        "example": "Il punteggio di fiducia otto su dieci sblocca il dialogo intimo."
+      },
+      {
+        "term": "Reputazione",
+        "definition": "Giudizio accumulato dal personaggio agli occhi degli altri.",
+        "example": "La reputazione di eroe apre le porte del tempio."
+      },
+      {
+        "term": "Allineamento morale",
+        "definition": "Posizione etica del personaggio, usata per orientare le conseguenze delle scelte.",
+        "example": "L'allineamento morale passa da neutro a oscuro dopo il tradimento."
+      },
+      {
+        "term": "Dialogo con conseguenza ritardata",
+        "definition": "Conversazione le cui effetti si manifestano molto tempo dopo.",
+        "example": "La bugia detta nel capitolo uno cambia il finale del capitolo tre."
+      },
+      {
+        "term": "Decisione irreversibile",
+        "definition": "Scelta che non può essere annullata o corretta in seguito.",
+        "example": "La decisione irreversibile brucia l'archivio per sempre."
+      },
+      {
+        "term": "Compromesso",
+        "definition": "Scelta che produce un risultato parziale con costi e benefici.",
+        "example": "Il compromesso salva il fratello ma fa perdere la città."
+      },
+      {
+        "term": "Trade-off",
+        "definition": "Rinuncia necessaria per ottenere un vantaggio alternativo.",
+        "example": "Il trade-off tra verità e lealtà guida il dialogo finale."
+      },
+      {
+        "term": "Azione significativa",
+        "definition": "Scelta che produce un cambiamento chiaro e percepibile nel mondo.",
+        "example": "L'azione significativa è aprire la porta o lasciarla chiusa."
+      },
+      {
+        "term": "Scelta illusoria",
+        "definition": "Opzione che sembra diversa ma non produce conseguenze reali.",
+        "example": "La scelta illusoria tra due frasi identiche viene eliminata."
+      },
+      {
+        "term": "Consegna del contenuto",
+        "definition": "Canale o forma con cui il testo narrativo raggiunge il giocatore.",
+        "example": "La consegna del contenuto avviene tramite lettera e non voce."
+      },
+      {
+        "term": "Blocco del contenuto",
+        "definition": "Impedimento basato su condizioni che nasconde un testo o una scena.",
+        "example": "Il blocco del contenuto nasconde il finale finché non si trova la chiave."
+      },
+      {
+        "term": "Sblocco narrativo",
+        "definition": "Apertura di nuovi contenuti dopo il verificarsi di una condizione.",
+        "example": "Lo sblocco narrativo avviene dopo aver letto il diario."
+      },
+      {
+        "term": "Progressione",
+        "definition": "Avanzamento della storia attraverso tappe e rivelazioni.",
+        "example": "La progressione è scandita da tre rivelazioni principali."
+      },
+      {
+        "term": "Capitolo",
+        "definition": "Suddivisione della storia in parti con identità e ambientazione proprie.",
+        "example": "Il capitolo due si svolge durante la tempesta."
+      },
+      {
+        "term": "Atto secondario",
+        "definition": "Suddivisione interna di un atto in fasi più piccole.",
+        "example": "L'atto secondario della fuga dura quattro scene."
+      },
+      {
+        "term": "Albero conversazionale",
+        "definition": "Rappresentazione ad albero di una conversazione, dai saluti agli esiti finali.",
+        "example": "L'albero conversazionale parte dal saluto e porta a tre esiti diversi."
+      },
+      {
+        "term": "Girare la conversazione",
+        "definition": "Cambio deliberato di argomento da parte del giocatore o del personaggio.",
+        "example": "Il giocatore può girare la conversazione verso il tempo atmosferico."
+      },
+      {
+        "term": "Argomento",
+        "definition": "Tema specifico affrontato in una battuta o in un ramo di dialogo.",
+        "example": "L'argomento figlia sblocca una risposta triste del mercante."
+      },
+      {
+        "term": "Battuta di apertura",
+        "definition": "Prima frase di un dialogo, che stabilisce tono e situazione.",
+        "example": "La battuta di apertura Chi sei? introduce lo scambio."
+      },
+      {
+        "term": "Battuta di chiusura",
+        "definition": "Ultima frase di un dialogo, che ne segna la conclusione.",
+        "example": "La battuta di chiusura Addio, dunque conclude lo scambio."
+      },
+      {
+        "term": "Interruzione",
+        "definition": "Azione di chi taglia la parola all'altro personaggio durante un dialogo.",
+        "example": "L'interruzione del giocatore fa arrabbiare il capitano."
+      },
+      {
+        "term": "Replica",
+        "definition": "Risposta breve e immediata a una battuta precedente.",
+        "example": "La replica Non mi interessa chiude l'argomento."
+      },
+      {
+        "term": "Osservazione",
+        "definition": "Commento di un personaggio su un elemento della scena o dello stato del mondo.",
+        "example": "L'osservazione sul tempo cambia se nel mondo sta piovendo."
+      },
+      {
+        "term": "Chatter ambientale",
+        "definition": "Conversazioni di sfondo tra personaggi non coinvolti nell'azione principale.",
+        "example": "Il chatter ambientale dei passanti riempie la piazza del mercato."
+      },
+      {
+        "term": "Dialogo di riflessione",
+        "definition": "Battuta in cui un personaggio esprime ad alta voce uno stato interiore.",
+        "example": "Il dialogo di riflessione aiuta a capire lo stato d'animo del protagonista."
+      },
+      {
+        "term": "Monologo",
+        "definition": "Discorso prolungato tenuto da un solo personaggio.",
+        "example": "Il monologo sul molo dura quaranta secondi."
+      },
+      {
+        "term": "Soliloquio",
+        "definition": "Monologo introspettivo in cui il personaggio rivela pensieri nascosti.",
+        "example": "Il soliloquio rivela il rimorso del capitano."
+      },
+      {
+        "term": "Voce narrante",
+        "definition": "Voce che racconta gli eventi senza essere necessariamente un personaggio visibile.",
+        "example": "La voce narrante introduce ogni capitolo con una breve frase."
+      },
+      {
+        "term": "Voice-over",
+        "definition": "Narrazione registrata e sovrapposta alle immagini.",
+        "example": "Il voice-over spiega il passaggio del tempo tra due scene."
+      },
+      {
+        "term": "Sottotitolo",
+        "definition": "Testo mostrato a schermo che riporta le parole dei personaggi.",
+        "example": "Il sottotitolo riporta la frase esatta pronunciata dall'attore."
+      },
+      {
+        "term": "Visema",
+        "definition": "Forma visiva della bocca corrispondente a un fonema, usata per l'animazione.",
+        "example": "Il visema della o arrotonda le labbra del personaggio."
+      },
+      {
+        "term": "Lip sync",
+        "definition": "Sincronizzazione tra il movimento delle labbra e la traccia vocale.",
+        "example": "Il lip sync è stonato di 40 millisecondi: si corregge la traccia."
+      },
+      {
+        "term": "Registro formale",
+        "definition": "Livello di formalità del linguaggio usato da un personaggio.",
+        "example": "Il registro formale del giudice contrasta con quello colloquiale del ladro."
+      },
+      {
+        "term": "Dialetto",
+        "definition": "Varietà linguistica regionale usata per caratterizzare un personaggio.",
+        "example": "Il vecchio marinaio usa un dialetto con parole di mare."
+      },
+      {
+        "term": "Gergo",
+        "definition": "Linguaggio specifico di un gruppo professionale o sociale.",
+        "example": "Il gergo dei minatori usa il termine crepa per dire galleria."
+      },
+      {
+        "term": "Neologismo",
+        "definition": "Parola inventata per il mondo narrativo e dotata di senso coerente.",
+        "example": "Il neologismo lumeggiare indica l'uso rituale della luce nel mondo."
+      },
+      {
+        "term": "Linguaggio inventato",
+        "definition": "Sistema linguistico creato appositamente per una cultura immaginaria.",
+        "example": "Il linguaggio inventato del popolo delle grotte conta duecento parole."
+      },
+      {
+        "term": "Traduzione",
+        "definition": "Adattamento di un testo da una lingua a un'altra mantenendone il senso.",
+        "example": "La traduzione in francese mantiene il registro poetico dell'originale."
+      },
+      {
+        "term": "Doppiaggio",
+        "definition": "Sostituzione della voce originale con una nuova registrazione in altra lingua.",
+        "example": "Il doppiaggio italiano ha richiesto nuove audizioni per il protagonista."
+      },
+      {
+        "term": "Stringa localizzata",
+        "definition": "Testo tradotto identificato da una chiave univoca.",
+        "example": "La stringa localizzata DLG_015 ha dodici versioni linguistiche."
+      },
+      {
+        "term": "Tabella delle stringhe",
+        "definition": "Archivio che associa a ogni chiave le diverse traduzioni disponibili.",
+        "example": "La tabella delle stringhe viene esportata in formato CSV."
+      },
+      {
+        "term": "Lunghezza della stringa",
+        "definition": "Limite di caratteri entro cui un testo deve restare per l'interfaccia.",
+        "example": "La lunghezza della stringa supera ottanta caratteri: va accorciata."
+      },
+      {
+        "term": "Genere grammaticale",
+        "definition": "Categoria linguistica che distingue maschile, femminile e neutro.",
+        "example": "Il genere grammaticale in tedesco richiede tre forme dell'eroe."
+      },
+      {
+        "term": "Linguaggio inclusivo",
+        "definition": "Scelta linguistica volta a evitare esclusioni di genere o di identità.",
+        "example": "Il linguaggio inclusivo usa chiunque al posto di ogni uomo."
+      },
+      {
+        "term": "Chiarezza lessicale",
+        "definition": "Facilità con cui il giocatore comprende le parole usate nei testi.",
+        "example": "La chiarezza lessicale evita termini arcaici non spiegati nel contesto."
+      },
+      {
+        "term": "Diegesi",
+        "definition": "Mondo narrato in cui si svolgono le azioni e da cui provengono alcuni suoni.",
+        "example": "La musica diegetica proviene dalla radio in cucina."
+      },
+      {
+        "term": "Extradiegetico",
+        "definition": "Elemento narrativo che proviene da fuori del mondo raccontato.",
+        "example": "Il voice-over extradiegetico commenta la scena dall'esterno."
+      },
+      {
+        "term": "Diegetico",
+        "definition": "Elemento che appartiene al mondo della storia ed è percepibile dai personaggi.",
+        "example": "Il diario diegetico è un oggetto fisico che il giocatore può leggere."
+      },
+      {
+        "term": "Oggetto narrativo",
+        "definition": "Oggetto che trasporta un'informazione rilevante per la storia.",
+        "example": "L'oggetto narrativo è la lettera con il timbro del mittente."
+      },
+      {
+        "term": "Set dressing",
+        "definition": "Arredi e dettagli dell'ambiente che raccontano qualcosa della storia.",
+        "example": "Il set dressing della cucina mostra due tazze, una delle quali rotta."
+      },
+      {
+        "term": "Documento narrativo",
+        "definition": "Testo rinvenibile nel mondo che fornisce informazioni sul passato.",
+        "example": "Il documento narrativo è il verbale del consiglio comunale."
+      },
+      {
+        "term": "Diario",
+        "definition": "Registro personale scritto da un personaggio, spesso rinvenibile nel gioco.",
+        "example": "Il diario dell'esploratore riporta undici giorni di viaggio."
+      },
+      {
+        "term": "Lettera",
+        "definition": "Messaggio scritto lasciato da un personaggio a un altro.",
+        "example": "La lettera della madre è l'unico indizio del capitolo due."
+      },
+      {
+        "term": "Annotazione",
+        "definition": "Nota breve aggiunta a margine di un documento.",
+        "example": "L'annotazione sul diario corregge una data sbagliata."
+      },
+      {
+        "term": "Graffito",
+        "definition": "Scritta tracciata su una superficie del mondo di gioco.",
+        "example": "Il graffito Non fidarti compare sulla parete della cella."
+      },
+      {
+        "term": "Iscrizione",
+        "definition": "Testo inciso su un oggetto o una struttura.",
+        "example": "L'iscrizione sulla lapide riporta il nome del fondatore."
+      },
+      {
+        "term": "Registro audio",
+        "definition": "Registrazione sonora rinvenibile nel mondo, usata come fonte di informazioni.",
+        "example": "Il registro audio del registratore contiene l'ultima frase del minatore."
+      },
+      {
+        "term": "Foreshadowing",
+        "definition": "Indizio disseminato prima di un evento che sarà rivelato più avanti.",
+        "example": "Il foreshadowing è la frase La torre cadrà detta all'inizio."
+      },
+      {
+        "term": "Callback",
+        "definition": "Richiamo deliberato di un elemento già comparso in precedenza.",
+        "example": "Il callback riporta la canzone della taverna nel finale."
+      },
+      {
+        "term": "Eco narrativa",
+        "definition": "Ripetizione di una situazione vista da un punto di vista diverso.",
+        "example": "L'eco narrativa mostra la stessa scena dal punto di vista del nemico."
+      },
+      {
+        "term": "Simbolismo",
+        "definition": "Uso consapevole di simboli per dare significati più profondi agli eventi.",
+        "example": "Il simbolismo del fuoco rappresenta la purificazione."
+      },
+      {
+        "term": "Iconografia",
+        "definition": "Insieme di immagini e motivi ricorrenti con significato condiviso.",
+        "example": "L'iconografia del corvo accompagna ogni morte nella storia."
+      },
+      {
+        "term": "Colori narrativi",
+        "definition": "Uso del colore come veicolo di significati narrativi.",
+        "example": "I colori narrativi sono rosso per il pericolo e bianco per la pace."
+      },
+      {
+        "term": "Spazio narrativo",
+        "definition": "Luogo che porta con sé un significato oltre alla funzione pratica.",
+        "example": "Lo spazio narrativo della cantina simboleggia il segreto di famiglia."
+      },
+      {
+        "term": "Tempo narrativo",
+        "definition": "Gestione della successione e della durata degli eventi nella storia.",
+        "example": "Il tempo narrativo si ferma durante il dialogo finale."
+      },
+      {
+        "term": "Tono emotivo",
+        "definition": "Atteggiamento emotivo complessivo del racconto, mantenuto anche nei momenti diversi.",
+        "example": "Il tono emotivo resta malinconico persino nella scena della festa."
+      },
+      {
+        "term": "Atmosfera",
+        "definition": "Sensazione dominante che pervade una scena o un intero capitolo.",
+        "example": "L'atmosfera di tensione si crea con silenzi lunghi e luci basse."
+      },
+      {
+        "term": "Umore",
+        "definition": "Stato emotivo dominante di una specifica scena.",
+        "example": "L'umore della scena passa dalla gioia al timore in pochi secondi."
+      },
+      {
+        "term": "Arco emotivo",
+        "definition": "Cambiamento dello stato interiore di un personaggio nel corso della storia.",
+        "example": "L'arco emotivo va dalla rabbia iniziale alla rassegnazione finale."
+      },
+      {
+        "term": "Battuta emotiva",
+        "definition": "Momento di intensità sentimentale affidato a una frase o a un gesto.",
+        "example": "La battuta emotiva è il pianto davanti al corpo dell'amico."
+      },
+      {
+        "term": "Pathos",
+        "definition": "Capacità del racconto di suscitare commozione e partecipazione.",
+        "example": "Il pathos nasce dal ricordo della madre, non dalle parole esplicite."
+      },
+      {
+        "term": "Senso di minaccia",
+        "definition": "Percezione della presenza di un pericolo imminente.",
+        "example": "Il senso di minaccia cresce con i passi dietro la porta chiusa."
+      },
+      {
+        "term": "Senso di meraviglia",
+        "definition": "Percezione di stupore di fronte a qualcosa di straordinario.",
+        "example": "Il senso di meraviglia nasce dalla città sospesa tra le nuvole."
+      },
+      {
+        "term": "Ironia drammatica",
+        "definition": "Contrasto tra ciò che il pubblico sa e ciò che il personaggio ignora.",
+        "example": "L'ironia drammatica: il giocatore sa che la lettera è falsa."
+      },
+      {
+        "term": "Comicità",
+        "definition": "Elemento o situazione che provoca ilarità nella storia.",
+        "example": "La comicità nasce dal tentativo goffo di aprire la porta."
+      },
+      {
+        "term": "Tragedia",
+        "definition": "Evento doloroso e spesso inevitabile che colpisce un personaggio.",
+        "example": "La tragedia è la morte del compagno per salvare il gruppo."
+      },
+      {
+        "term": "Catarsi",
+        "definition": "Liberazione emotiva che segue una fase di intensa tensione.",
+        "example": "La catarsi arriva con il perdono nella scena finale."
+      },
+      {
+        "term": "Nostalgia",
+        "definition": "Rimpianto malinconico di un passato che non torna.",
+        "example": "La nostalgia per la vecchia casa emerge nelle pagine del diario."
+      },
+      {
+        "term": "Speranza",
+        "definition": "Attesa positiva di un esito migliore non ancora realizzato.",
+        "example": "La speranza è la luce che appare alla fine del tunnel."
+      },
+      {
+        "term": "Disperazione",
+        "definition": "Perdita completa della speranza e reazione conseguente.",
+        "example": "La disperazione spinge il personaggio a bruciare tutto."
+      },
+      {
+        "term": "Sensibilità",
+        "definition": "Tono delicato e attento nella trattazione di temi emotivi.",
+        "example": "La sensibilità della scena evita battute crude sul dolore."
+      },
+      {
+        "term": "Dissonanza emotiva",
+        "definition": "Contrasto tra il contenuto di una scena e il tono con cui è presentata.",
+        "example": "La dissonanza emotiva: una festa accompagnata da un requiem."
+      },
+      {
+        "term": "Distanza narrativa",
+        "definition": "Grado di vicinanza tra narratore e personaggi o eventi.",
+        "example": "La distanza narrativa si accorcia nel monologo conclusivo."
+      },
+      {
+        "term": "Narratore onnisciente",
+        "definition": "Narratore esterno che conosce i pensieri di più personaggi.",
+        "example": "Il narratore onnisciente rivela il pensiero di due personaggi nella stessa scena."
+      },
+      {
+        "term": "Narratore interno",
+        "definition": "Narratore che fa parte della storia e racconta dal proprio punto di vista.",
+        "example": "Il narratore interno è il vecchio che ricorda i fatti."
+      },
+      {
+        "term": "Punto di vista",
+        "definition": "Prospettiva da cui la storia viene raccontata e percepita.",
+        "example": "Il punto di vista passa dalla cartografa al capitano."
+      },
+      {
+        "term": "Focalizzazione",
+        "definition": "Scelta di chi percepisce la scena e con quali limiti informativi.",
+        "example": "La focalizzazione sul bambino rende la porta più grande e minacciosa."
+      },
+      {
+        "term": "Empatia",
+        "definition": "Identificazione emotiva del giocatore con un personaggio.",
+        "example": "L'empatia nasce dal gesto di condividere il cibo con lo sconosciuto."
+      },
+      {
+        "term": "Antipatia",
+        "definition": "Reazione emotiva negativa del giocatore verso un personaggio.",
+        "example": "L'antipatia per il mercante cresce a ogni bugia."
+      },
+      {
+        "term": "Sospensione dell'incredulità",
+        "definition": "Accettazione da parte del pubblico delle regole del mondo narrativo.",
+        "example": "La sospensione dell'incredulità regge grazie alle leggi coerenti del mondo."
+      },
+      {
+        "term": "Immersione",
+        "definition": "Sensazione di essere dentro il mondo della storia.",
+        "example": "L'immersione si rompe quando un testo parla di videogiocatore."
+      },
+      {
+        "term": "Presenza",
+        "definition": "Percezione di essere realmente nella scena, con risposte credibili.",
+        "example": "La presenza cresce quando il personaggio reagisce al silenzio del giocatore."
+      },
+      {
+        "term": "Agenzia del giocatore",
+        "definition": "Capacità del giocatore di influenzare concretamente la storia.",
+        "example": "L'agenzia si sente quando la sua scelta cambia il finale."
+      },
+      {
+        "term": "Scelta significativa",
+        "definition": "Decisione le cui conseguenze sono chiare e percepibili.",
+        "example": "La scelta significativa salva uno dei due personaggi."
+      },
+      {
+        "term": "Responsabilità",
+        "definition": "Peso emotivo e narrativo delle azioni compiute dal giocatore.",
+        "example": "La responsabilità emerge quando il personaggio accusa il giocatore della perdita."
+      },
+      {
+        "term": "Pentimento",
+        "definition": "Rimorso provato da un personaggio per una scelta passata.",
+        "example": "Il pentimento è la scena in cui il personaggio rilegge la lettera."
+      },
+      {
+        "term": "Fazione",
+        "definition": "Gruppo organizzato con interessi e valori propri nella storia.",
+        "example": "Le due fazioni in competizione sono i Custodi e i Viaggiatori."
+      },
+      {
+        "term": "Alleanza",
+        "definition": "Accordo di collaborazione tra personaggi o fazioni.",
+        "example": "L'alleanza con la talpa cambia la scena del consiglio."
+      },
+      {
+        "term": "Tradimento",
+        "definition": "Rottura di un legame di fiducia attraverso un'azione ostile.",
+        "example": "Il tradimento del compagno è il giro di vite del secondo atto."
+      },
+      {
+        "term": "Fiducia",
+        "definition": "Legame di affidamento tra personaggi, misurabile e modificabile.",
+        "example": "La fiducia si misura dal numero di segreti condivisi."
+      },
+      {
+        "term": "Lealtà",
+        "definition": "Fedeltà di un personaggio a un gruppo o a un ideale.",
+        "example": "La lealtà alla gilda impedisce di aprire la porta al nemico."
+      },
+      {
+        "term": "Moralità",
+        "definition": "Giudizio etico implicito nelle azioni e nelle scelte della storia.",
+        "example": "La moralità della scelta è ambigua: salvare uno significa perdere l'altro."
+      },
+      {
+        "term": "Dilemma etico",
+        "definition": "Scelta tra due opzioni entrambe dolorose o discutibili.",
+        "example": "Il dilemma etico: rivelare la verità o proteggere la città."
+      },
+      {
+        "term": "Conseguenza",
+        "definition": "Effetto narrativo prodotto da una scelta o da un'azione.",
+        "example": "La conseguenza della bugia è la porta chiusa nel capitolo successivo."
+      },
+      {
+        "term": "Reazione del mondo",
+        "definition": "Modo in cui l'ambiente e gli altri personaggi rispondono alle azioni.",
+        "example": "La reazione del mondo è la folla che si allontana dal giocatore."
+      },
+      {
+        "term": "Feedback narrativo",
+        "definition": "Risposta del racconto alle azioni del giocatore, spesso tramite battute.",
+        "example": "Il feedback narrativo è il commento del compagno dopo la scelta."
+      },
+      {
+        "term": "Coerenza del personaggio",
+        "definition": "Rispetto della personalità stabilita nelle azioni e nelle battute.",
+        "example": "La coerenza del personaggio impedisce al codardo di sfidare il drago."
+      },
+      {
+        "term": "Motivazione",
+        "definition": "Ragione che spinge un personaggio ad agire.",
+        "example": "La motivazione della cartografa è ritrovare il fratello scomparso."
+      },
+      {
+        "term": "Obiettivo",
+        "definition": "Risultato che un personaggio cerca di raggiungere.",
+        "example": "L'obiettivo del capitano è attraversare il deserto prima dell'inverno."
+      },
+      {
+        "term": "Difetto",
+        "definition": "Debolezza caratteriale che genera errori e conflitti.",
+        "example": "Il difetto dell'eroe è la gelosia, che causa l'errore decisivo."
+      },
+      {
+        "term": "Bisogno",
+        "definition": "Ciò di cui un personaggio ha davvero bisogno, diverso da ciò che vuole.",
+        "example": "Il bisogno dell'eroe è accettare aiuto, non vincere da solo."
+      },
+      {
+        "term": "Ferita",
+        "definition": "Evento passato che condiziona il comportamento presente del personaggio.",
+        "example": "La ferita del passato spiega la paura dell'acqua."
+      },
+      {
+        "term": "Crescita interiore",
+        "definition": "Cambiamento positivo nella maturità o nella comprensione del personaggio.",
+        "example": "La crescita interiore porta il personaggio a fidarsi degli altri."
+      },
+      {
+        "term": "Caduta",
+        "definition": "Peggioramento morale o emotivo di un personaggio nel corso della storia.",
+        "example": "La caduta del personaggio lo porta a tradire gli amici."
+      },
+      {
+        "term": "Redenzione",
+        "definition": "Riscatto di un personaggio dopo un errore o una colpa.",
+        "example": "La redenzione arriva quando salva il villaggio che aveva derubato."
+      }
+    ]
+  }
+]

@@ -1,0 +1,3922 @@
+[
+  {
+    "term": "Time cave",
+    "definition": "Struttura ramificata in cui ogni scelta divide la storia in rami che non si ricongiungono, producendo moltissimi percorsi distinti e brevi.",
+    "example": "Nel librogame ogni bivio porta a un paragrafo nuovo, quindi i finali sono quaranta e nessuno condivide il tratto iniziale."
+  },
+  {
+    "term": "Gauntlet",
+    "definition": "Struttura lineare in cui il giocatore affronta una serie di scelte e un errore lo fa uscire dalla storia o lo riporta all'inizio.",
+    "example": "La fuga dal castello è un gauntlet: ogni bivio sbagliato porta alla cattura."
+  },
+  {
+    "term": "Branch and bottleneck",
+    "definition": "Struttura in cui i rami si separano ma convergono periodicamente su snodi obbligati comuni a tutti i percorsi.",
+    "example": "Nel secondo capitolo il giocatore sceglie chi accompagnare, ma tutti gli esiti confluiscono nel ballo dell'ambasciata."
+  },
+  {
+    "term": "Loop and grow",
+    "definition": "Struttura in cui il giocatore ripete uno stesso tratto di storia, con nuove opzioni che si aggiungono a ogni ciclo.",
+    "example": "A ogni giorno della prigionia il corridoio è lo stesso, ma si sbloccano azioni nuove in base a ciò che si è scoperto."
+  },
+  {
+    "term": "Hub e raggi (spoke and hub)",
+    "definition": "Struttura con un nodo centrale da cui partono sezioni esplorabili in ordine libero e a cui si torna.",
+    "example": "La locanda è l'hub da cui si parte per i tre villaggi e a cui si ritorna con le informazioni."
+  },
+  {
+    "term": "Open map",
+    "definition": "Struttura in cui il giocatore si muove liberamente tra luoghi e può trovare scene in ordine non prestabilito.",
+    "example": "In un'avventura testuale si visitano le stanze in qualsiasi ordine, a patto di avere i giusti oggetti."
+  },
+  {
+    "term": "Sorting hat",
+    "definition": "Struttura in cui le prime scelte assegnano il giocatore a un ramo che determina il resto della storia, con differenze di stile più che di trama.",
+    "example": "Dopo tre domande iniziali il racconto prosegue con la fazione della Biblioteca, del Porto o dei Mercanti."
+  },
+  {
+    "term": "Moduli fluttuanti (floating modules)",
+    "definition": "Scene o episodi indipendenti che possono comparire in ordine variabile, a seconda di condizioni e variabili.",
+    "example": "Gli episodi di mezza giornata vengono proposti secondo la reputazione, senza ordine fisso."
+  },
+  {
+    "term": "Struttura a perle (string of pearls)",
+    "definition": "Sequenza di scene principali collegate da brevi tratti di libertà, che garantisce un ritmo controllato.",
+    "example": "Ogni capitolo ha un luogo chiave e fra uno e l'altro si può esplorare o parlare con i personaggi."
+  },
+  {
+    "term": "Struttura a quest (quest structure)",
+    "definition": "Schema in cui il giocatore persegue un obiettivo principale e deve svolgere sotto-obiettivi in qualsiasi ordine.",
+    "example": "Per entrare nel palazzo servono il sigillo, l'invito e il travestimento, da ottenere in un ordine a scelta."
+  },
+  {
+    "term": "Esplosione combinatoria",
+    "definition": "Crescita incontrollabile del numero di percorsi e contenuti quando ogni scelta raddoppia le possibilità.",
+    "example": "Con dieci scelte binarie indipendenti si hanno 1.024 percorsi, impossibili da scrivere tutti."
+  },
+  {
+    "term": "Narrativa basata sulla scelta (choice-based)",
+    "definition": "Forma in cui il giocatore avanza selezionando tra opzioni testuali predefinite, senza digitare comandi.",
+    "example": "Nel gioco si sceglie tra tre risposte e il testo successivo cambia di conseguenza."
+  },
+  {
+    "term": "Narrativa parser (parser fiction)",
+    "definition": "Forma in cui il giocatore digita comandi testuali in linguaggio semplificato per agire nel mondo di gioco.",
+    "example": "Scrivere 'apri porta con chiave' fa aprire il portone se la chiave è nell'inventario."
+  },
+  {
+    "term": "Narrativa ipertestuale",
+    "definition": "Racconto composto da frammenti di testo collegati da link, che il lettore percorre in ordine scelto.",
+    "example": "Ogni parola sottolineata apre un frammento con un altro punto di vista."
+  },
+  {
+    "term": "Libro-game (gamebook)",
+    "definition": "Libro che offre scelte numerate, rimandando il lettore a diversi paragrafi in base alla decisione.",
+    "example": "Al paragrafo 42 si legge 'se apri la porta, vai al 87; se ascolti, vai al 15'."
+  },
+  {
+    "term": "Visual novel",
+    "definition": "Genere basato su testo, immagini fisse e scelte, con ritmo lento e forte componente narrativa.",
+    "example": "La visual novel alterna schermate di dialogo con ritratti e rare scelte decisive."
+  },
+  {
+    "term": "Kinetic novel",
+    "definition": "Visual novel senza scelte, in cui il giocatore legge un racconto lineare con presentazione interattiva.",
+    "example": "Il titolo è una kinetic novel: si avanza cliccando e la storia non cambia."
+  },
+  {
+    "term": "Walking simulator",
+    "definition": "Genere di esplorazione narrativa con pochi o nessun ostacolo, in cui la storia si scopre camminando e osservando.",
+    "example": "Nella casa deserta si legge ogni stanza e si ascoltano i registri vocali."
+  },
+  {
+    "term": "Avventura punta e clicca",
+    "definition": "Genere in cui si esplorano scenari, si raccolgono oggetti e si risolvono enigmi con un puntatore.",
+    "example": "Per aprire la cassaforte bisogna combinare la lettera con la lampada UV."
+  },
+  {
+    "term": "Dating sim",
+    "definition": "Gioco in cui il giocatore costruisce relazioni con personaggi attraverso dialoghi e scelte, con valori di affinità.",
+    "example": "Parlare con la bibliotecaria aumenta il suo punteggio di affinità e sblocca eventi."
+  },
+  {
+    "term": "Interactive drama",
+    "definition": "Opera interattiva centrata sulle relazioni tra personaggi, in cui parole e azioni del giocatore modificano il dramma.",
+    "example": "In una scena a tavola, ogni frase detta cambia il rapporto con i commensali."
+  },
+  {
+    "term": "Narrativa a episodi",
+    "definition": "Racconto suddiviso in capitoli pubblicati in tempi diversi, ciascuno con un proprio arco e un gancio finale.",
+    "example": "Ogni episodio dura due ore e termina con un'incertezza da risolvere nel successivo."
+  },
+  {
+    "term": "Opera cross-media (transmedia)",
+    "definition": "Storia distribuita su più mezzi, ognuno dei quali aggiunge un tassello alla vicenda.",
+    "example": "Un videogioco, una serie di podcast e un romanzo raccontano lo stesso universo da punti diversi."
+  },
+  {
+    "term": "Gioco di ruolo da tavolo (TTRPG)",
+    "definition": "Gioco in cui la narrazione è costruita da un gruppo con regole, dadi e un arbitro.",
+    "example": "Una campagna di Dungeons & Dragons è narrata a voce da un master e dai giocatori."
+  },
+  {
+    "term": "Gioco di ruolo senza master",
+    "definition": "Gioco narrativo in cui i giocatori condividono la responsabilità del racconto tramite carte, dadi o regole.",
+    "example": "In un gioco senza master ogni giocatore a turno introduce una complicazione."
+  },
+  {
+    "term": "Cybertesto",
+    "definition": "Testo che richiede un lavoro non banale del lettore per essere percorso, concetto di Espen Aarseth.",
+    "example": "Un racconto generato da regole richiede di interpretare gli esiti, quindi è un cybertesto."
+  },
+  {
+    "term": "Letteratura ergodica",
+    "definition": "Opere in cui il lettore deve compiere uno sforzo non triviale per attraversare il testo, termine di Aarseth.",
+    "example": "Il labirinto di note a piè di pagina è letteratura ergodica."
+  },
+  {
+    "term": "Paradosso narrativo",
+    "definition": "Tensione tra la libertà d'azione del giocatore e la necessità di una storia coerente, descritta nella ricerca sul game design narrativo.",
+    "example": "Se il giocatore uccide un personaggio fondamentale, il paradosso narrativo obbliga a riorganizzare la storia."
+  },
+  {
+    "term": "Architetture narrative (Jenkins)",
+    "definition": "Classificazione di Henry Jenkins in racconto evocato, messo in scena, incorporato ed emergente.",
+    "example": "Il gioco combina un racconto incorporato nei documenti con uno emergente dalle azioni."
+  },
+  {
+    "term": "Narrativa evocata",
+    "definition": "Racconto che richiama storie già note attraverso ambienti e riferimenti, lasciando al giocatore il compito di completarle.",
+    "example": "Entrando nel castello gotico, il giocatore pensa a Dracula senza che il gioco lo dica."
+  },
+  {
+    "term": "Narrativa messa in scena (enacted)",
+    "definition": "Racconto che il giocatore vive attraverso le proprie azioni, che costituiscono gli eventi della storia.",
+    "example": "Il giocatore compie lo scambio di prigionieri e quell'atto è la scena."
+  },
+  {
+    "term": "Narrativa incorporata (embedded)",
+    "definition": "Informazioni narrative sparse nello spazio, come documenti, registrazioni e oggetti, che il giocatore ricompone.",
+    "example": "Le lettere sul tavolo raccontano il tradimento senza dialoghi."
+  },
+  {
+    "term": "Montaggio di prospettive",
+    "definition": "Alternanza di punti di vista diversi sullo stesso evento, che lo rivela in modo graduale.",
+    "example": "Tre personaggi raccontano l'incendio e ciascuno offre un dettaglio diverso."
+  },
+  {
+    "term": "Struttura a cornice",
+    "definition": "Racconto che contiene altri racconti narrati da un personaggio o da un oggetto.",
+    "example": "Il barista racconta tre storie, e il gioco le mostra come episodi separati."
+  },
+  {
+    "term": "Racconto epistolare",
+    "definition": "Narrazione tramite lettere, messaggi o documenti, che offre prospettive personali.",
+    "example": "La storia procede attraverso e-mail scambiate tra due colleghi."
+  },
+  {
+    "term": "Twine",
+    "definition": "Strumento libero per creare storie interattive come reti di passaggi collegati, esportate in HTML.",
+    "example": "Per il prototipo narrativo si disegna la mappa dei passaggi in Twine e si prova nel browser."
+  },
+  {
+    "term": "Passage (Twine)",
+    "definition": "Unità di testo di una storia Twine, collegata ad altre tramite link e identificata da un nome.",
+    "example": "Il passage 'Cantina' contiene due link: 'Salire le scale' e 'Aprire la botola'."
+  },
+  {
+    "term": "Story format",
+    "definition": "Motore che interpreta il testo di una storia Twine, con sintassi e funzioni proprie, come Harlowe, SugarCube o Chapbook.",
+    "example": "Il progetto usa SugarCube per gestire variabili, inventario e salvataggi."
+  },
+  {
+    "term": "Harlowe",
+    "definition": "Formato di storia di Twine con macro leggibili e adatto ai principianti.",
+    "example": "Con Harlowe, '(set: $coraggio to 3)' memorizza il valore della variabile."
+  },
+  {
+    "term": "SugarCube",
+    "definition": "Formato di storia di Twine ricco di funzioni, con salvataggi, widget e JavaScript integrato.",
+    "example": "Il gioco con inventario e statistiche si costruisce con SugarCube."
+  },
+  {
+    "term": "Ink (linguaggio)",
+    "definition": "Linguaggio di scripting narrativo di Inkle per scrivere storie ramificate in testo semplice.",
+    "example": "Il capitolo è scritto in Ink e importato in Unity con il runtime ufficiale."
+  },
+  {
+    "term": "Knot (Ink)",
+    "definition": "Sezione principale di una storia Ink, indicata con '===', che può contenere stitch e contenuti.",
+    "example": "Il knot '=== taverna ===' contiene tutte le scene nel locale."
+  },
+  {
+    "term": "Stitch (Ink)",
+    "definition": "Sottosezione di un knot, indicata con '=', usata per organizzare scene correlate.",
+    "example": "Dentro il knot 'taverna' c'è lo stitch '= al_bancone' con i dialoghi del barista."
+  },
+  {
+    "term": "Divert (Ink)",
+    "definition": "Istruzione '->' che sposta il flusso della storia verso un altro knot o stitch.",
+    "example": "Dopo la scelta compare '-> finale_buono' e la storia salta a quel nodo."
+  },
+  {
+    "term": "Weave (Ink)",
+    "definition": "Struttura in cui scelte e testi si intrecciano con indentazione, generando ramificazioni compatte.",
+    "example": "Con il weave si scrive un dialogo con tre opzioni che convergono nello stesso paragrafo."
+  },
+  {
+    "term": "Gather (Ink)",
+    "definition": "Punto di riunione di un weave indicato con '-', in cui i rami tornano a una linea comune.",
+    "example": "Dopo le tre risposte un gather riporta tutti alla domanda successiva."
+  },
+  {
+    "term": "Tunnel (Ink)",
+    "definition": "Meccanismo che invia il flusso a un frammento e poi lo riporta al punto di partenza, come una subroutine.",
+    "example": "Il tunnel '->-> ' riporta alla stanza dopo la scena del dialogo breve."
+  },
+  {
+    "term": "Thread (Ink)",
+    "definition": "Costrutto che unisce opzioni provenienti da più frammenti in un unico elenco di scelte.",
+    "example": "Il thread aggiunge alla scelta principale le opzioni di conversazione con il compagno."
+  },
+  {
+    "term": "Variabile globale (Ink)",
+    "definition": "Variabile dichiarata con VAR che conserva uno stato per tutta la storia.",
+    "example": "VAR fiducia = 2 definisce il livello iniziale di fiducia con il capitano."
+  },
+  {
+    "term": "Tag (Ink)",
+    "definition": "Annotazione con '#' accanto al testo, usata per comunicare al motore informazioni extra come immagini o toni.",
+    "example": "La riga 'Entra la regina. # musica:tema_regina' avvia il brano nel gioco."
+  },
+  {
+    "term": "Inky",
+    "definition": "Editor ufficiale per scrivere e testare storie Ink, con anteprima in tempo reale.",
+    "example": "Il narrative designer prova ogni ramo in Inky prima di consegnarlo."
+  },
+  {
+    "term": "Yarn Spinner",
+    "definition": "Strumento e linguaggio per dialoghi di gioco, basato su nodi e comandi, usato in Unity e Godot.",
+    "example": "Il villaggio ha cento nodi Yarn con dialoghi legati agli abitanti."
+  },
+  {
+    "term": "Nodo Yarn",
+    "definition": "Blocco di dialogo in Yarn con titolo, intestazione e corpo di righe e scelte.",
+    "example": "Il nodo 'Fabbro_Saluto' gestisce la prima conversazione con il fabbro."
+  },
+  {
+    "term": "Comando (Yarn)",
+    "definition": "Istruzione tra doppie parentesi angolari che chiede al gioco di eseguire un'azione.",
+    "example": "Il comando '<<camera zoom 2>>' avvicina l'inquadratura durante la confessione."
+  },
+  {
+    "term": "ChoiceScript",
+    "definition": "Linguaggio di Choice of Games per storie testuali con variabili, scelte e statistiche.",
+    "example": "Il romanzo interattivo in ChoiceScript tiene traccia di coraggio, astuzia e fortuna."
+  },
+  {
+    "term": "Schermata delle statistiche",
+    "definition": "Interfaccia che mostra valori del personaggio, come forza o reputazione, spesso aggiornati dalle scelte.",
+    "example": "La schermata mostra 'Carisma 60 %' e le relazioni con i compagni."
+  },
+  {
+    "term": "Ren'Py",
+    "definition": "Motore libero per visual novel, basato su Python, con script semplici per dialoghi, immagini e scelte.",
+    "example": "Il gioco è scritto in Ren'Py e usa 'menu:' per presentare le scelte."
+  },
+  {
+    "term": "Label e jump (Ren'Py)",
+    "definition": "Un label è un punto etichettato dello script, 'jump' fa saltare il flusso a esso.",
+    "example": "Dopo la scelta si usa 'jump capitolo_due' per proseguire dalla seconda parte."
+  },
+  {
+    "term": "Persistent (Ren'Py)",
+    "definition": "Dati salvati fra una partita e l'altra, usati per sbloccare gallerie o finali già visti.",
+    "example": "Una variabile persistente ricorda quali finali sono stati raggiunti."
+  },
+  {
+    "term": "Articy:draft",
+    "definition": "Software per progettare narrazioni, dialoghi, personaggi e flussi con vista a grafo e integrazione nei motori.",
+    "example": "Il team usa Articy per mantenere la mappa dei dialoghi e i dati dei personaggi."
+  },
+  {
+    "term": "Dialogue System for Unity",
+    "definition": "Plugin per Unity che gestisce conversazioni ramificate con editor visuale e database.",
+    "example": "Le conversazioni dell'RPG vengono create con Dialogue System for Unity."
+  },
+  {
+    "term": "Fungus",
+    "definition": "Strumento open source per Unity che permette di creare narrazioni con blocchi di comandi visuali.",
+    "example": "Con Fungus si costruiscono scene di dialogo senza scrivere codice."
+  },
+  {
+    "term": "Inform 7",
+    "definition": "Linguaggio di programmazione per narrativa interattiva a parser, scritto in frasi vicine all'inglese.",
+    "example": "Una stanza si definisce con 'The Cellar is a room. A rusty key is in the Cellar.'."
+  },
+  {
+    "term": "Modello del mondo (world model)",
+    "definition": "Rappresentazione di stanze, oggetti e relazioni gestita dal motore di una storia a parser.",
+    "example": "Il world model sa che la chiave è nell'armadio che è nella cantina."
+  },
+  {
+    "term": "Regole di azione (rulebook)",
+    "definition": "Insiemi di regole che regolano come il motore gestisce azioni e conseguenze in Inform.",
+    "example": "Un rulebook impedisce di aprire la porta se il giocatore non possiede la chiave."
+  },
+  {
+    "term": "Z-machine",
+    "definition": "Macchina virtuale usata dalle avventure testuali di Infocom, ancora supportata da molti interpreti.",
+    "example": "Un file .z5 funziona su ogni interprete della Z-machine."
+  },
+  {
+    "term": "TADS",
+    "definition": "Sistema di authoring per narrativa interattiva a parser, con linguaggio orientato agli oggetti.",
+    "example": "Il progetto in TADS definisce oggetti con proprietà e verbi personalizzati."
+  },
+  {
+    "term": "Parser",
+    "definition": "Componente che interpreta i comandi testuali del giocatore e li traduce in azioni del mondo di gioco.",
+    "example": "Il parser riconosce 'prendi la lampada rossa' e 'accendi lampada'."
+  },
+  {
+    "term": "Disambiguazione",
+    "definition": "Domanda con cui il parser chiede di chiarire un riferimento ambiguo del giocatore.",
+    "example": "Il gioco chiede 'Quale chiave: quella d'oro o quella di ferro?'."
+  },
+  {
+    "term": "Storia basata sulla qualità (QBN)",
+    "definition": "Modello in cui le scelte e gli eventi dipendono da qualità numeriche del personaggio, come fama o astuzia.",
+    "example": "La scelta di corrompere la guardia compare solo con ricchezza almeno 5."
+  },
+  {
+    "term": "Storylet",
+    "definition": "Piccola unità narrativa autonoma con condizioni di accesso ed effetti, selezionata dal sistema quando le qualità lo permettono.",
+    "example": "Gli storylet disponibili in città dipendono da reputazione, luogo e giorno."
+  },
+  {
+    "term": "Narrativa basata sulla salienza",
+    "definition": "Metodo per scegliere tra più contenuti disponibili quello più specifico per il contesto corrente.",
+    "example": "Tra dieci battute, il sistema sceglie quella che soddisfa più condizioni."
+  },
+  {
+    "term": "Sistema di regole di dialogo",
+    "definition": "Insieme di regole con condizioni che determinano quale battuta riprodurre in base allo stato del mondo.",
+    "example": "Il sistema seleziona 'Che brutta ferita!' se la salute è sotto il 30 %."
+  },
+  {
+    "term": "Query di dialogo",
+    "definition": "Interrogazione del sistema narrativo con informazioni sul contesto, per ottenere la battuta più adatta.",
+    "example": "Il gioco invia la query 'concetto: ferito, personaggio: guardia, luogo: ponte'."
+  },
+  {
+    "term": "Database di fatti",
+    "definition": "Archivio di informazioni sullo stato del mondo usato dai sistemi narrativi per decidere cosa dire.",
+    "example": "Il database conserva 'il giocatore ha rubato il pane' e la panettiera reagisce."
+  },
+  {
+    "term": "Memoria dei personaggi",
+    "definition": "Registro delle interazioni passate che un personaggio ricorda e utilizza nelle conversazioni future.",
+    "example": "La fornaia ricorda l'insulto di ieri e risponde freddamente."
+  },
+  {
+    "term": "Funzioni esterne",
+    "definition": "Funzioni del codice di gioco richiamabili dallo script narrativo, come aggiungere un oggetto.",
+    "example": "Dallo script Ink si richiama 'dai_oggetto(chiave)' per aggiornare l'inventario."
+  },
+  {
+    "term": "Test del grafo (graph testing)",
+    "definition": "Esecuzione automatica di percorsi per verificare che tutti i rami siano raggiungibili e non conducano a vicoli ciechi.",
+    "example": "Il test attraversa tutti i percorsi e segnala due nodi irraggiungibili."
+  },
+  {
+    "term": "Copertura dei rami",
+    "definition": "Percentuale di nodi e scelte verificati dai test, indicatore della completezza del collaudo.",
+    "example": "Dopo l'ultimo giro di test la copertura dei rami è del 93 %."
+  },
+  {
+    "term": "Piramide di Freytag",
+    "definition": "Schema drammatico in cinque fasi: esposizione, azione crescente, climax, azione discendente e catastrofe o scioglimento.",
+    "example": "La storia sale per tre capitoli fino al duello e poi scende verso la resa dei conti."
+  },
+  {
+    "term": "Curva di Fichte",
+    "definition": "Struttura che inizia in piena crisi e la fa crescere con varie crisi successive fino al climax, con poca esposizione iniziale.",
+    "example": "Il racconto parte con l'attacco al convoglio e accumula pericoli fino alla battaglia finale."
+  },
+  {
+    "term": "Cerchio della storia di Harmon",
+    "definition": "Schema in otto passi che parte da un personaggio in una zona di comfort, lo spinge in un mondo nuovo e lo riporta cambiato.",
+    "example": "L'eroina lascia il villaggio, supera prove, ottiene una spada e ritorna trasformata."
+  },
+  {
+    "term": "Kishōtenketsu (struttura in quattro atti)",
+    "definition": "Schema di origine asiatica in quattro parti: introduzione, sviluppo, svolta e conclusione, senza richiedere un conflitto centrale.",
+    "example": "Il racconto presenta una famiglia, ne mostra la giornata, introduce un evento inatteso e mostra come tutto si compone."
+  },
+  {
+    "term": "Le sette trame di Booker",
+    "definition": "Classificazione che riconduce le storie a sette schemi: vincere il mostro, dalla povertà alla ricchezza, la ricerca, viaggio e ritorno, commedia, tragedia, rinascita.",
+    "example": "Il gioco segue la ricerca: i protagonisti cercano il cristallo e superano ostacoli."
+  },
+  {
+    "term": "Funzioni di Propp",
+    "definition": "Trentuno azioni ricorrenti nelle fiabe russe individuate da Vladimir Propp, che descrivono la struttura della trama.",
+    "example": "Divieto, trasgressione, danneggiamento e ricerca compaiono nello stesso ordine nel racconto."
+  },
+  {
+    "term": "Monomito",
+    "definition": "Modello di Joseph Campbell di un viaggio dell'eroe composto da partenza, iniziazione e ritorno.",
+    "example": "Chiamata all'avventura, rifiuto, incontro con il mentore e prova fanno parte del monomito."
+  },
+  {
+    "term": "Chiamata all'avventura",
+    "definition": "Evento che spinge l'eroe fuori dalla sua vita ordinaria verso un nuovo mondo.",
+    "example": "Una lettera del padre scomparso spinge la protagonista a partire."
+  },
+  {
+    "term": "Rifiuto della chiamata",
+    "definition": "Momento in cui l'eroe esita o si oppone alla chiamata, rivelando paure e legami.",
+    "example": "Il contadino rifiuta di lasciare la fattoria finché non viene distrutta."
+  },
+  {
+    "term": "Mentore",
+    "definition": "Figura che guida l'eroe, offrendo consigli, strumenti o addestramento.",
+    "example": "Il vecchio maestro consegna il bastone e indica la strada."
+  },
+  {
+    "term": "Soglia dell'ignoto",
+    "definition": "Passaggio dall'ambiente noto a un mondo con regole nuove e rischi maggiori.",
+    "example": "Attraversando il bosco proibito il giocatore lascia il mondo conosciuto."
+  },
+  {
+    "term": "Prova suprema (ordalia)",
+    "definition": "Momento di massima crisi in cui l'eroe affronta la morte, simbolica o reale.",
+    "example": "Nella cripta il protagonista affronta il nemico più temuto."
+  },
+  {
+    "term": "Elisir (ritorno con il dono)",
+    "definition": "Elemento ottenuto dal viaggio che l'eroe porta al mondo ordinario, come conoscenza o guarigione.",
+    "example": "Torna al villaggio con l'acqua miracolosa che salva i malati."
+  },
+  {
+    "term": "Struttura in quindici battute (Save the Cat)",
+    "definition": "Schema di sceneggiatura di Blake Snyder in quindici beat, tra cui tema enunciato, catalizzatore, tutto è perduto e finale.",
+    "example": "Nell'ora più buia, il gioco usa la battuta 'tutto è perduto' del metodo."
+  },
+  {
+    "term": "Catalizzatore",
+    "definition": "Evento che sconvolge la vita del protagonista e dà inizio alla vicenda principale.",
+    "example": "La nave attaccata dai pirati è il catalizzatore del viaggio."
+  },
+  {
+    "term": "Punto di non ritorno (plot point)",
+    "definition": "Svolta che porta la storia in una nuova direzione e rende impossibile tornare indietro.",
+    "example": "Quando il ponte crolla, i protagonisti non possono più tornare nella capitale."
+  },
+  {
+    "term": "Punto medio",
+    "definition": "Evento a metà storia che cambia le regole o l'obiettivo, alzando la posta.",
+    "example": "Al centro del racconto si scopre che l'alleato è il vero nemico."
+  },
+  {
+    "term": "Tutto è perduto",
+    "definition": "Momento in cui sembra che l'eroe abbia fallito, prima della ripresa finale.",
+    "example": "Il villaggio è bruciato e il compagno è catturato."
+  },
+  {
+    "term": "Notte oscura dell'anima",
+    "definition": "Crisi emotiva dell'eroe dopo il fallimento, da cui nasce la decisione finale.",
+    "example": "Il protagonista, in lacrime, ricorda le parole del maestro e decide di riprovare."
+  },
+  {
+    "term": "Scena e seguito (scene-sequel)",
+    "definition": "Modello di Dwight Swain secondo cui l'azione (scena) è seguita da reazione e riflessione (seguito), per alternare ritmo e respiro.",
+    "example": "Dopo la battaglia, un seguito mostra i personaggi che curano le ferite e riflettono."
+  },
+  {
+    "term": "Quoziente MICE",
+    "definition": "Modello di Orson Scott Card che classifica le storie secondo ambiente, idee, personaggio ed eventi (Milieu, Idea, Character, Event).",
+    "example": "Il racconto è guidato da un enigma, dunque ha struttura di tipo 'idea'."
+  },
+  {
+    "term": "Pistola di Čechov",
+    "definition": "Principio per cui ogni elemento introdotto nella storia deve avere un ruolo successivo.",
+    "example": "La spada appesa alla parete nel primo atto verrà usata nel finale."
+  },
+  {
+    "term": "Falsa pista narrativa",
+    "definition": "Elemento inserito per depistare il pubblico, spesso in storie di mistero.",
+    "example": "Il maggiordomo che nasconde una chiave sembra colpevole, ma è innocente."
+  },
+  {
+    "term": "MacGuffin",
+    "definition": "Oggetto o obiettivo che muove la trama senza importanza intrinseca.",
+    "example": "Tutti inseguono una valigetta il cui contenuto non viene mai rivelato."
+  },
+  {
+    "term": "Colpo di scena",
+    "definition": "Cambiamento improvviso e inatteso nella trama che ribalta le aspettative.",
+    "example": "La guida si rivela essere l'assassino."
+  },
+  {
+    "term": "Deus ex machina",
+    "definition": "Soluzione improvvisa e inverosimile a un problema, che risolve la vicenda senza preparazione.",
+    "example": "Un esercito compare dal nulla e salva i protagonisti: un deus ex machina."
+  },
+  {
+    "term": "In medias res",
+    "definition": "Inizio della storia nel mezzo dell'azione, con antefatti rivelati in seguito.",
+    "example": "Il gioco comincia con la fuga da una nave in fiamme."
+  },
+  {
+    "term": "Cliffhanger",
+    "definition": "Conclusione di un episodio o capitolo in un momento di suspense che spinge a proseguire.",
+    "example": "Il capitolo finisce con la porta che si apre e un'ombra dietro."
+  },
+  {
+    "term": "Piantare e raccogliere (plant and payoff)",
+    "definition": "Tecnica di introdurre un elemento all'inizio e farlo avere effetto più tardi.",
+    "example": "Il guanto perso nel prologo permette di identificare il ladro nel finale."
+  },
+  {
+    "term": "Tre atti di Syd Field",
+    "definition": "Interpretazione della struttura in tre atti con due punti di svolta e un punto centrale, per la sceneggiatura cinematografica.",
+    "example": "Il primo punto di svolta arriva al venticinque per cento della storia."
+  },
+  {
+    "term": "Ventidue passi di Truby",
+    "definition": "Modello di narrazione di John Truby con ventidue tappe, dal difetto dell'eroe all'equilibrio nuovo.",
+    "example": "Seguendo i ventidue passi il protagonista scopre il proprio difetto morale."
+  },
+  {
+    "term": "Difetto morale",
+    "definition": "Mancanza del protagonista che danneggia gli altri e che la storia lo porta a riconoscere e affrontare.",
+    "example": "L'avarizia del mercante lo isola dai compagni."
+  },
+  {
+    "term": "Menzogna del protagonista",
+    "definition": "Convinzione errata su sé o sul mondo che guida le azioni del personaggio finché non viene superata.",
+    "example": "Pensa di dover fare tutto da solo e trascura l'aiuto degli amici."
+  },
+  {
+    "term": "Desiderio e bisogno",
+    "definition": "Ciò che il personaggio vuole consciamente contro ciò di cui ha davvero bisogno per crescere.",
+    "example": "Vuole vendetta, ma ha bisogno di perdono."
+  },
+  {
+    "term": "Arco positivo",
+    "definition": "Percorso in cui il personaggio supera un difetto e diventa migliore.",
+    "example": "Da codardo a eroe che difende il villaggio."
+  },
+  {
+    "term": "Arco negativo",
+    "definition": "Percorso in cui il personaggio peggiora, per corruzione, disillusione o caduta.",
+    "example": "Il paladino diventa tiranno per paura di perdere il potere."
+  },
+  {
+    "term": "Arco piatto",
+    "definition": "Percorso in cui il personaggio resta fedele alle proprie convinzioni e cambia il mondo intorno a sé.",
+    "example": "Il monaco non cambia idea e trasforma chi lo circonda."
+  },
+  {
+    "term": "Antieroe",
+    "definition": "Protagonista privo delle qualità tradizionali dell'eroe, spesso cinico o ambiguo.",
+    "example": "Il mercenario agisce solo per denaro ma ha un codice d'onore."
+  },
+  {
+    "term": "Controfigura (foil)",
+    "definition": "Personaggio che per contrasto mette in risalto le qualità di un altro.",
+    "example": "L'allegro scudiero fa risaltare la cupezza del cavaliere."
+  },
+  {
+    "term": "Trickster",
+    "definition": "Archetipo del furfante o burlone che sovverte l'ordine e porta cambiamento con astuzia.",
+    "example": "Il folletto inganna i guardiani e apre la porta al protagonista."
+  },
+  {
+    "term": "Guardiano della soglia",
+    "definition": "Figura che mette alla prova chi vuole entrare in un nuovo mondo.",
+    "example": "La sfinge pone un enigma e lascia passare solo chi risponde correttamente."
+  },
+  {
+    "term": "Ombra (archetipo)",
+    "definition": "Rappresentazione degli aspetti oscuri o rimossi del protagonista, spesso incarnata dall'antagonista.",
+    "example": "Il rivale ha le stesse capacità, ma le usa per scopi egoistici."
+  },
+  {
+    "term": "Doppio (doppelgänger)",
+    "definition": "Personaggio che duplica un altro, dandogli una versione parallela o opposta.",
+    "example": "Nel castello il protagonista incontra una copia di sé con ideali opposti."
+  },
+  {
+    "term": "Peripezia e agnizione",
+    "definition": "Termini di Aristotele per il capovolgimento della sorte e il riconoscimento della verità.",
+    "example": "Il re scopre di essere il figlio del nemico: peripezia e agnizione insieme."
+  },
+  {
+    "term": "Unità aristoteliche",
+    "definition": "Principi di unità di tempo, luogo e azione attribuiti alla tragedia classica.",
+    "example": "L'intera storia si svolge in un giorno, in un castello, intorno a un solo conflitto."
+  },
+  {
+    "term": "Hamartia",
+    "definition": "Errore o difetto tragico che conduce il protagonista alla rovina.",
+    "example": "La fiducia eccessiva lo porta a ignorare gli avvertimenti."
+  },
+  {
+    "term": "Hybris",
+    "definition": "Orgoglio smisurato che provoca la caduta del protagonista nella tragedia greca.",
+    "example": "Il generale sfida gli dèi e perde ogni cosa."
+  },
+  {
+    "term": "Nemesi",
+    "definition": "Forza o evento che punisce l'eccesso dell'eroe e ristabilisce l'equilibrio.",
+    "example": "Dopo il tradimento il re cade ucciso dal suo stesso esercito."
+  },
+  {
+    "term": "Coro (nella narrazione)",
+    "definition": "Voce collettiva che commenta l'azione, tradizionale nel teatro greco.",
+    "example": "I cittadini commentano gli eventi con un canto durante gli intermezzi."
+  },
+  {
+    "term": "Quarta parete",
+    "definition": "Barriera immaginaria tra il mondo narrato e il pubblico, che può essere infranta rivolgendosi al giocatore.",
+    "example": "Il personaggio guarda in camera e chiede al giocatore di non salvare."
+  },
+  {
+    "term": "Metanarrazione",
+    "definition": "Narrazione che riflette su se stessa e sul proprio carattere di finzione.",
+    "example": "Il narratore dice che la scelta serve a distrarre dal vero problema."
+  },
+  {
+    "term": "Parafrasi (dialogo)",
+    "definition": "Sintesi breve dell'opzione di risposta mostrata al giocatore, che poi il personaggio pronuncia in forma completa.",
+    "example": "La ruota mostra 'Calmarlo' e il protagonista dice una frase più articolata e rassicurante."
+  },
+  {
+    "term": "Indicatore di tono",
+    "definition": "Etichetta accanto a una risposta che ne segnala l'atteggiamento, come gentile, sarcastico o minaccioso.",
+    "example": "Il simbolo di un pugno accanto alla frase annuncia una risposta aggressiva."
+  },
+  {
+    "term": "Controllo di abilità nel dialogo",
+    "definition": "Prova basata su statistiche o dadi che decide se una frase o una persuasione riesce.",
+    "example": "Convincere la guardia richiede un controllo di Persuasione contro difficoltà 12."
+  },
+  {
+    "term": "Controllo passivo",
+    "definition": "Verifica automatica di una statistica che offre al giocatore informazioni o pensieri senza che lo richieda.",
+    "example": "Con Percezione alta il personaggio nota la cicatrice dell'ufficiale senza chiederlo."
+  },
+  {
+    "term": "Gabinetto dei pensieri",
+    "definition": "Meccanica in cui idee e convinzioni del personaggio diventano oggetti equipaggiabili che influiscono sulle statistiche, resa nota da Disco Elysium.",
+    "example": "Fissando il pensiero 'Sono un genio', il protagonista guadagna carisma ma perde empatia."
+  },
+  {
+    "term": "Opzione di silenzio",
+    "definition": "Possibilità di non rispondere, che comunica indecisione o scelta deliberata.",
+    "example": "Rimanere in silenzio davanti alla domanda dell'interrogatore irrita il sospettato."
+  },
+  {
+    "term": "Barra di affinità",
+    "definition": "Indicatore che misura il rapporto con un compagno e che cresce con le scelte gradite.",
+    "example": "La barra di affinità del guerriero sale quando il giocatore rispetta il suo codice d'onore."
+  },
+  {
+    "term": "Missione di lealtà",
+    "definition": "Incarico personale di un compagno, che permette di approfondire la sua storia e di ottenere il suo sostegno.",
+    "example": "Aiutare la maga a ritrovare il fratello sblocca una nuova abilità."
+  },
+  {
+    "term": "Bandiera di romance",
+    "definition": "Variabile che registra l'avanzamento di una relazione sentimentale e sblocca scene specifiche.",
+    "example": "La bandiera 'romance_cuoco = 3' abilita la cena nel finale."
+  },
+  {
+    "term": "Banter (scambi tra compagni)",
+    "definition": "Brevi conversazioni spontanee fra personaggi, che arricchiscono carattere e relazioni mentre si gioca.",
+    "example": "Mentre si cammina, i due mercenari discutono su chi cucina peggio."
+  },
+  {
+    "term": "Scena d'accampamento",
+    "definition": "Momento di pausa in cui i compagni parlano tra loro e con il giocatore, rafforzando i legami.",
+    "example": "Al fuoco serale la ladra racconta la sua infanzia."
+  },
+  {
+    "term": "Inquadratura e controinquadratura",
+    "definition": "Tecnica di ripresa che alterna il volto di due interlocutori durante un dialogo.",
+    "example": "Durante la discussione la camera passa dal comandante all'ambasciatore."
+  },
+  {
+    "term": "Dialogo in camera dinamica",
+    "definition": "Conversazione in cui la telecamera si sposta per seguire interlocutori e ambientazione, mantenendo il movimento.",
+    "example": "La camera circonda i due personaggi mentre litigano attorno al tavolo."
+  },
+  {
+    "term": "Gesti di accompagnamento",
+    "definition": "Movimenti del corpo che sottolineano le parole, come indicare, scuotere il capo o alzare le spalle.",
+    "example": "Il capitano indica la mappa mentre spiega il piano."
+  },
+  {
+    "term": "Espressione facciale (emotion tag)",
+    "definition": "Marcatore che associa a una riga di dialogo un'espressione specifica del personaggio.",
+    "example": "La battuta 'Non lo sapevo' ha il tag 'sorpresa'."
+  },
+  {
+    "term": "Sprite stratificato",
+    "definition": "Ritratto composto da livelli separati, come corpo, volto e accessori, combinabili per esprimere emozioni diverse.",
+    "example": "Il personaggio ha tre pose e dieci espressioni combinabili con strati."
+  },
+  {
+    "term": "Casella di testo (text box)",
+    "definition": "Riquadro dell'interfaccia che mostra il dialogo, con nome del parlante e testo.",
+    "example": "La casella sul fondo contiene il nome del personaggio in alto a sinistra."
+  },
+  {
+    "term": "Effetto macchina da scrivere",
+    "definition": "Comparsa progressiva dei caratteri del testo, che simula la velocità del parlato.",
+    "example": "Il testo appare lettera per lettera e si completa con un clic."
+  },
+  {
+    "term": "Velocità del testo",
+    "definition": "Impostazione che regola la rapidità con cui compare il testo del dialogo.",
+    "example": "Il menu consente di scegliere tra velocità lenta, media e istantanea."
+  },
+  {
+    "term": "Avanzamento automatico",
+    "definition": "Opzione che passa alla riga successiva dopo un tempo calcolato senza premere un tasto.",
+    "example": "Con l'avanzamento automatico il giocatore ascolta il doppiaggio senza premere nulla."
+  },
+  {
+    "term": "Cronologia dei dialoghi",
+    "definition": "Registro scorrevole delle battute precedenti, utile per rileggere ciò che è stato detto.",
+    "example": "Premendo il tasto 'Log' il giocatore rilegge la conversazione di ieri."
+  },
+  {
+    "term": "Salto della scena (skip)",
+    "definition": "Funzione che permette di saltare un dialogo già visto o non desiderato.",
+    "example": "Un tasto di salto accelera le scene già viste, fermandosi alle scelte."
+  },
+  {
+    "term": "Dialogo ambientale spaziale",
+    "definition": "Conversazioni tra personaggi non giocanti che si sentono solo quando il giocatore si avvicina.",
+    "example": "Passando davanti al bar si sente il barista discutere con un cliente."
+  },
+  {
+    "term": "Variante di battuta",
+    "definition": "Versione alternativa della stessa riga, usata per evitare ripetizioni evidenti.",
+    "example": "La guardia dice 'Fermo!' con sei varianti diverse a ogni incontro."
+  },
+  {
+    "term": "Battuta di rottura (interrupt)",
+    "definition": "Riga che interrompe un dialogo in corso a causa di un evento, come un attacco.",
+    "example": "Un'esplosione interrompe la spiegazione del professore a metà frase."
+  },
+  {
+    "term": "Dialogo sovrapposto",
+    "definition": "Battute parlate da più personaggi contemporaneamente, per un effetto realistico.",
+    "example": "Durante il litigio, i due si interrompono a vicenda."
+  },
+  {
+    "term": "Dialogo rivolto al giocatore",
+    "definition": "Battute in cui il personaggio parla direttamente al giocatore, rompendo la quarta parete.",
+    "example": "L'assistente virtuale chiede 'Sei ancora lì?' guardando lo schermo."
+  },
+  {
+    "term": "Conversazione a tema (topic-based)",
+    "definition": "Sistema in cui il giocatore sceglie argomenti da chiedere a un personaggio da un elenco.",
+    "example": "Il menu propone 'Domande sul delitto', 'Domande sul sindaco' e 'Addio'."
+  },
+  {
+    "term": "Obiezione e smentita",
+    "definition": "Struttura di dialogo in cui un'affermazione viene contestata con prove, tipica dei gialli.",
+    "example": "Il giocatore presenta la lettera e confuta la dichiarazione del sospettato."
+  },
+  {
+    "term": "Interrogatorio",
+    "definition": "Dialogo strutturato in cui il giocatore estrae informazioni da un personaggio con domande, prove e pressione.",
+    "example": "Nell'interrogatorio, mostrare la ricevuta fa vacillare l'alibi."
+  },
+  {
+    "term": "Meccanica di persuasione",
+    "definition": "Sistema in cui il giocatore cerca di convincere un personaggio scegliendo argomenti adatti.",
+    "example": "Il mercante cede solo se si usano argomenti legati all'onore."
+  },
+  {
+    "term": "Lingua di fantasia parlata (gibberish)",
+    "definition": "Sequenze di suoni senza significato usate per simulare una lingua sconosciuta, spesso con sottotitoli.",
+    "example": "I nani parlano in gibberish e la traduzione appare sotto."
+  },
+  {
+    "term": "Sottotitoli con nome del parlante",
+    "definition": "Testi a schermo che indicano chi parla, utili per la comprensione e l'accessibilità.",
+    "example": "La riga '[Guardia] Alt!' chiarisce da dove arriva la voce."
+  },
+  {
+    "term": "Voce fuori campo (off-screen)",
+    "definition": "Dialogo proveniente da un personaggio non visibile nell'inquadratura.",
+    "example": "La voce del capitano arriva dalla radio, senza che lo si veda."
+  },
+  {
+    "term": "Narratore dinamico",
+    "definition": "Narratore che commenta le azioni del giocatore e cambia tono secondo le scelte.",
+    "example": "Il narratore sbotta con ironia quando il giocatore ignora i suoi consigli."
+  },
+  {
+    "term": "Bibbia narrativa (story bible)",
+    "definition": "Documento di riferimento che raccoglie trama, personaggi, luoghi, regole e tono dell'opera, per mantenere la coerenza del team.",
+    "example": "La bibbia narrativa indica che nel regno la magia si paga con ricordi."
+  },
+  {
+    "term": "Bibbia dei personaggi",
+    "definition": "Raccolta di schede con carattere, storia, aspetto, voce e relazioni di ogni personaggio.",
+    "example": "La bibbia dei personaggi descrive come il capitano parla agli ufficiali e ai marinai."
+  },
+  {
+    "term": "Scheda del personaggio",
+    "definition": "Documento che riassume tratti, obiettivi, paure e abitudini di un personaggio.",
+    "example": "La scheda della ladra elenca età, passato, paure e segni particolari."
+  },
+  {
+    "term": "Pilastri narrativi",
+    "definition": "Principi guida di una storia o di un gioco, ai quali ogni scelta di scrittura deve rispondere.",
+    "example": "Uno dei pilastri è 'ogni vittoria ha un prezzo' e determina l'esito delle missioni."
+  },
+  {
+    "term": "Direttore narrativo (narrative director)",
+    "definition": "Responsabile della visione narrativa di un progetto e del coordinamento tra scrittura, design, arte e audio.",
+    "example": "Il narrative director approva ogni scena chiave e verifica che il tono sia coerente."
+  },
+  {
+    "term": "Narrative designer",
+    "definition": "Professionista che costruisce la narrazione integrandola con meccaniche, livelli e sistemi di gioco.",
+    "example": "La narrative designer decide che la fiducia con i compagni cambi il finale della missione."
+  },
+  {
+    "term": "Game writer",
+    "definition": "Scrittore specializzato nei testi e nei dialoghi dei videogiochi, a volte vincolati da spazio e variabili.",
+    "example": "Il game writer redige 800 battute da massimo 80 caratteri."
+  },
+  {
+    "term": "Sala degli sceneggiatori (writers' room)",
+    "definition": "Gruppo di autori che costruisce insieme la storia e ne discute struttura e personaggi.",
+    "example": "Nella writers' room si decide che il tradimento avverrà nel quarto capitolo."
+  },
+  {
+    "term": "Voce narrante in prima persona",
+    "definition": "Narrazione in cui il narratore usa 'io', coinvolgendo il lettore nell'esperienza del personaggio.",
+    "example": "'Aprii la porta e sentii il gelo' fa vivere la scena dal punto di vista del protagonista."
+  },
+  {
+    "term": "Seconda persona narrativa",
+    "definition": "Narrazione che si rivolge al lettore con 'tu', comune nella narrativa interattiva.",
+    "example": "'Entri nella stanza. Senti un suono' coinvolge direttamente il giocatore."
+  },
+  {
+    "term": "Terza persona limitata",
+    "definition": "Narrazione che segue un solo personaggio e ne conosce solo pensieri e percezioni.",
+    "example": "Il lettore sa solo ciò che pensa la cavaliera, non gli altri."
+  },
+  {
+    "term": "Idioletto",
+    "definition": "Modo di parlare tipico di un singolo individuo, con lessico, ritmo e abitudini proprie.",
+    "example": "Il vecchio marinaio chiude le frasi con 'come dice il mare'."
+  },
+  {
+    "term": "Tic verbale",
+    "definition": "Espressione o intercalare ricorrente che caratterizza un personaggio.",
+    "example": "La sarta dice 'insomma' ogni volta che è a disagio."
+  },
+  {
+    "term": "Registro linguistico",
+    "definition": "Livello di formalità e stile del parlato, adattato a personaggio e situazione.",
+    "example": "Il re usa un registro aulico, mentre il carrettiere parla in modo colloquiale."
+  },
+  {
+    "term": "Scambio di battute (stichomythia)",
+    "definition": "Dialogo rapido in cui i personaggi si rispondono con versi o frasi brevi e speculari.",
+    "example": "Le due sorelle si contraddicono riga per riga in un botta e risposta serrato."
+  },
+  {
+    "term": "Dialogo sul naso (on the nose)",
+    "definition": "Dialogo troppo esplicito, in cui i personaggi dicono esattamente ciò che provano, riducendo il sottotesto.",
+    "example": "'Sono triste perché mi hai tradito' è poco credibile rispetto a una frase più indiretta."
+  },
+  {
+    "term": "Informazione asimmetrica",
+    "definition": "Situazione in cui i personaggi o il pubblico sanno cose diverse, creando tensione.",
+    "example": "Il giocatore sa che il mentore è un traditore, mentre l'eroina lo ignora."
+  },
+  {
+    "term": "Scatola del mistero",
+    "definition": "Tecnica che presenta un elemento enigmatico di cui si ritarda la spiegazione, per suscitare curiosità.",
+    "example": "La porta chiusa a chiave nel sotterraneo resta un mistero fino al finale."
+  },
+  {
+    "term": "Dosaggio delle informazioni",
+    "definition": "Rilascio graduale dei dati che il pubblico deve conoscere, per mantenere interesse e comprensione.",
+    "example": "Il passato del protagonista emerge a pezzi durante cinque capitoli."
+  },
+  {
+    "term": "Escalation della posta",
+    "definition": "Aumento progressivo di ciò che si può perdere, che rende il conflitto più intenso.",
+    "example": "Da una lite tra famiglie si arriva alla guerra tra regni."
+  },
+  {
+    "term": "Ostacolo esterno e interno",
+    "definition": "Il primo proviene dal mondo, il secondo dai conflitti del personaggio.",
+    "example": "La tempesta è l'ostacolo esterno, la paura del mare quello interno."
+  },
+  {
+    "term": "Motivazione intrinseca ed estrinseca",
+    "definition": "La prima nasce dal desiderio personale, la seconda da ricompense o pressioni esterne.",
+    "example": "Il giovane aiuta il villaggio per amore (intrinseca) e per ottenere la ricompensa (estrinseca)."
+  },
+  {
+    "term": "Contraddizione del personaggio",
+    "definition": "Qualità opposte nello stesso personaggio che lo rendono complesso e credibile.",
+    "example": "Il boia è crudele con i prigionieri e tenero con i gatti."
+  },
+  {
+    "term": "Villain monologue",
+    "definition": "Discorso in cui l'antagonista spiega i propri piani o la propria filosofia, spesso criticato come cliché.",
+    "example": "Prima del duello, il tiranno racconta come ha progettato tutto."
+  },
+  {
+    "term": "Eroe riluttante",
+    "definition": "Protagonista che non desidera l'avventura e vi è trascinato dagli eventi.",
+    "example": "La contadina accetta la missione solo perché la sua casa è stata distrutta."
+  },
+  {
+    "term": "Protagonista definito e tabula rasa",
+    "definition": "Il primo ha una personalità propria; il secondo è un contenitore vuoto in cui il giocatore si riconosce.",
+    "example": "Nel gioco il protagonista è una tabula rasa, quindi non ha passato."
+  },
+  {
+    "term": "Avatar",
+    "definition": "Personaggio controllato dal giocatore come estensione di sé, spesso personalizzabile.",
+    "example": "L'avatar si crea scegliendo aspetto e nome e poi si muove nel mondo."
+  },
+  {
+    "term": "Gioco di ruolo del giocatore",
+    "definition": "Atteggiamento di chi interpreta un personaggio e fa scelte coerenti con la sua identità.",
+    "example": "Il giocatore interpreta un ladro gentiluomo e rifiuta le azioni violente."
+  },
+  {
+    "term": "Prosa viola (purple prose)",
+    "definition": "Scrittura eccessivamente ornata e ridondante che distrae dal racconto.",
+    "example": "'L'alba color rosa-aurora-d'oro abbracciò il sospirante orizzonte' è prosa viola."
+  },
+  {
+    "term": "Cinque sensi nella descrizione",
+    "definition": "Tecnica che include vista, udito, olfatto, gusto e tatto per rendere vivida una scena.",
+    "example": "Nel mercato si sentono spezie, voci, calore e il ruvido dei tappeti."
+  },
+  {
+    "term": "Verbi di percezione filtrata",
+    "definition": "Verbi come 'vedere' o 'sentire' che interpongono un filtro tra lettore e scena, da usare con parsimonia.",
+    "example": "'Vide il gatto saltare' diventa 'Il gatto saltò' per accorciare la distanza."
+  },
+  {
+    "term": "Uscita anticipata dalla scena",
+    "definition": "Tecnica di terminare una scena prima della conclusione naturale per mantenere ritmo e curiosità.",
+    "example": "Il capitolo si chiude con 'La porta si aprì' e passa alla scena successiva."
+  },
+  {
+    "term": "Gancio iniziale",
+    "definition": "Elemento nelle prime righe di un testo che cattura l'attenzione.",
+    "example": "'Il giorno in cui morii cominciò con un caffè' apre con un gancio forte."
+  },
+  {
+    "term": "Sorpresa inevitabile",
+    "definition": "Evento inatteso ma coerente con quanto stabilito, che appare ovvio solo a posteriori.",
+    "example": "Il tradimento del compagno sorprende ma è preparato da indizi."
+  },
+  {
+    "term": "Epigrafe",
+    "definition": "Breve citazione posta all'inizio di un'opera o di un capitolo, che ne sintetizza il senso.",
+    "example": "Una frase di un proverbio apre ogni capitolo."
+  },
+  {
+    "term": "Lore",
+    "definition": "Insieme di storie, miti, eventi e informazioni sul passato di un mondo narrativo, che ne arricchiscono profondità e coerenza.",
+    "example": "La lore racconta che il vulcano è un drago addormentato e il villaggio lo venera."
+  },
+  {
+    "term": "Canone",
+    "definition": "Insieme di eventi e fatti considerati ufficialmente validi all'interno di un universo narrativo.",
+    "example": "La serie di romanzi è canonica, mentre il fumetto parallelo non lo è."
+  },
+  {
+    "term": "Apocrifo",
+    "definition": "Testo o contenuto non riconosciuto come parte del canone, ma legato all'universo narrativo.",
+    "example": "Il racconto scritto dai fan è apocrifo e non influenza la storia ufficiale."
+  },
+  {
+    "term": "Gerarchia del canone",
+    "definition": "Ordine di autorevolezza tra fonti diverse di un universo, utile per risolvere contraddizioni.",
+    "example": "In caso di conflitto, il gioco prevale sul romanzo secondo la gerarchia del canone."
+  },
+  {
+    "term": "Universo espanso",
+    "definition": "Insieme di opere derivate che ampliano un mondo narrativo con nuove storie e personaggi.",
+    "example": "I fumetti e i romanzi spin-off formano l'universo espanso della saga."
+  },
+  {
+    "term": "Mondo secondario",
+    "definition": "Mondo inventato, coerente e autonomo, distinto da quello reale, secondo la definizione di Tolkien.",
+    "example": "La Terra di Mezzo è un mondo secondario con storia, lingue e leggi proprie."
+  },
+  {
+    "term": "Sub-creazione",
+    "definition": "Atto di creare un mondo secondario coerente in cui il lettore può credere mentre vi si trova.",
+    "example": "Il creatore costruisce lingue, mappe e miti per compiere una sub-creazione credibile."
+  },
+  {
+    "term": "Credibilità interna",
+    "definition": "Qualità per cui gli eventi di un mondo inventato rispettano le sue stesse regole, anche se irrealistiche.",
+    "example": "La magia ha un costo costante, quindi nessun incantesimo risolve tutto senza conseguenze."
+  },
+  {
+    "term": "Straniamento cognitivo",
+    "definition": "Effetto di spaesamento prodotto da un mondo diverso dal nostro ma logicamente plausibile, concetto di Darko Suvin.",
+    "example": "Una città governata da orologi giganti suscita straniamento cognitivo e curiosità."
+  },
+  {
+    "term": "Nuovum",
+    "definition": "Elemento innovativo di un mondo di fantascienza, come una tecnologia o un fenomeno, che orienta tutta la narrazione.",
+    "example": "Il nuovum della storia è la possibilità di vendere i propri ricordi."
+  },
+  {
+    "term": "Sistema magico rigido (hard magic)",
+    "definition": "Magia con regole chiare e limiti precisi, che il lettore capisce e può prevedere.",
+    "example": "Ogni incantesimo richiede un metallo da bruciare, e il gioco ne mostra le regole."
+  },
+  {
+    "term": "Sistema magico morbido (soft magic)",
+    "definition": "Magia misteriosa e senza regole esplicite, che ispira meraviglia ma non risolve problemi in modo prevedibile.",
+    "example": "Il mago agisce in modo imprevedibile e nessuno comprende appieno i suoi poteri."
+  },
+  {
+    "term": "Leggi di Sanderson",
+    "definition": "Principi proposti da Brandon Sanderson sulla magia: la capacità di risolvere problemi dipende da quanto il lettore ne capisce le regole, e i limiti contano più dei poteri.",
+    "example": "Seguendo la prima legge, il mago non risolve la crisi con un potere che il pubblico non conosceva."
+  },
+  {
+    "term": "Costo della magia",
+    "definition": "Prezzo che chi pratica magia deve pagare, che impone limiti e conseguenze.",
+    "example": "Ogni incantesimo consuma anni di vita del lanciatore."
+  },
+  {
+    "term": "Cosmologia",
+    "definition": "Descrizione dell'ordine dell'universo di una storia, con piani, dèi, mondi e leggi.",
+    "example": "La cosmologia comprende sette cieli sovrapposti e un abisso sotto il mondo."
+  },
+  {
+    "term": "Pantheon",
+    "definition": "Insieme di divinità di un mondo fittizio, con ruoli, relazioni e culti.",
+    "example": "Il pantheon ha dodici dèi legati a stagioni, mestieri e destino."
+  },
+  {
+    "term": "Mito di fondazione",
+    "definition": "Racconto che spiega l'origine di un popolo, di una città o del mondo.",
+    "example": "Secondo il mito di fondazione, la città nacque dove cadde una stella."
+  },
+  {
+    "term": "Evento cardine (cataclisma)",
+    "definition": "Avvenimento che divide la storia in un prima e un dopo e determina lo stato presente del mondo.",
+    "example": "Il Grande Diluvio cancellò gli antichi regni e segnò l'inizio di una nuova era."
+  },
+  {
+    "term": "Era storica",
+    "definition": "Periodo con caratteristiche proprie nella storia di un mondo, spesso delimitato da eventi cardine.",
+    "example": "Gli eventi del gioco avvengono nella Terza Era, dopo la caduta degli elfi."
+  },
+  {
+    "term": "Cronologia del mondo",
+    "definition": "Elenco ordinato degli eventi con le date, usato per mantenere la coerenza nel tempo.",
+    "example": "La cronologia mostra che la guerra è avvenuta ottant'anni prima del regno attuale."
+  },
+  {
+    "term": "Calendario fittizio",
+    "definition": "Sistema di misurazione del tempo inventato, con mesi, stagioni e festività propri.",
+    "example": "Nel calendario del regno l'anno ha dieci mesi e la festa del raccolto cade nel quarto."
+  },
+  {
+    "term": "Geopolitica fittizia",
+    "definition": "Struttura di potere, confini e rapporti tra stati di un mondo immaginario.",
+    "example": "Il regno del nord contende il passo montano al ducato del sud."
+  },
+  {
+    "term": "Toponomastica",
+    "definition": "Insieme dei nomi dei luoghi, che riflette lingue, storia e cultura di un mondo.",
+    "example": "I nomi dei villaggi in '-heim' suggeriscono l'influsso nordico."
+  },
+  {
+    "term": "Etimologia inventata",
+    "definition": "Origine fittizia di una parola o di un nome, che ne spiega il significato e la storia.",
+    "example": "Il nome 'Valdoro' deriva da 'valle d'oro' nell'antica lingua del regno."
+  },
+  {
+    "term": "Fonotattica",
+    "definition": "Insieme di regole che stabiliscono quali combinazioni di suoni sono possibili in una lingua, utile per nomi coerenti.",
+    "example": "In questa lingua non si usano consonanti doppie e le sillabe finiscono per vocale."
+  },
+  {
+    "term": "Lingua costruita (conlang)",
+    "definition": "Lingua inventata con grammatica e lessico propri, usata in opere di finzione.",
+    "example": "Il klingon è una conlang con grammatica e dizionario."
+  },
+  {
+    "term": "Sistema di scrittura inventato",
+    "definition": "Alfabeto o sistema di segni creato per un mondo fittizio.",
+    "example": "Gli elfi scrivono con rune curve che si leggono dall'alto verso il basso."
+  },
+  {
+    "term": "Bestiario",
+    "definition": "Catalogo di creature di un mondo, con descrizione, abitudini e punti deboli.",
+    "example": "Il bestiario descrive il grifone, il suo territorio e le sue prede."
+  },
+  {
+    "term": "Ecologia delle creature",
+    "definition": "Studio di come una creatura vive nell'ambiente: alimentazione, riproduzione e rapporti con altre specie.",
+    "example": "I lupi di ghiaccio cacciano di notte e migrano in autunno."
+  },
+  {
+    "term": "Casata",
+    "definition": "Famiglia nobile o dinastia con storia, stemma e rapporti con altre famiglie.",
+    "example": "La casata Valmont governa il nord da dodici generazioni."
+  },
+  {
+    "term": "Albero genealogico",
+    "definition": "Diagramma che mostra legami di parentela e discendenza, utile per intrighi e successioni.",
+    "example": "L'albero genealogico spiega perché il principe pretende il trono."
+  },
+  {
+    "term": "Sistema di titoli",
+    "definition": "Gerarchia di ruoli e onorifici in una società fittizia.",
+    "example": "Il sistema di titoli va dal cavaliere al barone, al conte, al duca."
+  },
+  {
+    "term": "Etichetta di corte",
+    "definition": "Insieme di regole di comportamento che caratterizzano un ambiente di potere.",
+    "example": "Rivolgersi alla regina senza inchino è un grave affronto."
+  },
+  {
+    "term": "Cultura materiale",
+    "definition": "Oggetti, strumenti e abitudini quotidiane che definiscono un popolo, come vestiario e cibo.",
+    "example": "I mercanti portano stoffe tinte con pigmenti rari che identificano le casate."
+  },
+  {
+    "term": "Giuramenti e imprecazioni",
+    "definition": "Frasi tipiche che esprimono rabbia o impegno e rivelano la cultura di un popolo.",
+    "example": "I nani giurano 'per la forgia profonda' e imprecano 'maledetta brace'."
+  },
+  {
+    "term": "Proverbi inventati",
+    "definition": "Detti popolari creati per un mondo fittizio, che ne comunicano valori e saggezza.",
+    "example": "Il proverbio 'chi corre sul ghiaccio sogna l'acqua' avverte contro l'imprudenza."
+  },
+  {
+    "term": "Leggenda locale",
+    "definition": "Racconto tradizionale legato a un luogo, che mescola storia e fantasia.",
+    "example": "Si dice che il lago nasconda la città sommersa degli antichi re."
+  },
+  {
+    "term": "Folklore del mondo",
+    "definition": "Insieme di credenze, riti e storie popolari di un popolo fittizio.",
+    "example": "Gli abitanti appendono ferro sulle porte per tenere lontani gli spiriti del bosco."
+  },
+  {
+    "term": "Tecnologia e magia",
+    "definition": "Rapporto tra mezzi tecnici e poteri magici in un mondo, che ne modella società e conflitti.",
+    "example": "Nella città, treni a vapore funzionano grazie a cristalli incantati."
+  },
+  {
+    "term": "Iceberg culturale",
+    "definition": "Idea per cui gran parte della cultura di un popolo è nascosta sotto i comportamenti visibili.",
+    "example": "Il rituale del saluto mostra solo una parte di un sistema di rispetto più profondo."
+  },
+  {
+    "term": "Lore dump",
+    "definition": "Blocco di informazioni sul mondo fornito in modo indigesto, che interrompe il ritmo.",
+    "example": "Il vecchio racconta venti minuti di storia del regno in una sola scena."
+  },
+  {
+    "term": "Rete di fazioni (faction web)",
+    "definition": "Diagramma di relazioni di alleanza, rivalità e dipendenza tra le fazioni di un mondo.",
+    "example": "Il diagramma mostra che i mercanti sono alleati dei pirati ma nemici del clero."
+  },
+  {
+    "term": "Sistema di caste",
+    "definition": "Struttura sociale rigida che divide la popolazione in gruppi gerarchici ereditari.",
+    "example": "Gli intoccabili possono vivere solo fuori dalle mura."
+  },
+  {
+    "term": "Dissonanza ludonarrativa",
+    "definition": "Contrasto tra ciò che la storia racconta e ciò che le meccaniche incoraggiano a fare, termine introdotto da Clint Hocking.",
+    "example": "Il protagonista è un padre afflitto, ma il gioco premia massacri senza conseguenze: è dissonanza ludonarrativa."
+  },
+  {
+    "term": "Armonia ludonarrativa",
+    "definition": "Coerenza tra ciò che la storia comunica e ciò che le regole del gioco fanno sperimentare.",
+    "example": "Un gioco sul peso del lutto rallenta il movimento del personaggio, rafforzando il racconto."
+  },
+  {
+    "term": "Scelta e conseguenza",
+    "definition": "Struttura in cui ogni decisione importante ha effetti visibili sulla storia o sul mondo.",
+    "example": "Aver risparmiato il ladro porta, due capitoli dopo, al suo aiuto."
+  },
+  {
+    "term": "Effetto farfalla",
+    "definition": "Meccanica in cui piccole scelte iniziali producono effetti sproporzionati più avanti.",
+    "example": "Lasciare una finestra aperta cambia chi entra nella casa la notte della festa."
+  },
+  {
+    "term": "Conseguenza distribuita",
+    "definition": "Effetto di una scelta spalmato su più scene e non concentrato in un solo momento.",
+    "example": "La bugia al sindaco peggiora i rapporti in tre diversi episodi."
+  },
+  {
+    "term": "Importazione del salvataggio",
+    "definition": "Funzione che trasferisce le scelte di un capitolo o di un gioco precedente nel successivo.",
+    "example": "Il secondo titolo legge il salvataggio del primo e ricorda chi è stato salvato."
+  },
+  {
+    "term": "Stato carry-over",
+    "definition": "Insieme di dati narrativi che si mantengono da una sessione, capitolo o titolo al successivo.",
+    "example": "La reputazione guadagnata a Nord influenza la fiducia degli abitanti al Sud."
+  },
+  {
+    "term": "Registro delle scelte (ledger)",
+    "definition": "Elenco in cui si annotano le decisioni del giocatore per poter fare riferimento ad esse in seguito.",
+    "example": "Il registro segna 'ha mentito al re' e 'ha salvato il bambino'."
+  },
+  {
+    "term": "Opzione sfumata (grey choice)",
+    "definition": "Scelta senza una soluzione chiaramente giusta, che costringe a pesare valori in conflitto.",
+    "example": "Salvare il villaggio costa la vita al compagno: nessuna scelta è davvero buona."
+  },
+  {
+    "term": "Dilemma del carrello",
+    "definition": "Esperimento mentale su sacrificare una vita per salvarne di più, citato nei giochi morali.",
+    "example": "Il giocatore decide se azionare la leva che salva cinque prigionieri ma uccide un innocente."
+  },
+  {
+    "term": "Sistema di moralità binario",
+    "definition": "Sistema che misura le scelte come buone o cattive, con un punteggio unico.",
+    "example": "Ogni azione aumenta o diminuisce il valore di onore."
+  },
+  {
+    "term": "Karma",
+    "definition": "Misura numerica della bontà o malvagità accumulata dalle azioni del giocatore.",
+    "example": "Con karma alto, i cittadini accolgono il protagonista con doni."
+  },
+  {
+    "term": "Paragon e Renegade",
+    "definition": "Due assi morali indipendenti, resi noti da Mass Effect, che misurano atteggiamento diplomatico e aggressivo.",
+    "example": "Il giocatore può avere alti valori in entrambi gli assi, scegliendo risposte miste."
+  },
+  {
+    "term": "Allineamento a due assi",
+    "definition": "Sistema che classifica i personaggi in base a due dimensioni, come legge-caos e bene-male.",
+    "example": "Il paladino è legale buono, il ladro caotico neutrale."
+  },
+  {
+    "term": "Moralità situazionale",
+    "definition": "Approccio in cui il valore delle scelte dipende dal contesto, non da un punteggio fisso.",
+    "example": "Rubare per sfamare un bambino è giudicato diversamente da rubare per avidità."
+  },
+  {
+    "term": "Paralisi della scelta",
+    "definition": "Difficoltà a decidere dovuta a troppe opzioni o a conseguenze incerte, che frustra il giocatore.",
+    "example": "Con otto risposte, quasi tutte simili, il giocatore esita e rimanda la decisione."
+  },
+  {
+    "term": "Scelta proclamata (telegraphed choice)",
+    "definition": "Decisione importante segnalata al giocatore prima che la prenda, per renderla consapevole.",
+    "example": "Un messaggio dice 'Questa scelta cambierà il destino di Elara' e lo evidenzia."
+  },
+  {
+    "term": "Messaggio di ricordo (‘X se ne ricorderà’)",
+    "definition": "Avviso che informa il giocatore che un personaggio ricorderà una sua azione, usato per segnalare effetti futuri.",
+    "example": "La notifica 'La guardia se ne ricorderà' compare dopo l'insulto."
+  },
+  {
+    "term": "Scelta con tempo limite",
+    "definition": "Decisione che deve essere presa entro un limite, che simula la pressione emotiva.",
+    "example": "Una barra di cinque secondi scorre mentre si decide se salvare l'amico."
+  },
+  {
+    "term": "Scelta di personalità (flavor choice)",
+    "definition": "Opzione che cambia il modo di dire qualcosa senza alterare gli eventi, per esprimere carattere.",
+    "example": "Tutte le risposte portano alla stessa scena, ma mostrano tre toni diversi."
+  },
+  {
+    "term": "Scelta di contenuto",
+    "definition": "Opzione che modifica realmente gli eventi o i personaggi coinvolti nella storia.",
+    "example": "Scegliere quale compagno salvare cambia chi appare nel finale."
+  },
+  {
+    "term": "Scelta di accesso (access choice)",
+    "definition": "Opzione che determina quali scene o luoghi saranno disponibili in seguito.",
+    "example": "Parlare con il fabbro apre la strada verso la miniera."
+  },
+  {
+    "term": "Riconoscimento della scelta",
+    "definition": "Segnale con cui il gioco mostra al giocatore che la sua decisione è stata notata, anche se non cambia la trama.",
+    "example": "Il personaggio commenta 'Hai preferito il silenzio, eh?' dopo che il giocatore non ha risposto."
+  },
+  {
+    "term": "Voce interiore",
+    "definition": "Pensieri del protagonista mostrati come testo o voce, che commentano ciò che accade e lo guidano.",
+    "example": "La voce interiore del detective sussurra 'Qualcosa non torna' davanti alla finestra rotta."
+  },
+  {
+    "term": "Scelta di identità",
+    "definition": "Decisione che definisce chi è il personaggio, come origine, genere o passato.",
+    "example": "All'inizio si sceglie tra esiliato, soldato o mercante, e ciò cambia il prologo."
+  },
+  {
+    "term": "Origine del personaggio (origin story)",
+    "definition": "Prologo personalizzato che spiega da dove viene il protagonista e influenza il resto del gioco.",
+    "example": "Chi sceglie l'origine nobile ha accesso a dialoghi di corte."
+  },
+  {
+    "term": "Tratto di personalità (trait)",
+    "definition": "Caratteristica che il personaggio possiede e che sblocca opzioni di dialogo o reazioni.",
+    "example": "Il tratto 'Sospettoso' fa comparire domande più dirette."
+  },
+  {
+    "term": "Esito di fallimento interessante",
+    "definition": "Principio per cui un fallimento in una prova apre una nuova situazione narrativa anziché fermare la storia.",
+    "example": "Il tentativo di scasso fallisce, e arriva la guardia che offre un patto."
+  },
+  {
+    "term": "Scelta forzata (forced choice)",
+    "definition": "Decisione che il giocatore è obbligato a prendere, senza possibilità di evitarla.",
+    "example": "Per proseguire bisogna scegliere se salvare il fratello o la città."
+  },
+  {
+    "term": "Drama manager",
+    "definition": "Componente che osserva la partita e interviene sugli eventi per dare alla storia un andamento drammatico, come in Façade.",
+    "example": "Il drama manager nota che il litigio non decolla e fa entrare un personaggio che alza la tensione."
+  },
+  {
+    "term": "Gestione dei beat (beat-based)",
+    "definition": "Approccio in cui la storia è composta da piccoli beat autonomi scelti dal sistema in base allo stato del dialogo.",
+    "example": "Il sistema alterna beat di imbarazzo e di accusa in base alle frasi del giocatore."
+  },
+  {
+    "term": "Sistema Nemesis",
+    "definition": "Meccanica che genera nemici con nome e storia a partire dagli scontri con il giocatore, che ricordano vittorie e sconfitte.",
+    "example": "L'orco che ti ha ucciso viene promosso capitano e ti accoglie citando la tua sconfitta."
+  },
+  {
+    "term": "Narratore automatico (storyteller)",
+    "definition": "Sistema di eventi casuali pilotato da un modello di tensione, come quello di RimWorld.",
+    "example": "Il narratore Cassandra invia raid a intervalli crescenti, alternati a periodi di calma."
+  },
+  {
+    "term": "Fisica sociale (social physics)",
+    "definition": "Insieme di regole che modellano come azioni sociali cambiano relazioni e stati dei personaggi, come in Prom Week.",
+    "example": "Se si offende una persona davanti agli amici, la regola riduce affinità con tutti loro."
+  },
+  {
+    "term": "Comme il Faut",
+    "definition": "Motore di regole sociali usato per far reagire i personaggi ad atti sociali secondo norme culturali.",
+    "example": "Un personaggio evita di insultare un superiore perché la regola sociale lo scoraggia."
+  },
+  {
+    "term": "Volontà (volition)",
+    "definition": "Valore che indica quanto un personaggio desideri compiere una certa azione sociale in un dato momento.",
+    "example": "La volontà di consolare l'amico è alta perché l'affinità è forte."
+  },
+  {
+    "term": "Reti di relazioni tra PNG",
+    "definition": "Grafo di legami di amicizia, rivalità e dipendenza tra personaggi non giocanti, che guida comportamenti e storie.",
+    "example": "Il grafo mostra che il fabbro odia il capitano e ama la sorella del sindaco."
+  },
+  {
+    "term": "Propagazione di dicerie",
+    "definition": "Sistema in cui le informazioni si diffondono tra personaggi con ritardo, distorsioni e fiducia diversa.",
+    "example": "La voce del furto passa dalla panettiera al macellaio e arriva alle guardie con dettagli sbagliati."
+  },
+  {
+    "term": "Memoria sociale",
+    "definition": "Registro delle azioni del giocatore osservate o udite dagli altri personaggi, che condiziona le loro reazioni.",
+    "example": "I testimoni dell'aggressione ricordano il volto e rifiutano di commerciare."
+  },
+  {
+    "term": "Bisogni e motivazioni (needs system)",
+    "definition": "Sistema in cui i personaggi hanno bisogni di base e agiscono per soddisfarli, come in The Sims.",
+    "example": "La fame spinge il fornaio ad aprire presto, la noia lo porta in taverna."
+  },
+  {
+    "term": "Intelligenza artificiale a utilità",
+    "definition": "Metodo in cui l'agente sceglie l'azione con il punteggio di utilità più alto in base a più fattori.",
+    "example": "La guardia valuta 'inseguire' e 'avvisare' e sceglie la seconda perché il giocatore è lontano."
+  },
+  {
+    "term": "Pianificazione narrativa",
+    "definition": "Uso di algoritmi di pianificazione per costruire sequenze di eventi coerenti verso un obiettivo narrativo.",
+    "example": "Il pianificatore compone 'rapire principessa, inseguire, liberare' rispettando precondizioni."
+  },
+  {
+    "term": "Pianificazione gerarchica (HTN)",
+    "definition": "Metodo che scompone obiettivi complessi in compiti più semplici ordinati.",
+    "example": "Il compito 'vendicare il padre' si scompone in 'trovare il colpevole' e 'sfidarlo'."
+  },
+  {
+    "term": "Narrativa centrata sull'autore",
+    "definition": "Modello in cui il sistema segue una struttura predefinita dall'autore e adatta gli eventi.",
+    "example": "Il sistema impone che il tradimento avvenga al terzo atto."
+  },
+  {
+    "term": "Narrativa centrata sui personaggi",
+    "definition": "Modello in cui la storia emerge dalle decisioni autonome dei personaggi simulati.",
+    "example": "I personaggi agiscono secondo obiettivi propri e le loro scelte formano il racconto."
+  },
+  {
+    "term": "Gestore di esperienza (experience manager)",
+    "definition": "Sistema che adatta ritmo e contenuti all'esperienza che si vuole far vivere al giocatore.",
+    "example": "Il gestore riduce i nemici quando il giocatore è stanco e propone una scena narrativa."
+  },
+  {
+    "term": "Sandbox narrativo",
+    "definition": "Ambiente in cui il giocatore genera storie sue tramite azioni libere in un mondo simulato.",
+    "example": "In una colonia, un incendio e una carestia producono una storia di sopravvivenza."
+  },
+  {
+    "term": "Cronaca dei fatti (chronicle)",
+    "definition": "Registro generato dal gioco che racconta in forma testuale gli eventi accaduti nella simulazione.",
+    "example": "Dopo cento anni, la cronaca descrive la caduta della fortezza e i suoi eroi."
+  },
+  {
+    "term": "Leggende generate (legends mode)",
+    "definition": "Storia del mondo prodotta dalla simulazione, con personaggi, eventi e artefatti consultabili.",
+    "example": "La modalità leggende mostra che una nana ha ucciso un drago prima del gioco."
+  },
+  {
+    "term": "Tracery",
+    "definition": "Libreria per generare testi tramite grammatiche con simboli sostituibili.",
+    "example": "Con Tracery si compone il nome di una taverna combinando animale e colore."
+  },
+  {
+    "term": "Grammatica context-free",
+    "definition": "Insieme di regole che sostituiscono simboli con sequenze, usato per generare frasi o storie.",
+    "example": "La regola 'storia → eroe cerca oggetto in luogo' produce migliaia di varianti."
+  },
+  {
+    "term": "Testo templato",
+    "definition": "Frasi con segnaposto sostituiti con valori durante il gioco, per adattare il testo al contesto.",
+    "example": "La frase 'Il {nemico} ti attacca vicino a {luogo}' si completa con 'lupo' e 'ponte'."
+  },
+  {
+    "term": "Catene di Markov per il testo",
+    "definition": "Generazione di sequenze di parole in cui ogni parola dipende dalle precedenti.",
+    "example": "Il generatore di nomi usa Markov per combinare sillabe plausibili."
+  },
+  {
+    "term": "Generazione di nomi",
+    "definition": "Creazione automatica di nomi coerenti con la cultura di un mondo fittizio.",
+    "example": "Un generatore crea nomi nani con suffisso '-grim' e nomi elfici con vocali lunghe."
+  },
+  {
+    "term": "Generatore di missioni",
+    "definition": "Sistema che compone incarichi combinando obiettivo, bersaglio, luogo e ricompensa.",
+    "example": "Il generatore produce 'recupera il carico rubato nella palude' con ricompensa di 50 monete."
+  },
+  {
+    "term": "Quest madre e figlie",
+    "definition": "Struttura in cui una missione principale genera sotto-missioni coerenti con essa.",
+    "example": "Per aprire il portone bisogna trovare tre sigilli, ognuno in una missione secondaria."
+  },
+  {
+    "term": "Modello di tensione",
+    "definition": "Funzione che stima il livello di pressione narrativa e guida la generazione di eventi.",
+    "example": "Quando la tensione scende sotto 30, il modello aggiunge un evento di allarme."
+  },
+  {
+    "term": "Contenuto generato da modelli linguistici",
+    "definition": "Testi creati da modelli di linguaggio durante il gioco, come dialoghi aperti con personaggi non giocanti.",
+    "example": "Il fabbro risponde a qualsiasi domanda con un modello linguistico, mantenendo il suo carattere."
+  },
+  {
+    "term": "Prompt del personaggio",
+    "definition": "Istruzioni date a un modello linguistico per far parlare un personaggio in modo coerente con la sua identità.",
+    "example": "Il prompt descrive l'oste come cordiale, pettegolo e ignaro di magia."
+  },
+  {
+    "term": "Guardrail narrativo",
+    "definition": "Vincoli che impediscono a un sistema generativo di contraddire il canone o produrre contenuti inadatti.",
+    "example": "Il sistema vieta al fabbro di rivelare il finale o di usare termini moderni."
+  },
+  {
+    "term": "Memoria a lungo termine del personaggio",
+    "definition": "Archivio delle conversazioni passate che un personaggio generativo usa per mantenere coerenza.",
+    "example": "La locandiera ricorda che il giocatore le ha promesso un favore due sere fa."
+  },
+  {
+    "term": "Recupero di lore (RAG narrativo)",
+    "definition": "Tecnica che fornisce al modello i documenti di lore pertinenti prima della risposta, per evitare errori.",
+    "example": "Alla domanda sul regno, il sistema recupera la cronologia e la inserisce nel contesto."
+  },
+  {
+    "term": "Allucinazione narrativa",
+    "definition": "Errore in cui un sistema generativo inventa fatti non coerenti con il mondo di gioco.",
+    "example": "Il personaggio cita una città inesistente, rompendo la coerenza del mondo."
+  },
+  {
+    "term": "Modello di giocatore",
+    "definition": "Rappresentazione delle preferenze e dello stile di chi gioca, usata per adattare l'esperienza.",
+    "example": "Il modello indica che il giocatore preferisce dialoghi lunghi e il sistema li propone."
+  },
+  {
+    "term": "Eventi sistemici",
+    "definition": "Eventi originati dall'interazione di regole del mondo, non da script prefissati.",
+    "example": "Un incendio si propaga ai magazzini grazie alle regole fisiche e crea una crisi inattesa."
+  },
+  {
+    "term": "Kit di localizzazione",
+    "definition": "Pacchetto con testi, contesto, glossari, immagini e istruzioni fornito ai traduttori per tradurre correttamente.",
+    "example": "Il kit include il file delle stringhe, le immagini delle scene e la guida di stile."
+  },
+  {
+    "term": "Contesto per traduttori",
+    "definition": "Informazioni su chi parla, a chi e con quale tono, necessarie per tradurre una battuta in modo appropriato.",
+    "example": "La nota 'dice la madre al figlio, sarcastico' evita una traduzione troppo seria."
+  },
+  {
+    "term": "Identificatore di stringa (string ID)",
+    "definition": "Codice univoco che collega una riga di testo del gioco alla sua traduzione nei diversi file.",
+    "example": "La battuta della locandiera ha ID 'TAV_001_GREET' in ogni lingua."
+  },
+  {
+    "term": "Pluralizzazione",
+    "definition": "Gestione delle forme plurali di un testo, che variano tra le lingue.",
+    "example": "'1 moneta' e '5 monete' richiedono forme diverse che la libreria seleziona."
+  },
+  {
+    "term": "Variabile di testo (placeholder)",
+    "definition": "Segnaposto come {nome} sostituito a runtime, che deve restare intatto nella traduzione.",
+    "example": "La stringa 'Ciao {nome}!' non deve essere modificata nel segnaposto."
+  },
+  {
+    "term": "Accordo grammaticale dinamico",
+    "definition": "Adattamento di articoli, aggettivi e verbi a valori inseriti dinamicamente, come genere e numero.",
+    "example": "'Hai trovato {oggetto}' diventa 'una spada' o 'un'ascia' in base al genere."
+  },
+  {
+    "term": "Genere del protagonista",
+    "definition": "Variabile che indica come il personaggio è identificato, usata per adattare il testo nelle lingue con genere grammaticale.",
+    "example": "La frase 'Sei stanco/a' cambia in base alla variabile di genere."
+  },
+  {
+    "term": "Glossario terminologico (termbase)",
+    "definition": "Elenco di termini approvati e traduzioni uniformi, usato per coerenza fra traduttori.",
+    "example": "Il termine 'Cristallo di Soglia' viene sempre tradotto allo stesso modo."
+  },
+  {
+    "term": "Guida di stile di traduzione",
+    "definition": "Documento con regole su registro, punteggiatura, nomi e adattamenti da seguire nelle lingue di arrivo.",
+    "example": "La guida prescrive di dare del tu ai compagni e del lei ai nobili."
+  },
+  {
+    "term": "Transcreazione",
+    "definition": "Adattamento creativo di un testo che ne conserva effetto ed emozione, anche se si discosta dalla lettera.",
+    "example": "Un gioco di parole inglese viene riscritto con un altro in italiano."
+  },
+  {
+    "term": "Adattamento culturale",
+    "definition": "Modifica di riferimenti, simboli o battute per renderli comprensibili e appropriati in un'altra cultura.",
+    "example": "Una festa legata a una tradizione locale viene sostituita con una equivalente."
+  },
+  {
+    "term": "Pseudo-localizzazione",
+    "definition": "Test in cui i testi vengono sostituiti con versioni allungate e con caratteri speciali per scoprire problemi di interfaccia.",
+    "example": "Con la pseudo-localizzazione, 'Salva' diventa '[Ṡàlvà xxxx]' e rivela troncamenti."
+  },
+  {
+    "term": "Troncamento del testo",
+    "definition": "Taglio di una stringa che non entra nello spazio disponibile, causato da traduzioni più lunghe.",
+    "example": "'Impostazioni avanzate' viene troncato in 'Impostazioni avan...'."
+  },
+  {
+    "term": "Caratteri speciali e codifica",
+    "definition": "Gestione di lettere accentate, alfabeti non latini e simboli, tramite codifiche come UTF-8.",
+    "example": "Il nome 'Łukasz' viene mostrato correttamente grazie alla codifica UTF-8."
+  },
+  {
+    "term": "Direzione di scrittura (RTL)",
+    "definition": "Scrittura da destra a sinistra, come in arabo ed ebraico, che richiede adattamento dell'interfaccia.",
+    "example": "Nelle lingue RTL, i dialoghi e i pulsanti si specchiano."
+  },
+  {
+    "term": "Font per più lingue",
+    "definition": "Caratteri che supportano gli alfabeti necessari per tutte le lingue del gioco.",
+    "example": "Un font con glifi cinesi e cirillici evita caselle vuote."
+  },
+  {
+    "term": "Sincronia labiale per lingue diverse",
+    "definition": "Adattamento di animazioni o testi affinché il movimento della bocca corrisponda alla lingua doppiata.",
+    "example": "Il motore genera i visemi dal file audio di ogni lingua."
+  },
+  {
+    "term": "Doppiaggio di localizzazione",
+    "definition": "Registrazione delle voci in altre lingue, con casting, direzione e adattamento dei testi.",
+    "example": "Il doppiaggio italiano usa gli stessi tagli e le stesse pause dell'originale."
+  },
+  {
+    "term": "Script di doppiaggio con indicazioni",
+    "definition": "Copione con battute, contesto, emozioni e durata, usato nelle sessioni di registrazione.",
+    "example": "La riga 'Sussurrato, preoccupato' guida l'attore."
+  },
+  {
+    "term": "Casting vocale",
+    "definition": "Selezione degli attori che daranno voce ai personaggi, in base al timbro e alla capacità di interpretazione.",
+    "example": "Il casting cerca una voce profonda e calda per il vecchio capitano."
+  },
+  {
+    "term": "Direzione delle voci",
+    "definition": "Guida degli attori in sessione per ottenere l'interpretazione e il tono desiderati.",
+    "example": "La direttrice chiede di ripetere la battuta con più paura."
+  },
+  {
+    "term": "Take e ripresa vocale",
+    "definition": "Singola registrazione di una battuta, di cui si sceglie la migliore per il montaggio.",
+    "example": "Per la frase del boss si registrano sette take e si sceglie il quarto."
+  },
+  {
+    "term": "Montaggio dei dialoghi",
+    "definition": "Pulizia, taglio e allineamento delle registrazioni per consegnarle al motore.",
+    "example": "Il montatore elimina i respiri e unisce i take migliori."
+  },
+  {
+    "term": "Blocco della sceneggiatura (script lock)",
+    "definition": "Momento in cui il testo diventa definitivo e non si modifica più senza motivi gravi.",
+    "example": "Dopo il lock dello script, ogni cambio richiede nuova registrazione."
+  },
+  {
+    "term": "Aggiornamento incrementale delle traduzioni",
+    "definition": "Modifica solo delle stringhe cambiate, senza dover ritradurre l'intero testo.",
+    "example": "Solo le 120 righe modificate vengono inviate al traduttore."
+  },
+  {
+    "term": "Memoria di traduzione (TM)",
+    "definition": "Archivio di frasi tradotte riutilizzabili, che riduce costi e incoerenze.",
+    "example": "La frase 'Salva la partita' compare in venti punti ed è tradotta una volta."
+  },
+  {
+    "term": "Strumento CAT",
+    "definition": "Software di traduzione assistita che usa memorie, glossari e controlli di qualità.",
+    "example": "Il traduttore lavora in uno strumento CAT che propone corrispondenze note."
+  },
+  {
+    "term": "Controllo linguistico (LQA)",
+    "definition": "Verifica della qualità della traduzione nel gioco, per trovare errori di testo, contesto e interfaccia.",
+    "example": "Durante l'LQA un tester nota che 'Open' è stato tradotto come 'Aperto' invece di 'Apri'."
+  },
+  {
+    "term": "Segnalazione di errore linguistico",
+    "definition": "Rapporto che descrive un problema di traduzione, con schermata, ID e correzione proposta.",
+    "example": "La segnalazione indica 'ID MENU_012: traduzione troncata'."
+  },
+  {
+    "term": "Collaudo narrativo (narrative QA)",
+    "definition": "Verifica della coerenza di storia, variabili e dialoghi in tutti i percorsi del gioco.",
+    "example": "Il collaudo scopre che un personaggio morto compare in una scena finale."
+  },
+  {
+    "term": "Test di percorso completo",
+    "definition": "Esecuzione di tutti i rami della storia per verificare l'assenza di errori e vicoli ciechi.",
+    "example": "Il tester segue ogni finale per controllare che le condizioni siano rispettate."
+  },
+  {
+    "term": "Test di regressione dei dialoghi",
+    "definition": "Ripetizione di prove sui dialoghi dopo una modifica, per controllare che nulla si sia rotto.",
+    "example": "Dopo aver cambiato un flag, si ripete la conversazione con il capitano."
+  },
+  {
+    "term": "Tester di continuità",
+    "definition": "Persona incaricata di individuare contraddizioni di trama, nomi e cronologia.",
+    "example": "La tester nota che il personaggio cambia colore degli occhi tra due capitoli."
+  },
+  {
+    "term": "Foglio di continuità",
+    "definition": "Documento che registra i dettagli di personaggi, luoghi e oggetti per controllare la coerenza.",
+    "example": "Il foglio indica che la collana appare solo dal capitolo tre."
+  },
+  {
+    "term": "Debug narrativo",
+    "definition": "Strumenti che permettono di vedere variabili e nodi attivi per capire perché una scena appare o no.",
+    "example": "Il debug mostra che la scena non compare perché 'fiducia' è 2 invece di 3."
+  },
+  {
+    "term": "Console di cheat narrativa",
+    "definition": "Comandi di sviluppo per impostare variabili e saltare a nodi di storia, utile ai test.",
+    "example": "Il comando 'set fiducia 5' porta subito al dialogo avanzato."
+  },
+  {
+    "term": "Salto a capitolo (chapter select)",
+    "definition": "Funzione di debug o di gioco che permette di iniziare da un capitolo scelto.",
+    "example": "Il tester salta al capitolo 6 con le variabili del finale buono."
+  },
+  {
+    "term": "Documento di consegna narrativa",
+    "definition": "Pacchetto di testi, note e indicazioni consegnati al team per l'implementazione.",
+    "example": "Il documento di consegna elenca le scene, i trigger e le variabili."
+  },
+  {
+    "term": "Revisione editoriale",
+    "definition": "Controllo del testo da parte di un editor per stile, coerenza e correttezza.",
+    "example": "L'editor corregge ripetizioni e incoerenze nei dialoghi."
+  },
+  {
+    "term": "Revisione di sensibilità (sensitivity read)",
+    "definition": "Lettura da parte di persone competenti per individuare stereotipi o rappresentazioni dannose.",
+    "example": "Una lettrice esperta segnala frasi che banalizzano un tema delicato."
+  },
+  {
+    "term": "Avvisi sui contenuti",
+    "definition": "Informazioni sul tipo di contenuti sensibili presenti, offerte prima o durante il gioco.",
+    "example": "Prima del capitolo compare un avviso su violenza e perdita."
+  },
+  {
+    "term": "Modalità di contenuto attenuato",
+    "definition": "Opzione che riduce o sostituisce scene intense per permettere di giocare con più comfort.",
+    "example": "Con la modalità attenuata, la scena di tortura è mostrata solo con il suono."
+  },
+  {
+    "term": "Classificazione per età (rating)",
+    "definition": "Valutazione ufficiale dell'adeguatezza dei contenuti per fasce di età, come PEGI.",
+    "example": "Il gioco riceve PEGI 16 per la violenza e il linguaggio."
+  },
+  {
+    "term": "Foglio di battute (barks sheet)",
+    "definition": "Elenco di righe brevi per situazioni ricorrenti, con condizioni e varianti.",
+    "example": "Il foglio contiene dodici barks per 'vede il giocatore' della guardia."
+  },
+  {
+    "term": "Pipeline di consegna testi",
+    "definition": "Flusso con cui i testi passano da scrittura a revisione, traduzione, implementazione e test.",
+    "example": "Il flusso prevede scrittura, review, import nel motore, traduzione e LQA."
+  },
+  {
+    "term": "Stato della riga (draft, approved, recorded)",
+    "definition": "Etichetta che indica a che punto è una riga di dialogo nel processo di produzione.",
+    "example": "La battuta passa da 'draft' a 'approved' e poi a 'recorded'."
+  },
+  {
+    "term": "Integrazione di sottotitoli",
+    "definition": "Collegamento tra audio, testo e tempi per mostrare i sottotitoli sincronizzati.",
+    "example": "Ogni riga ha tempo di inizio e fine per comparire a schermo."
+  },
+  {
+    "term": "Narratologia",
+    "definition": "Disciplina che studia struttura, tecniche e funzione delle narrazioni, indipendentemente dal mezzo.",
+    "example": "La narratologia analizza come un videogioco ordina gli eventi e chi li racconta."
+  },
+  {
+    "term": "Fabula e intreccio",
+    "definition": "La fabula è la sequenza cronologica degli eventi, l'intreccio è l'ordine in cui il racconto li presenta.",
+    "example": "Nella fabula il delitto precede la fuga, ma nell'intreccio si parte dalla fuga."
+  },
+  {
+    "term": "Storia, racconto e narrazione (Genette)",
+    "definition": "Tre livelli di Gérard Genette: il contenuto narrato, il testo e l'atto di narrare.",
+    "example": "Nel gioco, la storia è il fatto, il racconto è la sequenza di scene, la narrazione l'atto del narratore."
+  },
+  {
+    "term": "Analessi e prolessi",
+    "definition": "Termini di Genette per salti indietro e in avanti nel tempo del racconto.",
+    "example": "Una scena di infanzia inserita nel capitolo 5 è un'analessi."
+  },
+  {
+    "term": "Durata narrativa",
+    "definition": "Rapporto tra il tempo della storia e quello del racconto, che può essere sommario, scena, pausa o ellissi.",
+    "example": "Tre anni di viaggio sono narrati con una frase: un sommario."
+  },
+  {
+    "term": "Frequenza narrativa",
+    "definition": "Numero di volte che un evento è raccontato rispetto a quante volte accade.",
+    "example": "Lo stesso omicidio è raccontato da tre personaggi: frequenza ripetitiva."
+  },
+  {
+    "term": "Focalizzazione zero, interna ed esterna",
+    "definition": "Tre modi di presentare le informazioni: narratore onnisciente, limitato a un personaggio o limitato a ciò che si osserva.",
+    "example": "In focalizzazione esterna il testo descrive solo gesti e parole."
+  },
+  {
+    "term": "Metalessi",
+    "definition": "Violazione del confine tra livelli narrativi, ad esempio quando un personaggio si rivolge al lettore.",
+    "example": "Il narratore entra nella storia e discute con i personaggi."
+  },
+  {
+    "term": "Livelli narrativi",
+    "definition": "Distinzione tra racconto principale e racconti inseriti in esso, ognuno con un proprio narratore.",
+    "example": "Nel racconto della locandiera, il vecchio narra la storia del tesoro."
+  },
+  {
+    "term": "Diegesi e mimesi",
+    "definition": "La diegesi racconta gli eventi, la mimesi li mostra come azione diretta.",
+    "example": "Una cutscene parlata è più mimetica del testo di un diario che racconta."
+  },
+  {
+    "term": "Narratario",
+    "definition": "Destinatario interno al testo a cui il narratore si rivolge.",
+    "example": "Il diario è rivolto a un 'tu' immaginario che non è mai nominato."
+  },
+  {
+    "term": "Autore implicito",
+    "definition": "Immagine dell'autore che il lettore ricostruisce dal testo, distinta dall'autore reale.",
+    "example": "Dal tono ironico emerge un autore implicito scettico verso il potere."
+  },
+  {
+    "term": "Lettore modello",
+    "definition": "Concetto di Umberto Eco di lettore ideale previsto dal testo, capace di cogliere i suoi codici.",
+    "example": "Il gioco presume che il lettore modello conosca i miti greci."
+  },
+  {
+    "term": "Opera aperta",
+    "definition": "Opera che lascia più possibilità di interpretazione e completamento da parte del fruitore.",
+    "example": "La storia termina senza spiegare il simbolo e consente più interpretazioni."
+  },
+  {
+    "term": "Quadrato semiotico",
+    "definition": "Schema di Greimas che organizza relazioni di opposizione e contraddizione tra concetti.",
+    "example": "Vita e morte, non-vita e non-morte compongono il quadrato semiotico del racconto."
+  },
+  {
+    "term": "Modello attanziale",
+    "definition": "Schema di Greimas che descrive i ruoli narrativi: soggetto, oggetto, destinante, destinatario, aiutante e oppositore.",
+    "example": "La principessa è oggetto, il cavaliere soggetto, il drago oppositore."
+  },
+  {
+    "term": "Codici di Barthes",
+    "definition": "Cinque codici di lettura di un testo: ermeneutico, semico, simbolico, proairetico e culturale.",
+    "example": "Il codice ermeneutico regola i misteri e le loro soluzioni."
+  },
+  {
+    "term": "Codice ermeneutico",
+    "definition": "Insieme di elementi che pongono enigmi e ne ritardano la soluzione.",
+    "example": "La lettera senza mittente apre il codice ermeneutico del racconto."
+  },
+  {
+    "term": "Codice proairetico",
+    "definition": "Insieme di azioni che si susseguono con una logica di sequenza.",
+    "example": "Entrare, salire, aprire, trovare: la successione delle azioni è proairetica."
+  },
+  {
+    "term": "Equilibrio e squilibrio (Todorov)",
+    "definition": "Modello narrativo che parte da un equilibrio iniziale, lo rompe e ne ricostruisce uno nuovo.",
+    "example": "La pace del villaggio è turbata dall'arrivo del drago e ristabilita a fine storia."
+  },
+  {
+    "term": "Il fantastico (Todorov)",
+    "definition": "Genere in cui il lettore esita tra una spiegazione naturale e una soprannaturale di un evento.",
+    "example": "Il protagonista non sa se il fantasma sia reale o un'allucinazione."
+  },
+  {
+    "term": "Il perturbante",
+    "definition": "Sensazione di inquietudine legata a ciò che è familiare e al tempo stesso estraneo, descritta da Freud.",
+    "example": "Una bambola identica alla figlia scomparsa provoca un senso di perturbante."
+  },
+  {
+    "term": "Valle perturbante (uncanny valley)",
+    "definition": "Disagio provato davanti a figure quasi umane ma non del tutto realistiche.",
+    "example": "Il volto del robot, troppo simile a un uomo, mette a disagio."
+  },
+  {
+    "term": "Ludologia e narratologia",
+    "definition": "Dibattito tra chi studia i giochi come sistemi di regole e chi li analizza come forme narrative.",
+    "example": "La discussione tra ludologi e narratologi riguarda se un gioco racconti storie."
+  },
+  {
+    "term": "Cerchio magico",
+    "definition": "Spazio simbolico di un gioco in cui valgono regole diverse da quelle del mondo ordinario, concetto di Huizinga.",
+    "example": "Dentro il cerchio magico, si può 'uccidere' un amico senza conseguenze reali."
+  },
+  {
+    "term": "Procedural rhetoric",
+    "definition": "Idea di Ian Bogost per cui i sistemi di regole possono argomentare e persuadere, non solo il testo o le immagini.",
+    "example": "Un gioco di gestione trasmette una tesi sull'economia attraverso come funzionano le regole."
+  },
+  {
+    "term": "Framework MDA",
+    "definition": "Modello che collega meccaniche, dinamiche ed estetiche per analizzare l'esperienza di gioco.",
+    "example": "Le meccaniche di scambio generano dinamiche di fiducia e un'estetica di tensione."
+  },
+  {
+    "term": "Ergodico",
+    "definition": "Termine di Aarseth per indicare testi che richiedono un'attività non banale del lettore.",
+    "example": "Un gioco di avventura testuale è ergodico perché serve digitare comandi significativi."
+  },
+  {
+    "term": "Agenzia (Murray)",
+    "definition": "Capacità dell'utente di compiere azioni significative e vederne gli effetti, una delle qualità estetiche dei media digitali secondo Janet Murray.",
+    "example": "L'agency è soddisfacente se le azioni del giocatore producono risultati chiari."
+  },
+  {
+    "term": "Immersione e trasformazione",
+    "definition": "Due qualità di Murray: l'essere assorbiti in un mondo e la possibilità di assumere ruoli diversi.",
+    "example": "Nella storia il giocatore prova più identità, vivendo una trasformazione."
+  },
+  {
+    "term": "Narrazione emergente (Jenkins)",
+    "definition": "Racconto che nasce dalle interazioni del giocatore con il sistema, senza una trama scritta in anticipo.",
+    "example": "La storia di una colonia in decadenza emerge dalle regole e dalle scelte."
+  },
+  {
+    "term": "Spazio narrativo (Jenkins)",
+    "definition": "Concezione dei videogiochi come spazi in cui si racconta attraverso ambienti da esplorare.",
+    "example": "La città in rovina è uno spazio narrativo che racconta il passato."
+  },
+  {
+    "term": "Teoria del flusso (Csikszentmihalyi)",
+    "definition": "Teoria che descrive uno stato di piena concentrazione quando sfida e abilità sono in equilibrio.",
+    "example": "Una scrittura che gestisce la difficoltà dei dialoghi favorisce il flusso."
+  },
+  {
+    "term": "Giochi di finzione (make-believe)",
+    "definition": "Concetto di Kendall Walton per cui opere e giochi invitano a immaginare cose secondo regole condivise.",
+    "example": "Il giocatore finge che il quadrato sia un re secondo le regole del gioco."
+  },
+  {
+    "term": "Coinvolgimento transizionale",
+    "definition": "Fenomeno per cui il lettore è assorbito in una storia e perde consapevolezza dell'ambiente reale.",
+    "example": "Il giocatore non si accorge che è passata un'ora dal momento in cui è entrato nel castello."
+  },
+  {
+    "term": "Identificazione",
+    "definition": "Processo con cui il pubblico si immedesima con un personaggio e ne condivide emozioni e obiettivi.",
+    "example": "Il giocatore si identifica con la protagonista e prova ansia nella fuga."
+  },
+  {
+    "term": "Parasocialità",
+    "definition": "Relazione unilaterale che il pubblico instaura con un personaggio, come se fosse reale.",
+    "example": "I giocatori scrivono lettere al personaggio dell'oste come se fosse un amico."
+  },
+  {
+    "term": "Narrative transportation",
+    "definition": "Stato in cui il lettore è trasportato dentro la storia, con effetti su credenze e atteggiamenti.",
+    "example": "Dopo il racconto, il giocatore cambia opinione sui profughi per via del coinvolgimento."
+  },
+  {
+    "term": "Empatia cognitiva e affettiva",
+    "definition": "La prima comprende i pensieri altrui, la seconda condivide le emozioni.",
+    "example": "Capire perché il personaggio ha tradito è empatia cognitiva, sentire il suo dolore affettiva."
+  },
+  {
+    "term": "Distanza estetica",
+    "definition": "Grado di coinvolgimento emotivo del pubblico rispetto a un'opera, fra immedesimazione e distacco.",
+    "example": "Una scena molto stilizzata crea distanza e permette di riflettere."
+  },
+  {
+    "term": "Effetto di straniamento",
+    "definition": "Tecnica teatrale di Brecht che interrompe l'immedesimazione per stimolare la riflessione critica.",
+    "example": "Il narratore spezza la scena con un commento e invita a riflettere."
+  },
+  {
+    "term": "Intertestualità",
+    "definition": "Rapporto tra un'opera e altri testi che richiama, cita o trasforma.",
+    "example": "Il gioco cita il mito di Orfeo e lo ribalta."
+  },
+  {
+    "term": "Palinsesto narrativo",
+    "definition": "Opera che sovrappone strati di storie, riscrivendo o rielaborando testi precedenti.",
+    "example": "La storia del villaggio riprende la fiaba di Cappuccetto Rosso con un finale diverso."
+  },
+  {
+    "term": "Pastiche",
+    "definition": "Opera che imita lo stile di altre senza intento di parodia, per omaggio o gioco.",
+    "example": "Il gioco è un pastiche dei romanzi gotici dell'Ottocento."
+  },
+  {
+    "term": "Parodia",
+    "definition": "Imitazione di un'opera o di un genere con intento comico o critico.",
+    "example": "Il gioco prende in giro i cliché dei fantasy con un cavaliere pavido."
+  },
+  {
+    "term": "Archetipo (Jung)",
+    "definition": "Modello universale di personaggio o immagine che compare in culture diverse.",
+    "example": "Il saggio, l'eroe e l'ombra sono archetipi presenti nelle storie."
+  },
+  {
+    "term": "Mito",
+    "definition": "Racconto fondativo che spiega l'origine di un fenomeno o di una cultura, con valore simbolico.",
+    "example": "Il mito racconta che il sole viene portato nel cielo da un carro."
+  },
+  {
+    "term": "Fiaba",
+    "definition": "Racconto breve popolare con elementi fantastici, con struttura semplice e morale.",
+    "example": "La fiaba del mulino ha tre prove e un premio finale."
+  },
+  {
+    "term": "Racconto di formazione (Bildungsroman)",
+    "definition": "Storia che segue la crescita e la maturazione di un giovane protagonista.",
+    "example": "Il gioco segue una ragazza dal villaggio alla città, dove diventa adulta."
+  },
+  {
+    "term": "Tragedia classica",
+    "definition": "Forma drammatica in cui il protagonista cade a causa di un difetto e suscita pietà e terrore.",
+    "example": "L'eroe cade per orgoglio e il pubblico prova compassione."
+  },
+  {
+    "term": "Commedia dell'errore",
+    "definition": "Commedia basata su equivoci, scambi di persona e malintesi risolti nel finale.",
+    "example": "Due gemelli scambiati creano una catena di equivoci nel mercato."
+  },
+  {
+    "term": "Melodramma",
+    "definition": "Genere con emozioni accentuate, buoni e cattivi netti e forti contrasti.",
+    "example": "Nel melodramma la giovane orfana è perseguitata dal tutore crudele."
+  },
+  {
+    "term": "Filmato pre-renderizzato (FMV)",
+    "definition": "Sequenza video registrata o renderizzata in anticipo e riprodotta nel gioco, con qualità fissa e nessuna interazione.",
+    "example": "Il prologo è un FMV di due minuti che racconta la caduta del regno."
+  },
+  {
+    "term": "Machinima",
+    "definition": "Filmati realizzati usando il motore di un videogioco per girare scene con personaggi e ambienti di gioco.",
+    "example": "Il trailer è un machinima girato nella città del gioco."
+  },
+  {
+    "term": "Motion capture",
+    "definition": "Registrazione dei movimenti di attori reali per animare personaggi digitali.",
+    "example": "Un attore con tute sensorizzate esegue il duello da trasferire al cavaliere."
+  },
+  {
+    "term": "Performance capture",
+    "definition": "Cattura simultanea di corpo, volto e voce di un attore, per trasferire l'interpretazione al personaggio.",
+    "example": "La performance capture restituisce lo sguardo e le micro-espressioni dell'attrice."
+  },
+  {
+    "term": "Cattura facciale",
+    "definition": "Registrazione delle espressioni del viso con telecamere o sensori, usata per animazione realistica.",
+    "example": "La cattura facciale rende visibile l'esitazione prima di una confessione."
+  },
+  {
+    "term": "Storyboard",
+    "definition": "Sequenza di disegni che pianifica inquadrature e azioni di una scena prima di realizzarla.",
+    "example": "Lo storyboard della fuga mostra quindici inquadrature con angolazioni e movimenti di camera."
+  },
+  {
+    "term": "Animatic",
+    "definition": "Versione animata e grezza di uno storyboard con tempi e suoni provvisori.",
+    "example": "L'animatic della scena d'apertura permette di stimare durata e ritmo."
+  },
+  {
+    "term": "Previsualizzazione (previs)",
+    "definition": "Fase in cui si sperimentano scene e inquadrature con modelli semplici prima della produzione finale.",
+    "example": "La previs della battaglia mostra come le camere seguiranno l'azione."
+  },
+  {
+    "term": "Blocking",
+    "definition": "Definizione della posizione e dei movimenti dei personaggi nello spazio di una scena.",
+    "example": "Nel blocking il re resta fermo al centro e il consigliere gli gira intorno."
+  },
+  {
+    "term": "Staging",
+    "definition": "Organizzazione degli elementi nella scena per rendere chiara l'azione e guidare lo sguardo.",
+    "example": "Lo staging pone il protagonista in primo piano e il nemico sfocato dietro."
+  },
+  {
+    "term": "Regola dei 180 gradi",
+    "definition": "Principio per cui la camera resta su un lato dell'asse tra due personaggi, per non confondere la direzione degli sguardi.",
+    "example": "Attraversando l'asse, il giocatore vedrebbe i due personaggi invertiti."
+  },
+  {
+    "term": "Regola dei 30 gradi",
+    "definition": "Principio per cui due inquadrature consecutive dello stesso soggetto devono differire di almeno 30 gradi per evitare salti.",
+    "example": "Cambiando camera di soli dieci gradi si ha un effetto di salto."
+  },
+  {
+    "term": "Campo lungo",
+    "definition": "Inquadratura ampia che mostra il personaggio nel suo ambiente, per dare contesto.",
+    "example": "Un campo lungo mostra il cavaliere minuscolo davanti alla fortezza."
+  },
+  {
+    "term": "Piano americano",
+    "definition": "Inquadratura dalle ginocchia in su, usata per dialoghi e azioni.",
+    "example": "Nel dialogo la camera passa al piano americano per includere i gesti."
+  },
+  {
+    "term": "Primo piano",
+    "definition": "Inquadratura del volto che enfatizza emozioni e dettagli.",
+    "example": "Il primo piano sugli occhi lucidi rivela il dolore."
+  },
+  {
+    "term": "Dettaglio",
+    "definition": "Inquadratura molto ravvicinata di un oggetto o di una parte del corpo, che ne sottolinea l'importanza.",
+    "example": "Un dettaglio sulla chiave nella tasca anticipa il furto."
+  },
+  {
+    "term": "Inquadratura dal basso",
+    "definition": "Ripresa dal basso verso l'alto che dà imponenza al soggetto.",
+    "example": "Il tiranno è inquadrato dal basso per apparire minaccioso."
+  },
+  {
+    "term": "Inquadratura dall'alto",
+    "definition": "Ripresa dall'alto che rende il soggetto piccolo o vulnerabile.",
+    "example": "La camera dall'alto mostra la protagonista persa nel labirinto."
+  },
+  {
+    "term": "Inquadratura soggettiva",
+    "definition": "Ripresa che mostra ciò che vede un personaggio, usata per immedesimazione.",
+    "example": "La soggettiva dal pozzo rivela la luce che si allontana."
+  },
+  {
+    "term": "Piano sequenza",
+    "definition": "Scena ripresa senza tagli di montaggio, spesso con movimenti complessi della camera.",
+    "example": "La fuga dall'ospedale è un piano sequenza di cinque minuti."
+  },
+  {
+    "term": "Taglio sul movimento",
+    "definition": "Passaggio da un'inquadratura all'altra durante un'azione, per un montaggio fluido.",
+    "example": "La mano che apre la porta nella prima inquadratura continua nella seconda."
+  },
+  {
+    "term": "Match cut",
+    "definition": "Montaggio in cui due inquadrature distanti sono unite da una forma o un'azione simile.",
+    "example": "Un osso lanciato diventa una stazione spaziale: match cut."
+  },
+  {
+    "term": "Jump cut",
+    "definition": "Taglio che salta un breve tratto di tempo nella stessa inquadratura, creando discontinuità.",
+    "example": "Un jump cut accelera i preparativi del personaggio."
+  },
+  {
+    "term": "Montaggio parallelo",
+    "definition": "Alternanza di scene simultanee in luoghi diversi, per creare tensione o confronto.",
+    "example": "Si alternano l'assalto al castello e la fuga della principessa."
+  },
+  {
+    "term": "Titoli di testa",
+    "definition": "Sequenza iniziale con il titolo e i crediti principali, che stabilisce tono e stile.",
+    "example": "I titoli di testa mostrano ombre e simboli che anticipano il tema."
+  },
+  {
+    "term": "Titoli di coda",
+    "definition": "Sequenza finale con i nomi di chi ha lavorato all'opera, spesso con scene aggiuntive.",
+    "example": "Dopo i titoli di coda compare una scena che apre al sequel."
+  },
+  {
+    "term": "Scena dopo i titoli",
+    "definition": "Breve scena inserita dopo i crediti, che anticipa eventi futuri o aggiunge un epilogo.",
+    "example": "Dopo i crediti si vede una mano che prende il medaglione."
+  },
+  {
+    "term": "Cinematica interattiva",
+    "definition": "Sequenza in cui il giocatore può influire con scelte o comandi mentre la scena prosegue.",
+    "example": "Nella cutscene si può scegliere se aiutare il compagno premendo un pulsante."
+  },
+  {
+    "term": "Cinematica contestuale",
+    "definition": "Scena che si adatta alla posizione e alle azioni del giocatore, per integrarsi senza interruzioni.",
+    "example": "La scena si svolge nel punto in cui il giocatore ha lasciato il personaggio."
+  },
+  {
+    "term": "Transizione senza stacchi",
+    "definition": "Passaggio fluido tra gioco e cinematica senza schermate nere o cambi bruschi.",
+    "example": "Il personaggio apre la porta e la camera diventa quella della scena senza tagli."
+  },
+  {
+    "term": "Possibilità di saltare la scena",
+    "definition": "Funzione che permette di evitare una cinematica, riassumendo ciò che si perde.",
+    "example": "Il giocatore salta il filmato e il gioco mostra un breve riepilogo."
+  },
+  {
+    "term": "Letterbox",
+    "definition": "Bande nere sopra e sotto l'immagine che dà un aspetto cinematografico.",
+    "example": "Durante le scene la letterbox riduce l'area visibile e segna il passaggio a una cutscene."
+  },
+  {
+    "term": "Rapporto d'aspetto cinematografico",
+    "definition": "Proporzioni dell'immagine usate nei film, come 2,39:1, più larghe dello schermo standard.",
+    "example": "La scena usa un rapporto 2,39:1 per enfatizzare la grandezza del paesaggio."
+  },
+  {
+    "term": "Camera shake narrativo",
+    "definition": "Leggero tremolio della camera usato per suggerire tensione, instabilità o impatto.",
+    "example": "Il tremolio aumenta quando il terreno inizia a crollare."
+  },
+  {
+    "term": "Rallentatore (slow motion)",
+    "definition": "Riproduzione rallentata che sottolinea un istante drammatico.",
+    "example": "Il vetro che si frantuma è mostrato a un decimo della velocità."
+  },
+  {
+    "term": "Pull focus",
+    "definition": "Spostamento del fuoco da un soggetto a un altro all'interno della stessa inquadratura.",
+    "example": "Il fuoco passa dal vaso al volto dell'uomo nell'ombra."
+  },
+  {
+    "term": "Controcampo",
+    "definition": "Inquadratura che mostra il punto di vista opposto rispetto alla precedente, tipica dei dialoghi.",
+    "example": "Dopo il primo piano della regina, il controcampo mostra l'ambasciatore."
+  },
+  {
+    "term": "Raccordo di sguardi",
+    "definition": "Collegamento tra inquadrature in cui un personaggio guarda qualcosa e quella cosa viene mostrata.",
+    "example": "Il personaggio fissa la finestra e la scena successiva mostra la strada."
+  },
+  {
+    "term": "Schermata dei titoli (title card)",
+    "definition": "Scritta a schermo che indica luogo, tempo o titolo di capitolo.",
+    "example": "Una title card mostra 'Tre giorni prima' sopra un'immagine di strada."
+  },
+  {
+    "term": "Lettura ad alta voce (text-to-speech)",
+    "definition": "Funzione che legge i testi a schermo con voce sintetica, utile per accessibilità.",
+    "example": "Il giocatore ipovedente ascolta i dialoghi letti dal sintetizzatore."
+  },
+  {
+    "term": "Font per dislessia",
+    "definition": "Carattere progettato per facilitare la lettura a persone con dislessia, con forme distinte e spaziatura ampia.",
+    "example": "Il menu permette di attivare un font per dislessia nei dialoghi."
+  },
+  {
+    "term": "Alto contrasto del testo",
+    "definition": "Opzione che aumenta la differenza tra testo e sfondo per migliorare la leggibilità.",
+    "example": "Il testo bianco su sfondo nero rende leggibili le battute anche in scene luminose."
+  },
+  {
+    "term": "Dimensione del testo regolabile",
+    "definition": "Possibilità di cambiare la grandezza del testo dei dialoghi e dei menu.",
+    "example": "Il giocatore imposta il testo al 150 % sullo schermo del televisore."
+  },
+  {
+    "term": "Opacità della casella di testo",
+    "definition": "Regolazione della trasparenza del riquadro che contiene il testo, per bilanciare leggibilità e visibilità della scena.",
+    "example": "Il giocatore riduce l'opacità per vedere meglio l'immagine dietro il testo."
+  },
+  {
+    "term": "Whodunit",
+    "definition": "Giallo in cui l'enigma principale è scoprire chi ha commesso il crimine tra una cerchia di sospettati.",
+    "example": "In una villa isolata sette ospiti sono sospettati e l'indagine ruota attorno a chi ha avvelenato il tè."
+  },
+  {
+    "term": "Howcatchem",
+    "definition": "Racconto poliziesco in cui il colpevole è noto fin dall'inizio e l'interesse sta nel vedere come verrà smascherato.",
+    "example": "Nel caso, il giocatore sa chi è l'assassino e deve trovare la prova decisiva."
+  },
+  {
+    "term": "Whydunit",
+    "definition": "Giallo in cui l'enigma principale è il movente del crimine.",
+    "example": "Il caso ruota attorno a perché un archivista abbia bruciato la propria biblioteca."
+  },
+  {
+    "term": "Mistero a camera chiusa",
+    "definition": "Enigma in cui un delitto avviene in un luogo apparentemente inaccessibile.",
+    "example": "La vittima è trovata in una stanza chiusa dall'interno."
+  },
+  {
+    "term": "Gioco leale (fair play) del mistero",
+    "definition": "Principio per cui il lettore o giocatore riceve tutti gli indizi necessari per risolvere il caso prima della rivelazione.",
+    "example": "Ogni elemento che incastra il colpevole è mostrato prima della scena finale."
+  },
+  {
+    "term": "Mezzo, movente e opportunità",
+    "definition": "Tre elementi che si valutano per giudicare la colpevolezza di un sospettato.",
+    "example": "Il giardiniere aveva il mezzo (il veleno) ma non il movente."
+  },
+  {
+    "term": "Alibi",
+    "definition": "Prova o dichiarazione che dimostra l'assenza di un sospettato dal luogo del delitto.",
+    "example": "L'alibi del medico crolla quando si scopre che l'orologio era in anticipo."
+  },
+  {
+    "term": "Indizio e prova",
+    "definition": "L'indizio suggerisce una pista, la prova la conferma in modo decisivo.",
+    "example": "La macchia di fango è un indizio, la ricevuta firmata è una prova."
+  },
+  {
+    "term": "Pista falsa",
+    "definition": "Indizio costruito per portare fuori strada, spesso intenzionalmente da un personaggio.",
+    "example": "Le orme dirette al lago sono una pista falsa lasciata dal colpevole."
+  },
+  {
+    "term": "Tavola delle deduzioni",
+    "definition": "Interfaccia in cui il giocatore collega indizi e conclusioni, per risolvere il caso, come in Return of the Obra Dinn.",
+    "example": "Sulla tavola delle deduzioni si abbina ogni volto a un nome e a una causa di morte."
+  },
+  {
+    "term": "Collegamento di indizi (clue linking)",
+    "definition": "Meccanica che permette di unire due informazioni per ottenere una nuova deduzione.",
+    "example": "Collegando 'ferita al braccio' e 'sangue sul cancello' si deduce la fuga."
+  },
+  {
+    "term": "Taccuino dell'investigatore",
+    "definition": "Raccolta interna al gioco di indizi, interrogatori e deduzioni, consultabile in qualsiasi momento.",
+    "example": "Il taccuino aggiorna le informazioni dopo ogni conversazione."
+  },
+  {
+    "term": "Scena della rivelazione",
+    "definition": "Momento finale in cui il detective spiega il caso e smaschera il colpevole.",
+    "example": "Nel salotto il detective riunisce i sospettati e ricostruisce il delitto."
+  },
+  {
+    "term": "Noir",
+    "definition": "Genere cupo con protagonisti ambigui, atmosfera urbana e sfiducia nelle istituzioni.",
+    "example": "La città piovosa, il detective cinico e la femme fatale compongono lo stile noir."
+  },
+  {
+    "term": "Femme fatale",
+    "definition": "Figura femminile seducente e pericolosa, tipica del noir, che conduce l'eroe alla rovina.",
+    "example": "L'elegante cliente chiede aiuto al detective ma nasconde un piano."
+  },
+  {
+    "term": "Horror cosmico",
+    "definition": "Orrore basato sull'insignificanza dell'uomo davanti a forze incomprensibili, tipico di Lovecraft.",
+    "example": "Il protagonista impazzisce scoprendo che l'universo è abitato da entità antiche."
+  },
+  {
+    "term": "Horror psicologico",
+    "definition": "Orrore che nasce dalla mente del personaggio, con paura e dubbio più che con mostri visibili.",
+    "example": "Il protagonista non sa se le voci siano reali o frutto della sua mente."
+  },
+  {
+    "term": "Orrore corporeo (body horror)",
+    "definition": "Orrore legato a trasformazioni e deformazioni del corpo.",
+    "example": "La mutazione della pelle del personaggio provoca disgusto e paura."
+  },
+  {
+    "term": "Orrore implicito",
+    "definition": "Tecnica che suggerisce la minaccia senza mostrarla, lasciando lavorare l'immaginazione.",
+    "example": "Un graffio sulla porta e un rumore dall'interno spaventano più della creatura."
+  },
+  {
+    "term": "Combustione lenta (slow burn)",
+    "definition": "Ritmo graduale in cui tensione o relazioni crescono lentamente fino a un picco.",
+    "example": "La storia d'amore si sviluppa lungo dieci capitoli prima del primo bacio."
+  },
+  {
+    "term": "Gotico",
+    "definition": "Genere con atmosfere cupe, castelli, segreti e passioni, che mescola orrore e romanticismo.",
+    "example": "La villa decadente e la maledizione di famiglia rendono il racconto gotico."
+  },
+  {
+    "term": "Weird fiction",
+    "definition": "Narrativa che mescola orrore, fantastico e fantascienza con tono di inquietante estraneità.",
+    "example": "La città cambia forma ogni notte senza spiegazioni."
+  },
+  {
+    "term": "New weird",
+    "definition": "Corrente contemporanea di narrativa fantastica che ibrida generi e rifiuta i cliché del fantasy tradizionale.",
+    "example": "La metropoli è abitata da funghi senzienti e burocrati monarchi."
+  },
+  {
+    "term": "Grimdark",
+    "definition": "Sottogenere fantasy cupo e violento, con moralità ambigua e mondo crudele.",
+    "example": "Nessun eroe è puro e la guerra non conosce redenzione."
+  },
+  {
+    "term": "Cozy fantasy",
+    "definition": "Fantasy dal tono rassicurante, con bassa tensione e attenzione alla comunità e alla quotidianità.",
+    "example": "La storia racconta la gestione di una locanda tra creature gentili."
+  },
+  {
+    "term": "Fantasy portale (portal fantasy)",
+    "definition": "Fantasy in cui un personaggio del nostro mondo passa in un altro mondo.",
+    "example": "Una ragazza attraversa un armadio e si ritrova in una terra magica."
+  },
+  {
+    "term": "Il prescelto (chosen one)",
+    "definition": "Tropo in cui un personaggio è destinato a salvare il mondo per profezia o nascita.",
+    "example": "Il ragazzo è il solo capace di brandire la spada."
+  },
+  {
+    "term": "Cyberpunk",
+    "definition": "Fantascienza con tecnologia avanzata e società degradata, dominata da corporazioni.",
+    "example": "Nella megalopoli al neon un hacker sfida una multinazionale."
+  },
+  {
+    "term": "Solarpunk",
+    "definition": "Fantascienza ottimista che immagina futuri ecologici e sostenibili.",
+    "example": "La città è coperta di giardini e usa energia solare condivisa."
+  },
+  {
+    "term": "Space opera",
+    "definition": "Fantascienza avventurosa su grande scala, con imperi galattici e battaglie spaziali.",
+    "example": "Una flotta di astronavi si scontra nel sistema di una stella morente."
+  },
+  {
+    "term": "Fantascienza hard",
+    "definition": "Fantascienza che si basa su scienza plausibile e rigorosa.",
+    "example": "Il viaggio tra pianeti rispetta le leggi della fisica e i tempi reali."
+  },
+  {
+    "term": "Post-apocalittico",
+    "definition": "Ambientazione dopo il crollo della civiltà, con sopravvivenza e ricostruzione.",
+    "example": "Tra le rovine, i superstiti riutilizzano ciò che resta della vecchia società."
+  },
+  {
+    "term": "Western",
+    "definition": "Genere ambientato nella frontiera americana, con temi di giustizia, violenza e libertà.",
+    "example": "Il pistolero solitario difende un villaggio dal ranchero."
+  },
+  {
+    "term": "Slice of life",
+    "definition": "Genere che racconta episodi quotidiani senza grandi trame, con attenzione a dettagli e relazioni.",
+    "example": "Il gioco segue le giornate di una barista e dei suoi clienti."
+  },
+  {
+    "term": "Commedia romantica",
+    "definition": "Storia leggera su un legame sentimentale, con equivoci e finale positivo.",
+    "example": "Due rivali si innamorano dopo una serie di malintesi."
+  },
+  {
+    "term": "Incontro fortuito (meet-cute)",
+    "definition": "Primo incontro buffo o memorabile tra i protagonisti di una storia d'amore.",
+    "example": "I due si scontrano in biblioteca facendo cadere tutti i libri."
+  },
+  {
+    "term": "Dai nemici agli amanti (enemies to lovers)",
+    "definition": "Tropo in cui due personaggi ostili sviluppano una relazione sentimentale.",
+    "example": "La mercenaria e il nobile si disprezzano ma poi si innamorano durante il viaggio."
+  },
+  {
+    "term": "Dagli amici agli amanti (friends to lovers)",
+    "definition": "Tropo in cui un'amicizia di lunga data diventa amore.",
+    "example": "I due compagni di avventure capiscono di amarsi dopo la guerra."
+  },
+  {
+    "term": "Momento nero (black moment)",
+    "definition": "Punto della storia d'amore in cui sembra impossibile che la coppia resti insieme.",
+    "example": "Dopo la lite e il tradimento, i due si separano."
+  },
+  {
+    "term": "Lieto fine garantito (HEA)",
+    "definition": "Convenzione del romance per cui la coppia protagonista resta insieme alla fine.",
+    "example": "Dopo mille ostacoli, i due si sposano e partono insieme."
+  },
+  {
+    "term": "Setup e punchline",
+    "definition": "Struttura base della battuta comica: preparazione e conclusione sorprendente.",
+    "example": "Il mago dice 'Sparirò' e la porta si chiude: punchline sulla sua uscita."
+  },
+  {
+    "term": "Regola del tre (comica)",
+    "definition": "Tecnica per cui due ripetizioni stabiliscono uno schema e la terza lo rompe con un effetto comico.",
+    "example": "Due volte la guardia chiede la parola d'ordine, la terza risponde 'Pizza'."
+  },
+  {
+    "term": "Running gag",
+    "definition": "Battuta o situazione ricorrente che diverte per la ripetizione e le varianti.",
+    "example": "Ogni volta che il mago entra in una stanza urta la stessa lampada."
+  },
+  {
+    "term": "Personaggio serio (straight man)",
+    "definition": "Personaggio sobrio che fa da contrasto a figure eccentriche e genera comicità.",
+    "example": "Il nano pragmatico commenta con calma le stranezze del bardo."
+  },
+  {
+    "term": "Pesce fuor d'acqua",
+    "definition": "Tropo in cui un personaggio si trova in un ambiente estraneo e ne trae effetti comici o drammatici.",
+    "example": "Una cuoca medievale finisce in una città futuristica e prova a cucinare."
+  },
+  {
+    "term": "Commedia degli equivoci",
+    "definition": "Commedia basata su fraintendimenti e scambi di identità.",
+    "example": "Un messaggero consegna la lettera alla persona sbagliata e scatena il caos."
+  },
+  {
+    "term": "Satira",
+    "definition": "Opera che critica costumi o poteri attraverso ironia ed esagerazione.",
+    "example": "La città dei burocrati satireggia la lentezza dei moduli."
+  },
+  {
+    "term": "Dramma storico",
+    "definition": "Storia ambientata nel passato con personaggi ed eventi reali o verosimili.",
+    "example": "Il gioco ricostruisce la vita di una famiglia durante l'assedio di una città."
+  },
+  {
+    "term": "Realismo magico",
+    "definition": "Stile in cui elementi magici si presentano come normali in un contesto realistico.",
+    "example": "In un villaggio andino la pioggia di fiori è accettata come cosa normale."
+  },
+  {
+    "term": "Scelta persistente (sticky)",
+    "definition": "Opzione di dialogo che resta disponibile anche dopo essere stata scelta, a differenza di una scelta esaurita.",
+    "example": "Chiedere 'Cosa c'è da mangiare?' può essere ripetuto a ogni visita."
+  },
+  {
+    "term": "Scelta una tantum (once-only)",
+    "definition": "Opzione che sparisce dopo essere stata selezionata una volta.",
+    "example": "La domanda sul passato del barista compare una sola volta."
+  },
+  {
+    "term": "Scelta di ripiego (fallback choice)",
+    "definition": "Opzione automatica che compare quando le altre sono esaurite, per evitare vicoli ciechi.",
+    "example": "Quando non restano domande, resta 'Arrivederci'."
+  },
+  {
+    "term": "Scelta condizionata",
+    "definition": "Opzione visibile solo se il giocatore soddisfa certe condizioni di stato.",
+    "example": "'Mostra il medaglione' compare solo con l'oggetto nell'inventario."
+  },
+  {
+    "term": "Opzione bloccata visibile",
+    "definition": "Scelta mostrata ma non selezionabile, con indicazione del requisito mancante, per far capire cosa si perde.",
+    "example": "'Persuadi (Carisma 8)' appare in grigio se la statistica è 6."
+  },
+  {
+    "term": "Sequenza di alternative",
+    "definition": "Costrutto che mostra varianti di testo diverse a ogni passaggio, in ordine, in ciclo, casuali o una sola volta.",
+    "example": "Il barista saluta con tre frasi diverse a ogni visita."
+  },
+  {
+    "term": "Variazione di testo casuale",
+    "definition": "Selezione casuale di una frase tra varianti equivalenti per evitare ripetizioni.",
+    "example": "La guardia dice 'Passa!' o 'Muoviti!' in modo casuale."
+  },
+  {
+    "term": "Contatore di visite al nodo",
+    "definition": "Numero di volte che un nodo è stato attraversato, usato per variare testo e opzioni.",
+    "example": "Alla terza visita la cuoca dice 'Ancora tu?'."
+  },
+  {
+    "term": "Flag booleano",
+    "definition": "Variabile che può essere vera o falsa, usata per ricordare se un evento è accaduto.",
+    "example": "Il flag 'ha_visto_ombra' è vero dopo la scena sul ponte."
+  },
+  {
+    "term": "Lista di stati",
+    "definition": "Insieme ordinato di valori possibili di una variabile, come 'ignaro, sospettoso, ostile'.",
+    "example": "La lista di umore del capitano contiene 'calmo', 'teso' e 'furioso'."
+  },
+  {
+    "term": "Ambito delle variabili",
+    "definition": "Livello in cui una variabile è valida: globale, di capitolo, di scena o locale.",
+    "example": "La variabile 'porta_aperta' vale solo nella scena del magazzino."
+  },
+  {
+    "term": "Gonfiore del salvataggio (save bloat)",
+    "definition": "Crescita eccessiva dei dati di salvataggio dovuta a troppe variabili o a cronologie lunghe.",
+    "example": "Dopo cinquanta ore, il salvataggio pesa 40 MB per migliaia di flag."
+  },
+  {
+    "term": "Rollback",
+    "definition": "Funzione che permette di tornare indietro di una o più righe o scelte nella storia.",
+    "example": "Il giocatore preme 'indietro' e cambia l'ultima scelta."
+  },
+  {
+    "term": "Cronologia delle scelte",
+    "definition": "Registro ordinato delle decisioni prese, utile per rollback, riepiloghi e test.",
+    "example": "La cronologia mostra che la scelta 7 ha portato al tradimento."
+  },
+  {
+    "term": "Salvataggio automatico alla scelta",
+    "definition": "Memorizzazione dello stato ogni volta che si compie una decisione importante.",
+    "example": "Ogni bivio crea un autosave per poter riprendere da lì."
+  },
+  {
+    "term": "Macchina a stati di missione",
+    "definition": "Modello in cui una missione passa tra stati come inattiva, attiva, completata e fallita.",
+    "example": "La missione 'Il carico' passa da 'attiva' a 'fallita' se il carro è distrutto."
+  },
+  {
+    "term": "Diario delle missioni (quest log)",
+    "definition": "Elenco delle missioni attive e completate, con descrizione, obiettivi e luoghi.",
+    "example": "Il diario aggiorna 'Cerca il mugnaio' dopo aver parlato con la locandiera."
+  },
+  {
+    "term": "Tracciatore di missione",
+    "definition": "Elemento d'interfaccia che mostra l'obiettivo corrente in sovrimpressione.",
+    "example": "In alto a destra compare 'Raggiungi il faro (2/3)'."
+  },
+  {
+    "term": "Catena di missioni",
+    "definition": "Sequenza di missioni collegate, in cui completare una sblocca la successiva.",
+    "example": "Dopo 'La lettera' si ottiene 'Il destinatario' e poi 'Il tradimento'."
+  },
+  {
+    "term": "Prerequisito di missione",
+    "definition": "Condizione richiesta per poter accettare o attivare una missione.",
+    "example": "La missione 'Il passo' richiede reputazione 3 e la chiave grigia."
+  },
+  {
+    "term": "Missioni mutuamente esclusive",
+    "definition": "Incarichi che non possono essere completati entrambi, perché scegliere uno chiude l'altro.",
+    "example": "Aiutare i ribelli impedisce di accettare l'incarico della Corona."
+  },
+  {
+    "term": "Missione a tempo",
+    "definition": "Missione che fallisce se non si completa entro un limite di tempo di gioco o reale.",
+    "example": "Il carico va consegnato entro tre giorni di gioco."
+  },
+  {
+    "term": "Missione fallibile",
+    "definition": "Missione che può fallire con conseguenze narrative, anziché bloccare la storia.",
+    "example": "Se il giocatore arriva tardi, il prigioniero è già morto, ma la storia prosegue."
+  },
+  {
+    "term": "Chi assegna la missione (quest giver)",
+    "definition": "Personaggio che offre una missione e ne definisce obiettivi e ricompense.",
+    "example": "Il capitano della guardia è il quest giver dell'incarico contro i briganti."
+  },
+  {
+    "term": "Missione secondaria",
+    "definition": "Incarico facoltativo che amplia la storia o il mondo, senza essere necessario per la trama principale.",
+    "example": "Aiutare la cuoca a trovare il gatto non influenza la storia centrale."
+  },
+  {
+    "term": "Missione principale",
+    "definition": "Sequenza di compiti necessari per avanzare nella storia centrale del gioco.",
+    "example": "La missione principale conduce dal villaggio alla capitale."
+  },
+  {
+    "term": "Rilevamento dell'obiettivo (objective detection)",
+    "definition": "Controllo con cui il gioco riconosce il completamento di un compito, per aggiornare la storia.",
+    "example": "Il gioco rileva che il giocatore ha consegnato la lettera e avanza la missione."
+  },
+  {
+    "term": "Evento di gioco (game event)",
+    "definition": "Notifica interna emessa quando accade qualcosa, come una morte o una consegna, a cui il sistema narrativo reagisce.",
+    "example": "L'evento 'NemicoSconfitto' fa partire il dialogo del compagno."
+  },
+  {
+    "term": "Bus di eventi narrativi",
+    "definition": "Canale comune su cui il gioco pubblica eventi che i sistemi narrativi ascoltano.",
+    "example": "Il sistema di quest e quello di dialogo ricevono lo stesso evento dal bus."
+  },
+  {
+    "term": "Pattern Observer",
+    "definition": "Schema di programmazione in cui un componente notifica altri quando cambia stato, usato per eventi narrativi.",
+    "example": "Il compagno osserva lo stato 'ferito' del giocatore e commenta."
+  },
+  {
+    "term": "Idempotenza degli eventi",
+    "definition": "Proprietà per cui ripetere un evento non produce effetti doppi, importante per salvataggi e ricariche.",
+    "example": "Ricaricare il salvataggio non assegna due volte la ricompensa."
+  },
+  {
+    "term": "Precondizione di scena",
+    "definition": "Condizione necessaria perché una scena possa avvenire.",
+    "example": "La scena della cena richiede che entrambi i personaggi siano vivi."
+  },
+  {
+    "term": "Effetto di scena",
+    "definition": "Modifica dello stato del mondo prodotta da una scena, come flag, relazioni e oggetti.",
+    "example": "Dopo la cena, 'fiducia con Elia' aumenta di uno."
+  },
+  {
+    "term": "Rilevamento di vicoli ciechi",
+    "definition": "Controllo automatico che individua nodi senza uscita o condizioni impossibili.",
+    "example": "Lo strumento segnala il nodo 'Cantina' privo di opzioni."
+  },
+  {
+    "term": "Controllo di variabili non inizializzate",
+    "definition": "Verifica che ogni variabile usata abbia un valore iniziale, per evitare errori nei dialoghi.",
+    "example": "Il test trova 'fiducia_capitano' usata senza dichiarazione."
+  },
+  {
+    "term": "Ossimoro",
+    "definition": "Accostamento di due termini di significato opposto, che crea un effetto di contrasto.",
+    "example": "La frase 'silenzio assordante' descrive la quiete dopo l'esplosione."
+  },
+  {
+    "term": "Iperbole",
+    "definition": "Esagerazione che amplifica un concetto per ottenere enfasi.",
+    "example": "'Ti ho aspettato un'eternità' sottolinea l'impazienza del soldato."
+  },
+  {
+    "term": "Litote",
+    "definition": "Affermazione che attenua dicendo il contrario della negazione, come 'non è male' per 'è ottimo'.",
+    "example": "'Non era un cattivo piano' è la litote con cui il capitano elogia l'idea."
+  },
+  {
+    "term": "Sineddoche",
+    "definition": "Figura che usa la parte per il tutto o viceversa.",
+    "example": "Dire 'cento vele' indica cento navi."
+  },
+  {
+    "term": "Metonimia",
+    "definition": "Sostituzione di un termine con un altro legato da vicinanza, come contenente e contenuto.",
+    "example": "'La Corona decise' sta per 'il re decise'."
+  },
+  {
+    "term": "Anafora",
+    "definition": "Ripetizione di una parola o espressione all'inizio di frasi successive, per rinforzare un concetto.",
+    "example": "'Combatteremo sulle spiagge, combatteremo sulle colline' è un'anafora."
+  },
+  {
+    "term": "Epifora",
+    "definition": "Ripetizione di una parola alla fine di frasi successive.",
+    "example": "'Lo giuro per onore, lo giuro per il sangue, lo giuro per te' chiude ogni frase con 'te'."
+  },
+  {
+    "term": "Chiasmo",
+    "definition": "Disposizione incrociata di elementi in due frasi parallele, come ABBA.",
+    "example": "'Mangiare per vivere, non vivere per mangiare' è un chiasmo."
+  },
+  {
+    "term": "Climax retorico",
+    "definition": "Successione di termini in ordine di intensità crescente.",
+    "example": "'Vide, sperò, pregò, urlò' costruisce un climax."
+  },
+  {
+    "term": "Anticlimax",
+    "definition": "Successione che scende bruscamente dal solenne al banale, spesso per effetto comico.",
+    "example": "Il re dice 'Per la patria, per la gloria, per la merenda'."
+  },
+  {
+    "term": "Paronomasia",
+    "definition": "Gioco di parole basato sulla somiglianza di suono tra termini diversi.",
+    "example": "Il mercante di chiavi si chiama 'Serrante' per paronomasia."
+  },
+  {
+    "term": "Sinestesia",
+    "definition": "Accostamento di sensazioni di sensi diversi in un'unica immagine.",
+    "example": "Una 'voce calda' o un 'colore squillante' sono sinestesie."
+  },
+  {
+    "term": "Personificazione",
+    "definition": "Attribuzione di tratti umani a oggetti, animali o concetti.",
+    "example": "La tempesta 'ringhia contro la nave'."
+  },
+  {
+    "term": "Apostrofe",
+    "definition": "Rivolgersi direttamente a una persona assente, a un oggetto o a un concetto.",
+    "example": "Il condannato dice 'O sole, perché mi abbandoni?'."
+  },
+  {
+    "term": "Allitterazione",
+    "definition": "Ripetizione dello stesso suono iniziale in parole vicine, per effetto sonoro.",
+    "example": "'Il serpente sibila sulle sassose strade' ripete il suono della s."
+  },
+  {
+    "term": "Eufemismo",
+    "definition": "Espressione attenuata che sostituisce un termine duro o sgradevole.",
+    "example": "'Ci ha lasciati' al posto di 'è morto'."
+  },
+  {
+    "term": "Preterizione",
+    "definition": "Figura per cui si dichiara di non voler parlare di qualcosa, parlandone intanto.",
+    "example": "'Non ricorderò il tuo tradimento' ricorda proprio quel tradimento."
+  },
+  {
+    "term": "Reticenza",
+    "definition": "Interruzione volontaria di una frase che lascia intendere più di quanto detto.",
+    "example": "'Se solo avessi... lasciamo stare' suggerisce una colpa nascosta."
+  },
+  {
+    "term": "Domanda retorica",
+    "definition": "Domanda che non attende risposta perché la risposta è implicita.",
+    "example": "'Chi mai potrebbe fidarsi di un traditore?' dice il re."
+  },
+  {
+    "term": "Antitesi",
+    "definition": "Contrapposizione di concetti opposti in frasi parallele.",
+    "example": "'Dove regnava la luce, ora regna l'ombra' mette in contrasto opposti."
+  },
+  {
+    "term": "Similitudine",
+    "definition": "Paragone esplicito introdotto da 'come' o simili.",
+    "example": "'Aveva la forza di un toro' compara il soldato a un animale."
+  },
+  {
+    "term": "Antonomasia",
+    "definition": "Sostituzione di un nome con un epiteto o con il nome di un esempio celebre.",
+    "example": "Chiamare un traditore 'Giuda' è un'antonomasia."
+  },
+  {
+    "term": "Perifrasi",
+    "definition": "Giro di parole che esprime un concetto con più parole di quante servirebbero.",
+    "example": "'Il sovrano delle onde' al posto di 'il capitano della nave'."
+  },
+  {
+    "term": "Apertura a freddo (cold open)",
+    "definition": "Scena iniziale che precede i titoli e getta il pubblico nell'azione o nel mistero.",
+    "example": "La missione parte con un inseguimento e solo dopo mostra il titolo."
+  },
+  {
+    "term": "Riassunto delle puntate precedenti (recap)",
+    "definition": "Breve sintesi iniziale degli eventi precedenti, per rinfrescare la memoria del pubblico.",
+    "example": "All'inizio dell'episodio 5, una voce riassume i tradimenti dei capitoli passati."
+  },
+  {
+    "term": "Salto temporale (time skip)",
+    "definition": "Passaggio di un lungo periodo tra due scene, che permette di mostrare cambiamenti e conseguenze.",
+    "example": "Dopo il prologo, il racconto salta di dieci anni e il protagonista è un adulto."
+  },
+  {
+    "term": "Episodio bottiglia (bottle episode)",
+    "definition": "Episodio ambientato in un solo luogo con pochi personaggi, spesso incentrato su dialogo e tensione.",
+    "example": "Tutta la puntata si svolge nell'ascensore bloccato."
+  },
+  {
+    "term": "Arco stagionale",
+    "definition": "Linea narrativa che si sviluppa lungo un'intera stagione di episodi.",
+    "example": "L'indagine sul sabotaggio attraversa tutti i dieci episodi."
+  },
+  {
+    "term": "Episodio antologico",
+    "definition": "Episodio autonomo con personaggi e storia diversi da quelli del resto della serie.",
+    "example": "L'episodio 'Il faro' non ha personaggi in comune con gli altri."
+  },
+  {
+    "term": "Prequel e sequel",
+    "definition": "Il prequel racconta fatti precedenti a un'opera, il sequel quelli successivi.",
+    "example": "Il prequel mostra l'infanzia del malvagio; il sequel la guerra che segue."
+  },
+  {
+    "term": "Spin-off",
+    "definition": "Opera derivata che segue personaggi o elementi secondari di un'opera originale.",
+    "example": "Lo spin-off racconta la vita della barista dopo gli eventi principali."
+  },
+  {
+    "term": "Rilancio (reboot)",
+    "definition": "Ricostruzione di una saga da capo, ignorando o riscrivendo eventi precedenti.",
+    "example": "Il reboot cambia le origini dell'eroe e ricomincia da zero."
+  },
+  {
+    "term": "Cronologia non lineare",
+    "definition": "Racconto in cui gli eventi non seguono l'ordine temporale, ma sono presentati in sequenza alterata.",
+    "example": "La storia salta tra il giorno del crimine e quello del processo."
+  },
+  {
+    "term": "Cronologia inversa",
+    "definition": "Narrazione che parte dalla fine e procede all'indietro verso l'inizio.",
+    "example": "Si scopre prima l'esito e poi la causa, scena dopo scena."
+  },
+  {
+    "term": "Ciclo temporale (time loop)",
+    "definition": "Struttura in cui il personaggio rivive lo stesso periodo ripetutamente e cambia le proprie azioni.",
+    "example": "Ogni mattina il detective si sveglia nello stesso giorno e usa ciò che ha imparato."
+  },
+  {
+    "term": "Linee temporali parallele",
+    "definition": "Racconti che si svolgono in contemporanea in epoche o realtà diverse, spesso collegati.",
+    "example": "Due scene, nel 1920 e nel 2020, si intrecciano nello stesso luogo."
+  },
+  {
+    "term": "Multiverso narrativo",
+    "definition": "Struttura in cui esistono più versioni dello stesso mondo con eventi diversi.",
+    "example": "La protagonista visita mondi in cui il suo tradimento non è mai avvenuto."
+  },
+  {
+    "term": "Effetto Rashomon",
+    "definition": "Presentazione dello stesso evento da prospettive diverse e contraddittorie, che mette in dubbio la verità.",
+    "example": "Tre testimoni raccontano l'incidente e ognuno si assolve."
+  },
+  {
+    "term": "Protagonisti multipli",
+    "definition": "Storia con più personaggi principali, che si alternano nei capitoli.",
+    "example": "Il gioco passa da un cavaliere a una ladra e a una maga."
+  },
+  {
+    "term": "Narrazione corale",
+    "definition": "Racconto con molti personaggi di pari importanza, che si intrecciano in una trama comune.",
+    "example": "Sei abitanti di un palazzo vivono storie separate che si incontrano nel finale."
+  },
+  {
+    "term": "Conto alla rovescia (ticking clock)",
+    "definition": "Limite di tempo che aumenta la tensione, imponendo di agire prima di una scadenza.",
+    "example": "Il veleno agisce in dodici ore e la cura va trovata prima."
+  },
+  {
+    "term": "Montaggio di preparazione",
+    "definition": "Sequenza che mostra la pianificazione o la preparazione di un'impresa, spesso in modo rapido e sintetico.",
+    "example": "Un montaggio mostra la squadra che studia il piano del furto."
+  },
+  {
+    "term": "Stallo alla messicana",
+    "definition": "Situazione di confronto in cui più parti si minacciano a vicenda senza che una possa agire senza danno.",
+    "example": "Tre personaggi si puntano le armi addosso e nessuno osa muoversi."
+  },
+  {
+    "term": "Testo di sapore (flavor text)",
+    "definition": "Breve testo descrittivo o evocativo, non necessario alle regole, che aggiunge atmosfera a un oggetto, una carta o un nemico.",
+    "example": "Sulla spada compare 'Forgiata nell'ultimo inverno del regno', senza effetti sulle statistiche."
+  },
+  {
+    "term": "Microcopy",
+    "definition": "Piccoli testi dell'interfaccia, come pulsanti, avvisi e suggerimenti, che guidano e danno tono al gioco.",
+    "example": "Il pulsante 'Riprova' diventa 'Un altro tentativo?' per mantenere la voce del gioco."
+  },
+  {
+    "term": "Suggerimenti nelle schermate di caricamento",
+    "definition": "Frasi brevi che compaiono durante i caricamenti per insegnare regole o arricchire il mondo.",
+    "example": "La schermata dice 'Il ferro arrugginisce più in fretta vicino al mare'."
+  },
+  {
+    "term": "Budget di parole",
+    "definition": "Limite del numero di parole o battute disponibile per una scena o un elemento, per contenere costi di doppiaggio e traduzione.",
+    "example": "Ogni scena secondaria ha un budget di 250 parole."
+  },
+  {
+    "term": "Nome parlante",
+    "definition": "Nome che suggerisce le caratteristiche del personaggio o dell'oggetto.",
+    "example": "Il mercante 'Dorato' è avido e ricco."
+  },
+  {
+    "term": "Epiteto",
+    "definition": "Titolo o appellativo ricorrente che accompagna un nome e ne evidenzia un tratto.",
+    "example": "'Torvo il Lungimirante' è chiamato così dopo la battaglia."
+  },
+  {
+    "term": "Cinematica scriptata (scripted sequence)",
+    "definition": "Evento ingaggiato dal gioco con personaggi che agiscono secondo un copione, ma sotto il controllo del giocatore.",
+    "example": "Entrando nella sala, due guardie dialogano mentre il giocatore può muoversi."
+  },
+  {
+    "term": "Audio diario (audio log)",
+    "definition": "Registrazione vocale trovata nel mondo che racconta eventi o pensieri di un personaggio.",
+    "example": "Il giocatore ascolta la registrazione del capitano prima dell'ammutinamento."
+  },
+  {
+    "term": "Diario testuale ritrovato",
+    "definition": "Documento scritto da un personaggio e scoperto dal giocatore, che rivela eventi e punti di vista.",
+    "example": "Il diario dell'esploratrice descrive i suoi dubbi dopo la prima notte."
+  },
+  {
+    "term": "Narratore nel mondo (in-world narrator)",
+    "definition": "Personaggio che racconta la storia come figura presente nell'universo di gioco.",
+    "example": "Il bardo narra il viaggio del protagonista mentre canta."
+  },
+  {
+    "term": "Adventure (Colossal Cave)",
+    "definition": "Primo celebre gioco di avventura testuale, creato negli anni Settanta, in cui si esplora una grotta con comandi scritti.",
+    "example": "Digitare 'vai nord' in Colossal Cave Adventure porta nella stanza successiva."
+  },
+  {
+    "term": "Zork",
+    "definition": "Serie di avventure testuali di Infocom, nota per umorismo, parser avanzato e mondo ricco.",
+    "example": "'Sei in una casa bianca con una cassetta delle lettere' è l'apertura di Zork."
+  },
+  {
+    "term": "Infocom",
+    "definition": "Casa di sviluppo di avventure testuali degli anni Ottanta, nota per qualità di scrittura e parser.",
+    "example": "I giochi Infocom includevano oggetti fisici nella confezione, come mappe e distintivi."
+  },
+  {
+    "term": "Choose Your Own Adventure",
+    "definition": "Collana di librogame in cui il lettore sceglie tra più percorsi indicando il paragrafo da leggere.",
+    "example": "Alla fine di ogni pagina si legge 'Se vuoi entrare, vai a pagina 42'."
+  },
+  {
+    "term": "Fighting Fantasy",
+    "definition": "Collana di librogame fantasy con regole di combattimento, dadi e inventario.",
+    "example": "Il lettore tira due dadi per decidere se il goblin viene colpito."
+  },
+  {
+    "term": "IFComp",
+    "definition": "Concorso annuale di narrativa interattiva che premia nuove opere e promuove la comunità.",
+    "example": "Il gioco in parser ha vinto la IFComp e attirato nuovi autori."
+  },
+  {
+    "term": "Façade",
+    "definition": "Dramma interattivo sperimentale con linguaggio libero e drama manager, in cui si assiste alla crisi di una coppia.",
+    "example": "In Façade il giocatore scrive frasi libere e la coppia reagisce in modo imprevedibile."
+  },
+  {
+    "term": "Film interattivo",
+    "definition": "Opera cinematografica in cui lo spettatore compie scelte che determinano il percorso della storia.",
+    "example": "Il film propone due opzioni di fronte al telefono e cambia il finale."
+  },
+  {
+    "term": "Visual storytelling",
+    "definition": "Racconto affidato soprattutto a immagini, composizione e design visivo.",
+    "example": "Il gioco muto racconta la storia con scene dipinte senza testo."
+  },
+  {
+    "term": "Narrazione tramite meccaniche",
+    "definition": "Uso delle regole e delle azioni di gioco per comunicare significato.",
+    "example": "La meccanica della fame fa sentire la scarsità e racconta la vita nella carestia."
+  },
+  {
+    "term": "Collaborazione tra scrittore e designer",
+    "definition": "Lavoro comune per integrare storia e meccaniche, evitando contrasti tra ciò che si racconta e ciò che si gioca.",
+    "example": "Lo scrittore e il designer decidono insieme che la magia abbia un costo narrativo e meccanico."
+  },
+  {
+    "term": "Scrittore di sistemi",
+    "definition": "Autore che progetta sistemi narrativi e regole per generare contenuti, più che singole scene.",
+    "example": "La scrittrice di sistemi definisce come i personaggi reagiscono alla fama."
+  },
+  {
+    "term": "Barks narrativi",
+    "definition": "Brevi battute di personaggi non giocanti che comunicano stato, intenzione o carattere durante il gioco.",
+    "example": "La guardia mormora 'Che strano silenzio' prima che inizi l'attacco."
+  },
+  {
+    "term": "Chatter di combattimento",
+    "definition": "Battute dette durante gli scontri per segnalare azioni e creare personalità.",
+    "example": "Il compagno grida 'Copri la destra!' mentre il nemico avanza."
+  },
+  {
+    "term": "Densità di scrittura",
+    "definition": "Quantità di testo per ora di gioco, che condiziona ritmo, costi e lettura.",
+    "example": "Il gioco ha densità bassa: poche righe, molto silenzio."
+  },
+  {
+    "term": "Macchina Z (Z-machine)",
+    "definition": "Macchina virtuale usata da Infocom per eseguire le sue avventure testuali su computer molto diversi tra loro.",
+    "example": "Un file .z5 di Zork gira su qualunque interprete della Z-machine."
+  },
+  {
+    "term": "Glulx",
+    "definition": "Macchina virtuale moderna per narrativa interattiva, che supera i limiti di memoria della Z-machine e supporta grafica e suono.",
+    "example": "Un'opera lunga in Inform viene compilata per Glulx perché supera il limite della Z-machine."
+  },
+  {
+    "term": "Parser a due parole",
+    "definition": "Interprete primitivo che comprende solo comandi del tipo verbo più nome.",
+    "example": "Il parser accetta 'prendi lampada' ma non 'prendi la lampada vicino al tavolo'."
+  },
+  {
+    "term": "Disambiguazione del parser",
+    "definition": "Richiesta di chiarimento che il parser pone quando un nome può riferirsi a più oggetti.",
+    "example": "Il gioco chiede 'Intendi la porta rossa o la porta blu?'."
+  },
+  {
+    "term": "Comando implicito",
+    "definition": "Azione che il gioco esegue automaticamente per il giocatore prima di quella richiesta, annunciandola.",
+    "example": "Digitando 'apri cassa', il gioco scrive '(prima sblocchi la cassa)' e procede."
+  },
+  {
+    "term": "Guess-the-verb",
+    "definition": "Difetto di design in cui il giocatore deve indovinare il verbo esatto che il gioco accetta.",
+    "example": "Il giocatore prova 'colpisci', 'rompi' e 'distruggi' prima di scoprire che serve 'frantuma'."
+  },
+  {
+    "term": "Xyzzy",
+    "definition": "Parola magica del Colossal Cave Adventure, diventata un saluto tra appassionati di narrativa interattiva.",
+    "example": "Digitando 'xyzzy' si viene trasportati in un'altra sala della grotta."
+  },
+  {
+    "term": "Grue",
+    "definition": "Mostro invisibile di Zork che divora chi si muove al buio, simbolo del pericolo dell'oscurità.",
+    "example": "'È buio pesto. Rischi di essere mangiato da un grue.'"
+  },
+  {
+    "term": "Indizio graduale (hint ladder)",
+    "definition": "Sistema di suggerimenti che rivela l'aiuto a gradini, dal più vago al più esplicito.",
+    "example": "Il primo indizio dice 'Osserva il quadro', l'ultimo spiega la combinazione."
+  },
+  {
+    "term": "Walkthrough",
+    "definition": "Guida passo per passo che descrive la sequenza di azioni necessaria a completare l'opera.",
+    "example": "Il walkthrough elenca i comandi esatti dalla prima stanza al finale."
+  },
+  {
+    "term": "ParserComp",
+    "definition": "Concorso dedicato esclusivamente alle avventure testuali con parser.",
+    "example": "L'autore partecipa a ParserComp con una storia di fantascienza."
+  },
+  {
+    "term": "Storyspace",
+    "definition": "Software per scrivere ipertesti narrativi con mappe spaziali dei frammenti, usato per le prime opere ipertestuali.",
+    "example": "L'autrice organizza i blocchi di testo in Storyspace come una mappa."
+  },
+  {
+    "term": "Lessia",
+    "definition": "Unità minima di lettura di un ipertesto, cioè un frammento di testo collegato ad altri.",
+    "example": "Ogni lessia contiene tre o quattro righe e due link possibili."
+  },
+  {
+    "term": "Snowman",
+    "definition": "Formato di storia di Twine minimalista, adatto a chi vuole scrivere in HTML e JavaScript.",
+    "example": "La squadra sceglie Snowman per controllare stile e script."
+  },
+  {
+    "term": "Nodo (knot) in Ink",
+    "definition": "Sezione principale con nome di uno script Ink, a cui si arriva tramite diversione.",
+    "example": "Il nodo '== taverna ==' contiene l'intera conversazione con l'oste."
+  },
+  {
+    "term": "Punto di raccolta (gather) in Ink",
+    "definition": "Segno con cui le scelte si ricongiungono in un flusso comune dopo essersi diramate.",
+    "example": "Dopo due risposte diverse, un gather riporta alla stessa battuta dell'oste."
+  },
+  {
+    "term": "Diversione (divert)",
+    "definition": "Istruzione che sposta il flusso del racconto verso un altro nodo o segmento.",
+    "example": "La riga '-> finale' manda il lettore alla scena conclusiva."
+  },
+  {
+    "term": "Tunnel in Ink",
+    "definition": "Meccanismo che porta a un segmento e poi ritorna al punto di partenza.",
+    "example": "Un tunnel mostra la descrizione di un oggetto e poi riprende la scena."
+  },
+  {
+    "term": "Thread in Ink",
+    "definition": "Meccanismo che unisce in una stessa scelta opzioni provenienti da più parti dello script.",
+    "example": "Un thread aggiunge alle scelte della stanza quelle legate all'oggetto in mano."
+  },
+  {
+    "term": "Sequenza (sequence) in Ink",
+    "definition": "Costrutto che varia il testo a ogni visita, come ciclo, stoppable o shuffle.",
+    "example": "La descrizione del corvo cambia a ogni passaggio in una sequenza."
+  },
+  {
+    "term": "Nodo di Yarn",
+    "definition": "Unità di dialogo con titolo in Yarn Spinner, richiamabile da altri nodi o dal codice del gioco.",
+    "example": "Il nodo 'Ostessa_Intro' contiene la prima conversazione al bancone."
+  },
+  {
+    "term": "Comando di Yarn",
+    "definition": "Istruzione tra doppie parentesi angolari che attiva azioni nel gioco durante il dialogo.",
+    "example": "Il comando <<ride>> avvia l'animazione del personaggio."
+  },
+  {
+    "term": "Gruppo di righe (line group)",
+    "definition": "Insieme di battute alternative tra cui il sistema sceglie in base alle condizioni.",
+    "example": "Tre battute di saluto sono scelte in base alla reputazione."
+  },
+  {
+    "term": "Salienza (salience)",
+    "definition": "Priorità con cui un sistema di dialogo sceglie tra più contenuti disponibili che soddisfano le condizioni.",
+    "example": "La battuta più specifica ha salienza maggiore e vince."
+  },
+  {
+    "term": "Voce di competenza (skill voice)",
+    "definition": "Voci interne che rappresentano abilità o parti della mente, e commentano ciò che accade.",
+    "example": "La voce dell'Intuizione suggerisce di non credere al testimone."
+  },
+  {
+    "term": "Controllo di abilità narrativo",
+    "definition": "Prova con dadi o statistiche che determina l'esito di una scelta, con conseguenze sia in caso di successo che di fallimento.",
+    "example": "Il giocatore tenta una prova di Retorica e fallisce, e la scena prosegue comunque."
+  },
+  {
+    "term": "Fallire in avanti (fail forward)",
+    "definition": "Principio per cui anche un fallimento fa avanzare la storia, con costi o complicazioni.",
+    "example": "Il tiro fallito sul lucchetto fa scattare l'allarme, ma la porta si apre."
+  },
+  {
+    "term": "Onomatopea",
+    "definition": "Parola che imita un suono o un rumore, usata nei testi per rendere l'ambiente sonoro senza ricorrere all'audio.",
+    "example": "Nel fumetto interattivo la porta che cede fa 'CRAAAC' e il testo vibra sullo schermo."
+  },
+  {
+    "term": "Romanzo epistolare",
+    "definition": "Racconto costruito con lettere, messaggi o documenti, adatto a giochi che mostrano la storia attraverso corrispondenze.",
+    "example": "Il giocatore ricostruisce il dramma leggendo le email scambiate dai due fratelli."
+  },
+  {
+    "term": "Bildungsroman",
+    "definition": "Romanzo di formazione che segue la crescita morale e psicologica di un protagonista.",
+    "example": "Il gioco segue una giovane apprendista che diventa maestra attraverso scelte e fallimenti."
+  },
+  {
+    "term": "Romanzo picaresco",
+    "definition": "Racconto episodico di un protagonista di umile origine che attraversa ambienti diversi vivendo di astuzia.",
+    "example": "Il ladruncolo passa da una città all'altra ingannando nobili e osti."
+  },
+  {
+    "term": "Hardboiled",
+    "definition": "Stile del poliziesco americano, con detective cinico, linguaggio asciutto e ambienti corrotti.",
+    "example": "Il narratore dice 'La città era una puttana stanca e io le dovevo un favore'."
+  },
+  {
+    "term": "Neo-noir",
+    "definition": "Reinterpretazione contemporanea del noir, con ambiguità morale e atmosfere urbane notturne.",
+    "example": "Il detective indaga sotto la pioggia al neon in una metropoli futura."
+  },
+  {
+    "term": "Dieselpunk",
+    "definition": "Genere con estetica ispirata agli anni Venti-Quaranta e tecnologia a motore diesel.",
+    "example": "Aerei corazzati e treni giganti dominano la guerra immaginaria."
+  },
+  {
+    "term": "Romanzo corale",
+    "definition": "Opera con molti protagonisti di pari importanza, le cui storie si intrecciano.",
+    "example": "Cinque personaggi giocabili vivono lo stesso giorno da prospettive diverse."
+  },
+  {
+    "term": "Cozy mystery",
+    "definition": "Giallo ambientato in piccole comunità, con delitti poco cruenti e investigatori amatoriali.",
+    "example": "La pasticciera risolve il furto della ricetta segreta del paese."
+  },
+  {
+    "term": "Giallo a camera chiusa",
+    "definition": "Mistero in cui il delitto avviene in un luogo apparentemente inaccessibile.",
+    "example": "La vittima è trovata in una stanza chiusa dall'interno."
+  },
+  {
+    "term": "Eroe tragico",
+    "definition": "Protagonista di valore la cui rovina deriva da un difetto o da un errore fatale.",
+    "example": "Il re, accecato dall'orgoglio, respinge l'unico consigliere onesto."
+  },
+  {
+    "term": "Falsa pista (red herring)",
+    "definition": "Indizio fuorviante inserito per portare il lettore verso conclusioni sbagliate.",
+    "example": "Il guanto insanguinato nel giardino porta al giardiniere, ma è innocente."
+  },
+  {
+    "term": "Fucile di Čechov",
+    "definition": "Principio per cui un elemento mostrato all'inizio deve avere un ruolo nella storia.",
+    "example": "La pistola sul camino nel primo atto spara nel terzo."
+  },
+  {
+    "term": "Presagio (foreshadowing)",
+    "definition": "Indizio anticipato di eventi futuri che prepara il lettore senza rivelarli.",
+    "example": "Il corvo che osserva il villaggio annuncia la catastrofe."
+  },
+  {
+    "term": "Analessi (flashback)",
+    "definition": "Passaggio del racconto che torna a eventi precedenti al presente narrativo.",
+    "example": "Un livello mostra l'infanzia del protagonista prima dell'incidente."
+  },
+  {
+    "term": "Prolessi (flashforward)",
+    "definition": "Anticipazione di eventi futuri nel corso del racconto.",
+    "example": "La scena d'apertura mostra la fine, poi il gioco ricostruisce come ci si è arrivati."
+  },
+  {
+    "term": "Mcguffin",
+    "definition": "Oggetto o obiettivo che muove la trama ma ha poca importanza intrinseca.",
+    "example": "Tutti inseguono la valigetta, e il suo contenuto non viene mai rivelato."
+  },
+  {
+    "term": "Colpo di scena (plot twist)",
+    "definition": "Svolta imprevista che cambia la comprensione della storia da parte del pubblico.",
+    "example": "Si scopre che il mentore è il vero antagonista."
+  },
+  {
+    "term": "Anagnorisi",
+    "definition": "Momento di riconoscimento in cui un personaggio scopre una verità decisiva su sé o su altri.",
+    "example": "Il cavaliere riconosce nel proprio nemico il fratello perduto."
+  },
+  {
+    "term": "Peripezia",
+    "definition": "Rovesciamento improvviso della sorte del protagonista, da fortuna a sventura o viceversa.",
+    "example": "Alla vigilia della vittoria, il protagonista è accusato di tradimento."
+  },
+  {
+    "term": "Viaggio nell'oltretomba (katabasis)",
+    "definition": "Discesa del protagonista nel regno dei morti o in un luogo oscuro per ottenere conoscenza.",
+    "example": "L'eroina scende nelle catacombe per ritrovare il fratello."
+  },
+  {
+    "term": "Soglia (threshold crossing)",
+    "definition": "Passaggio con cui l'eroe lascia il mondo ordinario ed entra in quello straordinario.",
+    "example": "Attraversare il portale segna l'ingresso nel regno incantato."
+  },
+  {
+    "term": "Spalla comica",
+    "definition": "Personaggio che alleggerisce il tono e fa da contrasto al protagonista.",
+    "example": "Il servo goffo smorza la tensione dei momenti più cupi."
+  },
+  {
+    "term": "Foil (personaggio speculare)",
+    "definition": "Personaggio i cui tratti contrastanti mettono in risalto quelli del protagonista.",
+    "example": "Il rivale cinico fa emergere la generosità dell'eroe."
+  },
+  {
+    "term": "Personaggio piatto",
+    "definition": "Figura costruita attorno a una sola qualità, priva di sviluppo interiore.",
+    "example": "Il mercante appare sempre avaro e non cambia mai."
+  },
+  {
+    "term": "Personaggio tondo",
+    "definition": "Figura complessa, con contraddizioni e capacità di sorprendere.",
+    "example": "La guardiana ama la città ma tradisce per salvare la figlia."
+  },
+  {
+    "term": "Arco narrativo del personaggio",
+    "definition": "Trasformazione interiore di un personaggio nel corso della storia.",
+    "example": "Il vigliacco impara a rischiare tutto per i compagni."
+  },
+  {
+    "term": "Bugia del personaggio (the lie)",
+    "definition": "Falsa convinzione che il protagonista ha su di sé o sul mondo, da superare nel corso della storia.",
+    "example": "Crede di non meritare l'amore e respinge chiunque si avvicini."
+  },
+  {
+    "term": "Ferita del personaggio (ghost)",
+    "definition": "Evento passato doloroso che condiziona le scelte e i desideri del protagonista.",
+    "example": "La perdita della sorella lo rende incapace di fidarsi."
+  },
+  {
+    "term": "Rotta comune (common route)",
+    "definition": "Parte iniziale condivisa di una visual novel prima che le scelte portino alle rotte dei singoli personaggi.",
+    "example": "Nel primo capitolo tutti i giocatori vivono la stessa common route scolastica."
+  },
+  {
+    "term": "Vero finale (true end)",
+    "definition": "Conclusione più completa di una visual novel, sbloccata solo dopo aver visto altri finali.",
+    "example": "Il vero finale si apre dopo aver completato le tre rotte principali."
+  },
+  {
+    "term": "Sprite del personaggio",
+    "definition": "Immagine del personaggio sovrapposta allo sfondo in una visual novel, con espressioni diverse.",
+    "example": "Lo sprite cambia da sorriso a sguardo preoccupato durante il dialogo."
+  },
+  {
+    "term": "Finestra di testo (textbox)",
+    "definition": "Riquadro in cui compaiono dialoghi e narrazione in una visual novel, con il nome del parlante.",
+    "example": "Il testo scorre nella textbox con il nome 'Aiko' in alto a sinistra."
+  },
+  {
+    "term": "Modalità automatica (auto mode)",
+    "definition": "Funzione che fa avanzare il testo da sola dopo un intervallo, simile a un audiolibro.",
+    "example": "Il giocatore attiva l'auto mode per seguire la scena senza cliccare."
+  },
+  {
+    "term": "Salto del testo già letto (skip)",
+    "definition": "Funzione che scorre rapidamente il testo già visto per rivedere rotte alternative.",
+    "example": "Dopo il primo finale, lo skip porta rapidamente al bivio."
+  },
+  {
+    "term": "Otome game",
+    "definition": "Videogioco narrativo di origine giapponese rivolto a un pubblico femminile, con una protagonista che costruisce relazioni romantiche.",
+    "example": "Nell'otome game la protagonista sceglie tra quattro pretendenti."
+  },
+  {
+    "term": "Livello di affinità",
+    "definition": "Valore numerico che misura il legame del giocatore con un personaggio e sblocca scene.",
+    "example": "Con affinità 5 si sblocca la cena a casa della mentore."
+  },
+  {
+    "term": "Mossa (move) nei giochi alla Powered by the Apocalypse",
+    "definition": "Azione descritta dal regolamento con un innesco narrativo e risultati che dipendono da un tiro.",
+    "example": "Con la mossa 'Agire sotto pressione' si tira 2d6 e si guardano gli esiti."
+  },
+  {
+    "term": "Mossa del Master (GM move)",
+    "definition": "Intervento del narratore che introduce un pericolo, una rivelazione o una conseguenza.",
+    "example": "Il Master annuncia che i soldati stanno circondando la locanda."
+  },
+  {
+    "term": "Successo con complicazione",
+    "definition": "Esito intermedio di un tiro in cui l'azione riesce ma comporta un costo o un problema.",
+    "example": "Con un 7-9 il ladro apre la cassaforte, ma fa suonare l'allarme."
+  },
+  {
+    "term": "Sessione zero",
+    "definition": "Incontro iniziale in cui il gruppo concorda tono, temi e personaggi prima di cominciare a giocare.",
+    "example": "Alla sessione zero il tavolo decide di escludere scene di tortura esplicite."
+  },
+  {
+    "term": "Linee e veli (lines and veils)",
+    "definition": "Strumento di sicurezza in cui il gruppo decide cosa non comparirà mai e cosa sarà solo accennato.",
+    "example": "Il gruppo mette la violenza sui bambini tra le linee e le scene intime tra i veli."
+  },
+  {
+    "term": "Carta X (X-card)",
+    "definition": "Strumento di sicurezza con cui chiunque può fermare una scena che lo mette a disagio.",
+    "example": "Un giocatore tocca la carta X e il Master cambia direzione."
+  },
+  {
+    "term": "Fiasco",
+    "definition": "Gioco di ruolo da tavolo per creare storie di piani falliti, ispirate a film come quelli dei fratelli Coen.",
+    "example": "Al tavolo si definiscono relazioni, luoghi e oggetti e poi si recita il disastro."
+  },
+  {
+    "term": "Fiction first",
+    "definition": "Principio per cui prima si descrive ciò che accade nella finzione e poi si applicano le regole.",
+    "example": "Il giocatore descrive come scavalca il muro, e solo poi si tira il dado."
+  },
+  {
+    "term": "Gioco di realtà alternata (ARG)",
+    "definition": "Esperienza narrativa che usa il mondo reale come scenario, con indizi su siti, telefonate e luoghi fisici.",
+    "example": "Un numero di telefono trovato in un video porta a un messaggio vocale."
+  },
+  {
+    "term": "Tana del coniglio (rabbit hole)",
+    "definition": "Primo indizio che introduce i giocatori in un ARG e li invita a investigare.",
+    "example": "Un codice nascosto in un trailer apre la rabbit hole."
+  },
+  {
+    "term": "Burattinaio (puppetmaster)",
+    "definition": "Autore che gestisce in tempo reale gli sviluppi di un ARG, rispondendo ai giocatori.",
+    "example": "Il puppetmaster pubblica un nuovo indizio dopo che la community ha risolto l'enigma."
+  },
+  {
+    "term": "Questo non è un gioco (TINAG)",
+    "definition": "Principio degli ARG secondo cui l'esperienza non si dichiara come finzione e usa il mondo reale.",
+    "example": "L'ARG usa email e siti come se la storia fosse reale."
+  },
+  {
+    "term": "Intelligenza collettiva",
+    "definition": "Soluzione di enigmi mediante la collaborazione di una comunità numerosa di giocatori.",
+    "example": "Il forum risolve il cifrario unendo le scoperte di centinaia di utenti."
+  },
+  {
+    "term": "Narrazione transmediale",
+    "definition": "Storia raccontata attraverso più media, ognuno dei quali aggiunge un frammento originale.",
+    "example": "Il fumetto spiega ciò che nel gioco si intravede soltanto."
+  },
+  {
+    "term": "Canone (canon)",
+    "definition": "Insieme di eventi e fatti considerati ufficialmente veri in un universo narrativo.",
+    "example": "Il romanzo prequel è considerato canone dagli autori del gioco."
+  },
+  {
+    "term": "Uovo di Pasqua (easter egg) narrativo",
+    "definition": "Riferimento nascosto che ricompensa i giocatori più attenti con un dettaglio di trama o di umorismo.",
+    "example": "Un graffito cita il titolo del gioco precedente dello studio."
+  },
+  {
+    "term": "Narrazione ambientale",
+    "definition": "Racconto affidato alla disposizione degli spazi e degli oggetti, senza testo esplicito.",
+    "example": "Un letto sfatto e un piatto abbandonato suggeriscono una fuga improvvisa."
+  },
+  {
+    "term": "Beat in Façade",
+    "definition": "Unità narrativa del sistema Façade che include una breve sequenza di azioni e reazioni tra i personaggi.",
+    "example": "Il beat 'litigio sul divano' si attiva quando la tensione supera la soglia."
+  },
+  {
+    "term": "Hamlet sull'Holodeck",
+    "definition": "Saggio di Janet Murray che analizza il futuro della narrativa nei media digitali e ne indica le proprietà procedurali e partecipative.",
+    "example": "Il corso di scrittura interattiva parte dalle categorie di immersione e agentività proposte da Murray."
+  },
+  {
+    "term": "Cibertesto",
+    "definition": "Concetto di Espen Aarseth per testi che richiedono al lettore un lavoro non banale per percorrerli, oltre alla lettura.",
+    "example": "Un'avventura testuale è un cibertesto perché l'esito dipende dai comandi inseriti."
+  },
+  {
+    "term": "Retorica procedurale",
+    "definition": "Teoria di Ian Bogost secondo cui le regole di un sistema possono argomentare e persuadere.",
+    "example": "Il gioco sul debito usa la retorica procedurale: più si prende in prestito, meno si può scegliere."
+  },
+  {
+    "term": "Narrazione incorporata (embedded narrative)",
+    "definition": "Storia preesistente, scritta in anticipo e distribuita nel gioco in forma di cinematiche e testi.",
+    "example": "Il filmato iniziale racconta la caduta del regno prima che il giocatore agisca."
+  },
+  {
+    "term": "Narrazione messa in atto (enacted narrative)",
+    "definition": "Storia che emerge dalle azioni del giocatore mentre attraversa lo spazio di gioco.",
+    "example": "Il giocatore incontra il nemico e la scena si sviluppa a partire dalla sua mossa."
+  },
+  {
+    "term": "Narrazione evocata (evoked narrative)",
+    "definition": "Storia che il giocatore ricostruisce grazie a rimandi a mondi e racconti già noti.",
+    "example": "Il paesaggio ricorda un romanzo cavalleresco e il giocatore lo interpreta come tale."
+  },
+  {
+    "term": "Architettura narrativa",
+    "definition": "Idea secondo cui gli spazi di gioco sono progettati per sostenere e suggerire racconti.",
+    "example": "La mappa della città suggerisce la sua storia con quartieri ricchi e povere periferie."
+  },
+  {
+    "term": "Storie spaziali",
+    "definition": "Concetto di Henry Jenkins per cui i giochi raccontano esplorando luoghi e movimento nello spazio.",
+    "example": "Percorrere il corridoio deserto racconta l'abbandono dell'ospedale."
+  },
+  {
+    "term": "Kishōtenketsu",
+    "definition": "Struttura narrativa in quattro parti di origine asiatica, basata su introduzione, sviluppo, svolta e conclusione, senza conflitto centrale.",
+    "example": "Il livello presenta una stanza, la sviluppa, introduce un elemento diverso e poi li riconcilia."
+  },
+  {
+    "term": "Curva di Freytag",
+    "definition": "Schema che rappresenta la tensione di un dramma in esposizione, crescita, culmine, caduta e scioglimento.",
+    "example": "Il game writer disegna la curva di Freytag per il terzo capitolo."
+  },
+  {
+    "term": "Cerchio della storia (story circle)",
+    "definition": "Schema di otto fasi di Dan Harmon in cui un personaggio lascia la zona di comfort e vi ritorna cambiato.",
+    "example": "La puntata segue il story circle: ricerca, adattamento, ritorno."
+  },
+  {
+    "term": "Struttura in sette punti",
+    "definition": "Modello di Dan Wells che definisce gancio, svolte, pressione, punto medio e risoluzione.",
+    "example": "La sceneggiatura fissa prima il punto medio e poi il finale."
+  },
+  {
+    "term": "Metodo del fiocco di neve",
+    "definition": "Tecnica di pianificazione che parte da una frase e la amplia progressivamente fino alla trama completa.",
+    "example": "L'autrice parte da una frase e la espande in un paragrafo, poi in una scheda per scena."
+  },
+  {
+    "term": "Mise en abyme",
+    "definition": "Racconto che ne contiene un altro simile e lo riflette in miniatura.",
+    "example": "Il protagonista gioca a un videogioco che ripete la sua stessa vicenda."
+  },
+  {
+    "term": "Mimesi",
+    "definition": "Rappresentazione imitativa della realtà nella narrazione, opposta al semplice raccontare.",
+    "example": "Le conversazioni imitano il parlato reale con interruzioni ed esitazioni."
+  },
+  {
+    "term": "Focalizzazione interna",
+    "definition": "Punto di vista in cui il racconto è limitato a ciò che un personaggio vede e sa.",
+    "example": "Il giocatore scopre i fatti solo attraverso gli occhi della ragazza."
+  },
+  {
+    "term": "Focalizzazione zero",
+    "definition": "Punto di vista in cui il narratore ne sa più di tutti i personaggi.",
+    "example": "Il prologo mostra il tradimento che nessun personaggio conosce."
+  },
+  {
+    "term": "Paratesto",
+    "definition": "Elementi che accompagnano un'opera, come titolo, copertina, prefazione e istruzioni.",
+    "example": "Il manuale cartaceo con mappe e lettere fa parte del paratesto del gioco."
+  },
+  {
+    "term": "Patto finzionale",
+    "definition": "Accordo implicito per cui il pubblico accetta la finzione come tale durante la fruizione.",
+    "example": "Il giocatore accetta che il protagonista parli con un cane e ne sopporta le regole."
+  },
+  {
+    "term": "Risonanza ludonarrativa",
+    "definition": "Accordo tra storia e meccaniche, per cui regole e racconto si rafforzano a vicenda.",
+    "example": "Il peso crescente dello zaino esprime il fardello del protagonista."
+  },
+  {
+    "term": "Effetto Hamlet",
+    "definition": "Tendenza del giocatore a rimandare le azioni decisive per esplorare ancora, anche quando la storia è urgente.",
+    "example": "Con la città in fiamme il giocatore sceglie di raccogliere fiori."
+  },
+  {
+    "term": "Ritmo di rivelazione",
+    "definition": "Modo in cui le informazioni vengono distribuite lungo la storia per mantenere curiosità e tensione.",
+    "example": "Il gioco rivela l'identità dell'antagonista solo a metà della campagna."
+  },
+  {
+    "term": "Stato di flusso narrativo",
+    "definition": "Condizione di immersione in cui il giocatore segue la storia senza interruzioni o dubbi.",
+    "example": "Il dialogo scorre senza pause e il giocatore non pensa all'interfaccia."
+  },
+  {
+    "term": "Ingaggio emotivo",
+    "definition": "Grado in cui un'opera suscita nel giocatore emozioni verso personaggi e situazioni.",
+    "example": "La morte del compagno dopo ore di dialoghi commuove molti giocatori."
+  },
+  {
+    "term": "Empatia procedurale",
+    "definition": "Capacità delle regole di far provare al giocatore la condizione di un personaggio.",
+    "example": "Una meccanica di stanchezza fa sentire il peso del lavoro notturno."
+  },
+  {
+    "term": "Cabinet dei pensieri",
+    "definition": "Meccanica di Disco Elysium in cui il protagonista interiorizza idee che ne modificano le statistiche.",
+    "example": "Il giocatore equipaggia un pensiero politico e ottiene nuovi bonus e nuovi dialoghi."
+  },
+  {
+    "term": "Quick time event",
+    "definition": "Sequenza in cui il giocatore deve premere tasti indicati a schermo entro un tempo limitato.",
+    "example": "Durante il salvataggio compare 'Premi X' e il giocatore deve rispondere in un secondo."
+  },
+  {
+    "term": "Filmato interattivo (full motion video)",
+    "definition": "Gioco costruito con riprese video reali, in cui il giocatore sceglie azioni o cerca clip.",
+    "example": "Her Story presenta interrogatori filmati che si consultano cercando parole."
+  },
+  {
+    "term": "Banca dati interrogabile",
+    "definition": "Meccanica in cui la storia si ricostruisce interrogando un archivio con parole chiave.",
+    "example": "Il giocatore digita 'bugia' e ottiene i filmati che contengono quella parola."
+  },
+  {
+    "term": "Deduzione per identificazione",
+    "definition": "Meccanica in cui il giocatore assegna identità o cause a eventi osservati, come in Return of the Obra Dinn.",
+    "example": "Il giocatore indica chi era la vittima e come è morta, completando la pagina del registro."
+  },
+  {
+    "term": "Dilemma morale limitato",
+    "definition": "Scelta in cui ogni opzione comporta un costo etico, senza risposta chiaramente giusta.",
+    "example": "Il giocatore decide se salvare il villaggio o l'ospedale, sapendo che l'altro brucerà."
+  },
+  {
+    "term": "Conseguenze differite",
+    "definition": "Effetti di una scelta che si manifestano solo più tardi nella storia.",
+    "example": "Il furto di un anello al primo capitolo comporta un arresto al sesto."
+  },
+  {
+    "term": "Ricordo condiviso con il giocatore",
+    "definition": "Elemento in cui il gioco menziona decisioni passate come ricordo comune tra personaggio e giocatore.",
+    "example": "La compagna dice 'Ti ricordi quando abbiamo risparmiato il disertore?'."
+  },
+  {
+    "term": "Tracciamento delle decisioni",
+    "definition": "Archivio delle scelte compiute dal giocatore, usato per adattare dialoghi e finali.",
+    "example": "Il file di salvataggio registra che l'eroe ha mentito al capitano."
+  },
+  {
+    "term": "Matrice dei finali",
+    "definition": "Tabella che mette in relazione le variabili di scelta con i finali disponibili.",
+    "example": "La matrice mostra che con fiducia alta e potere basso si ottiene il finale pacifico."
+  },
+  {
+    "term": "Beat sheet",
+    "definition": "Elenco dei momenti chiave di una storia o di una scena, usato per pianificare il ritmo prima di scrivere.",
+    "example": "Prima di scrivere il capitolo, l'autrice compila un beat sheet di dodici passaggi."
+  },
+  {
+    "term": "Scaletta a scene (step outline)",
+    "definition": "Elenco sequenziale delle scene di una storia, ciascuna riassunta in una o due righe.",
+    "example": "La scaletta a scene mostra che il secondo atto ha troppi dialoghi in sequenza."
+  },
+  {
+    "term": "Trattamento",
+    "definition": "Versione narrata della storia in prosa, più estesa di un riassunto e priva di dialoghi completi.",
+    "example": "Lo studio chiede un trattamento di dieci pagine prima di approvare la sceneggiatura."
+  },
+  {
+    "term": "Pitch narrativo",
+    "definition": "Presentazione breve e persuasiva di una storia a un committente, con protagonista, conflitto e promessa dell'esperienza.",
+    "example": "Nel pitch di due minuti il team racconta la premessa e il finale ramificato."
+  },
+  {
+    "term": "High concept",
+    "definition": "Idea di storia riassumibile in una frase e immediatamente comprensibile e vendibile.",
+    "example": "'Un detective scopre di essere il colpevole' è un high concept."
+  },
+  {
+    "term": "Idea controllante",
+    "definition": "Convinzione di fondo che la storia dimostra attraverso le azioni dei personaggi, secondo Robert McKee.",
+    "example": "L'idea controllante è che il coraggio nasce dalla fiducia negli altri."
+  },
+  {
+    "term": "Domanda drammatica",
+    "definition": "Interrogativo centrale che tiene vivo l'interesse del pubblico fino alla risposta finale.",
+    "example": "La domanda drammatica è se la pilota riuscirà a tornare a casa."
+  },
+  {
+    "term": "Punto di pressione (pinch point)",
+    "definition": "Momento che ricorda la forza dell'antagonista, nella struttura di cui un esempio è la divisione in quattro blocchi.",
+    "example": "Al primo pinch point il villaggio viene attaccato dal nemico."
+  },
+  {
+    "term": "Script doctor",
+    "definition": "Scrittore chiamato a correggere o migliorare un copione senza esserne l'autore originale.",
+    "example": "Lo studio ingaggia uno script doctor per rendere più incisivi i dialoghi del terzo atto."
+  },
+  {
+    "term": "Intestazione di scena (slugline)",
+    "definition": "Riga iniziale di una scena in sceneggiatura che indica interno o esterno, luogo e momento della giornata.",
+    "example": "INT. MAGAZZINO - NOTTE introduce la scena nel formato dello script."
+  },
+  {
+    "term": "Parentetica",
+    "definition": "Breve indicazione fra parentesi sotto il nome di un personaggio che precisa il modo in cui dice la battuta.",
+    "example": "Sotto il nome compare '(a bassa voce)' prima della replica."
+  },
+  {
+    "term": "Voce fuori campo (V.O.)",
+    "definition": "Voce di un personaggio che si ascolta senza che sia presente nell'inquadratura, spesso per commento o ricordo.",
+    "example": "La V.O. del protagonista racconta i fatti mentre scorrono le immagini."
+  },
+  {
+    "term": "Fuori campo (O.S.)",
+    "definition": "Voce di un personaggio presente nella scena ma non visibile nell'inquadratura.",
+    "example": "Dal corridoio si sente la guardia dire 'Chi va là?', in O.S."
+  },
+  {
+    "term": "Scarico di informazioni (info dump)",
+    "definition": "Blocco di spiegazioni dato tutto in una volta, che spezza il ritmo e appesantisce la lettura.",
+    "example": "Il mago descrive la storia dell'impero per tre minuti di fila."
+  },
+  {
+    "term": "Mostrare, non dire (show, don't tell)",
+    "definition": "Principio di scrittura che invita a rendere emozioni e fatti attraverso azioni e dettagli concreti.",
+    "example": "Invece di scrivere 'era nervoso', il testo descrive le mani che tremano."
+  },
+  {
+    "term": "Principio dell'iceberg",
+    "definition": "Tecnica di Hemingway che lascia sotto la superficie gran parte dell'informazione, suggerendola.",
+    "example": "La perdita del figlio non viene mai detta, ma si vede una culla vuota."
+  },
+  {
+    "term": "Leitmotiv narrativo",
+    "definition": "Elemento, immagine o frase che ricorre nell'opera e ne unifica il significato.",
+    "example": "La filastrocca ritorna in ogni capitolo con parole diverse."
+  },
+  {
+    "term": "Voce autoriale",
+    "definition": "Stile riconoscibile con cui un autore scrive, fatto di lessico, ritmo e prospettiva.",
+    "example": "Il game writer ha una voce asciutta e ironica che si sente in ogni battuta."
+  },
+  {
+    "term": "Onomastica di mondo",
+    "definition": "Insieme di nomi propri di personaggi e luoghi di un universo inventato, costruito con regole coerenti.",
+    "example": "Nell'onomastica del regno i nomi nobili terminano in '-ael'."
+  },
+  {
+    "term": "Patronimico",
+    "definition": "Nome derivato da quello del padre, usato come secondo nome o come cognome in varie culture.",
+    "example": "Nel racconto islandese la figlia si chiama 'Dóttir' seguito dal nome del padre."
+  },
+  {
+    "term": "Guida di stile narrativa",
+    "definition": "Documento che fissa tono, lessico, ortografia e norme di scrittura per tutti gli autori di un progetto.",
+    "example": "La guida di stile stabilisce che i dialoghi non usino contrazioni moderne."
+  },
+  {
+    "term": "Sessione di registrazione",
+    "definition": "Incontro in studio in cui gli attori vocali incidono le battute guidati da un direttore del doppiaggio.",
+    "example": "La sessione di registrazione di oggi copre le battute del primo capitolo."
+  },
+  {
+    "term": "Voce provvisoria (temp VO)",
+    "definition": "Registrazione temporanea, spesso con voce non definitiva, usata per testare tempi e scene.",
+    "example": "La cinematica riprodotta con voce provvisoria rivela battute troppo lunghe."
+  },
+  {
+    "term": "Limite di caratteri",
+    "definition": "Numero massimo di caratteri consentito per un testo di interfaccia, che condiziona scrittura e traduzione.",
+    "example": "Il nome dell'oggetto non deve superare i ventiquattro caratteri."
+  },
+  {
+    "term": "Pseudolocalizzazione",
+    "definition": "Test che sostituisce i testi con versioni allungate e accentate per scoprire problemi di spazio e codifica.",
+    "example": "Dalla pseudolocalizzazione emerge che il pulsante taglia i testi in tedesco."
+  },
+  {
+    "term": "Trascreazione",
+    "definition": "Adattamento creativo di un testo in un'altra lingua che ne ricrea l'effetto invece di tradurlo alla lettera.",
+    "example": "La battuta sul gioco di parole viene trascreata con un'altra rima in italiano."
+  },
+  {
+    "term": "Forme plurali (pluralizzazione)",
+    "definition": "Gestione delle varianti di un testo in base al numero, diversa da lingua a lingua.",
+    "example": "Il sistema sceglie 'Hai 1 chiave' o 'Hai 3 chiavi' secondo la quantità."
+  },
+  {
+    "term": "Segnaposto di variabile",
+    "definition": "Elemento del testo sostituito durante il gioco da un valore, come un nome o un numero.",
+    "example": "La riga 'Benvenuto, {nome}' viene riempita con il nome scelto dal giocatore."
+  },
+  {
+    "term": "Avvertenze sui contenuti (content warning)",
+    "definition": "Annuncio che informa il giocatore della presenza di temi sensibili prima della fruizione.",
+    "example": "All'avvio, una schermata segnala scene di violenza e lutto."
+  },
+  {
+    "term": "Sottotitoli descrittivi (closed captions)",
+    "definition": "Sottotitoli che riportano anche suoni e rumori importanti per chi non può udirli.",
+    "example": "Compare '[passi nel corridoio]' mentre un nemico si avvicina."
+  },
+  {
+    "term": "Compatibilità con lettori di schermo",
+    "definition": "Capacità di un gioco narrativo di esporre i testi a software di lettura vocale per giocatori ciechi.",
+    "example": "Il menu e i dialoghi sono letti da un lettore di schermo senza perdere il contesto."
+  },
+  {
+    "term": "Effetto macchina da scrivere (typewriter effect)",
+    "definition": "Resa del testo che appare lettera per lettera, dando ritmo e senso di voce.",
+    "example": "Nel dialogo drammatico le parole compaiono lentamente."
+  },
+  {
+    "term": "Codex",
+    "definition": "Archivio consultabile in gioco che raccoglie voci su personaggi, luoghi e storia, sbloccate dall'esplorazione.",
+    "example": "Dopo aver incontrato il clan, il codex aggiunge la sua storia."
+  },
+  {
+    "term": "Cutscene",
+    "definition": "Sequenza non interattiva, o poco interattiva, che racconta un evento con inquadrature e dialoghi preparati.",
+    "example": "Dopo il boss, una cutscene mostra la fuga dei sopravvissuti."
+  },
+  {
+    "term": "Finale segreto",
+    "definition": "Conclusione nascosta, ottenuta con azioni insolite o dopo aver soddisfatto condizioni particolari.",
+    "example": "Raccogliere tutti i frammenti del diario sblocca il finale segreto."
+  },
+  {
+    "term": "Finale aperto",
+    "definition": "Conclusione che lascia irrisolte alcune domande e affida l'interpretazione al pubblico.",
+    "example": "L'ultima scena mostra la porta socchiusa e non dice cosa c'è oltre."
+  },
+  {
+    "term": "Finale chiuso",
+    "definition": "Conclusione che scioglie i conflitti principali e non lascia questioni in sospeso.",
+    "example": "Il regno è salvo, l'antagonista sconfitto e gli amori risolti."
+  },
+  {
+    "term": "Nuova partita più (New Game Plus)",
+    "definition": "Modalità che permette di ricominciare il gioco conservando progressi e a volte svelando nuovi contenuti narrativi.",
+    "example": "Nella nuova partita più, i dialoghi cambiano perché il protagonista ricorda il ciclo precedente."
+  },
+  {
+    "term": "Percorso critico (critical path)",
+    "definition": "Sequenza minima di missioni e scene necessarie per completare la storia principale.",
+    "example": "Il percorso critico dura dodici ore, mentre il gioco intero ne dura quaranta."
+  },
+  {
+    "term": "Percorso dorato (golden path)",
+    "definition": "Itinerario ideale previsto dagli autori che il giocatore tipico percorre, curato al massimo.",
+    "example": "La scena d'apertura è progettata per il golden path e poi si allarga."
+  },
+  {
+    "term": "Registro delle missioni (quest log)",
+    "definition": "Elenco consultabile delle missioni attive, con obiettivi e note sul progresso.",
+    "example": "Il quest log riassume che occorre parlare con il fabbro."
+  },
+  {
+    "term": "Hub narrativo",
+    "definition": "Luogo centrale a cui il giocatore ritorna tra le missioni e in cui si incontrano personaggi e storie.",
+    "example": "La locanda è l'hub dove i compagni commentano ogni missione."
+  },
+  {
+    "term": "Routine dei personaggi non giocanti",
+    "definition": "Sequenza programmata di attività quotidiane di un PNG, che dà vita al mondo.",
+    "example": "Il fabbro apre la bottega al mattino, pranza alla taverna e chiude al tramonto."
+  },
+  {
+    "term": "Folla (crowd) di sfondo",
+    "definition": "Gruppo di personaggi non giocanti che popola un luogo e produce brusio e piccoli scambi.",
+    "example": "La folla del mercato commenta i prezzi e i pettegolezzi."
+  },
+  {
+    "term": "Marcatore di missione",
+    "definition": "Indicatore sulla mappa o sull'interfaccia che segnala dove si trova l'obiettivo successivo.",
+    "example": "Un rombo dorato indica la porta del magazzino da raggiungere."
+  },
+  {
+    "term": "Punto di riferimento (landmark)",
+    "definition": "Elemento ben visibile che orienta il giocatore e dà identità a un luogo.",
+    "example": "La torre spezzata si scorge da ogni angolo della città."
+  },
+  {
+    "term": "Conversazione origliata",
+    "definition": "Scambio tra personaggi che il giocatore ascolta senza partecipare, utile per fornire informazioni.",
+    "example": "Dal tetto, il giocatore sente i banditi pianificare l'agguato."
+  },
+  {
+    "term": "Scena al falò (campfire scene)",
+    "definition": "Momento di sosta in cui i compagni dialogano attorno al fuoco e approfondiscono relazioni e storie.",
+    "example": "Dopo la battaglia il gruppo si riunisce al falò e discute del tradimento."
+  },
+  {
+    "term": "Duello verbale",
+    "definition": "Scontro di dialoghi in cui due personaggi si sfidano con battute e argomenti, spesso con regole di gioco.",
+    "example": "Nel duello verbale il giocatore sceglie insulti e risposte per vincere."
+  },
+  {
+    "term": "Paradosso temporale",
+    "definition": "Contraddizione logica generata dal viaggio nel tempo, come il paradosso del nonno.",
+    "example": "Il viaggiatore impedisce la nascita del proprio avo e crea un paradosso temporale."
+  },
+  {
+    "term": "Nave generazionale",
+    "definition": "Veicolo spaziale su cui più generazioni vivono durante un viaggio che dura più delle loro vite.",
+    "example": "Gli abitanti della nave generazionale hanno dimenticato di vivere in un'astronave."
+  },
+  {
+    "term": "Dissolvenza narrativa",
+    "definition": "Transizione che chiude una scena sfumando verso la successiva, usata per ritmo e ellissi.",
+    "example": "Una dissolvenza al nero chiude la notte e apre la mattina seguente."
+  },
+  {
+    "term": "Ellissi narrativa",
+    "definition": "Salto temporale in cui parte degli eventi non viene raccontata ma lasciata dedurre.",
+    "example": "Il gioco salta tre anni con una sola riga: 'Passò l'inverno più lungo.'"
+  },
+  {
+    "term": "Pausa descrittiva",
+    "definition": "Momento in cui il racconto rallenta o si ferma per descrivere un luogo, un oggetto o uno stato d'animo.",
+    "example": "Il testo descrive minuziosamente la sala del trono prima del dialogo."
+  },
+  {
+    "term": "Sommario narrativo",
+    "definition": "Riassunto di un periodo di tempo in poche righe, usato per far scorrere rapidamente la storia.",
+    "example": "'Per due settimane il gruppo viaggiò verso nord' sintetizza il cammino."
+  },
+  {
+    "term": "Montaggio di allenamento (training montage)",
+    "definition": "Sequenza rapida che condensa un periodo di addestramento mostrando i progressi del personaggio senza scene complete.",
+    "example": "Una breve sequenza mostra la ragazza che impara la spada in tre stagioni."
+  },
+  {
+    "term": "Recap narrativo",
+    "definition": "Riassunto all'inizio di un nuovo capitolo degli eventi principali già vissuti dal giocatore.",
+    "example": "Prima dell'episodio tre, una scheda ricorda che il capitano è scomparso."
+  },
+  {
+    "term": "Scena di riposo e riflessione (sequel)",
+    "definition": "Momento successivo a un'azione intensa in cui il personaggio reagisce emotivamente e decide il passo seguente.",
+    "example": "Dopo la fuga il protagonista siede in silenzio e decide di tornare."
+  },
+  {
+    "term": "Scena e sequel",
+    "definition": "Schema di Dwight Swain che alterna scene d'azione, con obiettivo e conflitto, a momenti di reazione e decisione.",
+    "example": "Il capitolo alterna scontro, pausa di riflessione e nuova scelta."
+  },
+  {
+    "term": "Gancio narrativo (hook)",
+    "definition": "Elemento d'apertura che cattura subito l'attenzione e crea il desiderio di proseguire.",
+    "example": "L'incipit mostra un messaggio anonimo: 'So cosa hai fatto'."
+  },
+  {
+    "term": "Incidente scatenante",
+    "definition": "Evento che rompe l'equilibrio iniziale e mette in moto la vicenda.",
+    "example": "L'incendio al faro costringe la protagonista a lasciare il villaggio."
+  },
+  {
+    "term": "Bivio narrativo (branching point)",
+    "definition": "Punto della storia in cui il giocatore decide e il racconto si dirama in percorsi diversi.",
+    "example": "Alla locanda, scegliere di partire o restare apre due capitoli distinti."
+  },
+  {
+    "term": "Ramo che si riunisce (bottleneck)",
+    "definition": "Punto in cui percorsi diversi si ricongiungono per limitare la crescita dei contenuti da scrivere.",
+    "example": "Dopo due strade diverse, entrambe portano alla scena del ballo."
+  },
+  {
+    "term": "Ramificazione a foglie (leaf branching)",
+    "definition": "Struttura in cui alcune scelte portano a rami brevi che terminano subito, tipicamente con una conclusione negativa.",
+    "example": "Ignorare l'avviso porta a una scena di morte e a un ritorno al bivio."
+  }
+]

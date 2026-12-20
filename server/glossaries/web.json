@@ -1,0 +1,3958 @@
+[
+  {
+    "id": "coding",
+    "name": "Coding",
+    "description": "Glossario pratico dei concetti di programmazione web, dai fondamenti del linguaggio fino al flusso di lavoro quotidiano.",
+    "entries": [
+      {
+        "term": "Variabile",
+        "definition": "Un nome che riferisce un valore memorizzato in memoria, da leggere e modificare durante l'esecuzione.",
+        "example": "let contatore = 0; poi contatore = contatore + 1; porta il valore a 1."
+      },
+      {
+        "term": "Tipo di dato",
+        "definition": "La categoria di un valore, che determina le operazioni ammesse: numero, testo, booleano, array, oggetto.",
+        "example": "18 è un numero, \"ciao\" è una stringa, true è un booleano e [1, 2, 3] è un array."
+      },
+      {
+        "term": "Funzione",
+        "definition": "Un blocco di istruzioni riutilizzabile, richiamabile con un nome e con eventuali argomenti.",
+        "example": "function raddoppia(n) { return n * 2; } richiamata con raddoppia(4) restituisce 8."
+      },
+      {
+        "term": "Condizione",
+        "definition": "Un ramo del programma eseguito solo quando un'espressione booleana è vera.",
+        "example": "if (eta >= 18) { mostraAccesso(); } altrimenti viene mostrato un messaggio di diniego."
+      },
+      {
+        "term": "Ciclo",
+        "definition": "Una struttura che ripete un blocco di istruzioni finché una condizione è soddisfatta.",
+        "example": "for (let i = 0; i < 3; i++) stampa i: produce 0, 1 e 2."
+      },
+      {
+        "term": "Array",
+        "definition": "Una lista ordinata di valori indicizzati da zero, usata per raggruppare dati omogenei.",
+        "example": "const colori = [\"rosso\", \"verde\"]; colori[0] restituisce \"rosso\"."
+      },
+      {
+        "term": "Oggetto",
+        "definition": "Una raccolta di coppie chiave-valore, utile per modellare entità con proprietà e comportamenti.",
+        "example": "const utente = { nome: \"Ada\", attivo: true }; utente.nome restituisce \"Ada\"."
+      },
+      {
+        "term": "Equivalenza",
+        "definition": "L'operatore === confronta valore e tipo, evitando le conversioni automatiche di ==.",
+        "example": "5 === \"5\" è falso, mentre 5 === 5 è vero: usare === rende il confronto prevedibile."
+      },
+      {
+        "term": "Ambito",
+        "definition": "La visibilità di una variabile: dove può essere letta e modificata nel programma.",
+        "example": "Una variabile dichiarata dentro una funzione non è visibile all'esterno di essa."
+      },
+      {
+        "term": "Callback",
+        "definition": "Una funzione passata come argomento e richiamata in un momento successivo, spesso al termine di un'operazione.",
+        "example": "setTimeout(function () { saluta(); }, 1000) richiama saluta dopo un secondo."
+      },
+      {
+        "term": "Promise",
+        "definition": "Un oggetto che rappresenta il risultato futuro di un'operazione asincrona, in attesa, risolto o rifiutato.",
+        "example": "fetch(url).then(risposta => risposta.json()) restituisce una Promise con i dati parsati."
+      },
+      {
+        "term": "Async/await",
+        "definition": "Una sintassi che rende il codice asincrono leggibile come sequenziale, sospendendo l'esecuzione fino alla risoluzione di una Promise.",
+        "example": "const dati = await recuperaDati(); riga successiva usa dati già disponibile."
+      },
+      {
+        "term": "Modulo",
+        "definition": "Un file che espone e importa funzioni o valori, permettendo di dividere il codice in parti indipendenti.",
+        "example": "export function somma() in un file e import { somma } in un altro file."
+      },
+      {
+        "term": "Gestione degli errori",
+        "definition": "L'intercettazione di situazioni anomalie tramite try/catch per evitare l'interruzione del programma.",
+        "example": "try { JSON.parse(testo); } catch (e) { mostra(\"testo non valido\"); }"
+      },
+      {
+        "term": "Debug",
+        "definition": "L'attività di individuare e correggere difetti, osservando valori e passaggi di esecuzione.",
+        "example": "Si pone un breakpoint prima di un calcolo e si controlla il valore della variabile."
+      },
+      {
+        "term": "Testing",
+        "definition": "La verifica automatica che il codice produca i risultati attesi, ripetibile ad ogni modifica.",
+        "example": "Un test afferma che raddoppia(3) sia uguale a 6 e segnala un fallimento altrimenti."
+      },
+      {
+        "term": "Version control",
+        "definition": "Il tracciamento delle modifiche al codice nel tempo, con la possibilità di confrontare e ripristinare versioni.",
+        "example": "Dopo una modifica si registra un commit con un messaggio che descrive il cambiamento."
+      },
+      {
+        "term": "Build",
+        "definition": "Il processo che trasforma il codice sorgente in file ottimizzati pronti per la pubblicazione.",
+        "example": "La build unisce moduli, rimuove spazi inutili e genera una cartella con i file finali."
+      },
+      {
+        "term": "Dichiarazione",
+        "definition": "Istruzione che introduce un identificatore e ne riserva uno spazio, eventualmente con un valore iniziale.",
+        "example": "let conteggio = 0; dichiara la variabile prima del suo uso nel ciclo."
+      },
+      {
+        "term": "Assegnazione",
+        "definition": "Operazione che scrive un valore in una variabile o proprietà, sostituendo quello precedente.",
+        "example": "prezzo = prezzo + iva; aggiorna la variabile con il nuovo totale."
+      },
+      {
+        "term": "Espressione",
+        "definition": "Sequenza di operandi e operatori che produce un valore quando viene valutata.",
+        "example": "In a + b * 2 il risultato è la somma di a e del doppio di b."
+      },
+      {
+        "term": "Istruzione",
+        "definition": "Unità minima di codice eseguita in sequenza, terminata da punto e virgola in molti linguaggi.",
+        "example": "return x * 2; restituisce il doppio di x a chi ha chiamato la funzione."
+      },
+      {
+        "term": "Operatore aritmetico",
+        "definition": "Simbolo che esegue un calcolo numerico come addizione, sottrazione o modulo.",
+        "example": "17 % 5 restituisce 2, il resto della divisione intera."
+      },
+      {
+        "term": "Operatore di confronto",
+        "definition": "Operatore che confronta due valori e restituisce un risultato booleano.",
+        "example": "eta >= 18 restituisce vero per una persona maggiorenne."
+      },
+      {
+        "term": "Operatore logico",
+        "definition": "Operatore che combina valori booleani, come congiunzione, disgiunzione e negazione.",
+        "example": "attivo && verificato è vero solo se entrambe le condizioni sono soddisfatte."
+      },
+      {
+        "term": "Operatore ternario",
+        "definition": "Espressione compatta che sceglie uno di due valori in base a una condizione.",
+        "example": "esito = valido ? ok : errore; assegna il risultato in una sola riga."
+      },
+      {
+        "term": "Coercizione",
+        "definition": "Conversione automatica di un valore da un tipo all altro durante un operazione.",
+        "example": "In \"5\" + 1 il numero diventa testo e il risultato è \"51\"."
+      },
+      {
+        "term": "Casting",
+        "definition": "Conversione esplicita di un valore a un altro tipo, decisa dal programmatore.",
+        "example": "Number(\"42\") trasforma la stringa nel numero 42."
+      },
+      {
+        "term": "Letterale",
+        "definition": "Valore scritto direttamente nel codice, non calcolato da altre operazioni.",
+        "example": "In const soglia = 10 il numero 10 è un letterale."
+      },
+      {
+        "term": "Identificatore",
+        "definition": "Nome scelto per variabili, funzioni o tipi, soggetto a regole sintattiche.",
+        "example": "conteggio_utenti è valido, mentre 2conteggio non è ammesso."
+      },
+      {
+        "term": "Commento",
+        "definition": "Testo ignorato durante l esecuzione, usato per spiegare il codice.",
+        "example": "Una riga che inizia con due barre descrive il calcolo dell iva."
+      },
+      {
+        "term": "Costante",
+        "definition": "Identificatore il cui valore non può essere riassegnato dopo la dichiarazione.",
+        "example": "const PI = 3.14159; impedisce di sovrascrivere il valore."
+      },
+      {
+        "term": "Booleano",
+        "definition": "Tipo di dato con soli due valori, vero e falso, usato nelle condizioni.",
+        "example": "const pronto = false; diventa vero quando il caricamento termina."
+      },
+      {
+        "term": "Stringa",
+        "definition": "Sequenza di caratteri usata per rappresentare testo.",
+        "example": "\"ciao\".toUpperCase() restituisce \"CIAO\"."
+      },
+      {
+        "term": "Numero",
+        "definition": "Tipo di dato per valori numerici, interi o con virgola mobile.",
+        "example": "let totale = 19.99; memorizza un prezzo con decimali."
+      },
+      {
+        "term": "Null",
+        "definition": "Valore che indica l assenza intenzionale di un oggetto o di un riferimento.",
+        "example": "esito = null; segnala che non è ancora arrivata una risposta."
+      },
+      {
+        "term": "Undefined",
+        "definition": "Valore di una variabile dichiarata ma non ancora inizializzata.",
+        "example": "let risultato; restituisce undefined finché non gli si assegna qualcosa."
+      },
+      {
+        "term": "Template literal",
+        "definition": "Stringa delimitata da backtick che consente interpolazione e righe multiple.",
+        "example": "Un testo con ${nome} produce una frase con il valore di nome."
+      },
+      {
+        "term": "Interpolazione",
+        "definition": "Inserimento di un valore calcolato dentro una stringa.",
+        "example": "Il segnaposto con conteggio viene sostituito dal numero 5."
+      },
+      {
+        "term": "Destrutturazione",
+        "definition": "Estrazione di proprietà da un oggetto o di elementi da un array in variabili distinte.",
+        "example": "const { nome, eta } = utente; crea due variabili dall oggetto."
+      },
+      {
+        "term": "Spread operator",
+        "definition": "Sintassi che espande gli elementi di un iterable in una lista di argomenti o valori.",
+        "example": "const copia = [...originale]; crea un array nuovo con gli stessi elementi."
+      },
+      {
+        "term": "Rest parameter",
+        "definition": "Parametro che raccoglie un numero variabile di argomenti in un array.",
+        "example": "function somma(...numeri) riceve quanti numeri gli si passano."
+      },
+      {
+        "term": "Arrow function",
+        "definition": "Sintassi compatta per definire funzioni, con this legato all ambito circostante.",
+        "example": "const doppia = n => n * 2; definisce la funzione in una riga."
+      },
+      {
+        "term": "Hoisting",
+        "definition": "Comportamento per cui le dichiarazioni vengono elaborate prima dell esecuzione del codice.",
+        "example": "Chiamare una funzione dichiarata più sotto funziona grazie a questo meccanismo."
+      },
+      {
+        "term": "Closure",
+        "definition": "Funzione che conserva l accesso alle variabili del proprio ambito anche dopo l uscita.",
+        "example": "Una funzione restituita da contatore continua a leggere la variabile interna."
+      },
+      {
+        "term": "Ricorsione",
+        "definition": "Tecnica in cui una funzione richiama se stessa su un problema progressivamente più piccolo.",
+        "example": "Il fattoriale di 5 richiama quello di 4 fino al caso base."
+      },
+      {
+        "term": "Short-circuit evaluation",
+        "definition": "Valutazione che interrompe un espressione logica appena il risultato è determinato.",
+        "example": "In utente && utente.nome il secondo termine non viene letto se utente è nullo."
+      },
+      {
+        "term": "Strict mode",
+        "definition": "Modalità che applica regole più rigorose e trasforma alcuni errori silenziosi in eccezioni.",
+        "example": "La direttiva use strict all inizio del file vieta assegnazioni a variabili non dichiarate."
+      },
+      {
+        "term": "Parametro predefinito",
+        "definition": "Valore assegnato a un parametro quando l argomento corrispondente non viene fornito.",
+        "example": "function saluta con valore predefinito usa ospite se non si passa nulla."
+      },
+      {
+        "term": "Optional chaining",
+        "definition": "Operatore che interrompe una catena di accesso se un valore è nullo, restituendo undefined.",
+        "example": "L accesso all indirizzo dell utente non genera errore se indirizzo manca."
+      },
+      {
+        "term": "Nullish coalescing",
+        "definition": "Operatore che restituisce il valore di destra solo quando quello di sinistra è nullo o undefined.",
+        "example": "conteggio con operatore di fallback usa 0 solo se conteggio non è impostato."
+      },
+      {
+        "term": "Iterable",
+        "definition": "Oggetto che può essere attraversato con un ciclo for of.",
+        "example": "Una stringa è iterable, quindi il ciclo scorre i suoi caratteri."
+      },
+      {
+        "term": "Iteratore",
+        "definition": "Oggetto che espone un metodo next per ottenere il valore successivo di una sequenza.",
+        "example": "L iteratore di un array restituisce un elemento a ogni chiamata."
+      },
+      {
+        "term": "Generatore",
+        "definition": "Funzione che produce una sequenza di valori su richiesta, sospendendosi con yield.",
+        "example": "function* numeri() { yield 1; yield 2; } genera i valori uno alla volta."
+      },
+      {
+        "term": "Set",
+        "definition": "Collezione di valori univoci, senza duplicati e senza indici numerici.",
+        "example": "new Set([1, 1, 2]) contiene soltanto 1 e 2."
+      },
+      {
+        "term": "Map",
+        "definition": "Collezione di coppie chiave valore in cui la chiave può essere di qualsiasi tipo.",
+        "example": "Una mappa associa un oggetto utente al numero di accessi."
+      },
+      {
+        "term": "WeakMap",
+        "definition": "Mappa con chiavi deboli, che non impedisce al garbage collector di rimuovere l oggetto chiave.",
+        "example": "Una weak map conserva metadati di un elemento senza trattenerlo in memoria."
+      },
+      {
+        "term": "TypedArray",
+        "definition": "Array a lunghezza fissa che memorizza valori numerici di un tipo specifico in un buffer.",
+        "example": "new Uint8Array(4) riserva quattro byte per dati binari."
+      },
+      {
+        "term": "Enum",
+        "definition": "Insieme di costanti nominali che limita i valori ammessi per un campo.",
+        "example": "Uno stato con Attivo, Sospeso e Chiuso elenca i valori ammessi."
+      },
+      {
+        "term": "Interfaccia",
+        "definition": "Contratto che definisce la forma di un oggetto, con proprietà e metodi richiesti.",
+        "example": "interface Utente con nome e eta vincola la struttura degli oggetti."
+      },
+      {
+        "term": "Type alias",
+        "definition": "Nome assegnato a un tipo per renderlo riutilizzabile e più leggibile.",
+        "example": "type ID = string; poi ID viene usato al posto di string nelle firme."
+      },
+      {
+        "term": "Generics",
+        "definition": "Meccanismo che rende una funzione o un tipo indipendente dal tipo concreto dei dati.",
+        "example": "function primo con tipo T restituisce il primo elemento di qualsiasi array."
+      },
+      {
+        "term": "Union type",
+        "definition": "Tipo che consente a un valore di appartenere a una tra più alternative.",
+        "example": "string | number accetta sia testo sia numeri nello stesso campo."
+      },
+      {
+        "term": "Type narrowing",
+        "definition": "Restringimento del tipo di una variabile in base a un controllo eseguito.",
+        "example": "Dopo if typeof x === string, x viene trattata come stringa."
+      },
+      {
+        "term": "Type guard",
+        "definition": "Funzione che verifica un tipo e consente il restringimento nel ramo vero.",
+        "example": "function eStringa restituisce true quando il valore è una stringa."
+      },
+      {
+        "term": "Tuple",
+        "definition": "Tipo che descrive un array di lunghezza e posizioni prestabilite.",
+        "example": "Una coppia nome-età viene descritta come stringa seguita da numero."
+      },
+      {
+        "term": "Classe",
+        "definition": "Modello per creare oggetti con proprietà e metodi condivisi.",
+        "example": "class Prodotto definisce la struttura di ogni prodotto del catalogo."
+      },
+      {
+        "term": "Costruttore",
+        "definition": "Metodo speciale invocato durante la creazione di un istanza per inizializzarne lo stato.",
+        "example": "new Prodotto con nome e prezzo richiama il costruttore della classe."
+      },
+      {
+        "term": "Metodo",
+        "definition": "Funzione associata a un oggetto o a una classe, richiamata tramite l istanza.",
+        "example": "prodotto.calcolaIva() legge le proprietà dell istanza corrente."
+      },
+      {
+        "term": "Proprietà",
+        "definition": "Campo che memorizza un dato appartenente a un oggetto o a una classe.",
+        "example": "prodotto.prezzo contiene il valore del prezzo."
+      },
+      {
+        "term": "Ereditarietà",
+        "definition": "Meccanismo con cui una classe riutilizza proprietà e metodi di una classe genitore.",
+        "example": "class Libro extends Prodotto erita il metodo calcolaIva."
+      },
+      {
+        "term": "Prototipo",
+        "definition": "Oggetto da cui un altro oggetto eredita proprietà e metodi.",
+        "example": "Le istanze di Prodotto cercano i metodi nel prototipo della classe."
+      },
+      {
+        "term": "Catena dei prototipi",
+        "definition": "Sequenza di oggetti prototipici risalita durante la ricerca di una proprietà.",
+        "example": "Se il metodo manca nell istanza, la ricerca continua sul prototipo."
+      },
+      {
+        "term": "This",
+        "definition": "Riferimento all oggetto su cui è stato invocato un metodo.",
+        "example": "In this.prezzo il valore letto è quello dell istanza corrente."
+      },
+      {
+        "term": "Incapsulamento",
+        "definition": "Tecnica che nasconde i dettagli interni di un oggetto dietro un interfaccia pubblica.",
+        "example": "Il saldo viene modificato solo tramite deposita e preleva."
+      },
+      {
+        "term": "Modificatore di accesso",
+        "definition": "Parola chiave che limita la visibilità di membri, come pubblico, privato o protetto.",
+        "example": "Un campo privato non può essere letto dall esterno della classe."
+      },
+      {
+        "term": "Getter",
+        "definition": "Metodo eseguito quando si legge una proprietà, spesso per restituire un valore calcolato.",
+        "example": "get totale restituisce prezzo più iva senza memorizzarlo."
+      },
+      {
+        "term": "Setter",
+        "definition": "Metodo eseguito quando si assegna una proprietà, utile per validare il valore.",
+        "example": "set eta rifiuta qualunque valore negativo."
+      },
+      {
+        "term": "Metodo statico",
+        "definition": "Metodo appartenente alla classe piuttosto che all istanza, richiamato direttamente.",
+        "example": "Prodotto.creaVuoto restituisce un istanza senza argomenti."
+      },
+      {
+        "term": "Campo privato",
+        "definition": "Proprietà accessibile solo dall interno della classe, marcata con una sintassi dedicata.",
+        "example": "Un campo introdotto dal simbolo # può essere letto solo dai metodi della classe."
+      },
+      {
+        "term": "Polimorfismo",
+        "definition": "Capacità di usare oggetti diversi tramite un interfaccia comune, con comportamenti specifici.",
+        "example": "Un metodo stampa si comporta diversamente per Libro e per Prodotto."
+      },
+      {
+        "term": "Override",
+        "definition": "Ridefinizione di un metodo ereditato in una sottoclasse.",
+        "example": "Libro.calcolaIva sovrascrive l implementazione di Prodotto."
+      },
+      {
+        "term": "Composizione",
+        "definition": "Costruzione di oggetti complessi assemblando oggetti più semplici, invece di ereditare.",
+        "example": "Ordine contiene un Cliente e una lista di righe."
+      },
+      {
+        "term": "Dependency injection",
+        "definition": "Passaggio delle dipendenze a un componente dall esterno, invece di crearle internamente.",
+        "example": "Il servizio riceve il client HTTP nel costruttore."
+      },
+      {
+        "term": "Astrazione",
+        "definition": "Riduzione della complessità evidenziando solo le caratteristiche rilevanti di un concetto.",
+        "example": "Una classe Veicolo espone guida nascondendo i dettagli del motore."
+      },
+      {
+        "term": "Overloading",
+        "definition": "Definizione di più versioni di una funzione con lo stesso nome ma parametri diversi.",
+        "example": "Due firme di somma, una con due argomenti e una con tre, convivono."
+      },
+      {
+        "term": "Mixin",
+        "definition": "Frammento di codice riutilizzabile che aggiunge funzionalità a una classe senza ereditarietà.",
+        "example": "Un mixin di logging aggiunge registra a più classi."
+      },
+      {
+        "term": "Event loop",
+        "definition": "Meccanismo che esegue il codice, raccoglie gli eventi e smista i callback in coda.",
+        "example": "Dopo il codice sincrono vengono eseguiti i callback dei timer scaduti."
+      },
+      {
+        "term": "Call stack",
+        "definition": "Struttura che tiene traccia delle funzioni attive, con quella corrente in cima.",
+        "example": "Quando una funzione richiama un altra, la seconda sale sullo stack."
+      },
+      {
+        "term": "Macrotask",
+        "definition": "Attività pianificata in coda, come un timer o un evento, eseguita a turno dall event loop.",
+        "example": "Un callback di setTimeout viene accodato come macrotask."
+      },
+      {
+        "term": "Microtask",
+        "definition": "Attività ad alta priorità eseguita dopo il codice corrente e prima del turno successivo.",
+        "example": "Il callback di una Promise risolta viene eseguito come microtask."
+      },
+      {
+        "term": "Event listener",
+        "definition": "Funzione registrata per essere richiamata quando si verifica un determinato evento.",
+        "example": "Un listener sul pulsante richiama salva al clic."
+      },
+      {
+        "term": "EventTarget",
+        "definition": "Interfaccia degli oggetti che possono ricevere eventi e gestire listener.",
+        "example": "Un elemento del documento è un EventTarget."
+      },
+      {
+        "term": "Event bubbling",
+        "definition": "Propagazione di un evento dal bersaglio verso i genitori nell albero del documento.",
+        "example": "Un clic su un figlio raggiunge anche il listener del contenitore."
+      },
+      {
+        "term": "Event capturing",
+        "definition": "Fase in cui l evento scende dal genitore verso il bersaglio prima del bubbling.",
+        "example": "Un listener in fase di cattura intercetta il clic prima del figlio."
+      },
+      {
+        "term": "Event delegation",
+        "definition": "Tecnica che registra un solo listener su un contenitore per gestire eventi dei figli.",
+        "example": "Un listener sulla lista gestisce i clic di tutte le righe."
+      },
+      {
+        "term": "PreventDefault",
+        "definition": "Metodo che annulla il comportamento predefinito associato a un evento.",
+        "example": "Su un form impedisce il ricaricamento della pagina durante l invio."
+      },
+      {
+        "term": "StopPropagation",
+        "definition": "Metodo che blocca la propagazione dell evento alle fasi successive.",
+        "example": "Evita che il clic su un pulsante raggiunga il listener del pannello."
+      },
+      {
+        "term": "Debounce",
+        "definition": "Tecnica che ritarda l esecuzione di una funzione fino a quando le chiamate non si fermano.",
+        "example": "La ricerca parte 300 millisecondi dopo che l utente smette di digitare."
+      },
+      {
+        "term": "Throttle",
+        "definition": "Tecnica che limita una funzione a essere eseguita al massimo una volta ogni intervallo.",
+        "example": "Il calcolo sulla posizione del cursore gira al massimo ogni 50 millisecondi."
+      },
+      {
+        "term": "Promise chaining",
+        "definition": "Sequenza di operazioni collegate con then, in cui ogni passaggio riceve il risultato del precedente.",
+        "example": "fetch.then(parse).then(mostra) concatena le trasformazioni dei dati."
+      },
+      {
+        "term": "Promise.all",
+        "definition": "Metodo che attende la risoluzione di più Promise e restituisce i risultati nell ordine degli input.",
+        "example": "Due caricamenti vengono attesi insieme prima di mostrare la pagina."
+      },
+      {
+        "term": "Promise.race",
+        "definition": "Metodo che si risolve con la prima Promise che termina, sia essa risolta o rifiutata.",
+        "example": "Una gara tra richiesta e timeout applica un limite di tempo."
+      },
+      {
+        "term": "Promise.allSettled",
+        "definition": "Metodo che attende tutte le Promise riportando esito e valore di ciascuna, anche in caso di fallimento.",
+        "example": "Serve a mostrare quali caricamenti sono riusciti e quali no."
+      },
+      {
+        "term": "Finally",
+        "definition": "Metodo di una Promise eseguito sempre al termine, indipendentemente dall esito.",
+        "example": "La rimozione dell indicatore di caricamento viene eseguita in finally."
+      },
+      {
+        "term": "Reject",
+        "definition": "Operazione che porta una Promise allo stato di rifiuto, con un motivo di errore.",
+        "example": "Un errore di rete viene segnalato con reject e interrompe la catena."
+      },
+      {
+        "term": "Resolve",
+        "definition": "Operazione che porta una Promise allo stato di successo con un valore.",
+        "example": "resolve con i dati ricevuti li rende disponibili al then successivo."
+      },
+      {
+        "term": "AbortController",
+        "definition": "Meccanismo che permette di interrompere una richiesta in corso tramite un segnale.",
+        "example": "Un segnale di annullamento interrompe la fetch associata."
+      },
+      {
+        "term": "Fetch",
+        "definition": "API per effettuare richieste HTTP e ottenere una Promise con la risposta.",
+        "example": "Una richiesta a una risorsa viene poi convertita in JSON."
+      },
+      {
+        "term": "JSON",
+        "definition": "Formato di testo leggero per scambiare dati strutturati, basato su oggetti e array.",
+        "example": "Un oggetto con nome e eta viene rappresentato come testo tra parentesi graffe."
+      },
+      {
+        "term": "Serializzazione",
+        "definition": "Trasformazione di una struttura dati in un formato adatto al trasporto o all archiviazione.",
+        "example": "Un oggetto viene convertito in stringa JSON prima dell invio."
+      },
+      {
+        "term": "Deserializzazione",
+        "definition": "Ricostruzione di una struttura dati a partire dalla sua rappresentazione serializzata.",
+        "example": "La stringa ricevuta viene riconvertita in un oggetto utilizzabile."
+      },
+      {
+        "term": "Espressione regolare",
+        "definition": "Pattern usato per cercare, convalidare o sostituire testo.",
+        "example": "Un pattern verifica che un codice sia composto da cinque cifre."
+      },
+      {
+        "term": "Validazione input",
+        "definition": "Controllo che i dati in ingresso rispettino formato e limiti attesi prima dell uso.",
+        "example": "Un campo email viene verificato con un pattern prima dell invio."
+      },
+      {
+        "term": "Sanitizzazione",
+        "definition": "Rimozione o codifica di parti pericolose di un dato non attendibile prima del suo uso.",
+        "example": "Il testo di un commento viene ripulito prima di essere mostrato."
+      },
+      {
+        "term": "Escape output",
+        "definition": "Codifica dei caratteri speciali quando un dato viene inserito in un contesto diverso.",
+        "example": "Il simbolo minore viene trasformato in entità prima di essere scritto nell HTML."
+      },
+      {
+        "term": "Content Security Policy",
+        "definition": "Intestazione HTTP che limita le sorgenti da cui la pagina può caricare risorse.",
+        "example": "Una direttiva che consente solo script della stessa origine blocca script esterni."
+      },
+      {
+        "term": "Same-origin policy",
+        "definition": "Regola del browser che limita l accesso tra risorse provenienti da origini diverse.",
+        "example": "Uno script su un altro dominio non può leggere il contenuto della pagina."
+      },
+      {
+        "term": "CORS",
+        "definition": "Meccanismo che consente a una pagina di accedere a risorse di altra origine previa autorizzazione del server.",
+        "example": "Il server dichiara l origine autorizzata nella risposta alla richiesta."
+      },
+      {
+        "term": "CSRF token",
+        "definition": "Valore casuale associato alla sessione, incluso nei moduli per impedire invii da siti terzi.",
+        "example": "Il modulo nasconde un token che il server verifica prima della modifica."
+      },
+      {
+        "term": "Cookie HttpOnly",
+        "definition": "Attributo che impedisce al codice lato client di leggere un cookie.",
+        "example": "Il cookie di sessione resta invisibile allo script della pagina."
+      },
+      {
+        "term": "Cookie SameSite",
+        "definition": "Attributo che limita l invio del cookie nelle richieste provenienti da altri siti.",
+        "example": "SameSite Lax evita che il cookie viaggi con richieste esterne."
+      },
+      {
+        "term": "HTTPS",
+        "definition": "Versione cifrata del protocollo HTTP che protegge riservatezza e integrità dello scambio.",
+        "example": "La pagina non può essere modificata da un intermediario di rete."
+      },
+      {
+        "term": "Subresource Integrity",
+        "definition": "Meccanismo che verifica l integrità di una risorsa esterna tramite un hash.",
+        "example": "Uno script viene rifiutato se il suo contenuto non corrisponde all impronta."
+      },
+      {
+        "term": "Feature detection",
+        "definition": "Verifica delle capacità del browser prima di usare un API, invece di controllare la versione.",
+        "example": "Se l API è presente nella finestra la si usa, altrimenti si applica un alternativa."
+      },
+      {
+        "term": "Polyfill",
+        "definition": "Implementazione che riproduce un API moderna negli ambienti che non la supportano.",
+        "example": "Un polyfill fornisce le Promise nei browser che non le implementano."
+      },
+      {
+        "term": "Transpilazione",
+        "definition": "Traduzione del codice sorgente da una sintassi più recente a una equivalente per ambienti meno recenti.",
+        "example": "Le classi vengono riscritte come funzioni per un vecchio motore."
+      },
+      {
+        "term": "Bundler",
+        "definition": "Strumento che unisce moduli e risorse in pochi file adatti alla distribuzione.",
+        "example": "Il bundler produce un unico file JavaScript caricato dalla pagina."
+      },
+      {
+        "term": "Minificazione",
+        "definition": "Rimozione di spazi, commenti e nomi lunghi dal codice per ridurne la dimensione.",
+        "example": "Un file passa da 400 KB a 120 KB dopo la minificazione."
+      },
+      {
+        "term": "Tree shaking",
+        "definition": "Eliminazione automatica del codice non utilizzato durante la creazione del bundle.",
+        "example": "Una funzione mai importata non compare nel file finale."
+      },
+      {
+        "term": "Code splitting",
+        "definition": "Suddivisione del bundle in parti caricate solo quando servono.",
+        "example": "Il codice della pagina impostazioni viene scaricato al primo accesso."
+      },
+      {
+        "term": "Lazy loading",
+        "definition": "Caricamento di una risorsa solo quando è effettivamente necessaria.",
+        "example": "Le immagini fuori schermo vengono caricate durante lo scorrimento."
+      },
+      {
+        "term": "Source map",
+        "definition": "File che collega il codice compresso a quello originale per facilitare il debug.",
+        "example": "Nel debugger si vede la riga del sorgente invece del bundle minificato."
+      },
+      {
+        "term": "Linting",
+        "definition": "Analisi statica del codice per individuare errori e violazioni di convenzioni.",
+        "example": "Il linter segnala una variabile dichiarata ma mai usata."
+      },
+      {
+        "term": "Formatter",
+        "definition": "Strumento che applica automaticamente regole di indentazione e spaziatura.",
+        "example": "Il formatter riscrive il file con due spazi per livello."
+      },
+      {
+        "term": "Type checking",
+        "definition": "Verifica statica dei tipi prima dell esecuzione, senza generare codice.",
+        "example": "Il controllore segnala una stringa passata dove serve un numero."
+      },
+      {
+        "term": "Compilatore",
+        "definition": "Programma che traduce il codice sorgente in un altra forma, spesso bytecode o codice macchina.",
+        "example": "Il compilatore trasforma il sorgente in istruzioni eseguibili."
+      },
+      {
+        "term": "Interprete",
+        "definition": "Programma che esegue il codice sorgente istruzione per istruzione, senza una fase di compilazione separata.",
+        "example": "Il motore JavaScript esegue le istruzioni mentre le legge."
+      },
+      {
+        "term": "Runtime",
+        "definition": "Ambiente che fornisce le funzionalità necessarie all esecuzione del programma.",
+        "example": "Il runtime del browser mette a disposizione DOM, timer e API di rete."
+      },
+      {
+        "term": "API",
+        "definition": "Insieme di funzioni e convenzioni che permette a un programma di usare funzionalità di un altro.",
+        "example": "L API di archiviazione espone metodi per leggere e scrivere dati."
+      },
+      {
+        "term": "Endpoint",
+        "definition": "Indirizzo specifico di un servizio remoto che accetta richieste e restituisce una risposta.",
+        "example": "Il percorso che elenca gli ordini è un endpoint del servizio."
+      },
+      {
+        "term": "Metodo HTTP",
+        "definition": "Verbo che indica l azione richiesta a un endpoint, come lettura o creazione.",
+        "example": "POST su una risorsa ordini crea un nuovo ordine."
+      },
+      {
+        "term": "Codice di stato",
+        "definition": "Numero a tre cifre nella risposta HTTP che indica l esito della richiesta.",
+        "example": "404 segnala che la risorsa non esiste, 201 che è stata creata."
+      },
+      {
+        "term": "Header",
+        "definition": "Metadato inviato con una richiesta o risposta HTTP, come tipo di contenuto o autorizzazione.",
+        "example": "Il tipo di contenuto dichiara che il corpo è JSON."
+      },
+      {
+        "term": "Payload",
+        "definition": "Contenuto utile di una richiesta o risposta, separato dai metadati.",
+        "example": "Il corpo JSON contiene nome e quantità dell ordine."
+      },
+      {
+        "term": "Query parameter",
+        "definition": "Parametro inserito nell URL dopo il punto interrogativo, usato per filtrare o paginare.",
+        "example": "Due parametri indicano la pagina e l ordinamento dei risultati."
+      },
+      {
+        "term": "Path parameter",
+        "definition": "Segmento variabile del percorso URL che identifica una risorsa specifica.",
+        "example": "In un percorso ordini seguito da 42, il valore 42 identifica l ordine."
+      },
+      {
+        "term": "Rate limiting",
+        "definition": "Limitazione del numero di richieste accettate in un intervallo di tempo.",
+        "example": "Dopo cento richieste in un minuto il server risponde con errore 429."
+      },
+      {
+        "term": "Paginazione",
+        "definition": "Suddivisione di un insieme di risultati in pagine di dimensione definita.",
+        "example": "Un limite di venti e uno scostamento di quaranta restituiscono il terzo blocco."
+      },
+      {
+        "term": "Cache HTTP",
+        "definition": "Meccanismo che conserva una risposta per riutilizzarla senza ripetere la richiesta.",
+        "example": "Una direttiva di validità permette di riusare la risposta per un ora."
+      },
+      {
+        "term": "ETag",
+        "definition": "Identificatore di una versione della risorsa, usato per verificare se è cambiata.",
+        "example": "Il browser invia l identificatore e riceve 304 se nulla è mutato."
+      },
+      {
+        "term": "Compressione",
+        "definition": "Riduzione della dimensione del corpo di una risposta prima della trasmissione.",
+        "example": "Il server comprime il JSON e il browser lo decomprime alla ricezione."
+      },
+      {
+        "term": "WebSocket",
+        "definition": "Protocollo che mantiene una connessione bidirezionale persistente tra client e server.",
+        "example": "Un canale di chat riceve i nuovi messaggi senza nuove richieste."
+      },
+      {
+        "term": "Server-Sent Events",
+        "definition": "Meccanismo con cui il server invia aggiornamenti al client su una connessione HTTP aperta.",
+        "example": "Un pannello riceve lo stato di avanzamento di una attività."
+      },
+      {
+        "term": "REST",
+        "definition": "Stile architetturale che modella le risorse con URL e usa i metodi HTTP per le operazioni.",
+        "example": "Una lettura elenca i clienti, una cancellazione rimuove quello con id tre."
+      },
+      {
+        "term": "GraphQL",
+        "definition": "Linguaggio di query che consente al client di richiedere precisamente i campi desiderati.",
+        "example": "Una query chiede solo nome ed email di ogni cliente."
+      },
+      {
+        "term": "Schema",
+        "definition": "Definizione formale della struttura dei dati accettata da un servizio o un database.",
+        "example": "Lo schema richiede che ogni ordine abbia un totale numerico."
+      },
+      {
+        "term": "Migrazione",
+        "definition": "Modifica controllata della struttura di un database, versionata e applicabile in sequenza.",
+        "example": "Una migrazione aggiunge la colonna indirizzo alla tabella clienti."
+      },
+      {
+        "term": "ORM",
+        "definition": "Libreria che mappa oggetti del programma su tabelle di un database relazionale.",
+        "example": "Salvare un oggetto Cliente genera automaticamente un inserimento."
+      },
+      {
+        "term": "Transazione",
+        "definition": "Sequenza di operazioni eseguite come unica unità, con esito tutto o annullamento completo.",
+        "example": "Se il secondo addebito fallisce, viene annullato anche il primo."
+      },
+      {
+        "term": "Indice",
+        "definition": "Struttura ausiliaria di un database che accelera la ricerca su determinate colonne.",
+        "example": "Un indice sulla colonna email rende rapida la ricerca per indirizzo."
+      },
+      {
+        "term": "Chiave primaria",
+        "definition": "Colonna che identifica in modo univoco ogni riga di una tabella.",
+        "example": "L identificativo del cliente è la chiave primaria della tabella clienti."
+      },
+      {
+        "term": "Chiave esterna",
+        "definition": "Colonna che riferisce la chiave primaria di un altra tabella, collegando i dati.",
+        "example": "Il campo cliente_id di un ordine punta al cliente corrispondente."
+      },
+      {
+        "term": "Join",
+        "definition": "Operazione che combina righe di più tabelle in base a una condizione di corrispondenza.",
+        "example": "Un join tra ordini e clienti mostra il nome accanto a ogni ordine."
+      },
+      {
+        "term": "Query",
+        "definition": "Richiesta di dati o di modifica formulata in un linguaggio di interrogazione.",
+        "example": "Una interrogazione estrae i nomi dei clienti attivi."
+      },
+      {
+        "term": "Prepared statement",
+        "definition": "Istruzione precompilata con segnaposti, che separa i dati dalla logica della query.",
+        "example": "Il valore del cliente viene passato come parametro, non concatenato alla stringa."
+      },
+      {
+        "term": "Normalizzazione",
+        "definition": "Organizzazione dei dati in tabelle per ridurre ridondanze e dipendenze.",
+        "example": "L indirizzo viene spostato in una tabella separata invece di ripetersi."
+      },
+      {
+        "term": "NoSQL",
+        "definition": "Categoria di database che non usa il modello relazionale classico a tabelle.",
+        "example": "Un documento strutturato viene salvato senza definire colonne fisse."
+      },
+      {
+        "term": "Database a documenti",
+        "definition": "Sistema che archivia dati come documenti strutturati, solitamente in formato JSON.",
+        "example": "Un profilo utente viene letto e scritto come un unico documento."
+      },
+      {
+        "term": "Memory leak",
+        "definition": "Consumo crescente di memoria dovuto a riferimenti non più rilasciati.",
+        "example": "Un listener mai rimosso trattiene l elemento in memoria."
+      },
+      {
+        "term": "Garbage collection",
+        "definition": "Rilascio automatico della memoria occupata da oggetti non più riferiti.",
+        "example": "Un oggetto diventa candidato alla pulizia quando nessuna variabile lo punta."
+      },
+      {
+        "term": "Heap",
+        "definition": "Area di memoria in cui vengono allocati gli oggetti creati durante l esecuzione.",
+        "example": "Ogni istanza creata occupa spazio nell heap."
+      },
+      {
+        "term": "Stack",
+        "definition": "Area di memoria usata per le chiamate di funzione e le variabili locali.",
+        "example": "Le variabili di una funzione vengono liberate quando lo stack si srotola."
+      },
+      {
+        "term": "Profiling",
+        "definition": "Misurazione di tempi e risorse usate dal programma per individuare colli di bottiglia.",
+        "example": "Il profiler mostra che un ordinamento consuma il 60% del tempo."
+      },
+      {
+        "term": "Benchmark",
+        "definition": "Confronto misurabile delle prestazioni di diverse implementazioni su uno stesso carico.",
+        "example": "Due versioni della ricerca vengono cronometrate su diecimila elementi."
+      },
+      {
+        "term": "Complessità temporale",
+        "definition": "Stima di come il tempo di esecuzione cresca al crescere della dimensione dell input.",
+        "example": "Una ricerca lineare ha complessità temporale lineare nel numero di elementi."
+      },
+      {
+        "term": "Complessità spaziale",
+        "definition": "Stima di quanta memoria aggiuntiva richieda un algoritmo al crescere dell input.",
+        "example": "Una copia completa dell array richiede memoria proporzionale alla sua lunghezza."
+      },
+      {
+        "term": "Notazione O",
+        "definition": "Notazione usata per descrivere l ordine di grandezza della complessità di un algoritmo.",
+        "example": "Una complessità logaritmica indica un costo che cresce lentamente con i dati."
+      },
+      {
+        "term": "Ricerca binaria",
+        "definition": "Algoritmo che trova un elemento in un array ordinato dimezzando l intervallo a ogni passo.",
+        "example": "Cercare un valore in una lista ordinata confronta prima l elemento centrale."
+      },
+      {
+        "term": "Ordinamento",
+        "definition": "Riordinamento degli elementi di una collezione secondo un criterio.",
+        "example": "Un comparatore ordina gli oggetti per età crescente."
+      },
+      {
+        "term": "Map/Reduce",
+        "definition": "Trasformazione di una lista in un altra e successiva aggregazione in un unico valore.",
+        "example": "Gli ordini vengono trasformati nei totali e poi sommati per ottenere il fatturato."
+      },
+      {
+        "term": "Filter",
+        "definition": "Operazione che conserva solo gli elementi di una lista che soddisfano una condizione.",
+        "example": "Vengono tenuti soltanto gli ordini con totale superiore a cento."
+      },
+      {
+        "term": "Algoritmo greedy",
+        "definition": "Strategia che sceglie a ogni passo l opzione localmente migliore.",
+        "example": "Per comporre una somma si prende sempre la moneta più grande possibile."
+      },
+      {
+        "term": "Programmazione dinamica",
+        "definition": "Tecnica che risolve un problema memorizzando i risultati di sottoproblemi ripetuti.",
+        "example": "Il costo minimo di un percorso viene calcolato una sola volta per nodo."
+      },
+      {
+        "term": "Backtracking",
+        "definition": "Tecnica che esplora le soluzioni e torna indietro quando un ramo non porta a risultati.",
+        "example": "Nelle ottantadame si annulla l ultima regina quando entra in conflitto."
+      },
+      {
+        "term": "Pattern Singleton",
+        "definition": "Pattern che garantisce una sola istanza di una classe in tutto il programma.",
+        "example": "La configurazione dell applicazione viene letta sempre dallo stesso oggetto."
+      },
+      {
+        "term": "Pattern Factory",
+        "definition": "Pattern che affida a un metodo la creazione di oggetti senza esporre la classe concreta.",
+        "example": "Una funzione crea il gestore di pagamento adatto senza che il chiamante lo istanzi."
+      },
+      {
+        "term": "Pattern Observer",
+        "definition": "Pattern in cui gli oggetti interessati vengono notificati dei cambiamenti di un soggetto.",
+        "example": "Il carrello avvisa il riepilogo quando cambia il numero di articoli."
+      },
+      {
+        "term": "Pattern Strategy",
+        "definition": "Pattern che incapsula algoritmi intercambiabili dietro un interfaccia comune.",
+        "example": "Il calcolo della spedizione cambia strategia in base al corriere scelto."
+      },
+      {
+        "term": "Pattern Adapter",
+        "definition": "Pattern che converte l interfaccia di una classe in quella attesa dal codice che la usa.",
+        "example": "Un adattatore fa sembrare un vecchio servizio compatibile con la nuova API."
+      },
+      {
+        "term": "Pattern Facade",
+        "definition": "Pattern che offre un interfaccia semplificata a un insieme complesso di componenti.",
+        "example": "Un unico metodo avvia caricamento, validazione e salvataggio."
+      },
+      {
+        "term": "Pattern Proxy",
+        "definition": "Pattern che inserisce un surrogato per controllare l accesso a un oggetto reale.",
+        "example": "Il proxy verifica i permessi prima di lasciare leggere il documento."
+      },
+      {
+        "term": "Pattern Decorator",
+        "definition": "Pattern che aggiunge comportamenti avvolgendo un oggetto, senza modificarne la classe.",
+        "example": "Un decorator aggiunge la registrazione degli eventi a un servizio esistente."
+      },
+      {
+        "term": "MVC",
+        "definition": "Architettura che separa dati, interfaccia e logica di coordinamento in tre componenti.",
+        "example": "Il controller aggiorna il modello e la vista mostra i nuovi dati."
+      },
+      {
+        "term": "MVVM",
+        "definition": "Architettura in cui la vista si sincronizza con un modello di vista tramite binding.",
+        "example": "Il campo di testo riflette automaticamente il valore del modello di vista."
+      },
+      {
+        "term": "SPA",
+        "definition": "Applicazione che carica un unica pagina e aggiorna le viste lato client senza ricaricare il documento.",
+        "example": "Il passaggio tra sezioni cambia il contenuto senza ricaricare la pagina."
+      },
+      {
+        "term": "SSR",
+        "definition": "Rendering della pagina sul server, che invia HTML già popolato al browser.",
+        "example": "La prima risposta contiene il testo dell articolo, utile per l indicizzazione."
+      },
+      {
+        "term": "SSG",
+        "definition": "Generazione di pagine statiche in fase di costruzione, servite poi senza elaborazione.",
+        "example": "Le pagine del blog vengono create una volta e lette come file."
+      },
+      {
+        "term": "Hydration",
+        "definition": "Processo con cui il codice lato client rende interattivo un HTML generato sul server.",
+        "example": "Dopo l hydration i pulsanti della pagina rispondono ai clic."
+      },
+      {
+        "term": "Routing",
+        "definition": "Meccanismo che associa un URL a una vista o a una funzione dell applicazione.",
+        "example": "Un percorso con identificativo sette apre la scheda del prodotto."
+      },
+      {
+        "term": "Deep linking",
+        "definition": "Capacità di aprire direttamente una vista specifica tramite un URL condivisibile.",
+        "example": "Un link a un ordine apre subito il dettaglio di quell ordine."
+      },
+      {
+        "term": "Service worker",
+        "definition": "Script che gira in background e intercetta le richieste della pagina, anche offline.",
+        "example": "Un service worker serve dalla cache una pagina già visitata senza rete."
+      },
+      {
+        "term": "Cache API",
+        "definition": "Interfaccia che permette di salvare e recuperare risposte HTTP in una cache locale.",
+        "example": "Le risposte degli script vengono memorizzate per usi successivi."
+      },
+      {
+        "term": "IndexedDB",
+        "definition": "Database locale del browser per archiviare quantità consistenti di dati strutturati.",
+        "example": "Le bozze dei moduli vengono salvate tra una sessione e l altra."
+      },
+      {
+        "term": "LocalStorage",
+        "definition": "Archivio chiave valore persistente nel browser, condiviso tra pagine della stessa origine.",
+        "example": "La preferenza sul tema viene salvata e ritrovata al riavvio."
+      },
+      {
+        "term": "SessionStorage",
+        "definition": "Archivio chiave valore valido solo per la durata della scheda corrente.",
+        "example": "Il filtro scelto resta attivo finché la scheda non viene chiusa."
+      },
+      {
+        "term": "Web Workers",
+        "definition": "Meccanismo che esegue codice in un thread separato, senza bloccare l interfaccia.",
+        "example": "L elaborazione di un grosso file viene spostata in un worker."
+      },
+      {
+        "term": "Message passing",
+        "definition": "Scambio di dati tra contesti tramite messaggi serializzati, senza condividere memoria.",
+        "example": "Il worker invia il risultato alla pagina con un messaggio."
+      },
+      {
+        "term": "Structured clone",
+        "definition": "Algoritmo che copia un oggetto includendo strutture annidate, diversamente da JSON.",
+        "example": "Un messaggio clona un oggetto contenente date e mappe."
+      },
+      {
+        "term": "Blob",
+        "definition": "Oggetto che rappresenta dati binari immutabili, spesso usato per file generati.",
+        "example": "Un blob contenente testo viene trasformato in un link scaricabile."
+      },
+      {
+        "term": "ArrayBuffer",
+        "definition": "Buffer di memoria binaria grezza a lunghezza fissa, letto tramite viste tipizzate.",
+        "example": "I byte di un immagine vengono letti con una vista a byte sull array buffer."
+      },
+      {
+        "term": "Stream",
+        "definition": "Flusso di dati letto o scritto a pezzi, senza caricare tutto in memoria.",
+        "example": "Una risposta di grandi dimensioni viene consumata mentre arriva."
+      },
+      {
+        "term": "FormData",
+        "definition": "Struttura che rappresenta i campi di un modulo, inclusi i file, per l invio.",
+        "example": "I valori del modulo vengono raccolti e inviati con una richiesta."
+      },
+      {
+        "term": "Clipboard API",
+        "definition": "Interfaccia che permette di copiare e incollare testo su richiesta dell utente.",
+        "example": "Un pulsante copia il codice sconto negli appunti."
+      },
+      {
+        "term": "Geolocation API",
+        "definition": "Interfaccia che restituisce la posizione approssimativa del dispositivo previo consenso.",
+        "example": "La pagina mostra i negozi vicini dopo il consenso alla posizione."
+      },
+      {
+        "term": "History API",
+        "definition": "Interfaccia che modifica la cronologia e l URL senza ricaricare la pagina.",
+        "example": "Una nuova voce viene aggiunta per il pulsante indietro del browser."
+      },
+      {
+        "term": "Environment variables",
+        "definition": "Valori di configurazione forniti dall ambiente invece di essere scritti nel codice.",
+        "example": "L URL del server viene letto da una variabile d ambiente in fase di build."
+      },
+      {
+        "term": "Gestore di pacchetti",
+        "definition": "Strumento che installa, aggiorna e risolve le librerie richieste dal progetto.",
+        "example": "Un comando di installazione scarica le dipendenze e aggiorna il lockfile."
+      },
+      {
+        "term": "Lockfile",
+        "definition": "File che fissa le versioni esatte delle dipendenze per rendere ripetibile l installazione.",
+        "example": "Due sviluppatori ottengono gli stessi pacchetti grazie al lockfile."
+      },
+      {
+        "term": "Semantic versioning",
+        "definition": "Convenzione che codifica le versioni come maggiore, minore e patch secondo la compatibilità.",
+        "example": "Il passaggio da 1.4.0 a 2.0.0 segnala una modifica incompatibile."
+      },
+      {
+        "term": "Monorepo",
+        "definition": "Unico repository che contiene più progetti correlati con dipendenze condivise.",
+        "example": "Interfaccia, server e libreria comune vivono nello stesso repository."
+      },
+      {
+        "term": "Workspace",
+        "definition": "Cartella di un monorepo gestita come pacchetto indipendente con propri script.",
+        "example": "Il workspace dell interfaccia ha un comando di avvio dedicato."
+      },
+      {
+        "term": "CI",
+        "definition": "Pratica che esegue automaticamente build e test a ogni modifica del codice condiviso.",
+        "example": "Ogni invio avvia i test e segnala se uno fallisce."
+      },
+      {
+        "term": "CD",
+        "definition": "Distribuzione automatica delle versioni approvate negli ambienti di destinazione.",
+        "example": "Dopo il superamento dei test la build viene pubblicata in staging."
+      },
+      {
+        "term": "Pipeline",
+        "definition": "Sequenza di passaggi automatici che trasformano il codice in una versione distribuibile.",
+        "example": "La pipeline esegue lint, test, costruzione e pubblicazione."
+      },
+      {
+        "term": "Deploy",
+        "definition": "Pubblicazione di una versione dell applicazione in un ambiente accessibile agli utenti.",
+        "example": "La pubblicazione in produzione rende disponibile la nuova funzionalità."
+      },
+      {
+        "term": "Staging",
+        "definition": "Ambiente di prova che riproduce la produzione prima del rilascio.",
+        "example": "Il team verifica la migrazione in staging prima di applicarla ai dati reali."
+      },
+      {
+        "term": "Rollback",
+        "definition": "Ripristino di una versione precedente quando il rilascio introduce un problema.",
+        "example": "Dopo errori nella versione due si torna alla versione uno."
+      },
+      {
+        "term": "Feature flag",
+        "definition": "Interruttore di configurazione che attiva una funzionalità per gruppi selezionati.",
+        "example": "La nuova interfaccia è visibile solo a un gruppo interno di tester."
+      },
+      {
+        "term": "Canary release",
+        "definition": "Rilascio graduale a una piccola frazione di utenti prima della diffusione completa.",
+        "example": "La nuova versione viene attivata per il cinque percento del traffico."
+      },
+      {
+        "term": "Container",
+        "definition": "Unità di esecuzione che impacchetta codice e dipendenze in un ambiente isolato e riproducibile.",
+        "example": "Il servizio viene avviato sempre nella stessa immagine, ovunque sia eseguito."
+      },
+      {
+        "term": "Serverless",
+        "definition": "Modello in cui il fornitore gestisce i server e il codice viene eseguito su richiesta.",
+        "example": "Una funzione viene eseguita solo quando arriva una richiesta."
+      },
+      {
+        "term": "CDN",
+        "definition": "Rete di server distribuiti che consegna le risorse statiche vicino all utente.",
+        "example": "Le immagini vengono caricate dal nodo più vicino invece che dal server principale."
+      },
+      {
+        "term": "Load balancer",
+        "definition": "Componente che distribuisce le richieste tra più istanze di un servizio.",
+        "example": "Il bilanciatore invia il traffico alle tre istanze disponibili."
+      },
+      {
+        "term": "Reverse proxy",
+        "definition": "Server intermedio che inoltra le richieste ai servizi interni nascondendone la struttura.",
+        "example": "Il proxy pubblico smista le richieste verso il servizio ordini o utenti."
+      },
+      {
+        "term": "Monitoring",
+        "definition": "Osservazione continua dello stato del sistema attraverso metriche e controlli.",
+        "example": "Un grafico mostra il numero di richieste al secondo nell ultima ora."
+      },
+      {
+        "term": "Logging",
+        "definition": "Registrazione cronologica di eventi e stati utili per ricostruire il comportamento del sistema.",
+        "example": "Ogni richiesta viene annotata con orario, esito e identificativo."
+      },
+      {
+        "term": "Metriche",
+        "definition": "Misurazioni numeriche raccolte nel tempo per valutare salute e prestazioni.",
+        "example": "La latenza media viene tracciata minuto per minuto."
+      },
+      {
+        "term": "Tracing",
+        "definition": "Ricostruzione del percorso di una richiesta attraverso i vari servizi coinvolti.",
+        "example": "Una traccia mostra quanto tempo ha richiesto ogni chiamata intermedia."
+      },
+      {
+        "term": "Alerting",
+        "definition": "Notifica automatica quando una soglia di allarme viene superata.",
+        "example": "Se gli errori superano il due percento viene inviato un avviso al team."
+      },
+      {
+        "term": "Incident response",
+        "definition": "Procedura coordinata per gestire un guasto e ripristinare il servizio.",
+        "example": "Il team isola il componente difettoso e applica il piano di ripristino."
+      },
+      {
+        "term": "Audit log",
+        "definition": "Registro immutabile delle operazioni rilevanti, usato per verificare chi ha fatto cosa.",
+        "example": "Il registro mostra chi ha modificato i permessi di un account."
+      },
+      {
+        "term": "Backup",
+        "definition": "Copia dei dati conservata per poterli ripristinare in caso di perdita.",
+        "example": "Il backup notturno permette di recuperare una tabella cancellata per errore."
+      },
+      {
+        "term": "Disaster recovery",
+        "definition": "Piano e procedure per ripristinare i servizi dopo un interruzione grave.",
+        "example": "Il piano prevede il riavvio in un altra regione con l ultimo backup."
+      },
+      {
+        "term": "Autenticazione",
+        "definition": "Verifica dell identità di un utente o di un servizio prima di concedere l accesso.",
+        "example": "L utente inserisce credenziali e riceve una sessione valida."
+      },
+      {
+        "term": "Autorizzazione",
+        "definition": "Controllo delle operazioni che un identità autenticata può compiere.",
+        "example": "Un utente normale può leggere i rapporti ma non modificarli."
+      },
+      {
+        "term": "JWT",
+        "definition": "Token autofirmato che trasporta informazioni sull identità in modo verificabile.",
+        "example": "Il token viene inviato nell intestazione di autorizzazione e verificato dal server."
+      },
+      {
+        "term": "Sessione",
+        "definition": "Stato lato server associato a un utente per la durata della sua attività.",
+        "example": "L identificativo di sessione è conservato in un cookie."
+      },
+      {
+        "term": "Token di accesso",
+        "definition": "Credenziale di breve durata presentata a un servizio per ottenere una risorsa.",
+        "example": "Il token scade dopo un ora e deve essere rinnovato."
+      },
+      {
+        "term": "Refresh token",
+        "definition": "Credenziale di lunga durata usata per ottenere un nuovo token di accesso.",
+        "example": "Alla scadenza il client invia il token di rinnovo senza chiedere la password."
+      },
+      {
+        "term": "MFA",
+        "definition": "Richiesta di due o più prove di identità prima di autorizzare l accesso.",
+        "example": "Oltre alla password si inserisce un codice generato su un app."
+      },
+      {
+        "term": "SSO",
+        "definition": "Meccanismo che consente di accedere a più sistemi con un unica autenticazione.",
+        "example": "Dopo il login aziendale l utente entra nei servizi interni senza ripetere la password."
+      },
+      {
+        "term": "RBAC",
+        "definition": "Modello di controllo che assegna permessi in base al ruolo dell utente.",
+        "example": "Il ruolo amministratore può gestire gli utenti, il ruolo lettore no."
+      },
+      {
+        "term": "Least privilege",
+        "definition": "Principio che concede solo i permessi minimi necessari a svolgere un attività.",
+        "example": "Un processo di lettura non ha diritto di scrittura sul database."
+      }
+    ]
+  },
+  {
+    "id": "web-design",
+    "name": "Web design",
+    "description": "Glossario pratico di progettazione e interfacce web, dai principi visivi fino alla consegna del progetto.",
+    "entries": [
+      {
+        "term": "Layout",
+        "definition": "L'organizzazione degli elementi sulla pagina in zone e colonne coerenti.",
+        "example": "Una pagina con barra laterale di navigazione e area contenuti principale a destra."
+      },
+      {
+        "term": "Griglia",
+        "definition": "Un sistema di colonne e margini che allinea gli elementi e rende il layout prevedibile.",
+        "example": "Una griglia a 12 colonne con 16 pixel di gutter tra una colonna e l'altra."
+      },
+      {
+        "term": "Gerarchia visiva",
+        "definition": "L'ordine con cui l'occhio legge gli elementi, ottenuto con dimensioni, peso e contrasto.",
+        "example": "Un titolo grande e in grassetto, un sottotitolo più piccolo e un testo di corpo leggero."
+      },
+      {
+        "term": "Contrasto",
+        "definition": "La differenza di luminosità tra testo e sfondo, necessaria per la leggibilità.",
+        "example": "Testo scuro su sfondo chiaro supera la soglia di contrasto richiesta per i contenuti."
+      },
+      {
+        "term": "Tipografia",
+        "definition": "La scelta e l'uso di caratteri, dimensioni, interlinea e spaziatura per rendere il testo leggibile.",
+        "example": "Corpo a 16 pixel con interlinea 1,5 e un massimo di 70 caratteri per riga."
+      },
+      {
+        "term": "Palette",
+        "definition": "Un insieme limitato di colori coordinati, con ruoli distinti per sfondo, testo e accenti.",
+        "example": "Due neutri per sfondo e testo, più un colore d'accento usato solo per i pulsanti."
+      },
+      {
+        "term": "Spaziatura",
+        "definition": "Gli spazi vuoti tra gli elementi, che separano i contenuti e creano raggruppamenti.",
+        "example": "8 pixel tra etichetta e campo, 24 pixel tra blocchi diversi del modulo."
+      },
+      {
+        "term": "Design system",
+        "definition": "Un insieme documentato di componenti, colori e regole riutilizzabili per mantenere coerenza.",
+        "example": "Una libreria con pulsante primario, secondario e campi di input con stati definiti."
+      },
+      {
+        "term": "Wireframe",
+        "definition": "Una bozza schematica in bassa fedeltà che mostra struttura e posizione degli elementi.",
+        "example": "Un disegno in scala di grigi con rettangoli per immagini e righe per il testo."
+      },
+      {
+        "term": "Prototipo",
+        "definition": "Una versione interattiva approssimativa per provare percorsi e flussi prima dello sviluppo.",
+        "example": "Tre schermate collegate da clic per verificare il percorso di registrazione."
+      },
+      {
+        "term": "Responsive",
+        "definition": "Un layout che si adatta a larghezze diverse grazie a media query e contenitori flessibili.",
+        "example": "Da tre colonne su desktop a una sola colonna su schermi stretti."
+      },
+      {
+        "term": "Mobile first",
+        "definition": "Un approccio che progetta prima la versione stretta e aggiunge regole per schermi più ampi.",
+        "example": "Si definisce lo stile base per telefono, poi una media query per tablet e desktop."
+      },
+      {
+        "term": "Accessibilità",
+        "definition": "La progettazione di interfacce usabili da persone con diverse abilità, inclusive le tecnologie assistive.",
+        "example": "Campi con etichetta associata, testo alternativo alle immagini e navigazione da tastiera."
+      },
+      {
+        "term": "Microinterazione",
+        "definition": "Un piccolo feedback visivo o animato che accompagna un'azione dell'utente.",
+        "example": "Un pulsante che cambia colore al passaggio del cursore e mostra una spunta dopo l'invio."
+      },
+      {
+        "term": "Usabilità",
+        "definition": "La facilità con cui un utente completa un'attività nell'interfaccia, misurabile con prove.",
+        "example": "Ridurre i campi di un modulo da dieci a cinque per aumentare i completamenti."
+      },
+      {
+        "term": "Handoff",
+        "definition": "Il passaggio del progetto dal design allo sviluppo con specifiche, misure e asset.",
+        "example": "Si consegnano tavole con colori, dimensioni, stati dei componenti e immagini esportate."
+      },
+      {
+        "term": "Equilibrio visivo",
+        "definition": "Distribuzione dei pesi visivi in modo che la composizione non risulti sbilanciata.",
+        "example": "Un blocco scuro a sinistra è bilanciato da un immagine a destra."
+      },
+      {
+        "term": "Simmetria",
+        "definition": "Disposizione speculare degli elementi rispetto a un asse, che trasmette ordine.",
+        "example": "Un intestazione con il logo al centro e due menu laterali uguali."
+      },
+      {
+        "term": "Asimmetria",
+        "definition": "Disposizione non speculare usata per creare dinamismo e dirigere l attenzione.",
+        "example": "Un titolo a sinistra e un immagine che occupa i due terzi a destra."
+      },
+      {
+        "term": "Ritmo visivo",
+        "definition": "Ripetizione regolare di elementi che guida l occhio attraverso la pagina.",
+        "example": "Schede uguali distanziate di ventiquattro pixel creano un ritmo costante."
+      },
+      {
+        "term": "Prossimità",
+        "definition": "Principio per cui gli elementi vicini vengono percepiti come appartenenti allo stesso gruppo.",
+        "example": "Etichetta e campo distanti sei pixel sembrano un unica unità."
+      },
+      {
+        "term": "Somiglianza",
+        "definition": "Principio per cui elementi con forma o colore uguali vengono percepiti come correlati.",
+        "example": "Tutti i pulsanti secondari condividono lo stesso bordo."
+      },
+      {
+        "term": "Chiusura",
+        "definition": "Principio per cui l occhio completa figure incompiute in forme riconoscibili.",
+        "example": "Un anello interrotto viene letto come un cerchio."
+      },
+      {
+        "term": "Continuità",
+        "definition": "Principio per cui l occhio segue linee e curve invece di fermarsi agli incroci.",
+        "example": "Una curva guida lo sguardo dalla barra al pulsante."
+      },
+      {
+        "term": "Figura-sfondo",
+        "definition": "Separazione percettiva tra elemento principale e contesto che lo circonda.",
+        "example": "Il testo scuro si stacca dallo sfondo chiaro del riquadro."
+      },
+      {
+        "term": "Legge di Fitts",
+        "definition": "Principio che lega il tempo di puntamento alla distanza e alla dimensione del bersaglio.",
+        "example": "Un pulsante grande e vicino al cursore viene cliccato più in fretta."
+      },
+      {
+        "term": "Legge di Hick",
+        "definition": "Principio per cui più opzioni sono presenti, più tempo serve per scegliere.",
+        "example": "Un menu con tre voci è più rapido di uno con venti."
+      },
+      {
+        "term": "Effetto von Restorff",
+        "definition": "Tendenza a ricordare l elemento che si distingue dagli altri.",
+        "example": "Un unica scheda evidenziata in una griglia cattura l attenzione."
+      },
+      {
+        "term": "Carico cognitivo",
+        "definition": "Quantità di sforzo mentale richiesta per capire un interfaccia.",
+        "example": "Ridurre le opzioni visibili abbassa lo sforzo di scelta."
+      },
+      {
+        "term": "Memoria di lavoro",
+        "definition": "Capacità limitata di trattenere informazioni mentre si svolge una attività.",
+        "example": "Mostrare i passaggi rimasti evita che l utente li ricordi a mente."
+      },
+      {
+        "term": "Percorso dello sguardo",
+        "definition": "Sequenza con cui l occhio attraversa un interfaccia.",
+        "example": "Lo sguardo parte dal titolo e scende verso il pulsante."
+      },
+      {
+        "term": "Ruota dei colori",
+        "definition": "Diagramma circolare che dispone i colori secondo la loro relazione.",
+        "example": "Due colori opposti sulla ruota vengono scelti per un contrasto deciso."
+      },
+      {
+        "term": "Colore complementare",
+        "definition": "Colore situato di fronte a un altro sulla ruota, che genera forte contrasto.",
+        "example": "Un accento arancione viene usato su uno sfondo blu."
+      },
+      {
+        "term": "Colore analogo",
+        "definition": "Colore vicino a un altro sulla ruota, che produce armonia.",
+        "example": "Tre verdi affini vengono usati per una palette coerente."
+      },
+      {
+        "term": "Palette monocromatica",
+        "definition": "Palette basata su una sola tinta con diverse saturazioni e luminosità.",
+        "example": "Un tema usa solo sfumature di blu per evitare dissonanze."
+      },
+      {
+        "term": "Tonalità",
+        "definition": "Proprietà del colore che lo identifica come rosso, verde o blu.",
+        "example": "Due tonalità diverse distinguono gli stati di un indicatore."
+      },
+      {
+        "term": "Saturazione",
+        "definition": "Intensità di un colore, dal grigio neutro al colore pieno.",
+        "example": "Un accento molto saturo attira l attenzione su un pulsante."
+      },
+      {
+        "term": "Luminanza",
+        "definition": "Luminosità percepita di un colore, indipendente dalla tonalità.",
+        "example": "Una luminanza alta rende il testo leggibile sullo sfondo scuro."
+      },
+      {
+        "term": "Rapporto di contrasto",
+        "definition": "Rapporto numerico tra la luminanza di testo e sfondo, usato per la leggibilità.",
+        "example": "Un rapporto di 4.5 a 1 è richiesto per il testo normale."
+      },
+      {
+        "term": "Gerarchia cromatica",
+        "definition": "Ordine di importanza dei colori, con accenti riservati agli elementi chiave.",
+        "example": "Il colore d accento compare solo sul pulsante principale."
+      },
+      {
+        "term": "Colore d accento",
+        "definition": "Colore usato con parsimonia per evidenziare azioni e stati importanti.",
+        "example": "Un verde segnala che una operazione è andata a buon fine."
+      },
+      {
+        "term": "Colori neutri",
+        "definition": "Colori a bassa saturazione usati per sfondi, testo e superfici.",
+        "example": "Bianco, grigio e nero strutturano l interfaccia senza distrarre."
+      },
+      {
+        "term": "Colore semantico",
+        "definition": "Colore il cui significato è convenzionale, come rosso per errore e verde per successo.",
+        "example": "Un bordo rosso segnala un campo non valido."
+      },
+      {
+        "term": "Contrasto WCAG",
+        "definition": "Soglia di contrasto definita dalle linee guida per garantire accessibilità visiva.",
+        "example": "Il testo piccolo deve raggiungere almeno 4.5 a 1 sullo sfondo."
+      },
+      {
+        "term": "Cecità cromatica",
+        "definition": "Condizione che altera la percezione di alcune coppie di colori.",
+        "example": "Gli errori non vengono segnalati solo con il rosso, ma anche con un icona."
+      },
+      {
+        "term": "Modalità scura",
+        "definition": "Tema con sfondo scuro e testo chiaro, che riduce la luminosità complessiva.",
+        "example": "Una palette con sfondo grafite e testo bianco viene attivata di sera."
+      },
+      {
+        "term": "Temperatura del colore",
+        "definition": "Percezione di un colore come caldo o freddo, legata alla sua posizione sulla ruota.",
+        "example": "Un blu freddo trasmette affidabilità in una pagina istituzionale."
+      },
+      {
+        "term": "Armonia cromatica",
+        "definition": "Combinazione di colori che risulta piacevole secondo regole prestabilite.",
+        "example": "Una combinazione analoga viene usata per la testata."
+      },
+      {
+        "term": "Serif",
+        "definition": "Carattere con piccole terminazioni decorative sui tratti.",
+        "example": "Un serif viene scelto per il testo lungo di un articolo."
+      },
+      {
+        "term": "Sans-serif",
+        "definition": "Carattere senza terminazioni decorative, con forme più semplici.",
+        "example": "Un sans-serif viene usato per le didascalie e le interfacce."
+      },
+      {
+        "term": "Monospace",
+        "definition": "Carattere in cui ogni glifo occupa la stessa larghezza.",
+        "example": "Un monospace rende leggibili i blocchi di codice."
+      },
+      {
+        "term": "Display",
+        "definition": "Carattere pensato per titoli di grandi dimensioni, non per testo esteso.",
+        "example": "Un carattere display viene usato per il grande titolo di apertura."
+      },
+      {
+        "term": "Peso del carattere",
+        "definition": "Spessore dei tratti di un glifo, da chiaro a grassetto.",
+        "example": "Un peso grassetto distingue il titolo dal corpo del testo."
+      },
+      {
+        "term": "Stile italic",
+        "definition": "Versione inclinata del carattere, usata per enfasi o citazioni.",
+        "example": "Una citazione viene riportata in italic nel corpo del testo."
+      },
+      {
+        "term": "Interlinea",
+        "definition": "Distanza verticale tra le righe di testo, espressa come multiplo del corpo.",
+        "example": "Un interlinea di 1.5 rende più leggibili paragrafi lunghi."
+      },
+      {
+        "term": "Spaziatura tra lettere",
+        "definition": "Distanza uniforme tra i caratteri di una parola.",
+        "example": "Una leggera spaziatura rende leggibili le etichette tutte maiuscole."
+      },
+      {
+        "term": "Kerning",
+        "definition": "Regolazione della spaziatura tra specifiche coppie di lettere.",
+        "example": "La coppia A V viene avvicinata per evitare un vuoto eccessivo."
+      },
+      {
+        "term": "Misura di riga",
+        "definition": "Lunghezza media di una riga di testo, espressa in caratteri.",
+        "example": "Una misura di circa settanta caratteri facilita la lettura."
+      },
+      {
+        "term": "Carattere tipografico",
+        "definition": "Insieme di glifo che condividono uno stile grafico coerente.",
+        "example": "Un carattere con forme arrotondate viene scelto per un tono amichevole."
+      },
+      {
+        "term": "Famiglia tipografica",
+        "definition": "Gruppo di caratteri correlati che includono diversi pesi e stili.",
+        "example": "Una famiglia con quattro pesi copre titoli, corpo e citazioni."
+      },
+      {
+        "term": "Scala modulare",
+        "definition": "Sequenza di dimensioni tipografiche calcolate con un rapporto costante.",
+        "example": "Una scala con rapporto 1.25 genera titoli e corpi proporzionati."
+      },
+      {
+        "term": "Allineamento del testo",
+        "definition": "Posizione delle righe rispetto al margine, a sinistra, a destra o al centro.",
+        "example": "Il testo principale è allineato a sinistra per facilitare la lettura."
+      },
+      {
+        "term": "Giustificazione del testo",
+        "definition": "Allineamento che allinea entrambi i margini distribuendo gli spazi.",
+        "example": "Un paragrafo giustificato viene usato in una colonna stretta."
+      },
+      {
+        "term": "Vedove e orfani",
+        "definition": "Righe isolate all inizio o alla fine di un paragrafo dopo un interruzione.",
+        "example": "Il paragrafo viene riscritto per evitare una sola parola rimasta da solo."
+      },
+      {
+        "term": "Leggibilità",
+        "definition": "Facilità con cui i singoli caratteri possono essere distinti.",
+        "example": "Un corpo sufficientemente grande migliora la distinzione delle lettere."
+      },
+      {
+        "term": "Letturabilità",
+        "definition": "Facilità con cui un blocco di testo può essere letto e compreso.",
+        "example": "Paragrafi brevi e interlinea adeguata migliorano la comprensione."
+      },
+      {
+        "term": "Testo in maiuscolo",
+        "definition": "Testo scritto esclusivamente con lettere maiuscole, usato per etichette brevi.",
+        "example": "Le etichette dei filtri sono in maiuscolo con spaziatura ampia."
+      },
+      {
+        "term": "Numeri tabulari",
+        "definition": "Cifre che occupano la stessa larghezza, utili per allineare colonne.",
+        "example": "Una tabella di prezzi usa numeri tabulari per allineare le colonne."
+      },
+      {
+        "term": "Ligature",
+        "definition": "Unione di due o più caratteri in un unico glifo.",
+        "example": "Una legatura evita la collisione tra certe coppie di lettere."
+      },
+      {
+        "term": "Font variabile",
+        "definition": "Carattere che consente di regolare pesi e larghezze con un unico file.",
+        "example": "Un asse di peso viene regolato per ottenere molte gradazioni."
+      },
+      {
+        "term": "Gutter",
+        "definition": "Spazio tra le colonne di una griglia.",
+        "example": "Una griglia a dodici colonne usa sedici pixel di gutter."
+      },
+      {
+        "term": "Margine",
+        "definition": "Spazio esterno tra un elemento e il contenitore o il bordo della pagina.",
+        "example": "Il contenuto principale ha trentadue pixel di margine laterale."
+      },
+      {
+        "term": "Padding",
+        "definition": "Spazio interno tra il bordo di un elemento e il suo contenuto.",
+        "example": "Un pulsante ha dodici pixel di padding per essere facile da cliccare."
+      },
+      {
+        "term": "Box model",
+        "definition": "Modello che descrive un elemento come contenuto, padding, bordo e margine.",
+        "example": "La larghezza totale aumenta se si aggiunge padding senza modificarla."
+      },
+      {
+        "term": "Layout fluido",
+        "definition": "Layout le cui dimensioni si adattano proporzionalmente alla larghezza disponibile.",
+        "example": "Le colonne si restringono insieme alla finestra del browser."
+      },
+      {
+        "term": "Layout fisso",
+        "definition": "Layout con larghezze prestabilite in pixel, indipendenti dalla finestra.",
+        "example": "Un riquadro di 960 pixel resta tale anche su uno schermo grande."
+      },
+      {
+        "term": "Layout adattivo",
+        "definition": "Layout che cambia struttura in corrispondenza di soglie di larghezza.",
+        "example": "Da tre colonne su desktop si passa a una colonna su telefono."
+      },
+      {
+        "term": "CSS Grid",
+        "definition": "Sistema di griglia bidimensionale che controlla righe e colonne.",
+        "example": "Una griglia definisce quattro colonne e aree intitolate per la testata."
+      },
+      {
+        "term": "Flexbox",
+        "definition": "Modello di layout unidimensionale per disporre elementi lungo un asse.",
+        "example": "Una barra distribuisce tre voci equidistanti lungo l asse orizzontale."
+      },
+      {
+        "term": "Posizionamento assoluto",
+        "definition": "Posizionamento di un elemento rispetto al contenitore più vicino, fuori dal flusso.",
+        "example": "Un badge viene fissato nell angolo in alto a destra della card."
+      },
+      {
+        "term": "Flusso del documento",
+        "definition": "Ordine predefinito con cui gli elementi vengono disposti e impilati nella pagina.",
+        "example": "I paragrafi si susseguono verticalmente senza istruzioni esplicite."
+      },
+      {
+        "term": "Overflow",
+        "definition": "Comportamento quando il contenuto supera lo spazio disponibile del contenitore.",
+        "example": "Una lunga lista viene fatta scorrere dentro un pannello di altezza fissa."
+      },
+      {
+        "term": "Aspect ratio",
+        "definition": "Rapporto tra larghezza e altezza di un elemento o di un immagine.",
+        "example": "Una miniatura mantiene il rapporto sedici a nove senza deformarsi."
+      },
+      {
+        "term": "Spazio bianco",
+        "definition": "Area vuota intorno e tra gli elementi, che migliora la chiarezza.",
+        "example": "Ampi margini separano le sezioni e rendono la pagina più leggibile."
+      },
+      {
+        "term": "Breakpoint",
+        "definition": "Soglia di larghezza in cui il layout cambia regole.",
+        "example": "A 768 pixel la barra laterale si sposta sotto il contenuto."
+      },
+      {
+        "term": "Container",
+        "definition": "Elemento che delimita e allinea il contenuto di una pagina.",
+        "example": "Un contenitore centrato limita la larghezza del testo a 1100 pixel."
+      },
+      {
+        "term": "Media query",
+        "definition": "Regola che applica stili in base a caratteristiche del dispositivo.",
+        "example": "Una regola riduce il padding quando la larghezza è inferiore a 600 pixel."
+      },
+      {
+        "term": "Viewport",
+        "definition": "Area visibile della pagina nel browser dell utente.",
+        "example": "Un elemento occupa l altezza intera dello schermo visibile."
+      },
+      {
+        "term": "Meta viewport",
+        "definition": "Dichiarazione che indica al browser come scalare la pagina su dispositivi mobili.",
+        "example": "Una dichiarazione imposta la larghezza al dispositivo e il zoom iniziale a uno."
+      },
+      {
+        "term": "Unità relative",
+        "definition": "Unità di misura calcolate rispetto a un riferimento invece che in pixel assoluti.",
+        "example": "Una dimensione in rem si adatta se si cambia il corpo del documento."
+      },
+      {
+        "term": "Container query",
+        "definition": "Regola che applica stili in base alla dimensione del contenitore, non della finestra.",
+        "example": "Una card cambia layout quando il suo pannello diventa stretto."
+      },
+      {
+        "term": "Tipografia fluida",
+        "definition": "Dimensioni del testo che variano progressivamente con la larghezza dello schermo.",
+        "example": "Il titolo cresce da 28 a 48 pixel tra telefono e desktop."
+      },
+      {
+        "term": "Immagine responsive",
+        "definition": "Immagine scelta e dimensionata in base al dispositivo che la mostra.",
+        "example": "Su uno schermo denso viene caricata la versione ad alta risoluzione."
+      },
+      {
+        "term": "Srcset",
+        "definition": "Attributo che elenca più versioni di una immagine tra cui il browser sceglie.",
+        "example": "Due larghezze vengono proposte per caricare solo quella necessaria."
+      },
+      {
+        "term": "Elemento picture",
+        "definition": "Elemento che consente di scegliere tra più sorgenti in base a condizioni.",
+        "example": "Un immagine diversa viene mostrata su schermi stretti."
+      },
+      {
+        "term": "Touch target",
+        "definition": "Area cliccabile minima che garantisce a un dito di premere con precisione.",
+        "example": "Un pulsante della barra ha almeno 44 pixel di lato."
+      },
+      {
+        "term": "Orientamento del dispositivo",
+        "definition": "Direzione di visualizzazione, verticale o orizzontale, rilevata dal browser.",
+        "example": "In orizzontale la navigazione passa sopra il contenuto."
+      },
+      {
+        "term": "Safe area",
+        "definition": "Regione dello schermo non coperta da incavi o barre del dispositivo.",
+        "example": "I pulsanti inferiori vengono spostati verso l alto per non finire sotto una barra."
+      },
+      {
+        "term": "Componente",
+        "definition": "Blocco riutilizzabile dell interfaccia con aspetto e comportamento definiti.",
+        "example": "Lo stesso componente card viene usato per prodotti e notizie."
+      },
+      {
+        "term": "Variante di componente",
+        "definition": "Versione alternativa di un componente che cambia aspetto mantenendone la funzione.",
+        "example": "Una variante compatta della card viene usata nei risultati di ricerca."
+      },
+      {
+        "term": "Stato di componente",
+        "definition": "Condizione temporanea di un componente, come normale, evidenziato o in errore.",
+        "example": "Il campo passa allo stato di errore se il valore non è valido."
+      },
+      {
+        "term": "Pulsante primario",
+        "definition": "Pulsante che richiama l azione principale della schermata.",
+        "example": "Il pulsante Salva è l unico elemento pieno di colore nel modulo."
+      },
+      {
+        "term": "Pulsante secondario",
+        "definition": "Pulsante per azioni alternative, con minor peso visivo rispetto al primario.",
+        "example": "Annulla è rappresentato con bordo e sfondo trasparente."
+      },
+      {
+        "term": "Pulsante terziario",
+        "definition": "Pulsante testuale per azioni a bassa priorità, senza bordo evidente.",
+        "example": "Il link Modifica appare come testo colorato accanto alla voce."
+      },
+      {
+        "term": "Campo di input",
+        "definition": "Area in cui l utente inserisce o modifica un valore.",
+        "example": "Il campo di ricerca accetta testo e mostra i risultati."
+      },
+      {
+        "term": "Etichetta",
+        "definition": "Testo che identifica un campo o un controllo.",
+        "example": "L etichetta Indirizzo email è associata al campo corrispondente."
+      },
+      {
+        "term": "Segnaposto",
+        "definition": "Testo di esempio mostrato in un campo vuoto, che scompare durante la digitazione.",
+        "example": "Il campo mostra un indirizzo di esempio finché non viene scritto nulla."
+      },
+      {
+        "term": "Messaggio di errore",
+        "definition": "Testo che spiega cosa non è andato bene e come correggerlo.",
+        "example": "Sotto il campo compare la frase Inserisci un indirizzo valido."
+      },
+      {
+        "term": "Messaggio di successo",
+        "definition": "Conferma visiva che una operazione è stata completata.",
+        "example": "Dopo il salvataggio appare un messaggio con una spunta."
+      },
+      {
+        "term": "Checkbox",
+        "definition": "Controllo che permette di selezionare una o più opzioni indipendenti.",
+        "example": "L utente spunta due interessi tra quelli proposti."
+      },
+      {
+        "term": "Radio button",
+        "definition": "Controllo che permette di scegliere una sola opzione tra quelle del gruppo.",
+        "example": "La scelta del metodo di spedizione sostituisce quella precedente."
+      },
+      {
+        "term": "Toggle",
+        "definition": "Controllo che attiva o disattiva una impostazione con un singolo gesto.",
+        "example": "Le notifiche vengono attivate spostando l interruttore."
+      },
+      {
+        "term": "Select",
+        "definition": "Controllo che apre un elenco di opzioni tra cui scegliere.",
+        "example": "Il paese viene selezionato da un elenco ordinato per nome."
+      },
+      {
+        "term": "Menu a tendina",
+        "definition": "Elenco di comandi che appare al clic su un pulsante o una voce.",
+        "example": "Il menu delle azioni mostra Modifica, Copia ed Elimina."
+      },
+      {
+        "term": "Modale",
+        "definition": "Finestra sovrapposta che richiede attenzione prima di tornare alla pagina.",
+        "example": "La conferma di eliminazione blocca il resto dell interfaccia."
+      },
+      {
+        "term": "Toast",
+        "definition": "Breve messaggio temporaneo che compare e scompare senza interrompere l attività.",
+        "example": "Il messaggio Operazione completata appare in basso per pochi secondi."
+      },
+      {
+        "term": "Banner",
+        "definition": "Area orizzontale in evidenza che comunica un avviso importante.",
+        "example": "Un avviso di manutenzione viene mostrato in cima alla pagina."
+      },
+      {
+        "term": "Badge",
+        "definition": "Piccolo indicatore che mostra un conteggio o uno stato.",
+        "example": "Un badge con il numero tre segnala i messaggi non letti."
+      },
+      {
+        "term": "Tooltip",
+        "definition": "Breve descrizione che appare al passaggio del cursore o al focus.",
+        "example": "Un tooltip spiega il significato di un icona poco nota."
+      },
+      {
+        "term": "Accordion",
+        "definition": "Elenco di voci espandibili che mostrano contenuto solo quando aperte.",
+        "example": "Le domande frequenti si aprono una alla volta."
+      },
+      {
+        "term": "Schede",
+        "definition": "Contenitori affiancati con intestazione e contenuto, usati per raggruppare informazioni.",
+        "example": "Tre schede mostrano rispettivamente riepilogo, dettagli e cronologia."
+      },
+      {
+        "term": "Carosello",
+        "definition": "Componente che mostra più contenuti uno alla volta con controlli di navigazione.",
+        "example": "Le immagini di un prodotto scorrono con frecce a lato."
+      },
+      {
+        "term": "Breadcrumb",
+        "definition": "Indicazione del percorso di navigazione dall inizio alla pagina corrente.",
+        "example": "Home, Catalogo, Scarpe mostra dove si trova l utente."
+      },
+      {
+        "term": "Controllo di paginazione",
+        "definition": "Serie di controlli per passare da una pagina di risultati alla successiva.",
+        "example": "I numeri 1, 2, 3 e la freccia successiva stanno sotto l elenco."
+      },
+      {
+        "term": "Tabella",
+        "definition": "Struttura di righe e colonne per dati che richiedono confronto.",
+        "example": "Una tabella confronta prezzi e disponibilità di tre articoli."
+      },
+      {
+        "term": "Lista",
+        "definition": "Sequenza di elementi della stessa natura, disposti verticalmente.",
+        "example": "I risultati della ricerca appaiono come righe leggibili una per una."
+      },
+      {
+        "term": "Card",
+        "definition": "Contenitore compatto che raggruppa immagine, titolo e azioni relative a un elemento.",
+        "example": "Ogni prodotto è presentato in una card con prezzo e pulsante."
+      },
+      {
+        "term": "Avatar",
+        "definition": "Piccola immagine o iniziali che identificano una persona.",
+        "example": "Le iniziali dell utente compaiono accanto al suo nome."
+      },
+      {
+        "term": "Icona",
+        "definition": "Simbolo grafico compatto che rappresenta un azione o un concetto.",
+        "example": "Una lente indica il campo di ricerca."
+      },
+      {
+        "term": "Set di icone",
+        "definition": "Insieme di icone disegnate con lo stesso stile e spessore.",
+        "example": "Tutte le icone della barra usano tratti di due pixel."
+      },
+      {
+        "term": "Indicatore di progresso",
+        "definition": "Elemento visivo che mostra quanto di una attività è stato completato.",
+        "example": "Una barra riempita per metà segnala l avanzamento del caricamento."
+      },
+      {
+        "term": "Skeleton screen",
+        "definition": "Versione schematica di una pagina mostrata mentre i dati reali arrivano.",
+        "example": "Rettangoli grigi sostituiscono le righe della tabella per un secondo."
+      },
+      {
+        "term": "Stato vuoto",
+        "definition": "Schermata mostrata quando non ci sono ancora dati da visualizzare.",
+        "example": "L elenco ordini vuoto invita a creare il primo ordine."
+      },
+      {
+        "term": "Stato di caricamento",
+        "definition": "Condizione visiva che segnala che una operazione è in corso.",
+        "example": "Un indicatore rotante compare finché la richiesta non termina."
+      },
+      {
+        "term": "Barra di ricerca",
+        "definition": "Campo dedicato alla ricerca, spesso con pulsante o suggerimenti.",
+        "example": "Durante la digitazione compaiono le voci suggerite."
+      },
+      {
+        "term": "Filtro",
+        "definition": "Controllo che restringe un elenco secondo criteri scelti.",
+        "example": "Il prezzo massimo riduce i prodotti mostrati."
+      },
+      {
+        "term": "Ordinamento",
+        "definition": "Controllo che cambia l ordine con cui vengono presentati i risultati.",
+        "example": "Gli articoli vengono riordinati dal più recente al meno recente."
+      },
+      {
+        "term": "Selezione multipla",
+        "definition": "Modalità che consente di scegliere più elementi contemporaneamente.",
+        "example": "L utente spunta tre righe per eliminarle in una volta."
+      },
+      {
+        "term": "Gruppo di campi",
+        "definition": "Raggruppamento visivo e semantico di campi correlati.",
+        "example": "I campi di spedizione sono racchiusi in una sezione intitolata."
+      },
+      {
+        "term": "Feedback",
+        "definition": "Risposta visiva o testuale che conferma all utente che un azione è stata ricevuta.",
+        "example": "Il pulsante cambia colore subito dopo il clic."
+      },
+      {
+        "term": "Transizione",
+        "definition": "Cambio graduale di una proprietà visiva tra due stati.",
+        "example": "Lo sfondo del pulsante passa dal bianco al blu in 200 millisecondi."
+      },
+      {
+        "term": "Animazione",
+        "definition": "Sequenza di cambiamenti visivi nel tempo, usata per spiegare o guidare.",
+        "example": "Una freccia si muove per mostrare dove scorrere."
+      },
+      {
+        "term": "Durata dell animazione",
+        "definition": "Tempo impiegato da una transizione per completarsi.",
+        "example": "Una durata di 150 millisecondi rende il feedback rapido."
+      },
+      {
+        "term": "Easing",
+        "definition": "Curva che modifica la velocità di una animazione nel tempo.",
+        "example": "Con una curva di uscita il movimento rallenta alla fine."
+      },
+      {
+        "term": "Stagger",
+        "definition": "Tecnica che sfalsa l apparizione di più elementi adiacenti.",
+        "example": "Le righe dell elenco compaiono una dopo l altra con 50 millisecondi di distanza."
+      },
+      {
+        "term": "Parallasse",
+        "definition": "Effetto in cui gli sfondi si muovono più lentamente del primo piano durante lo scorrimento.",
+        "example": "Le nuvole sembrano allontanarsi mentre si scorre la pagina."
+      },
+      {
+        "term": "Scorrimento fluido",
+        "definition": "Movimento della pagina smussato invece di salti istantanei.",
+        "example": "Il clic su un indice porta alla sezione con una corsa graduale."
+      },
+      {
+        "term": "Gestura",
+        "definition": "Gesto compiuto con dito o cursore riconosciuto come comando.",
+        "example": "Un trascinamento orizzontale cambia immagine."
+      },
+      {
+        "term": "Swipe",
+        "definition": "Gesto di scorrimento rapido con un dito su uno schermo touch.",
+        "example": "Uno swipe verso sinistra elimina una riga dall elenco."
+      },
+      {
+        "term": "Drag",
+        "definition": "Gesto che afferra un elemento e lo sposta nella pagina.",
+        "example": "L utente trascina una scheda per riordinare le colonne."
+      },
+      {
+        "term": "Hover",
+        "definition": "Stato visivo quando il cursore passa sopra un elemento.",
+        "example": "Il bordo della card si evidenzia al passaggio del mouse."
+      },
+      {
+        "term": "Focus",
+        "definition": "Stato di un elemento che riceve l attenzione della tastiera.",
+        "example": "Il campo attivo mostra un contorno quando lo si raggiunge con Tab."
+      },
+      {
+        "term": "Stato attivo",
+        "definition": "Condizione di un elemento selezionato o in uso in quel momento.",
+        "example": "La voce di menu corrente ha sfondo pieno e testo bianco."
+      },
+      {
+        "term": "Stato disabilitato",
+        "definition": "Condizione di un controllo non utilizzabile, visivamente attenuato.",
+        "example": "Il pulsante Continua è grigio finché il modulo non è completo."
+      },
+      {
+        "term": "Stato premuto",
+        "definition": "Aspetto di un controllo mentre viene premuto.",
+        "example": "Il pulsante si abbassa di un pixel durante il clic."
+      },
+      {
+        "term": "Effetto onda",
+        "definition": "Animazione circolare che si propaga dal punto di tocco.",
+        "example": "Una macchia chiara si espande dal centro del pulsante."
+      },
+      {
+        "term": "WCAG",
+        "definition": "Linee guida internazionali per rendere accessibili i contenuti web.",
+        "example": "Le linee guida definiscono criteri per contrasto, tastiera e struttura."
+      },
+      {
+        "term": "Livello AA",
+        "definition": "Livello di conformità intermedio previsto dalle linee guida per l accessibilità.",
+        "example": "Un sito rispetta il livello AA quando supera i criteri di contrasto richiesti."
+      },
+      {
+        "term": "Screen reader",
+        "definition": "Software che legge il contenuto della pagina a voce o in braille.",
+        "example": "L utente naviga i titoli della pagina con lo screen reader."
+      },
+      {
+        "term": "Testo alternativo",
+        "definition": "Descrizione testuale associata a un immagine per chi non può vederla.",
+        "example": "Una foto di un grafico viene descritta con il suo significato."
+      },
+      {
+        "term": "Navigazione da tastiera",
+        "definition": "Possibilità di raggiungere tutti i controlli usando solo la tastiera.",
+        "example": "Tab scorre i campi e Invio attiva il pulsante."
+      },
+      {
+        "term": "Ordine di focus",
+        "definition": "Sequenza con cui gli elementi ricevono l attenzione durante la navigazione da tastiera.",
+        "example": "Il focus segue l ordine visivo dalla barra al modulo."
+      },
+      {
+        "term": "Indicatore di focus",
+        "definition": "Segnale visivo che mostra quale elemento ha il focus.",
+        "example": "Un contorno blu evidenzia il collegamento attivo."
+      },
+      {
+        "term": "Salta al contenuto",
+        "definition": "Collegamento nascosto che permette di superare la navigazione iniziale.",
+        "example": "Il primo Tab rivela un link che porta al contenuto principale."
+      },
+      {
+        "term": "ARIA",
+        "definition": "Insieme di attributi che forniscono informazioni aggiuntive alle tecnologie assistive.",
+        "example": "Un attributo descrive un menu personalizzato come tale."
+      },
+      {
+        "term": "Ruolo ARIA",
+        "definition": "Attributo che dichiara la funzione di un elemento non nativo.",
+        "example": "Un div usato come finestra di dialogo riceve il ruolo appropriato."
+      },
+      {
+        "term": "Etichetta accessibile",
+        "definition": "Nome percepito dalle tecnologie assistive per un controllo.",
+        "example": "Il pulsante con icona riceve un nome come Chiudi."
+      },
+      {
+        "term": "Regione live",
+        "definition": "Area i cui cambiamenti vengono annunciati automaticamente allo screen reader.",
+        "example": "Il messaggio di conferma viene annunciato senza spostare il focus."
+      },
+      {
+        "term": "Movimento ridotto",
+        "definition": "Preferenza dell utente che chiede di limitare le animazioni.",
+        "example": "Quando attiva, le transizioni vengono ridotte a pochi millisecondi."
+      },
+      {
+        "term": "Raggruppamento di campi",
+        "definition": "Insieme di controlli correlati presentati con una intestazione comune.",
+        "example": "I campi della spedizione sono raggruppati sotto un titolo."
+      },
+      {
+        "term": "Lingua della pagina",
+        "definition": "Dichiarazione della lingua del documento, usata per pronuncia e traduzione.",
+        "example": "Una pagina in italiano viene letta con pronuncia italiana."
+      },
+      {
+        "term": "Struttura dei titoli",
+        "definition": "Gerarchia di intestazioni che organizza il contenuto per livelli.",
+        "example": "Il titolo principale è seguito da sezioni di secondo livello."
+      },
+      {
+        "term": "Link descrittivo",
+        "definition": "Collegamento il cui testo spiega la destinazione senza contesto esterno.",
+        "example": "Scarica il report annuale è preferito a clicca qui."
+      },
+      {
+        "term": "Testo del link",
+        "definition": "Parole visibili che costituiscono un collegamento.",
+        "example": "Il testo del link include il nome del documento di destinazione."
+      },
+      {
+        "term": "Contrasto minimo",
+        "definition": "Soglia minima di differenza visiva richiesta per testo e controlli.",
+        "example": "Un pulsante con testo chiaro su sfondo chiaro viene corretto."
+      },
+      {
+        "term": "Modalità alto contrasto",
+        "definition": "Tema con contrasto elevato pensato per utenti con deficit visivi.",
+        "example": "I bordi dei campi diventano più marcati e spessi."
+      },
+      {
+        "term": "Direzione di lettura",
+        "definition": "Orientamento del flusso di testo, da sinistra a destra o da destra a sinistra.",
+        "example": "In una pagina in ebraico l interfaccia si specchia."
+      },
+      {
+        "term": "User research",
+        "definition": "Studio sistematico degli utenti per capire bisogni, abitudini e difficoltà.",
+        "example": "Si intervistano dieci clienti prima di ridisegnare il modulo di acquisto."
+      },
+      {
+        "term": "Persona",
+        "definition": "Rappresentazione sintetica di un tipo di utente, basata su dati reali.",
+        "example": "Una persona descrive un responsabile che ordina dal telefono durante il tragitto."
+      },
+      {
+        "term": "Scenario",
+        "definition": "Narrazione di una situazione in cui un utente usa il prodotto per raggiungere un obiettivo.",
+        "example": "Un dirigente deve approvare una spesa in meno di due minuti."
+      },
+      {
+        "term": "User journey",
+        "definition": "Sequenza di passaggi compiuti da un utente per completare un attività.",
+        "example": "Ricerca del prodotto, confronto, acquisto e ricevuta della conferma."
+      },
+      {
+        "term": "Journey map",
+        "definition": "Rappresentazione visiva del percorso utente con emozioni e punti di attrito.",
+        "example": "La mappa evidenzia frustrazione al passaggio del pagamento."
+      },
+      {
+        "term": "Empathy map",
+        "definition": "Schema che raccoglie ciò che un utente dice, pensa, fa e sente.",
+        "example": "Si scopre che l utente teme di sbagliare l indirizzo di spedizione."
+      },
+      {
+        "term": "Intervista utente",
+        "definition": "Conversazione guidata per raccogliere esperienze e opinioni approfondite.",
+        "example": "L intervista chiede di descrivere l ultimo acquisto online."
+      },
+      {
+        "term": "Questionario",
+        "definition": "Strumento con domande chiuse e aperte somministrato a più persone.",
+        "example": "Un questionario misura quanto è facile trovare le impostazioni."
+      },
+      {
+        "term": "Test di usabilità",
+        "definition": "Prova in cui persone representative compiono attività osservate dal team.",
+        "example": "Cinque utenti cercano di cambiare la password senza aiuto."
+      },
+      {
+        "term": "Test A/B",
+        "definition": "Confronto tra due versioni di una pagina per vedere quale funziona meglio.",
+        "example": "Due testi del pulsante vengono mostrati a metà del traffico ciascuno."
+      },
+      {
+        "term": "Mappa di calore",
+        "definition": "Rappresentazione grafica di dove gli utenti cliccano o guardano di più.",
+        "example": "La mappa mostra che nessuno nota il pulsante in basso."
+      },
+      {
+        "term": "Analisi dei clic",
+        "definition": "Raccolta e studio dei punti in cui gli utenti interagiscono.",
+        "example": "Molti clic su una voce non collegata segnalano un errore di progettazione."
+      },
+      {
+        "term": "Tasso di successo",
+        "definition": "Percentuale di utenti che completa correttamente una attività.",
+        "example": "Otto utenti su dieci completano la registrazione."
+      },
+      {
+        "term": "Tempo di completamento",
+        "definition": "Durata media necessaria per portare a termine un attività.",
+        "example": "La ricerca richiede in media quaranta secondi."
+      },
+      {
+        "term": "Tasso di errore",
+        "definition": "Frequenza con cui gli utenti sbaglano durante una attività.",
+        "example": "Il campo codice fiscale genera errori nel trenta percento dei casi."
+      },
+      {
+        "term": "Tasso di abbandono",
+        "definition": "Percentuale di utenti che interrompono un percorso prima di finirlo.",
+        "example": "Metà degli utenti lascia il carrello prima del pagamento."
+      },
+      {
+        "term": "Funnel di conversione",
+        "definition": "Sequenza di passaggi con il numero di utenti che proseguono a ogni fase.",
+        "example": "Dal carrello al pagamento si passa da cento a quaranta persone."
+      },
+      {
+        "term": "Soddisfazione utente",
+        "definition": "Misura di quanto il prodotto incontra le aspettative di chi lo usa.",
+        "example": "Un punteggio basso dopo l acquisto segnala un problema nel ritiro."
+      },
+      {
+        "term": "Feedback degli utenti",
+        "definition": "Commenti e segnalazioni spontanee raccolti durante l uso del prodotto.",
+        "example": "Diverse persone chiedono di poter salvare il carrello."
+      },
+      {
+        "term": "Microcopy",
+        "definition": "Testo molto breve che accompagna azioni e spiegazioni nell interfaccia.",
+        "example": "La frase Nessun costo nascosto compare accanto al pulsante."
+      },
+      {
+        "term": "Content strategy",
+        "definition": "Pianificazione di contenuti, tono e responsabilità lungo tutto il prodotto.",
+        "example": "Si decide quali messaggi devono comparire in ogni fase dell acquisto."
+      },
+      {
+        "term": "Tone of voice",
+        "definition": "Maniera coerente con cui il prodotto si esprime verso gli utenti.",
+        "example": "I messaggi di errore restano concreti e privi di ironia."
+      },
+      {
+        "term": "Call to action",
+        "definition": "Testo che invita esplicitamente a compiere l azione principale.",
+        "example": "Il pulsante dice Invia richiesta invece di OK."
+      },
+      {
+        "term": "Messaggio di conferma",
+        "definition": "Testo che comunica il esito positivo di una operazione.",
+        "example": "Dopo l invio appare la frase Richiesta ricevuta."
+      },
+      {
+        "term": "Testo di aiuto",
+        "definition": "Breve spiegazione che chiarisce come usare un controllo.",
+        "example": "Sotto il campo compare un suggerimento sul formato atteso."
+      },
+      {
+        "term": "Istruzioni inline",
+        "definition": "Indicazioni mostrate nel punto esatto in cui servono.",
+        "example": "Il formato della data viene spiegato accanto al campo."
+      },
+      {
+        "term": "Design token",
+        "definition": "Valore denominato che rappresenta una decisione visiva riutilizzabile.",
+        "example": "Un token di colore viene applicato a pulsanti e collegamenti."
+      },
+      {
+        "term": "Token di colore",
+        "definition": "Token che definisce un colore con un nome semantico.",
+        "example": "Il token errore viene usato per bordi e messaggi."
+      },
+      {
+        "term": "Token di spaziatura",
+        "definition": "Token che fissa una scala di distanze riutilizzabili.",
+        "example": "La spaziatura media di sedici pixel viene usata tra le card."
+      },
+      {
+        "term": "Token tipografici",
+        "definition": "Token che definiscono dimensioni, pesi e interlinea del testo.",
+        "example": "Il token titolo viene applicato a tutte le intestazioni di sezione."
+      },
+      {
+        "term": "Libreria di componenti",
+        "definition": "Raccolta documentata di componenti pronti da usare nei progetti.",
+        "example": "La libreria contiene pulsanti, campi e tabelle con le relative varianti."
+      },
+      {
+        "term": "Tema",
+        "definition": "Insieme coerente di token che determina l aspetto di un prodotto.",
+        "example": "Un tema chiaro e uno scuro condividono la stessa struttura."
+      },
+      {
+        "term": "Variante del tema",
+        "definition": "Versione alternativa di un tema che modifica alcuni token.",
+        "example": "Una variante ad alto contrasto cambia solo i colori."
+      },
+      {
+        "term": "Documentazione di design",
+        "definition": "Insieme di regole ed esempi che spiegano come usare il sistema visivo.",
+        "example": "La documentazione mostra quando usare il pulsante primario."
+      },
+      {
+        "term": "Governance del design system",
+        "definition": "Processo con cui un sistema visivo viene mantenuto e aggiornato nel tempo.",
+        "example": "Le modifiche ai token vengono approvate prima di essere diffuse."
+      },
+      {
+        "term": "Versioning del design system",
+        "definition": "Gestione delle versioni della libreria per coordinare aggiornamenti e compatibilità.",
+        "example": "La versione due introduce nuovi componenti senza rompere i precedenti."
+      },
+      {
+        "term": "Denominazione",
+        "definition": "Convenzione per assegnare nomi coerenti a token, componenti e stati.",
+        "example": "I nomi seguono la struttura categoria, elemento, stato."
+      },
+      {
+        "term": "Stili condivisi",
+        "definition": "Regole di formatta definite una volta e applicate in più punti.",
+        "example": "Lo stile del titolo viene aggiornato una sola volta per tutta la pagina."
+      },
+      {
+        "term": "Libreria di pattern",
+        "definition": "Raccolta di soluzioni ricorrenti a problemi di interfaccia.",
+        "example": "Il pattern del modulo con conferma viene riutilizzato in più sezioni."
+      },
+      {
+        "term": "Mockup",
+        "definition": "Rappresentazione realistica di una schermata con contenuti e stili definitivi.",
+        "example": "Una mockup mostra la pagina con testi e immagini reali."
+      },
+      {
+        "term": "Flusso di schermate",
+        "definition": "Sequenza ordinata delle schermate che compongono un percorso.",
+        "example": "Il flusso mostra accesso, scelta e conferma dell ordine."
+      },
+      {
+        "term": "Schermata",
+        "definition": "Singola vista dell interfaccia in un determinato momento dell interazione.",
+        "example": "La schermata di riepilogo appare dopo l inserimento dei dati."
+      },
+      {
+        "term": "Flusso utente",
+        "definition": "Insieme di passaggi che portano l utente da un punto di partenza a un risultato.",
+        "example": "Il flusso di restituzione termina con la ricevuta."
+      },
+      {
+        "term": "Specifiche di design",
+        "definition": "Indicazioni precise su misure, colori e comportamenti dei componenti.",
+        "example": "Le specifiche indicano dodici pixel di spaziatura tra etichetta e campo."
+      },
+      {
+        "term": "Redline",
+        "definition": "Annotazione sulle tavole di progetto che riporta distanze e dimensioni.",
+        "example": "Una linea annotata indica trentadue pixel tra due blocchi."
+      },
+      {
+        "term": "Asset di design",
+        "definition": "File grafici esportati dal progetto per essere usati nell implementazione.",
+        "example": "Le icone vengono consegnate in un unico archivio."
+      },
+      {
+        "term": "Esportazione",
+        "definition": "Generazione dei file finali nei formati richiesti dall sviluppo.",
+        "example": "Le immagini vengono esportate in due risoluzioni."
+      },
+      {
+        "term": "Collaborazione design-sviluppo",
+        "definition": "Interazione continua tra chi progetta e chi implementa l interfaccia.",
+        "example": "Una domanda sul comportamento del menu viene chiarita prima dello sviluppo."
+      },
+      {
+        "term": "Design review",
+        "definition": "Valutazione collettiva di una soluzione visiva prima della consegna.",
+        "example": "Il team segnala che il contrasto del pulsante non è sufficiente."
+      },
+      {
+        "term": "Iconografia",
+        "definition": "Insieme coordinato di simboli usati per rappresentare azioni e concetti.",
+        "example": "La iconografia usa tratti rotondi e due spessori."
+      },
+      {
+        "term": "Pittogramma",
+        "definition": "Simbolo grafico che rappresenta un oggetto o una azione in forma semplificata.",
+        "example": "Un pittogramma di busta indica la sezione messaggi."
+      },
+      {
+        "term": "Illustrazione",
+        "definition": "Immagine disegnata per spiegare o decorare un contenuto.",
+        "example": "Una illustrazione accompagna la pagina vuota del profilo."
+      },
+      {
+        "term": "Fotografia",
+        "definition": "Immagine reale usata per contestualizzare prodotti o situazioni.",
+        "example": "Una fotografia mostra il prodotto nel suo ambiente d uso."
+      },
+      {
+        "term": "Ritaglio",
+        "definition": "Selezione della parte di un immagine da mostrare in un riquadro.",
+        "example": "Il volto del soggetto resta centrato in una miniatura quadrata."
+      },
+      {
+        "term": "Regola dei terzi",
+        "definition": "Composizione che divide l immagine in tre parti per collocare il soggetto.",
+        "example": "L orizzonte viene posto su una delle due linee orizzontali immaginarie."
+      },
+      {
+        "term": "Composizione",
+        "definition": "Disposizione degli elementi dentro un immagine o una schermata.",
+        "example": "Il prodotto viene spostato a destra per lasciare spazio al testo."
+      },
+      {
+        "term": "Risoluzione",
+        "definition": "Numero di pixel che compongono un immagine.",
+        "example": "Una foto ad alta risoluzione resta nitida su schermi densi."
+      },
+      {
+        "term": "Densità dei pixel",
+        "definition": "Numero di pixel fisici per unità di area del display.",
+        "example": "Un display ad alta densità richiede immagini più grandi."
+      },
+      {
+        "term": "Compressione immagine",
+        "definition": "Riduzione del peso di un file grafico mantenendo qualità accettabile.",
+        "example": "Una foto passa da cinque megabyte a trecento kilobyte."
+      },
+      {
+        "term": "Formato immagine",
+        "definition": "Codifica di un immagine, che determina qualità, trasparenza e peso.",
+        "example": "Un formato con trasparenza viene scelto per un logo."
+      },
+      {
+        "term": "Above the fold",
+        "definition": "Parte della pagina visibile senza scorrere.",
+        "example": "Il titolo e il pulsante principale devono stare in questa area."
+      },
+      {
+        "term": "Tempo al primo contenuto",
+        "definition": "Momento in cui compare il primo elemento visibile della pagina.",
+        "example": "Il testo della testata appare prima delle immagini."
+      },
+      {
+        "term": "Layout shift",
+        "definition": "Spostamento inatteso degli elementi durante il caricamento.",
+        "example": "Una immagine senza dimensioni nota fa scendere il paragrafo sottostante."
+      },
+      {
+        "term": "Tempo di caricamento percepito",
+        "definition": "Impressione soggettiva di rapidità, non coincidente con il tempo tecnico.",
+        "example": "Una schermatura schematica immediata sembra più veloce di un attesa vuota."
+      },
+      {
+        "term": "Animazione di ingresso",
+        "definition": "Effetto con cui gli elementi compaiono gradualmente nella pagina.",
+        "example": "Le card entrano leggermente dal basso una dopo l altra."
+      },
+      {
+        "term": "Prefetch",
+        "definition": "Caricamento anticipato di una risorsa probabile prima che sia richiesta.",
+        "example": "La pagina successiva viene scaricata mentre l utente legge questa."
+      },
+      {
+        "term": "Preload",
+        "definition": "Caricamento prioritario di una risorsa necessaria subito dopo.",
+        "example": "Il font del titolo viene prelevato prima del testo."
+      },
+      {
+        "term": "Caricamento differito",
+        "definition": "Rinvio del caricamento di risorse non necessarie all apertura.",
+        "example": "Le immagini in fondo alla pagina vengono caricate durante lo scorrimento."
+      },
+      {
+        "term": "Accessibilità cognitiva",
+        "definition": "Progettazione che riduce sforzo, memoria e confusione per gli utenti.",
+        "example": "Le istruzioni restano visibili mentre si compila il modulo."
+      },
+      {
+        "term": "Coerenza visiva",
+        "definition": "Uniformità di stili e comportamenti in tutte le parti del prodotto.",
+        "example": "Lo stesso pulsante ha identico aspetto in ogni sezione."
+      },
+      {
+        "term": "Concisione",
+        "definition": "Uso del minor numero di parole necessario a trasmettere il messaggio.",
+        "example": "Una frase lunga viene sostituita da due parole chiare."
+      },
+      {
+        "term": "Chiarezza",
+        "definition": "Qualità di un messaggio comprensibile al primo tentativo.",
+        "example": "Il messaggio di errore dice esattamente quale campo correggere."
+      },
+      {
+        "term": "Orientamento dell utente",
+        "definition": "Capacità dell interfaccia di far capire dove si è e cosa fare dopo.",
+        "example": "L indicatore di passaggio mostra che questo è il secondo di tre passi."
+      },
+      {
+        "term": "Riconoscibilità",
+        "definition": "Possibilità di capire un controllo grazie a forme e convenzioni note.",
+        "example": "Una lente viene riconosciuta come ricerca senza etichetta."
+      },
+      {
+        "term": "Flessibilità dell interfaccia",
+        "definition": "Capacità di adattarsi a dispositivi, preferenze e abilità diverse.",
+        "example": "Il testo resta leggibile quando l utente ingrandisce il carattere."
+      },
+      {
+        "term": "Robustezza",
+        "definition": "Capacità di funzionare correttamente anche in condizioni non ideali.",
+        "example": "Il modulo resta utilizzabile se una immagine non si carica."
+      },
+      {
+        "term": "Affordance",
+        "definition": "Indizio visivo che suggerisce come un elemento può essere usato.",
+        "example": "Un pulsante con ombra sembra premibile."
+      },
+      {
+        "term": "Significante",
+        "definition": "Segnale visivo che collega un elemento al suo significato.",
+        "example": "Il colore rosso del bordo segnala un campo da correggere."
+      },
+      {
+        "term": "Feedback immediato",
+        "definition": "Risposta senza ritardo percepibile dopo una azione.",
+        "example": "La spunta compare appena l utente preme Salva."
+      },
+      {
+        "term": "Prevenzione degli errori",
+        "definition": "Progettazione che impedisce l insorgere di errori prima che accadano.",
+        "example": "Il campo data accetta solo formati validi durante la digitazione."
+      },
+      {
+        "term": "Recupero dagli errori",
+        "definition": "Possibilità di correggere facilmente un errore già commesso.",
+        "example": "Un pulsante Annulla ripristina i valori precedenti del modulo."
+      },
+      {
+        "term": "Riconoscere invece di ricordare",
+        "definition": "Principio che preferisce opzioni visibili a informazioni da tenere a mente.",
+        "example": "Le opzioni recenti vengono mostrate invece di chiedere di digitarle."
+      },
+      {
+        "term": "Estetica minimalista",
+        "definition": "Riduzione degli elementi decorativi a favore della chiarezza funzionale.",
+        "example": "La pagina usa solo due colori e nessun bordo superfluo."
+      }
+    ]
+  },
+  {
+    "id": "webgl",
+    "name": "WebGL",
+    "description": "Glossario pratico della grafica 3D nel browser, dall'idea di base fino all'ottimizzazione della scena.",
+    "entries": [
+      {
+        "term": "Contesto",
+        "definition": "Lo stato di disegno associato a un canvas, ottenuto prima di qualsiasi chiamata di rendering.",
+        "example": "canvas.getContext(\"webgl2\") restituisce il contesto usato per configurare la scena."
+      },
+      {
+        "term": "Canvas",
+        "definition": "L'elemento della pagina che funziona da area di disegno per le immagini generate.",
+        "example": "Un elemento canvas larghezza 800 e altezza 600 ospita la scena 3D."
+      },
+      {
+        "term": "Coordinate",
+        "definition": "Il sistema di riferimento degli oggetti, con assi X, Y e Z nello spazio tridimensionale.",
+        "example": "Un cubo posto in (0, 2, -5) si trova due unità sopra l'origine e cinque indietro."
+      },
+      {
+        "term": "Vertice",
+        "definition": "Un punto nello spazio che definisce la forma di una geometria, con posizione e altri attributi.",
+        "example": "Un triangolo è descritto da tre vertici collegati in sequenza."
+      },
+      {
+        "term": "Mesh",
+        "definition": "Un oggetto visibile costruito da vertici, facce e un materiale.",
+        "example": "Una sfera con 32 segmenti e un materiale opaco è una mesh."
+      },
+      {
+        "term": "Buffer",
+        "definition": "Un blocco di memoria sulla GPU che contiene i dati dei vertici o degli indici.",
+        "example": "Le posizioni dei vertici vengono caricate in un array buffer prima del disegno."
+      },
+      {
+        "term": "Attributo",
+        "definition": "Un dato per vertice, come posizione, normale o coordinata di texture, letto dallo shader.",
+        "example": "L'attributo posizione passa le coordinate di ogni vertice al vertex shader."
+      },
+      {
+        "term": "Shader",
+        "definition": "Un piccolo programma eseguito sulla GPU che calcola posizioni o colori dei pixel.",
+        "example": "Il vertex shader sposta i vertici, il fragment shader decide il colore di ogni pixel."
+      },
+      {
+        "term": "Uniforme",
+        "definition": "Un valore costante per tutti i vertici o pixel di un disegno, passato dall'applicazione allo shader.",
+        "example": "La matrice di vista è un'uniforme condivisa da ogni vertice della mesh."
+      },
+      {
+        "term": "Matrice",
+        "definition": "Una tabella di numeri che rappresenta una trasformazione come traslazione, rotazione o scala.",
+        "example": "Una matrice di rotazione di 45 gradi attorno all'asse Y ruota il modello."
+      },
+      {
+        "term": "Trasformazione",
+        "definition": "L'operazione che cambia posizione, orientamento o dimensione di un oggetto nella scena.",
+        "example": "Scale di 2 raddoppia le dimensioni di una mesh senza modificarne i vertici originali."
+      },
+      {
+        "term": "Fotocamera",
+        "definition": "Il punto di vista usato per proiettare la scena sul canvas, definito da posizione e direzione.",
+        "example": "Una fotocamera prospettica a 60 gradi inquadra il centro della scena da sopra."
+      },
+      {
+        "term": "Texture",
+        "definition": "Un'immagine applicata alla superficie di una mesh per aggiungere colore o dettaglio.",
+        "example": "Una texture a righe viene ripetuta su un pavimento per simulare le piastrelle."
+      },
+      {
+        "term": "Materiale",
+        "definition": "L'insieme di proprietà che determinano l'aspetto di una superficie, come colore e riflettanza.",
+        "example": "Un materiale opaco rosso e uno lucido blu producono riflessi diversi sulla stessa sfera."
+      },
+      {
+        "term": "Illuminazione",
+        "definition": "Il calcolo di come le sorgenti luminose colpiscono le superfici della scena.",
+        "example": "Una luce direzionale da sinistra crea ombre sul lato destro degli oggetti."
+      },
+      {
+        "term": "Depth test",
+        "definition": "Il controllo che confronta la profondità dei pixel per mostrare correttamente gli oggetti davanti.",
+        "example": "Con il depth test attivo un cubo vicino copre un cubo lontano anche se disegnato dopo."
+      },
+      {
+        "term": "Frame",
+        "definition": "Un singolo fotogramma della scena, disegnato ripetutamente per creare animazione.",
+        "example": "A 60 frame al secondo il contenuto viene ridisegnato ogni 16 millisecondi circa."
+      },
+      {
+        "term": "Ottimizzazione",
+        "definition": "Le tecniche per ridurre il carico della GPU e mantenere fluida l'animazione.",
+        "example": "Riutilizzare la stessa geometria per molte mesh evita di ricaricare i buffer ad ogni frame."
+      },
+      {
+        "term": "Rasterizzazione",
+        "definition": "Processo che converte primitive geometriche in pixel sullo schermo.",
+        "example": "Un triangolo viene trasformato in frammenti prima della colorazione."
+      },
+      {
+        "term": "Pipeline grafica",
+        "definition": "Sequenza di fasi che portano i dati dai vertici all immagine finale.",
+        "example": "I vertici passano dallo shader al rasterizzatore e poi al fragment shader."
+      },
+      {
+        "term": "Primitive",
+        "definition": "Forme geometriche di base disegnate dalla GPU, come punti, linee e triangoli.",
+        "example": "Una mesh viene decomposta in triangoli prima del disegno."
+      },
+      {
+        "term": "Frammento",
+        "definition": "Candidato pixel prodotto dalla rasterizzazione, prima dell eventuale scrittura nel framebuffer.",
+        "example": "Ogni frammento del triangolo riceve un colore dal fragment shader."
+      },
+      {
+        "term": "Pixel",
+        "definition": "Unità minima di immagine su schermo, con posizione e colore.",
+        "example": "Un canvas 800 per 600 contiene 480000 pixel."
+      },
+      {
+        "term": "Framebuffer",
+        "definition": "Area di memoria che contiene il risultato del rendering, inclusi colore e profondità.",
+        "example": "Il framebuffer predefinito viene presentato sul canvas a ogni frame."
+      },
+      {
+        "term": "Render target",
+        "definition": "Framebuffer alternativo in cui si disegna per usare il risultato come texture.",
+        "example": "La scena viene disegnata in una texture per applicarle un effetto."
+      },
+      {
+        "term": "Clear",
+        "definition": "Operazione che azzera il contenuto del framebuffer all inizio di un frame.",
+        "example": "Una chiamata di pulizia ripristina colore e profondità prima del disegno."
+      },
+      {
+        "term": "Viewport",
+        "definition": "Regione del canvas in cui vengono mappate le coordinate della scena.",
+        "example": "Un viewport impostato a metà sinistra limita il disegno a quella zona."
+      },
+      {
+        "term": "Scissor test",
+        "definition": "Test che limita il disegno a una regione rettangolare del framebuffer.",
+        "example": "Con il test attivo solo la finestra di dialogo viene aggiornata."
+      },
+      {
+        "term": "Depth buffer",
+        "definition": "Buffer che memorizza la profondità di ogni pixel per risolvere le occlusioni.",
+        "example": "Senza depth buffer un oggetto lontano può coprire uno vicino."
+      },
+      {
+        "term": "Stencil buffer",
+        "definition": "Buffer che memorizza un valore per pixel, usato per maschere e sagome.",
+        "example": "Uno stencil limita il disegno all interno di un ritaglio circolare."
+      },
+      {
+        "term": "Stencil test",
+        "definition": "Confronto tra il valore stencil corrente e un riferimento per accettare o scartare un frammento.",
+        "example": "Il test consente di disegnare solo dove lo stencil vale uno."
+      },
+      {
+        "term": "Depth write",
+        "definition": "Abilitazione della scrittura dei valori di profondità nel buffer durante il disegno.",
+        "example": "Disabilitare la scrittura rende trasparenti gli oggetti disegnati dopo."
+      },
+      {
+        "term": "Depth function",
+        "definition": "Funzione di confronto usata dal test di profondità, come minore o minore uguale.",
+        "example": "Con la funzione minore uguale un frammento passa se non è più lontano."
+      },
+      {
+        "term": "Blending",
+        "definition": "Combinazione del colore del frammento con quello già presente nel framebuffer.",
+        "example": "Una superficie semitrasparente sovrappone il suo colore a quello dello sfondo."
+      },
+      {
+        "term": "Blend function",
+        "definition": "Regola che definisce come pesare sorgente e destinazione durante il blending.",
+        "example": "L alfa della sorgente e il suo complemento governa la trasparenza."
+      },
+      {
+        "term": "Alpha",
+        "definition": "Canale che rappresenta l opacità di un colore o di una texture.",
+        "example": "Con alfa 0.3 la superficie lascia intravedere lo sfondo."
+      },
+      {
+        "term": "Premultiplied alpha",
+        "definition": "Rappresentazione in cui i canali colore sono già moltiplicati per l alfa.",
+        "example": "Usare alfa premoltiplicato evita alone attorno alle immagini."
+      },
+      {
+        "term": "Culling",
+        "definition": "Scarto delle facce non visibili, in base all ordine dei vertici.",
+        "example": "Il culling delle facce posteriori dimezza i triangoli da disegnare."
+      },
+      {
+        "term": "Face winding",
+        "definition": "Ordine con cui i vertici di una faccia vengono elencati, che ne determina l orientamento.",
+        "example": "In senso antiorario la faccia viene considerata frontale."
+      },
+      {
+        "term": "Back face",
+        "definition": "Faccia di un solido che punta lontano dall osservatore.",
+        "example": "Con il culling attivo le facce posteriori non vengono disegnate."
+      },
+      {
+        "term": "Frustum",
+        "definition": "Volume tronco visibile dalla fotocamera, delimitato dai piani di taglio.",
+        "example": "Gli oggetti fuori dal frustum vengono esclusi prima del disegno."
+      },
+      {
+        "term": "Frustum culling",
+        "definition": "Esclusione degli oggetti interamente fuori dal volume visibile.",
+        "example": "Una mesh dietro la fotocamera non viene inviata alla GPU."
+      },
+      {
+        "term": "Near plane",
+        "definition": "Piano di taglio che delimita la distanza minima visibile dalla fotocamera.",
+        "example": "Un valore troppo piccolo riduce la precisione della profondità."
+      },
+      {
+        "term": "Far plane",
+        "definition": "Piano di taglio che delimita la distanza massima visibile dalla fotocamera.",
+        "example": "Un valore troppo grande include oggetti che non servono."
+      },
+      {
+        "term": "Clip space",
+        "definition": "Spazio di coordinate in cui i vertici vengono trasformati prima della rasterizzazione.",
+        "example": "Il vertex shader scrive la posizione finale in questo spazio."
+      },
+      {
+        "term": "Coordinate NDC",
+        "definition": "Coordinate normalizzate del dispositivo, ottenute dividendo per la componente w.",
+        "example": "Dopo la divisione le coordinate cadono tra meno uno e uno."
+      },
+      {
+        "term": "Screen space",
+        "definition": "Spazio delle coordinate finali espresse in pixel del canvas.",
+        "example": "La conversione da coordinate normalizzate usa viewport e dimensioni."
+      },
+      {
+        "term": "Coordinate omogenee",
+        "definition": "Coordinate con una quarta componente che permette di esprimere traslazioni come matrici.",
+        "example": "Un punto con quarta componente uno viene traslato da una matrice."
+      },
+      {
+        "term": "Perspective divide",
+        "definition": "Divisione delle coordinate per la componente w che produce la prospettiva.",
+        "example": "La divisione fa apparire più piccoli gli oggetti lontani."
+      },
+      {
+        "term": "Vertex shader",
+        "definition": "Programma eseguito per ogni vertice che ne calcola la posizione finale.",
+        "example": "Lo shader applica la matrice combinata a ogni vertice."
+      },
+      {
+        "term": "Fragment shader",
+        "definition": "Programma eseguito per ogni frammento che ne determina il colore finale.",
+        "example": "Lo shader campiona la texture e applica la luce."
+      },
+      {
+        "term": "GLSL",
+        "definition": "Linguaggio di shading usato per scrivere i programmi eseguiti dalla GPU.",
+        "example": "In questo linguaggio si dichiarano uniform, attributi e variabili interpolate."
+      },
+      {
+        "term": "Varying",
+        "definition": "Variabile interpolata tra vertex shader e fragment shader.",
+        "example": "La coordinata texture passa come variabile interpolata sulla faccia."
+      },
+      {
+        "term": "Precision qualifier",
+        "definition": "Dichiarazione della precisione dei numeri, obbligatoria per i float nei fragment shader.",
+        "example": "Una dichiarazione di precisione media imposta il calcolo dei valori."
+      },
+      {
+        "term": "Compilazione shader",
+        "definition": "Verifica e traduzione del codice di shading in un programma eseguibile dalla GPU.",
+        "example": "La compilazione segnala errori di sintassi nel registro dei messaggi."
+      },
+      {
+        "term": "Linking",
+        "definition": "Unione di vertex e fragment shader in un programma unico collegabile.",
+        "example": "L unione verifica che le variabili condivise abbiano lo stesso tipo."
+      },
+      {
+        "term": "Program",
+        "definition": "Oggetto che incapsula gli shader collegati e viene attivato prima del disegno.",
+        "example": "Il programma viene attivato prima di disegnare la mesh."
+      },
+      {
+        "term": "Attribute location",
+        "definition": "Indice numerico associato a un attributo, usato per collegare il buffer allo shader.",
+        "example": "L indice della posizione viene recuperato dal programma."
+      },
+      {
+        "term": "Uniform location",
+        "definition": "Identificativo di una uniform dentro un programma, usato per assegnarle un valore.",
+        "example": "La matrice viene scritta nella posizione recuperata dal programma."
+      },
+      {
+        "term": "VAO",
+        "definition": "Vertex Array Object che memorizza la configurazione degli attributi e dei buffer.",
+        "example": "Una sola chiamata ripristina tutti gli attributi prima del disegno."
+      },
+      {
+        "term": "VBO",
+        "definition": "Vertex Buffer Object che contiene i dati dei vertici in memoria GPU.",
+        "example": "Le posizioni dei vertici risiedono in un buffer dedicato."
+      },
+      {
+        "term": "EBO",
+        "definition": "Element Buffer Object che contiene gli indici dei vertici, evitando duplicati.",
+        "example": "Con un buffer di indici un quadrato usa quattro vertici invece di sei."
+      },
+      {
+        "term": "Buffer interleave",
+        "definition": "Buffer in cui attributi diversi sono affiancati per vertice invece che in array separati.",
+        "example": "Posizione e normale si alternano in un unico array di numeri."
+      },
+      {
+        "term": "Stride",
+        "definition": "Distanza in byte tra l inizio di un vertice e il successivo in un buffer interleave.",
+        "example": "Con posizione e coordinate texture serve uno stride di venti byte."
+      },
+      {
+        "term": "Offset",
+        "definition": "Scostamento in byte dall inizio del buffer a cui comincia un attributo.",
+        "example": "Le coordinate texture iniziano dopo dodici byte."
+      },
+      {
+        "term": "Draw call",
+        "definition": "Comando di disegno che invia un insieme di primitive alla GPU.",
+        "example": "Una chiamata disegna una mesh indicizzata in un solo comando."
+      },
+      {
+        "term": "Instancing",
+        "definition": "Tecnica che disegna molte copie di una mesh con una sola chiamata, variando i parametri.",
+        "example": "Mille alberi vengono disegnati con un unico comando istanziato."
+      },
+      {
+        "term": "Attributo di istanza",
+        "definition": "Attributo che cambia per ogni copia invece che per ogni vertice.",
+        "example": "La posizione di ogni albero è un attributo di istanza."
+      },
+      {
+        "term": "Draw call istanziata",
+        "definition": "Comando che ripete la geometria per un numero prestabilito di copie.",
+        "example": "Un comando disegna mille copie della stessa mesh."
+      },
+      {
+        "term": "Batching",
+        "definition": "Raggruppamento di più oggetti in un unico buffer o comando per ridurre il sovraccarico.",
+        "example": "Cento pannelli statici vengono uniti in una sola mesh."
+      },
+      {
+        "term": "Unione delle geometrie",
+        "definition": "Fusione di più mesh in un unica geometria con un solo materiale.",
+        "example": "I muri di una stanza vengono fusi per ridurre le chiamate."
+      },
+      {
+        "term": "LOD",
+        "definition": "Livello di dettaglio che sostituisce una mesh complessa con una più semplice a distanza.",
+        "example": "A cinquanta metri una sfera usa sedici segmenti invece di sessantaquattro."
+      },
+      {
+        "term": "Occlusion culling",
+        "definition": "Esclusione di oggetti nascosti dietro altri, verificata tramite query o dati di visibilità.",
+        "example": "Una stanza non viene disegnata se è dietro un muro."
+      },
+      {
+        "term": "Ordine di disegno",
+        "definition": "Ordine con cui gli oggetti vengono inviati, rilevante per trasparenza e profondità.",
+        "example": "Gli oggetti opachi si disegnano prima dei trasparenti."
+      },
+      {
+        "term": "Ordinamento dei trasparenti",
+        "definition": "Ordinamento degli oggetti trasparenti dal più lontano al più vicino.",
+        "example": "Le finestre vengono ordinate per distanza prima del blending."
+      },
+      {
+        "term": "Z-fighting",
+        "definition": "Sfarfallio causato da due superfici con profondità quasi identica.",
+        "example": "Due piani sovrapposti di un millesimo creano una texture lampeggiante."
+      },
+      {
+        "term": "Polygon offset",
+        "definition": "Tecnica che applica un piccolo scarto di profondità per evitare lo sfarfallio.",
+        "example": "Le linee di una griglia vengono spostate in avanti di un millesimo."
+      },
+      {
+        "term": "Precisione della profondità",
+        "definition": "Risoluzione del buffer di profondità, influenzata dai piani vicino e lontano.",
+        "example": "Un piano vicino troppo piccolo riduce la precisione sulle distanze lontane."
+      },
+      {
+        "term": "Reverse Z",
+        "definition": "Tecnica che inverte la mappatura della profondità per migliorare la precisione.",
+        "example": "Con questa tecnica il piano lontano corrisponde a zero invece che a uno."
+      },
+      {
+        "term": "Coordinate UV",
+        "definition": "Coordinate bidimensionali che indicano un punto su una texture.",
+        "example": "La coppia 0.5 e 0.5 campiona il centro dell immagine."
+      },
+      {
+        "term": "Texture wrap",
+        "definition": "Modalità con cui una texture si ripete o si estende oltre l intervallo zero uno.",
+        "example": "La modalità ripeti fa ripetere la texture su una parete lunga."
+      },
+      {
+        "term": "Filtraggio texture",
+        "definition": "Metodo con cui si campiona una texture tra i suoi elementi.",
+        "example": "Il filtro lineare interpola tra i pixel vicini riducendo la pixelazione."
+      },
+      {
+        "term": "Mipmap",
+        "definition": "Sequenza di versioni progressivamente più piccole di una texture.",
+        "example": "Una texture 1024 genera livelli 512, 256 e così via."
+      },
+      {
+        "term": "Mipmapping",
+        "definition": "Uso delle mipmap per scegliere il livello adatto e ridurre l aliasing.",
+        "example": "Una parete lontana usa il livello 128 invece del livello 1024."
+      },
+      {
+        "term": "Filtraggio anisotropico",
+        "definition": "Filtraggio che migliora la nitidezza delle texture viste con forte angolazione.",
+        "example": "Il pavimento resta nitido anche guardandolo di scorcio."
+      },
+      {
+        "term": "Texel",
+        "definition": "Elemento minimo di una texture, corrispondente a un pixel dell immagine.",
+        "example": "Una texture 256 per 256 contiene 65536 texel."
+      },
+      {
+        "term": "Texture atlas",
+        "definition": "Unica immagine che contiene molte sotto immagini usate da oggetti diversi.",
+        "example": "Le icone dell interfaccia 3D vengono lette da un solo atlas."
+      },
+      {
+        "term": "Cube map",
+        "definition": "Texture composta da sei facce usata per sfondi e riflessioni ambientali.",
+        "example": "Una mappa a cubo simula il cielo attorno alla scena."
+      },
+      {
+        "term": "Environment map",
+        "definition": "Texture che descrive l ambiente luminoso usata per riflessioni e illuminazione.",
+        "example": "Una sfera metallica riflette l ambiente campionato dalla mappa."
+      },
+      {
+        "term": "Normal map",
+        "definition": "Texture che codifica deviazioni della normale per simulare dettagli superficiali.",
+        "example": "Un muro piatto sembra avere mattoni in rilievo."
+      },
+      {
+        "term": "Spazio tangente",
+        "definition": "Spazio locale definito da normale, tangente e bitangente, usato dalle normal map.",
+        "example": "La mappa delle normali viene interpretata rispetto alla tangente della superficie."
+      },
+      {
+        "term": "Bump map",
+        "definition": "Texture in scala di grigi che altera la normale per simulare rugosità.",
+        "example": "Una mappa di rilievo dà l impressione di carta vetrata."
+      },
+      {
+        "term": "Roughness map",
+        "definition": "Texture che definisce quanto una superficie è ruvida, influenzando la riflessione.",
+        "example": "Valori alti producono riflessi diffusi e opachi."
+      },
+      {
+        "term": "Metallic map",
+        "definition": "Texture che indica quali zone di una superficie sono metalliche.",
+        "example": "Le viti di un pannello risultano metalliche, la vernice no."
+      },
+      {
+        "term": "AO map",
+        "definition": "Texture che simula l oscuramento nei punti concavi di un oggetto.",
+        "example": "Gli angoli tra pareti appaiono più scuri."
+      },
+      {
+        "term": "Emissive map",
+        "definition": "Texture che definisce zone che emettono luce propria.",
+        "example": "I tasti luminosi di un pannello restano visibili al buio."
+      },
+      {
+        "term": "Alpha map",
+        "definition": "Texture in scala di grigi che controlla l opacità di una superficie.",
+        "example": "Una mappa di alfa ritaglia il profilo di una foglia."
+      },
+      {
+        "term": "UV unwrapping",
+        "definition": "Processo che appiattisce la superficie di una mesh su un piano per assegnare le coordinate texture.",
+        "example": "Una sfera viene srotolata in un rettangolo per la texture."
+      },
+      {
+        "term": "Cucitura UV",
+        "definition": "Linea di discontinuità nella mappatura texture di una mesh.",
+        "example": "Una cucitura corre lungo il retro della sfera."
+      },
+      {
+        "term": "Normale",
+        "definition": "Vettore perpendicolare alla superficie, usato per calcolare l illuminazione.",
+        "example": "Una normale rivolta verso la luce produce un pixel più chiaro."
+      },
+      {
+        "term": "Interpolazione delle normali",
+        "definition": "Calcolo della normale media tra i vertici per ottenere superfici lisce.",
+        "example": "Una sfera appare liscia invece che a facce piatte."
+      },
+      {
+        "term": "Smooth shading",
+        "definition": "Tecnica che interpola le normali tra i vertici per un aspetto continuo.",
+        "example": "Una sfera a sedici segmenti sembra liscia."
+      },
+      {
+        "term": "Flat shading",
+        "definition": "Tecnica che usa la stessa normale per tutta la faccia, evidenziando i poligoni.",
+        "example": "Un cubo mostra nettamente le sei facce."
+      },
+      {
+        "term": "Normale del vertice",
+        "definition": "Normale memorizzata per vertice e passata allo shader.",
+        "example": "Le normali dei vertici di un cilindro creano una transizione morbida."
+      },
+      {
+        "term": "Luce direzionale",
+        "definition": "Sorgente luminosa con raggi paralleli, indipendente dalla distanza.",
+        "example": "Una luce simile al sole illumina uniformemente tutti gli oggetti."
+      },
+      {
+        "term": "Luce puntuale",
+        "definition": "Sorgente che emette luce in tutte le direzioni da un punto, con attenuazione.",
+        "example": "Una lampada illumina di più gli oggetti vicini."
+      },
+      {
+        "term": "Luce concentrata",
+        "definition": "Sorgente che emette un fascio conico con angolo e penombra.",
+        "example": "Un riflettore crea un cerchio luminoso sul palco."
+      },
+      {
+        "term": "Luce ambientale",
+        "definition": "Illuminazione uniforme che simula la luce rimbalzata nell ambiente.",
+        "example": "Una componente ambientale evita zone completamente nere."
+      },
+      {
+        "term": "Attenuazione",
+        "definition": "Riduzione dell intensità luminosa all aumentare della distanza dalla sorgente.",
+        "example": "La lampada illumina meno il muro distante cinque metri."
+      },
+      {
+        "term": "Diffusione",
+        "definition": "Modello di riflessione che distribuisce la luce uniformemente in tutte le direzioni.",
+        "example": "Una parete opaca appare luminosa senza riflessi speculari."
+      },
+      {
+        "term": "Riflessione speculare",
+        "definition": "Riflessione concentrata in una direzione, tipica di superfici lucide.",
+        "example": "Un piano lucido mostra il riflesso della finestra."
+      },
+      {
+        "term": "Modello di illuminazione",
+        "definition": "Insieme di equazioni usate per calcolare il colore di una superficie illuminata.",
+        "example": "Un modello semplice considera solo la luce diffusa."
+      },
+      {
+        "term": "Lambert",
+        "definition": "Modello di illuminazione diffusa basato sull angolo tra normale e direzione della luce.",
+        "example": "Un pixel è chiaro se la normale punta verso la sorgente."
+      },
+      {
+        "term": "Phong",
+        "definition": "Modello che combina componente diffusa, speculare e ambientale.",
+        "example": "Il modello produce riflessi lucidi sulle sfere."
+      },
+      {
+        "term": "PBR",
+        "definition": "Rendering basato su proprietà fisiche dei materiali, con conservazione dell energia.",
+        "example": "Un materiale usa metallicità e rugosità invece di colori arbitrari."
+      },
+      {
+        "term": "BRDF",
+        "definition": "Funzione che descrive come la luce viene riflessa da una superficie in base alle direzioni.",
+        "example": "La funzione determina la forma del riflesso su un metallo."
+      },
+      {
+        "term": "Effetto Fresnel",
+        "definition": "Effetto per cui la riflettanza aumenta con l angolo di vista.",
+        "example": "L acqua sembra più speculare quando la si guarda di scorcio."
+      },
+      {
+        "term": "Microfacet",
+        "definition": "Modello che descrive una superficie come molte piccole facce orientate casualmente.",
+        "example": "Le microfacet spiegano perché una superficie ruvida ha riflessi larghi."
+      },
+      {
+        "term": "HDR",
+        "definition": "Intervallo di luminosità più ampio di quello visualizzabile, usato nei calcoli di luce.",
+        "example": "Una sorgente può superare il valore uno prima della conversione."
+      },
+      {
+        "term": "Tonemapping",
+        "definition": "Conversione di valori ad alta luminosità nell intervallo visualizzabile sullo schermo.",
+        "example": "La conversione comprime i picchi luminosi senza perdere dettagli."
+      },
+      {
+        "term": "Correzione gamma",
+        "definition": "Correzione applicata per tenere conto della risposta non lineare del display.",
+        "example": "Senza correzione le ombre risultano troppo scure."
+      },
+      {
+        "term": "Spazio colore lineare",
+        "definition": "Spazio in cui i valori sono proporzionali alla luce fisica, usato nei calcoli.",
+        "example": "Le operazioni di illuminazione vanno eseguite in questo spazio."
+      },
+      {
+        "term": "sRGB",
+        "definition": "Spazio colore standard per la visualizzazione su schermo, con gamma non lineare.",
+        "example": "Le texture salvate in questo spazio vengono convertite prima dell uso."
+      },
+      {
+        "term": "Ombre",
+        "definition": "Zone in cui la luce diretta è bloccata da un oggetto.",
+        "example": "Una sfera proietta la propria ombra sul pavimento."
+      },
+      {
+        "term": "Shadow map",
+        "definition": "Texture di profondità renderizzata dal punto di vista della luce, usata per le ombre.",
+        "example": "La mappa confronta le profondità per decidere se un pixel è in ombra."
+      },
+      {
+        "term": "Shadow acne",
+        "definition": "Artefatto a strisce causato da imprecisioni nella mappa delle ombre.",
+        "example": "Un leggero scarto di profondità elimina le strisce sulla superficie."
+      },
+      {
+        "term": "Peter panning",
+        "definition": "Artefatto in cui l ombra appare staccata dall oggetto che la proietta.",
+        "example": "Uno scarto troppo grande fa sembrare la sfera sospesa."
+      },
+      {
+        "term": "PCF",
+        "definition": "Tecnica di filtraggio delle ombre che campiona più punti della mappa.",
+        "example": "Il filtro addolcisce il bordo dell ombra."
+      },
+      {
+        "term": "Cascade shadow map",
+        "definition": "Tecnica che usa più mappe di ombra per intervalli di distanza diversi.",
+        "example": "Le ombre vicine sono nitide, quelle lontane più morbide."
+      },
+      {
+        "term": "Ambient occlusion",
+        "definition": "Tecnica che scurisce le zone dove la luce ambientale è parzialmente bloccata.",
+        "example": "Gli angoli interni di una scatola appaiono più scuri."
+      },
+      {
+        "term": "SSAO",
+        "definition": "Tecnica di oscuramento ambientale calcolata nello spazio schermo come post-processing.",
+        "example": "La tecnica aggiunge ombre di contatto attorno agli oggetti."
+      },
+      {
+        "term": "Screen space reflection",
+        "definition": "Tecnica che calcola riflessi campionando il buffer colore dello schermo.",
+        "example": "Un pavimento bagnato riflette gli oggetti già disegnati."
+      },
+      {
+        "term": "Bloom",
+        "definition": "Effetto che diffonde le zone più luminose oltre i loro confini.",
+        "example": "Le luci sembrano avere un alone luminoso."
+      },
+      {
+        "term": "Post-processing",
+        "definition": "Applicazione di effetti all immagine finale dopo il rendering della scena.",
+        "example": "Il post-processing applica bloom e correzione colore."
+      },
+      {
+        "term": "Fullscreen quad",
+        "definition": "Rettangolo che copre tutto lo schermo usato per applicare effetti come texture.",
+        "example": "Un rettangolo campiona il framebuffer per il bloom."
+      },
+      {
+        "term": "Kernel",
+        "definition": "Matrice di pesi usata in un filtro per combinare i pixel vicini.",
+        "example": "Una matrice di convoluzione sfoca l immagine."
+      },
+      {
+        "term": "Convoluzione",
+        "definition": "Operazione che combina un immagine con una matrice di pesi per produrre un effetto.",
+        "example": "La convoluzione con un kernel di sfocatura ammorbidisce i dettagli."
+      },
+      {
+        "term": "Blur",
+        "definition": "Effetto che riduce i dettagli dell immagine mescolando pixel vicini.",
+        "example": "Una sfocatura gaussiana attenua il rumore."
+      },
+      {
+        "term": "Sharpen",
+        "definition": "Effetto che enfatizza i dettagli aumentando il contrasto tra pixel vicini.",
+        "example": "La nitidezza viene recuperata dopo una compressione."
+      },
+      {
+        "term": "Vignettatura",
+        "definition": "Effetto che scurisce i bordi dell immagine per focalizzare il centro.",
+        "example": "La vignettatura porta l attenzione sul personaggio al centro."
+      },
+      {
+        "term": "Aberrazione cromatica",
+        "definition": "Effetto che separa leggermente i canali colore sui bordi.",
+        "example": "Si crea una frangia colorata sui contorni."
+      },
+      {
+        "term": "Profondità di campo",
+        "definition": "Effetto che sfoca gli oggetti fuori dal piano di fuoco.",
+        "example": "Lo sfondo risulta sfocato mentre il primo piano resta nitido."
+      },
+      {
+        "term": "Motion blur",
+        "definition": "Effetto che sfoca gli oggetti in movimento durante l esposizione.",
+        "example": "Una ruota in rotazione appare come un disco sfocato."
+      },
+      {
+        "term": "Antialiasing",
+        "definition": "Tecnica che riduce i bordi frastagliati causati dalla rasterizzazione.",
+        "example": "L antialiasing smussa il contorno di un triangolo."
+      },
+      {
+        "term": "MSAA",
+        "definition": "Antialiasing che campiona più punti per pixel sui bordi delle primitive.",
+        "example": "La variante a quattro campioni usa quattro prove per pixel."
+      },
+      {
+        "term": "FXAA",
+        "definition": "Antialiasing applicato in post-processing sull immagine finale.",
+        "example": "La tecnica smussa i bordi senza modificare la geometria."
+      },
+      {
+        "term": "SMAA",
+        "definition": "Antialiasing in post-processing che analizza i pattern dei bordi.",
+        "example": "La tecnica mantiene i dettagli meglio di una sfocatura uniforme."
+      },
+      {
+        "term": "Supersampling",
+        "definition": "Rendering a risoluzione superiore e riduzione successiva all originale.",
+        "example": "Si disegna al doppio della risoluzione e si scala per bordi più lisci."
+      },
+      {
+        "term": "Jitter",
+        "definition": "Piccola oscillazione sub pixel della fotocamera usata per l antialiasing temporale.",
+        "example": "La posizione cambia di mezzo pixel a ogni frame."
+      },
+      {
+        "term": "TAA",
+        "definition": "Antialiasing temporale che combina campioni provenienti da più frame.",
+        "example": "La tecnica riduce lo sfarfallio dei dettagli sottili in movimento."
+      },
+      {
+        "term": "Dithering",
+        "definition": "Aggiunta di rumore controllato per mascherare le bande di colore.",
+        "example": "Il rumore attenua le fasce in un cielo con gradiente."
+      },
+      {
+        "term": "Banding",
+        "definition": "Effetto visivo di transizioni di colore a gradini invece che continue.",
+        "example": "Un gradiente scuro mostra fasce invece di una transizione continua."
+      },
+      {
+        "term": "Color grading",
+        "definition": "Modifica selettiva di colori e contrasto per dare un aspetto coerente.",
+        "example": "La scena viene resa più fredda e contrastata."
+      },
+      {
+        "term": "Matrice di modello",
+        "definition": "Matrice che porta un oggetto dallo spazio locale a quello mondo.",
+        "example": "La matrice applica posizione, rotazione e scala al cubo."
+      },
+      {
+        "term": "Matrice di vista",
+        "definition": "Matrice che trasforma le coordinate mondo nel sistema della fotocamera.",
+        "example": "La matrice sposta l origine nella fotocamera."
+      },
+      {
+        "term": "Matrice di proiezione",
+        "definition": "Matrice che converte le coordinate della fotocamera in clip space.",
+        "example": "Una proiezione prospettica comprime le distanze lontane."
+      },
+      {
+        "term": "MVP",
+        "definition": "Prodotto delle matrici modello, vista e proiezione applicato ai vertici.",
+        "example": "Il prodotto applicato a un punto produce la sua posizione finale."
+      },
+      {
+        "term": "Matrice delle normali",
+        "definition": "Matrice usata per trasformare correttamente le normali sotto scala non uniforme.",
+        "example": "Con scala non uniforme la normale va trasformata con l inversa trasposta."
+      },
+      {
+        "term": "Traslazione",
+        "definition": "Spostamento di un oggetto lungo gli assi senza cambiarne l orientamento.",
+        "example": "Traslare di due, zero e meno tre sposta il cubo a destra e indietro."
+      },
+      {
+        "term": "Rotazione",
+        "definition": "Trasformazione che ruota un oggetto attorno a un asse di un dato angolo.",
+        "example": "Una rotazione di novanta gradi attorno all asse verticale fa voltare il cubo."
+      },
+      {
+        "term": "Scala",
+        "definition": "Trasformazione che modifica le dimensioni di un oggetto lungo gli assi.",
+        "example": "Scalare di due, mezzo e uno allunga e appiattisce la mesh."
+      },
+      {
+        "term": "Shear",
+        "definition": "Trasformazione che inclina un oggetto senza alterarne il volume.",
+        "example": "Uno scorrimento trasforma un rettangolo in un parallelogramma."
+      },
+      {
+        "term": "Composizione delle trasformazioni",
+        "definition": "Applicazione di più matrici in sequenza, con ordine rilevante.",
+        "example": "Ruotare poi traslare dà un risultato diverso dal procedimento inverso."
+      },
+      {
+        "term": "Orientamento",
+        "definition": "Rotazione che determina la direzione in cui un oggetto punta.",
+        "example": "Un personaggio viene orientato verso il punto di mira."
+      },
+      {
+        "term": "Quaternione",
+        "definition": "Rappresentazione compatta di una rotazione che evita il blocco dei cardani.",
+        "example": "Due quaternioni vengono interpolati per una rotazione fluida."
+      },
+      {
+        "term": "Gimbal lock",
+        "definition": "Perdita di un grado di libertà quando due assi di rotazione coincidono.",
+        "example": "Con angoli di Eulero una inclinazione di novanta gradi blocca un asse."
+      },
+      {
+        "term": "Angoli di Eulero",
+        "definition": "Rappresentazione di una rotazione con tre angoli attorno agli assi.",
+        "example": "Tre angoli descrivono l orientamento della fotocamera."
+      },
+      {
+        "term": "SLERP",
+        "definition": "Interpolazione sferica tra due quaternioni che mantiene velocità angolare costante.",
+        "example": "La fotocamera passa tra due orientamenti con rotazione uniforme."
+      },
+      {
+        "term": "Spazio locale",
+        "definition": "Sistema di coordinate proprio di un oggetto, prima delle trasformazioni.",
+        "example": "Il cubo è centrato nell origine del suo spazio locale."
+      },
+      {
+        "term": "Spazio mondo",
+        "definition": "Sistema di coordinate condiviso da tutti gli oggetti della scena.",
+        "example": "Le posizioni degli oggetti sono espresse nello spazio mondo."
+      },
+      {
+        "term": "Spazio vista",
+        "definition": "Sistema di coordinate con origine nella fotocamera.",
+        "example": "Davanti alla fotocamera le coordinate di profondità sono negative."
+      },
+      {
+        "term": "Trasformata inversa",
+        "definition": "Matrice che annulla una trasformazione, usata per tornare allo spazio precedente.",
+        "example": "L inversa della matrice di vista riporta dal mondo alla fotocamera."
+      },
+      {
+        "term": "Trasposta",
+        "definition": "Matrice ottenuta scambiando righe e colonne.",
+        "example": "La trasposta di una matrice di rotazione ne dà l inversa."
+      },
+      {
+        "term": "Matrice identità",
+        "definition": "Matrice che lascia invariati i vettori quando viene applicata.",
+        "example": "All inizio ogni oggetto usa la matrice identità."
+      },
+      {
+        "term": "Proiezione prospettica",
+        "definition": "Proiezione in cui gli oggetti lontani appaiono più piccoli.",
+        "example": "Una strada sembra convergere verso un punto all orizzonte."
+      },
+      {
+        "term": "Proiezione ortografica",
+        "definition": "Proiezione senza effetto prospettico, con dimensioni costanti.",
+        "example": "Una pianta architettonica usa la proiezione ortografica."
+      },
+      {
+        "term": "FOV",
+        "definition": "Angolo verticale del cono visibile della fotocamera prospettica.",
+        "example": "Un angolo di settantacinque gradi dà una visione ampia."
+      },
+      {
+        "term": "Aspect ratio",
+        "definition": "Rapporto tra larghezza e altezza del viewport, usato nella matrice di proiezione.",
+        "example": "Un canvas sedici a nove richiede un rapporto di circa 1.78."
+      },
+      {
+        "term": "Look-at",
+        "definition": "Metodo per orientare la fotocamera verso un punto usando posizione, bersaglio e asse su.",
+        "example": "Una chiamata costruisce la matrice di vista a partire da tre vettori."
+      },
+      {
+        "term": "Fotocamera orbitale",
+        "definition": "Fotocamera che ruota attorno a un punto centrale mantenendo la distanza.",
+        "example": "Trascinando il mouse si orbita attorno al modello."
+      },
+      {
+        "term": "Fotocamera di inseguimento",
+        "definition": "Fotocamera che segue un oggetto mantenendo un offset costante.",
+        "example": "La fotocamera resta dietro il personaggio mentre si muove."
+      },
+      {
+        "term": "Piano di taglio",
+        "definition": "Piano che elimina la geometria da una parte della scena.",
+        "example": "Un piano di taglio mostra l interno di un solido."
+      },
+      {
+        "term": "Topologia",
+        "definition": "Modo in cui vertici, spigoli e facce sono collegati in una mesh.",
+        "example": "Due sfere con lo stesso aspetto possono avere topologie diverse."
+      },
+      {
+        "term": "Faccia",
+        "definition": "Superficie piatta delimitata da tre o più vertici.",
+        "example": "Un cubo è composto da sei facce, ciascuna divisa in triangoli."
+      },
+      {
+        "term": "Spigolo",
+        "definition": "Linea che collega due vertici di una faccia.",
+        "example": "Un triangolo è delimitato da tre spigoli."
+      },
+      {
+        "term": "Indice dei vertici",
+        "definition": "Riferimento a un vertice in un buffer, usato per evitare duplicati.",
+        "example": "Tre indici formano un triangolo nella mesh."
+      },
+      {
+        "term": "Duplicazione dei vertici",
+        "definition": "Ripetizione di vertici per assegnare normali o coordinate texture diverse alla stessa posizione.",
+        "example": "Un cubo ha vertici duplicati per avere facce con normali distinte."
+      },
+      {
+        "term": "Triangolo degenere",
+        "definition": "Triangolo con area zero, spesso causato da vertici coincidenti.",
+        "example": "Due vertici uguali producono un triangolo che non disegna nulla."
+      },
+      {
+        "term": "Tessellazione",
+        "definition": "Suddivisione di una superficie in un numero maggiore di triangoli.",
+        "example": "La suddivisione aumenta i dettagli di un terreno vicino alla fotocamera."
+      },
+      {
+        "term": "Bounding box",
+        "definition": "Volume rettangolare minimo che contiene un oggetto.",
+        "example": "La scatola di contenimento di una sfera è un cubo che la racchiude."
+      },
+      {
+        "term": "Bounding sphere",
+        "definition": "Sfera minima che contiene un oggetto, usata per test rapidi di visibilità.",
+        "example": "Se la sfera di contenimento è fuori dal frustum l oggetto viene scartato."
+      },
+      {
+        "term": "Skinning",
+        "definition": "Tecnica che deforma una mesh seguendo uno scheletro di ossa.",
+        "example": "Il braccio di un personaggio piega la mesh attorno all osso."
+      },
+      {
+        "term": "Morph target",
+        "definition": "Variazione predefinita della forma di una mesh, interpolabile.",
+        "example": "Una variazione trasforma un viso neutro in uno sorridente."
+      },
+      {
+        "term": "Keyframe",
+        "definition": "Istante in cui viene definito il valore di una proprietà animata.",
+        "example": "A zero secondi la porta è chiusa, a due secondi è aperta."
+      },
+      {
+        "term": "Interpolazione lineare",
+        "definition": "Calcolo di valori intermedi tra due istanti in modo proporzionale al tempo.",
+        "example": "A metà del tempo la porta è a metà apertura."
+      },
+      {
+        "term": "Easing",
+        "definition": "Curva che modifica la velocità di un animazione nel tempo.",
+        "example": "Con una curva di uscita il movimento rallenta alla fine."
+      },
+      {
+        "term": "Animation loop",
+        "definition": "Ciclo che aggiorna lo stato della scena e la ridisegna a ogni frame.",
+        "example": "Una funzione viene richiamata prima del prossimo aggiornamento del display."
+      },
+      {
+        "term": "Delta time",
+        "definition": "Tempo trascorso tra due frame consecutivi, usato per animazioni indipendenti dalla frequenza.",
+        "example": "Moltiplicare la velocità per questo valore rende il movimento costante."
+      },
+      {
+        "term": "Fixed timestep",
+        "definition": "Aggiornamento della simulazione a intervalli regolari, separato dal rendering.",
+        "example": "La fisica viene aggiornata sessanta volte al secondo anche se il disegno è più lento."
+      },
+      {
+        "term": "Animazione basata sul tempo",
+        "definition": "Animazione calcolata dal tempo trascorso invece che dal numero di frame.",
+        "example": "La rotazione continua a novanta gradi al secondo su ogni dispositivo."
+      },
+      {
+        "term": "requestAnimationFrame",
+        "definition": "API che sincronizza l aggiornamento della scena con il refresh del browser.",
+        "example": "La funzione passata viene eseguita prima del prossimo disegno."
+      },
+      {
+        "term": "Picking",
+        "definition": "Tecnica per determinare quale oggetto si trova sotto il cursore.",
+        "example": "Un raggio intercetta la mesh cliccata dall utente."
+      },
+      {
+        "term": "Raycasting",
+        "definition": "Intersezione di un raggio con la geometria della scena.",
+        "example": "Il raggio dalla fotocamera colpisce il cubo più vicino."
+      },
+      {
+        "term": "Raggio",
+        "definition": "Semiretta definita da un origine e una direzione, usata per le intersezioni.",
+        "example": "Il raggio parte dalla fotocamera e passa per il pixel cliccato."
+      },
+      {
+        "term": "Hit test",
+        "definition": "Verifica che stabilisce se un raggio o un punto interseca un oggetto.",
+        "example": "Il test restituisce il primo oggetto colpito."
+      },
+      {
+        "term": "Unproject",
+        "definition": "Conversione di coordinate schermo in un raggio nello spazio mondo.",
+        "example": "Le coordinate del mouse vengono trasformate in un raggio 3D."
+      },
+      {
+        "term": "Project",
+        "definition": "Conversione di un punto mondo in coordinate schermo.",
+        "example": "Un punto viene proiettato per posizionare un'etichetta accanto all oggetto."
+      },
+      {
+        "term": "Conversione degli spazi",
+        "definition": "Trasformazione di punti tra spazi locali, mondo, vista e schermo.",
+        "example": "Per il picking si passa da schermo a mondo e poi a locale."
+      },
+      {
+        "term": "Controlli orbitali",
+        "definition": "Controlli di interazione che fanno ruotare la fotocamera attorno a un bersaglio.",
+        "example": "Il trascinamento orizzontale ruota, quello verticale inclina, la rotella avvicina."
+      },
+      {
+        "term": "Pan",
+        "definition": "Traslazione della fotocamera parallelamente al piano di vista.",
+        "example": "Un trascinamento con il tasto destro sposta la scena lateralmente."
+      },
+      {
+        "term": "Zoom",
+        "definition": "Variazione della distanza della fotocamera o dell angolo di campo per ingrandire.",
+        "example": "La rotella avvicina la fotocamera al modello."
+      },
+      {
+        "term": "Damping",
+        "definition": "Smorzamento del movimento della fotocamera che continua dopo il rilascio.",
+        "example": "Dopo il trascinamento la rotazione decelera gradualmente."
+      },
+      {
+        "term": "Gestione degli input",
+        "definition": "Elaborazione degli eventi di mouse, tastiera e tocco per controllare la scena.",
+        "example": "I tasti freccia spostano il personaggio nella direzione premuta."
+      },
+      {
+        "term": "Gestura touch",
+        "definition": "Sequenza di tocchi riconosciuta come comando.",
+        "example": "Il pizzico a due dita ingrandisce il modello."
+      },
+      {
+        "term": "Resize handling",
+        "definition": "Aggiornamento di viewport e matrice di proiezione quando il canvas cambia dimensione.",
+        "example": "Al ridimensionamento della finestra la scena viene ricalibrata."
+      },
+      {
+        "term": "Device pixel ratio",
+        "definition": "Rapporto tra pixel fisici del display e pixel CSS, usato per la risoluzione del canvas.",
+        "example": "Su uno schermo ad alta densità il canvas usa il doppio dei pixel."
+      },
+      {
+        "term": "Rendering ad alta densità",
+        "definition": "Rendering a risoluzione maggiore per evitare sfocatura su display densi.",
+        "example": "Il buffer del canvas viene dimensionato secondo il rapporto dei pixel."
+      },
+      {
+        "term": "GPU",
+        "definition": "Processore specializzato che esegue in parallelo shader e operazioni grafiche.",
+        "example": "La GPU disegna milioni di frammenti per frame."
+      },
+      {
+        "term": "Pipeline state",
+        "definition": "Insieme di impostazioni attive come programma, test di profondità e blending.",
+        "example": "Cambiare stato tra le chiamate può costare tempo."
+      },
+      {
+        "term": "Cambio di stato",
+        "definition": "Modifica di una impostazione della pipeline, da minimizzare per le prestazioni.",
+        "example": "Riordinare gli oggetti per materiale riduce i cambi di stato."
+      },
+      {
+        "term": "Unità texture",
+        "definition": "Slot della GPU a cui viene associata una texture per essere campionata dallo shader.",
+        "example": "Lo slot zero viene selezionato prima di legare la texture."
+      },
+      {
+        "term": "Texture binding",
+        "definition": "Associazione di una texture a una unità prima del disegno.",
+        "example": "L immagine viene collegata allo slot attivo."
+      },
+      {
+        "term": "Sampler",
+        "definition": "Parametro uniforme che indica a uno shader come campionare una texture.",
+        "example": "Un sampler bidimensionale legge i texel con il filtro impostato."
+      },
+      {
+        "term": "Anisotropy",
+        "definition": "Numero di campioni aggiuntivi usati nel filtraggio anisotropico.",
+        "example": "Impostare otto migliora la nitidezza dei pavimenti inclinati."
+      },
+      {
+        "term": "Livello mipmap",
+        "definition": "Livello specifico della gerarchia di mipmap scelto durante il campionamento.",
+        "example": "Un livello superiore viene forzato per ottenere un effetto sfocato."
+      },
+      {
+        "term": "Compressione texture",
+        "definition": "Codifica delle texture in formati che riducono memoria e banda.",
+        "example": "Una texture compressa occupa un quarto della memoria."
+      },
+      {
+        "term": "Memoria GPU",
+        "definition": "Memoria dedicata usata per buffer, texture e framebuffer.",
+        "example": "Troppe texture di grandi dimensioni possono esaurire la memoria."
+      },
+      {
+        "term": "Banda di memoria",
+        "definition": "Quantità di dati trasferiti tra CPU e GPU in un secondo.",
+        "example": "Buffer grandi aggiornati a ogni frame consumano molta banda."
+      },
+      {
+        "term": "Sincronizzazione GPU",
+        "definition": "Meccanismo che coordina CPU e GPU per evitare accessi concorrenti.",
+        "example": "Una recinzione segnala quando il disegno è terminato."
+      },
+      {
+        "term": "Stall",
+        "definition": "Attesa della CPU perché la GPU non ha ancora finito un operazione.",
+        "example": "Leggere un buffer appena scritto può causare una pausa."
+      },
+      {
+        "term": "Double buffering",
+        "definition": "Uso di due framebuffer, uno visibile e uno in costruzione, scambiati a ogni frame.",
+        "example": "Il buffer nascosto diventa visibile al termine del disegno."
+      },
+      {
+        "term": "Triple buffering",
+        "definition": "Variante con tre buffer che riduce le attese tra CPU e GPU.",
+        "example": "Con tre buffer il rendering non aspetta la presentazione."
+      },
+      {
+        "term": "VSync",
+        "definition": "Sincronizzazione del frame con il refresh del monitor per evitare strappi.",
+        "example": "Con la sincronizzazione il frame viene presentato ogni 16,7 millisecondi."
+      },
+      {
+        "term": "Tearing",
+        "definition": "Artefatto in cui parti di due frame diversi appaiono nella stessa immagine.",
+        "example": "Senza sincronizzazione si vede una linea di separazione durante il movimento."
+      },
+      {
+        "term": "Refresh rate",
+        "definition": "Numero di volte al secondo in cui il display aggiorna l immagine.",
+        "example": "Un monitor a 144 hertz può mostrare 144 frame al secondo."
+      },
+      {
+        "term": "Frame time",
+        "definition": "Durata di un frame, inclusa tra l inizio e la fine del disegno.",
+        "example": "Un frame di 16 millisecondi corrisponde a circa 60 fps."
+      },
+      {
+        "term": "FPS",
+        "definition": "Numero di frame disegnati in un secondo.",
+        "example": "A 30 fps ogni frame dura circa 33 millisecondi."
+      },
+      {
+        "term": "Budget del frame",
+        "definition": "Tempo massimo disponibile per produrre un frame senza scadere il refresh.",
+        "example": "A 60 hertz il budget è circa 16,7 millisecondi."
+      },
+      {
+        "term": "Overdraw",
+        "definition": "Disegno ripetuto degli stessi pixel da più oggetti sovrapposti.",
+        "example": "Molte foglie trasparenti una sopra l altra aumentano il lavoro."
+      },
+      {
+        "term": "Early Z",
+        "definition": "Ottimizzazione che scarta i frammenti prima di eseguire lo shader se sono già coperti.",
+        "example": "Con questa ottimizzazione i pixel occultati non pagano il costo dello shader."
+      },
+      {
+        "term": "Complessità dello shader",
+        "definition": "Numero di operazioni eseguite da uno shader per frammento.",
+        "example": "Uno shader con molte texture è più costoso ad alta risoluzione."
+      },
+      {
+        "term": "Branching",
+        "definition": "Diramazione condizionale in uno shader, potenzialmente costosa su GPU.",
+        "example": "Sostituire un condizionale con una formula evita divergenze."
+      },
+      {
+        "term": "Divergenza",
+        "definition": "Situazione in cui thread diversi di un gruppo seguono rami diversi.",
+        "example": "Un condizionale basato sul pixel fa eseguire entrambi i rami al gruppo."
+      },
+      {
+        "term": "Warp",
+        "definition": "Gruppo di thread eseguiti insieme dalla GPU.",
+        "example": "I pixel vicini vengono processati dallo stesso gruppo."
+      },
+      {
+        "term": "Occupancy",
+        "definition": "Frazione di risorse della GPU effettivamente utilizzate dagli shader.",
+        "example": "Troppi registri per thread riducono l occupazione."
+      },
+      {
+        "term": "Pressione dei registri",
+        "definition": "Consumo di registri da parte di uno shader, che limita il parallelismo.",
+        "example": "Molte variabili temporanee aumentano la pressione sui registri."
+      },
+      {
+        "term": "Precisione mediump",
+        "definition": "Precisione intermedia dei numeri, compromesso tra accuratezza e velocità.",
+        "example": "La precisione media è sufficiente per le coordinate texture."
+      },
+      {
+        "term": "Precisione highp",
+        "definition": "Precisione alta dei numeri, più accurata ma potenzialmente più lenta.",
+        "example": "Serve per calcoli di profondità e posizione."
+      },
+      {
+        "term": "Pipeline a funzione fissa",
+        "definition": "Parte della pipeline con comportamento predefinito non programmabile.",
+        "example": "Il blending viene configurato senza scrivere uno shader."
+      },
+      {
+        "term": "API deprecata",
+        "definition": "Funzionalità ancora presente ma sconsigliata, spesso sostituita da alternative.",
+        "example": "Le matrici fisse sono state sostituite da uniform nei programmi."
+      },
+      {
+        "term": "Estensione",
+        "definition": "Funzionalità aggiuntiva non inclusa nello standard base, abilitata esplicitamente.",
+        "example": "Un'estensione abilita i filtri anisotropici se supportati."
+      },
+      {
+        "term": "Rilevamento capacità",
+        "definition": "Verifica del supporto hardware prima di usare una funzionalità.",
+        "example": "Si controlla il numero massimo di unità texture prima di assegnarle."
+      },
+      {
+        "term": "Perdita del contesto",
+        "definition": "Perdita del contesto grafico, che richiede il ripristino delle risorse.",
+        "example": "Dopo una perdita vengono ricreate texture e buffer."
+      },
+      {
+        "term": "Ripristino del contesto",
+        "definition": "Ricostruzione di shader, buffer e texture dopo la perdita del contesto.",
+        "example": "Un evento dedicato reinizializza l intera scena."
+      },
+      {
+        "term": "Controllo errori",
+        "definition": "Verifica degli errori della API grafica tramite una chiamata dedicata.",
+        "example": "Un codice di errore segnala una operazione non valida."
+      },
+      {
+        "term": "Shader di debug",
+        "definition": "Tecnica che visualizza valori intermedi come colore per capire uno shader.",
+        "example": "La normale viene restituita come colore per verificarne l orientamento."
+      },
+      {
+        "term": "Modalità wireframe",
+        "definition": "Visualizzazione della sola struttura dei triangoli invece delle superfici piene.",
+        "example": "Il wireframe mostra errori di suddivisione della mesh."
+      },
+      {
+        "term": "Gizmo",
+        "definition": "Ausilio visivo che mostra assi e manipolatori per trasformare oggetti.",
+        "example": "Le frecce colorate indicano gli assi di traslazione."
+      },
+      {
+        "term": "Griglia di riferimento",
+        "definition": "Griglia disegnata nel piano per orientarsi nella scena.",
+        "example": "Una griglia dieci per dieci aiuta a valutare le distanze."
+      },
+      {
+        "term": "Assi di riferimento",
+        "definition": "Tre linee colorate che indicano gli assi delle coordinate.",
+        "example": "Rosso, verde e blu mostrano l orientamento della scena."
+      },
+      {
+        "term": "Scene graph",
+        "definition": "Struttura ad albero che organizza gli oggetti con relazioni genitore e figlio.",
+        "example": "Spostare il genitore sposta tutti i figli nella scena."
+      },
+      {
+        "term": "Gerarchia delle trasformazioni",
+        "definition": "Sistema in cui la trasformazione di un oggetto si combina con quella del genitore.",
+        "example": "Una ruota ruota insieme al corpo del veicolo."
+      },
+      {
+        "term": "Trasformazione locale",
+        "definition": "Trasformazione di un oggetto rispetto al proprio genitore.",
+        "example": "La posizione della ruota è relativa al telaio."
+      },
+      {
+        "term": "Trasformazione mondo",
+        "definition": "Trasformazione finale di un oggetto ottenuta combinando quelle dei genitori.",
+        "example": "La matrice della ruota include la rotazione del telaio."
+      },
+      {
+        "term": "Stack delle matrici",
+        "definition": "Struttura che conserva le matrici durante la visita della gerarchia.",
+        "example": "Si salva la matrice prima di scendere in un figlio e la si ripristina dopo."
+      },
+      {
+        "term": "Scena",
+        "definition": "Insieme di oggetti, luci e fotocamera che costituisce il mondo da disegnare.",
+        "example": "La scena contiene un tavolo, due luci e una fotocamera."
+      },
+      {
+        "term": "Renderer",
+        "definition": "Componente che configura lo stato e invia gli oggetti alla GPU.",
+        "example": "Il renderer imposta viewport, pulizia e programma prima del disegno."
+      },
+      {
+        "term": "Caricamento asset",
+        "definition": "Caricamento di modelli, texture e dati prima che possano essere disegnati.",
+        "example": "Gli asset vengono caricati in parallelo e la scena appare quando sono pronti."
+      },
+      {
+        "term": "Caricamento progressivo",
+        "definition": "Caricamento a fasi che mostra prima una versione semplice e poi i dettagli.",
+        "example": "Una mesh grezza viene sostituita da quella completa."
+      },
+      {
+        "term": "Geometria segnaposto",
+        "definition": "Geometria semplice mostrata mentre l asset reale non è pronto.",
+        "example": "Un cubo grigio viene usato finché il modello non è caricato."
+      },
+      {
+        "term": "Streaming texture",
+        "definition": "Caricamento delle texture solo quando servono, progressivamente.",
+        "example": "Le texture degli oggetti distanti vengono caricate per ultime."
+      },
+      {
+        "term": "Budget memoria",
+        "definition": "Limite di memoria stabilito per il progetto, rispettato durante l ottimizzazione.",
+        "example": "Il team si impone un tetto di 256 megabyte per le texture."
+      },
+      {
+        "term": "Profilazione GPU",
+        "definition": "Misurazione del tempo speso dalla GPU nelle varie fasi del rendering.",
+        "example": "Il profiler mostra che lo shader dei frammenti consuma il 70% del frame."
+      }
+    ]
+  }
+]

@@ -1,0 +1,103 @@
+# Compila flash-server.cpp e lo collega agli oggetti del frontend e alle librerie gia' compilate del
+# target infernix_mistral5_run. Non lancia ninja e non scrive nella build ne' nel repo di infernix.
+# uso: powershell -NoProfile -ExecutionPolicy Bypass -File build-flash.ps1 [-AllowStale]
+param(
+  [string]$BuildDir = 'F:\infernix-build\mistral5',
+  [string]$Source   = 'C:\AI\infernix\mistral5',
+  [string]$Out      = 'C:\AI\infernix\bin-m5\flash-server.exe',
+  [string]$Work     = 'F:\infernix-tmp\flash-server',
+  [switch]$AllowStale   # collega anche se gli header sono piu' recenti delle librerie
+)
+$ErrorActionPreference = 'Stop'
+(Get-Process -Id $PID).PriorityClass = 'BelowNormal'
+
+# Variabili di un blocco "build <uscita>: ..." di build.ninja, piu' gli ingressi espliciti ("in").
+function Get-NinjaBlock([string[]]$Lines, [string]$Output) {
+  $start = -1
+  for ($i = 0; $i -lt $Lines.Count; $i++) {
+    if ($Lines[$i].StartsWith("build ${Output}: ", [StringComparison]::OrdinalIgnoreCase)) { $start = $i; break }
+  }
+  if ($start -lt 0) { throw "build.ninja non contiene $Output" }
+  $block = @{}
+  # Dopo la regola: ingressi espliciti fino al primo "|". "$:" e "$ " sono gli escape di ninja.
+  $rest = $Lines[$start].Substring("build ${Output}: ".Length) -replace '\s\|.*$', ''
+  $names = [regex]::Split($rest, '(?<!\$) +') | Where-Object { $_ }
+  $block['in'] = @($names | Select-Object -Skip 1 | ForEach-Object { $_ -replace '\$([: $])', '$1' })
+  for ($i = $start + 1; $i -lt $Lines.Count -and $Lines[$i] -match '^\s+(\w+) = (.*)$'; $i++) {
+    $block[$Matches[1]] = $Matches[2] -replace '\$([: $])', '$1'
+  }
+  return $block
+}
+
+$cpp     = Join-Path $PSScriptRoot 'flash-server.cpp'
+$target  = 'tests\CMakeFiles\infernix_mistral5_run.dir'
+$runObj  = "$target\models\mistral5\run.cpp.obj"
+$ninja   = [IO.File]::ReadAllLines((Join-Path $BuildDir 'build.ninja'))
+$compile = Get-NinjaBlock $ninja $runObj
+$link    = Get-NinjaBlock $ninja 'tests\infernix_mistral5_run.exe'
+foreach ($name in 'DEFINES', 'FLAGS', 'INCLUDES') { if (-not $compile[$name]) { throw "build.ninja: manca $name per $runObj" } }
+foreach ($name in 'LINK_FLAGS', 'LINK_PATH', 'LINK_LIBRARIES') { if (-not $link[$name]) { throw "build.ninja: manca $name per il target" } }
+
+# Frontend: gli oggetti del target tranne run.cpp, che ha il proprio main.
+$objects = @($link['in'] | Where-Object { $_ -like '*.obj' -and $_ -ne $runObj })
+if ($objects.Count -lt 2) { throw 'build.ninja: oggetti del frontend non trovati' }
+$libs  = @([regex]::Matches($link['LINK_LIBRARIES'], '(?<!\S)src\\\S+\.lib') | ForEach-Object { $_.Value })
+if ($libs.Count -eq 0) { throw 'build.ninja: librerie infernix non trovate' }
+$missing = @($objects + $libs | Where-Object { -not (Test-Path -LiteralPath (Join-Path $BuildDir $_)) })
+if ($missing.Count) { throw "Mancano (compila prima infernix_mistral5_run): $($missing -join ', ')" }
+
+# Un header cambiato dopo la libreria puo' spostare i campi di ProgramOptions: il collegamento
+# riuscirebbe comunque, e il server leggerebbe opzioni sbagliate.
+$pairs = @(
+  @{ Headers = 'src\models\mistral5\*.h'; Built = 'src\models\infernix_mistral5.lib' }
+  @{ Headers = 'src\models\mistral5\frontend\chat.h'; Built = ($objects | Where-Object { $_ -like '*chat.cpp.obj' }) }
+  @{ Headers = 'src\models\mistral5\frontend\tekken.h'; Built = ($objects | Where-Object { $_ -like '*tekken.cpp.obj' }) }
+  @{ Headers = 'src\core\device*.h'; Built = 'src\core\infernix_core.lib' }
+)
+$stale = @(foreach ($pair in $pairs) {
+  $built = (Get-Item -LiteralPath (Join-Path $BuildDir $pair.Built)).LastWriteTimeUtc
+  Get-ChildItem -Path (Join-Path $Source $pair.Headers) | Where-Object { $_.LastWriteTimeUtc -gt $built } |
+    ForEach-Object { "$($_.Name) e' piu' recente di $($pair.Built)" }
+})
+if ($stale.Count) {
+  $text = "Librerie da ricompilare prima: $($stale -join '; ')"
+  if ($AllowStale) { Write-Warning $text } else { throw "$text. Con -AllowStale si prosegue comunque." }
+}
+
+# L'ambiente di Visual Studio stampa a volte un errore innocuo su un file batch.
+$ErrorActionPreference = 'Continue'
+$vs = 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools'
+Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64' | Out-Null
+$ErrorActionPreference = 'Stop'
+$cl     = (Get-Command cl.exe).Source
+$linker = Join-Path (Split-Path $cl) 'link.exe'   # non il "link" di Git
+
+New-Item -ItemType Directory -Force -Path $Work, (Split-Path $Out) | Out-Null
+$env:TEMP = $Work; $env:TMP = $Work
+$obj = Join-Path $Work 'flash-server.obj'
+$exe = Join-Path $Work 'flash-server.exe'
+$ansi = [Text.Encoding]::Default
+
+$clRsp = Join-Path $Work 'compile.rsp'
+[IO.File]::WriteAllLines($clRsp, [string[]]@(
+  '/nologo /TP /c /bigobj', $compile['DEFINES'], $compile['INCLUDES'], $compile['FLAGS'],
+  "/Fo`"$obj`"", "`"$cpp`""), $ansi)
+$linkRsp = Join-Path $Work 'link.rsp'
+[IO.File]::WriteAllLines($linkRsp, [string[]](@(
+  '/nologo', "`"$obj`"") + @($objects | ForEach-Object { "`"$_`"" }) + @(
+  "/out:`"$exe`"", $link['LINK_FLAGS'], $link['LINK_PATH'], $link['LINK_LIBRARIES'], 'ws2_32.lib',
+  '/MANIFEST:EMBED')), $ansi)
+
+# I percorsi delle librerie sono relativi alla cartella di build, usata in sola lettura.
+Push-Location $BuildDir
+try {
+  & $cl "@$clRsp"
+  if ($LASTEXITCODE -ne 0) { throw "compilazione fallita ($LASTEXITCODE)" }
+  & $linker "@$linkRsp"
+  if ($LASTEXITCODE -ne 0) { throw "collegamento fallito ($LASTEXITCODE)" }
+} finally { Pop-Location }
+
+# Copia solo a collegamento riuscito; fallisce, senza toccarlo, se il server e' acceso.
+Copy-Item -LiteralPath $exe -Destination $Out -Force
+Write-Output "OK $Out ($([math]::Round((Get-Item -LiteralPath $Out).Length / 1MB)) MB)"

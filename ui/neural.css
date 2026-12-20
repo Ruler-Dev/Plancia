@@ -1,0 +1,38 @@
+.nn-map {
+  position:relative; isolation:isolate; overflow:hidden; min-width:0;
+  background:radial-gradient(ellipse at 68% 30%,#1539658a,transparent 58%),linear-gradient(112deg,#0b192c,#101c39 70%,#1b1738);
+  border:1px solid #334666; border-radius:18px; margin-bottom:22px;
+  box-shadow:inset 0 1px #ffffff08,0 12px 36px #0002;
+}
+.nn-map:before {
+  content:""; position:absolute; inset:0; z-index:-1;pointer-events:none;
+  background:radial-gradient(#82aeed44 .8px,transparent 1px) 0 0/18px 18px;
+  mask-image:linear-gradient(105deg,transparent 16%,black 78%);
+}
+.nn-kicker {display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6ce7ce}
+.nn-kicker:before {content:"";width:21px;height:2px;background:#67e7d0}
+.nn-map h2 {font:600 clamp(23px,2.4vw,39px)/1.16 var(--display);letter-spacing:-.04em;margin:10px 0;color:#f5f9ff}
+.nn-hint {font-size:13px;color:#b8c5dd;overflow-wrap:anywhere}
+.nn-queue {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nn-map .btn {border-radius:9px}
+.nn-map canvas {display:block;cursor:grab;touch-action:none;width:100%;outline-offset:-3px}
+.nn-map canvas:active{cursor:grabbing}
+.nn-queue {gap:6px;margin:10px 0}
+.nn-queue span {font-size:12px; padding:4px 10px;color:var(--muted);border:1px solid var(--line-2);border-radius:12px}
+.nn-queue .now {background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.nn-queue .done:before {content:"✓ ";color:var(--ok)}
+.nn-map {padding:20px;margin-top:18px}
+.nn-map header {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.nn-map h2 {font-size:24px}
+.nn-map canvas {height:clamp(300px,32vw,420px)}
+.nn-hint {text-align:center;margin:6px}
+.nn-warning {color:var(--warn)}
+.nn-scroll {max-width:100%;overflow:auto;margin-top:16px}
+.nn-map table {width:100%; font-size:13px; font-variant-numeric:tabular-nums;border-collapse:collapse;white-space:nowrap}
+.nn-map th,.nn-map td {padding:10px;text-align:right;border-top:1px solid #344562}
+.nn-map th {color:#b6c8e4;font-size:12px}
+.nn-map :is(th,td):first-child {text-align:left}
+.nn-map td button {color:var(--ink); font:600 13px var(--sans);border:0;background:transparent;cursor:pointer;padding:0}
+.nn-map td button:disabled {color:var(--muted);cursor:default}
+.nn-map tr:has([aria-pressed=true]),.nn-map tbody tr:hover {background:#ffffff0b}
+.nn-bar {background:linear-gradient(to right,color-mix(in srgb,var(--ink) 24%,transparent) var(--fill),transparent var(--fill));padding:3px 6px;border-radius:4px}

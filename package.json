@@ -1,0 +1,23 @@
+{
+  "name": "plancia",
+  "productName": "Plancia",
+  "version": "0.1.0",
+  "description": "Pannello desktop per servire modelli locali e lanciare i client già collegati",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/index.js",
+    "test": "node test/smoke.js",
+    "test:dashboard": "node test/glossaries.js --full && node test/atlas-index.js && node test/industry.js && node test/library.js && node test/skill-pack.js && node test/metrics.js && node test/duel.js && node test/plots.js && node test/benchmark.js && node test/dashboard.js",
+    "test:desktop": "electron test/desktop.js && electron test/skill-guide.js",
+    "test:glossaries": "node test/glossaries.js --full",
+    "test:integrations": "node test/setup.js && node test/swap.js && node test/engines.js && node test/wiki.js && node test/glimmer.js && node test/challenges.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "dependencies": {
+    "three": "0.185.1"
+  }
+}

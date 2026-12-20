@@ -1,0 +1,3298 @@
+[
+  {
+    "id": "modellazione-3d",
+    "name": "Modellazione 3D",
+    "description": "Fondamenti geometrici e viewport, topologia e strumenti di editing, modificatori e geometria procedurale, scultura digitale, curve superfici e CAD, UV baking e pipeline di esportazione.",
+    "entries": [
+      {
+        "term": "Vertice",
+        "definition": "Punto dello spazio con tre coordinate che costituisce l'unità minima di una mesh.",
+        "example": "Una pedina è formata da 64 vertici disposti su più anelli."
+      },
+      {
+        "term": "Spigolo",
+        "definition": "Segmento che unisce due vertici e delimita le facce di una mesh.",
+        "example": "Il profilo di una lama segue dodici spigoli uniti in sequenza."
+      },
+      {
+        "term": "Faccia",
+        "definition": "Superficie piana racchiusa da spigoli, con una normale e un'area.",
+        "example": "Un dado ha sei facce quadrate di lato 10 millimetri."
+      },
+      {
+        "term": "Poligono",
+        "definition": "Faccia con tre o più lati, la cui forma determina la densità della mesh.",
+        "example": "Una faccia a cinque lati viene triangolata prima dell'esportazione."
+      },
+      {
+        "term": "Triangolo",
+        "definition": "Poligono a tre vertici, unità minima di rendering per la scheda grafica.",
+        "example": "Il modello finale contiene 12.480 triangoli."
+      },
+      {
+        "term": "Quad",
+        "definition": "Poligono a quattro lati, preferito perché si divide in modo regolare.",
+        "example": "La topologia del viso usa quasi esclusivamente quad."
+      },
+      {
+        "term": "N-gon",
+        "definition": "Poligono con più di quattro lati, da evitare nelle zone che si deformano.",
+        "example": "Un coperchio circolare è un n-gon che verrà rimpiazzato da un anello di quad."
+      },
+      {
+        "term": "Mesh",
+        "definition": "Insieme di vertici, spigoli e facce che descrive la forma di un oggetto.",
+        "example": "Il telaio e la seduta sono due mesh distinte nello stesso file."
+      },
+      {
+        "term": "Normale",
+        "definition": "Vettore perpendicolare alla superficie che indica la direzione della luce riflessa.",
+        "example": "Invertendo la normale, una faccia diventa nera invece di essere illuminata."
+      },
+      {
+        "term": "Normale di faccia",
+        "definition": "Normale calcolata dal piano della faccia, usata per lo shading piatto.",
+        "example": "Due facce adiacenti con normali diverse mostrano una linea netta sul bordo."
+      },
+      {
+        "term": "Normale di vertice",
+        "definition": "Normale interpolata come media delle facce vicine, usata per superfici smussate.",
+        "example": "Una sfera a bassa risoluzione appare liscia grazie alle normali di vertice."
+      },
+      {
+        "term": "Shading piatto",
+        "definition": "Modalità in cui ogni faccia usa la propria normale, senza sfumature.",
+        "example": "Un cristallo low poly usa shading piatto per evidenziare le facce."
+      },
+      {
+        "term": "Shading smussato",
+        "definition": "Modalità che interpola le normali tra facce vicine per nascondere i bordi.",
+        "example": "Una pipa viene smussata per sembrare cilindrica nonostante pochi lati."
+      },
+      {
+        "term": "Smussatura automatica",
+        "definition": "Regola che applica lo smussamento solo oltre un angolo di spigolo impostato.",
+        "example": "Con 30 gradi, i lati del cubo restano netti e le curve del manico sono lisce."
+      },
+      {
+        "term": "Normali pesate",
+        "definition": "Tecnica che modifica il contributo delle facce per mantenere bordi netti su mesh smussate.",
+        "example": "Le normali pesate salvano il bordo superiore di un tavolo arrotondato."
+      },
+      {
+        "term": "Origine",
+        "definition": "Punto di riferimento dell'oggetto usato per traslazioni, rotazioni e scala.",
+        "example": "L'origine di una porta viene spostata sulla cerniera per farla ruotare."
+      },
+      {
+        "term": "Pivot",
+        "definition": "Centro di rotazione effettivo, spesso diverso dal centro della geometria.",
+        "example": "Il pivot di una leva è posto nel perno, non al centro della barra."
+      },
+      {
+        "term": "Piano di lavoro",
+        "definition": "Piano di riferimento su cui si disegna o si taglia la geometria.",
+        "example": "Si imposta il piano sul pavimento per modellare le piastrelle."
+      },
+      {
+        "term": "Griglia",
+        "definition": "Rete di linee di riferimento nello spazio 3D per allineare gli elementi.",
+        "example": "Una griglia da un centimetro aiuta a posizionare i chiodi di una tavola."
+      },
+      {
+        "term": "Snapping",
+        "definition": "Funzione che fa agganciare il cursore a vertici, spigoli o linee della griglia.",
+        "example": "Con lo snapping, il piede di un tavolo coincide esattamente con l'angolo del piano."
+      },
+      {
+        "term": "Bounding box",
+        "definition": "Scatola minima allineata agli assi che contiene tutta la geometria.",
+        "example": "La bounding box di una sedia serve a calcolare lo spazio occupato in magazzino."
+      },
+      {
+        "term": "Centro geometrico",
+        "definition": "Posizione media dei vertici, usata per bilanciare o centrare un oggetto.",
+        "example": "Il centro geometrico di una ciotola storta non coincide con il suo asse visivo."
+      },
+      {
+        "term": "Gizmo",
+        "definition": "Manipolatore visivo con frecce e anelli per traslare, ruotare e scalare.",
+        "example": "Si trascina la freccia blu del gizmo per alzare il ripiano."
+      },
+      {
+        "term": "Spazio oggetto",
+        "definition": "Sistema di coordinate locale proprio della mesh, indipendente dalla scena.",
+        "example": "Una vite ruota nello spazio oggetto senza muovere la macchina che la contiene."
+      },
+      {
+        "term": "Spazio mondo",
+        "definition": "Sistema di coordinate globale condiviso da tutti gli oggetti della scena.",
+        "example": "La posizione della cassa nello spazio mondo è (3, 0, 1,2)."
+      },
+      {
+        "term": "Spazio vista",
+        "definition": "Sistema di coordinate relativo alla camera o alla vista dell'editor.",
+        "example": "Un testo allineato allo spazio vista rimane leggibile mentre si ruota la camera."
+      },
+      {
+        "term": "Unità di misura",
+        "definition": "Scala associata alle coordinate, che dà senso fisico alle dimensioni.",
+        "example": "Se l'unità è il metro, una sedia alta 0,9 è coerente con una porta di 2,1."
+      },
+      {
+        "term": "Convenzione degli assi",
+        "definition": "Scelta di quale asse rappresenta l'altezza e in che verso, variabile tra software.",
+        "example": "Passando da Z-up a Y-up, il tavolo deve essere ruotato di 90 gradi."
+      },
+      {
+        "term": "Densità di mesh",
+        "definition": "Quantità di poligoni per unità di area o di volume.",
+        "example": "Una scultura ha densità maggiore sul viso che sulla nuca."
+      },
+      {
+        "term": "Conteggio poligoni",
+        "definition": "Numero totale di facce o triangoli di un modello, usato come budget.",
+        "example": "Il budget richiede meno di 30.000 triangoli per ogni sedia."
+      },
+      {
+        "term": "Risoluzione",
+        "definition": "Livello di dettaglio della mesh, espresso in suddivisioni o campioni.",
+        "example": "A risoluzione 3 il cilindro ha 24 lati, a risoluzione 5 ne ha 96."
+      },
+      {
+        "term": "Modalità vertice",
+        "definition": "Stato di modifica in cui la selezione avviene sui singoli punti.",
+        "example": "In modalità vertice si solleva un angolo del cuscino."
+      },
+      {
+        "term": "Modalità spigolo",
+        "definition": "Stato di modifica in cui si selezionano i segmenti tra vertici.",
+        "example": "In modalità spigolo si allunga il bordo di una gamba."
+      },
+      {
+        "term": "Modalità faccia",
+        "definition": "Stato di modifica in cui si selezionano le superfici.",
+        "example": "In modalità faccia si assegna un materiale diverso allo schienale."
+      },
+      {
+        "term": "Selezione a loop",
+        "definition": "Selezione che segue un anello continuo di spigoli paralleli.",
+        "example": "Un loop attorno all'occhio permette di spostare tutta la palpebra insieme."
+      },
+      {
+        "term": "Dati mesh",
+        "definition": "Blocco dati condiviso che contiene geometria e attributi, indipendente dall'oggetto.",
+        "example": "Due sedie istanziate puntano allo stesso blocco dati mesh."
+      },
+      {
+        "term": "Topologia",
+        "definition": "Schema di collegamento tra vertici, spigoli e facce di una mesh.",
+        "example": "Una topologia a quad regolari piega il gomito senza grappe."
+      },
+      {
+        "term": "Edge flow",
+        "definition": "Direzione in cui scorrono gli spigoli, che deve seguire le pieghe naturali.",
+        "example": "Sul viso gli spigoli corrono dal naso verso le guance."
+      },
+      {
+        "term": "Edge loop",
+        "definition": "Anello chiuso di spigoli consecutivi che circonda una regione.",
+        "example": "Un loop attorno alla bocca controlla l'apertura delle labbra."
+      },
+      {
+        "term": "Edge ring",
+        "definition": "Serie di spigoli paralleli che attraversano più loop.",
+        "example": "Un anello di spigoli sul braccio aggiunge una sezione per il gomito."
+      },
+      {
+        "term": "Loop cut",
+        "definition": "Comando che inserisce un nuovo anello di spigoli tagliando i loop esistenti.",
+        "example": "Un loop cut aggiunge una fascia al centro della colonna."
+      },
+      {
+        "term": "Inset",
+        "definition": "Comando che crea una faccia più piccola dentro un'altra, lasciando un bordo.",
+        "example": "L'inset di una porta prepara la cornice intorno al pannello."
+      },
+      {
+        "term": "Bevel",
+        "definition": "Sostituzione di uno spigolo con una o più facce inclinate.",
+        "example": "Un bevel di tre millimetri addolcisce il bordo di un ripiano di vetro."
+      },
+      {
+        "term": "Chamfer",
+        "definition": "Smusso ottenuto tagliando lo spigolo con un piano inclinato.",
+        "example": "Il chamfer di una vite facilita l'ingresso nel foro."
+      },
+      {
+        "term": "Fillet",
+        "definition": "Raccordo curvo tra due superfici, con raggio costante.",
+        "example": "Un fillet interno rinforza l'angolo di una scatola stampata."
+      },
+      {
+        "term": "Bridge",
+        "definition": "Comando che collega due insiemi di spigoli con una nuova fascia di facce.",
+        "example": "Un bridge unisce le due metà di un arco."
+      },
+      {
+        "term": "Connect",
+        "definition": "Comando che unisce vertici o spigoli selezionati con nuovi spigoli.",
+        "example": "Connect trasforma due capi separati di una rete in un percorso unico."
+      },
+      {
+        "term": "Coltello",
+        "definition": "Strumento che disegna tagli arbitrari sulle facce.",
+        "example": "Con il coltello si apre una fessura sulla fodera del tessuto."
+      },
+      {
+        "term": "Suddivisione di spigolo",
+        "definition": "Inserimento di un nuovo vertice in mezzo a uno spigolo.",
+        "example": "Suddividendo due spigoli si prepara un punto per il ginocchio."
+      },
+      {
+        "term": "Unione vertici",
+        "definition": "Comando che fonde più vertici in uno solo.",
+        "example": "L'unione di due vertici sovrapposti chiude una falla nella mesh."
+      },
+      {
+        "term": "Collasso",
+        "definition": "Rimozione di un elemento che contrae spigoli e facce vicine.",
+        "example": "Il collasso di un vertice isolato elimina un picco accidentale."
+      },
+      {
+        "term": "Dissolvi",
+        "definition": "Eliminazione di spigoli o facce mantenendo la forma complessiva.",
+        "example": "Dissolvendo i quad minori si pulisce una zona densa di triangoli."
+      },
+      {
+        "term": "Rimuovi duplicati",
+        "definition": "Eliminazione di vertici che occupano la stessa posizione entro una soglia.",
+        "example": "Dopo uno specchio, rimuovi duplicati salda la linea centrale."
+      },
+      {
+        "term": "Saldatura",
+        "definition": "Unione forzata di vertici selezionati in un unico punto.",
+        "example": "La saldatura chiude la cucitura tra due metà di una scultura."
+      },
+      {
+        "term": "Separazione mesh",
+        "definition": "Estrazione di parte di una mesh in un oggetto indipendente.",
+        "example": "Si separa la maniglia dal corpo della pentola per darle un materiale diverso."
+      },
+      {
+        "term": "Divisione",
+        "definition": "Duplicazione di spigoli o facce mantenendo le due parti distinte.",
+        "example": "Una divisione crea la fessura tra due labbra senza staccarle."
+      },
+      {
+        "term": "Estrusione",
+        "definition": "Creazione di nuova geometria spostando una selezione lungo una direzione.",
+        "example": "Estrudendo un rettangolo si ottiene il corpo di una cassetta."
+      },
+      {
+        "term": "Estrusione lungo curva",
+        "definition": "Estrusione che segue un percorso invece di una direzione retta.",
+        "example": "Un cavo elettrico nasce estrudendo un cerchio lungo una spline."
+      },
+      {
+        "term": "Solidify",
+        "definition": "Aggiunta di spessore a una superficie aperta.",
+        "example": "Solidify trasforma un foglio di carta in un cartoncino con due facce."
+      },
+      {
+        "term": "Specchio",
+        "definition": "Duplicazione speculare della geometria rispetto a un piano.",
+        "example": "Si modella metà di un viso e lo specchio completa l'altra."
+      },
+      {
+        "term": "Array",
+        "definition": "Ripetizione di un oggetto secondo un offset costante.",
+        "example": "Un array di 24 elementi crea le doghe di una staccionata."
+      },
+      {
+        "term": "Array radiale",
+        "definition": "Ripetizione attorno a un centro con rotazione costante.",
+        "example": "Un array radiale di dodici copie forma i raggi di una ruota."
+      },
+      {
+        "term": "Duplicazione",
+        "definition": "Creazione di una copia indipendente di un oggetto.",
+        "example": "La seconda sedia è una duplicazione della prima con dimensioni diverse."
+      },
+      {
+        "term": "Duplicato collegato",
+        "definition": "Copia che condivide i dati mesh con l'originale.",
+        "example": "Modificando un vertice del duplicato collegato cambiano entrambe le sedie."
+      },
+      {
+        "term": "Istanza",
+        "definition": "Riferimento a un oggetto esistente che non crea una nuova copia dei dati.",
+        "example": "Mille alberi sono istanze di un unico modello, con costo di memoria minimo."
+      },
+      {
+        "term": "Trasformazione proporzionale",
+        "definition": "Modifica di più vertici con un peso decrescente dalla distanza dal cursore.",
+        "example": "Sollevando un vertice con falloff sferico si gonfia dolcemente il cuscino."
+      },
+      {
+        "term": "Soft selection",
+        "definition": "Selezione sfumata in cui l'influenza diminuisce verso i bordi.",
+        "example": "La soft selection evita gradini quando si sposta un'area del terreno."
+      },
+      {
+        "term": "Gruppo di vertici",
+        "definition": "Insieme nominato di vertici usato per mascherare modificatori e pesi.",
+        "example": "Il gruppo cerniera limita il bevel ai soli bordi della porta."
+      },
+      {
+        "term": "Crease",
+        "definition": "Contrassegno che mantiene uno spigolo netto dopo la suddivisione.",
+        "example": "Un crease sul bordo del coperchio impedisce che si arrotondi."
+      },
+      {
+        "term": "Spigolo netto",
+        "definition": "Marcatura che esclude uno spigolo dallo smussamento automatico.",
+        "example": "Segnare netto il profilo di una lama preserva il taglio."
+      },
+      {
+        "term": "Pole",
+        "definition": "Vertice in cui convergono più o meno di quattro spigoli.",
+        "example": "Un polo a tre spigoli sul ginocchio crea una piega a stella."
+      },
+      {
+        "term": "Valenza",
+        "definition": "Numero di spigoli incidenti su un vertice.",
+        "example": "Una valenza sei in una griglia a quad indica una zona di transizione."
+      },
+      {
+        "term": "Modificatore",
+        "definition": "Operazione parametrizzata applicata alla mesh senza alterarne i dati originali.",
+        "example": "Un modificatore di specchio permette di correggere la forma in qualsiasi momento."
+      },
+      {
+        "term": "Stack di modificatori",
+        "definition": "Sequenza ordinata di operazioni applicate una dopo l'altra.",
+        "example": "Nello stack, il bevel deve seguire la suddivisione per conservare il bordo."
+      },
+      {
+        "term": "Applica",
+        "definition": "Conversione definitiva di un modificatore nella geometria della mesh.",
+        "example": "Prima dell'export si applica il solidify per fissare lo spessore."
+      },
+      {
+        "term": "Subdivision surface",
+        "definition": "Algoritmo che divide le facce e calcola nuove posizioni per addolcire la mesh.",
+        "example": "Tre livelli di suddivisione rendono liscio un cubo a dodici facce."
+      },
+      {
+        "term": "Catmull-Clark",
+        "definition": "Schema di suddivisione per quad che produce superfici continue.",
+        "example": "Catmull-Clark è scelto per una carrozzeria con quad regolari."
+      },
+      {
+        "term": "Shrinkwrap",
+        "definition": "Modificatore che proietta una mesh su una superficie di riferimento.",
+        "example": "Un'etichetta aderisce alla curva di un casco tramite shrinkwrap."
+      },
+      {
+        "term": "Lattice",
+        "definition": "Struttura di controllo a griglia che deforma la mesh contenuta.",
+        "example": "Una gabbia lattice piega una sedia per simulare una forma pieghevole."
+      },
+      {
+        "term": "Deformazione curva",
+        "definition": "Modificatore che piega una mesh seguendo una curva guida.",
+        "example": "Una tubazione rigida viene curvata lungo il percorso di un impianto."
+      },
+      {
+        "term": "Hook",
+        "definition": "Modificatore che collega un gruppo di vertici a un oggetto o a un osso.",
+        "example": "Un hook lega il centro di una tendina a un punto trascinabile."
+      },
+      {
+        "term": "Displace",
+        "definition": "Modificatore che sposta i vertici in base ai valori di una texture.",
+        "example": "Una height map scolpisce la superficie di un muro grezzo."
+      },
+      {
+        "term": "Displacement da texture",
+        "definition": "Tecnica che usa i canali di un'immagine per generare rilievo geometrico.",
+        "example": "La stessa mappa di roccia guida il rilievo in due versioni della parete."
+      },
+      {
+        "term": "Mesh deform",
+        "definition": "Deformazione di una mesh tramite una gabbia a bassa risoluzione.",
+        "example": "Una gabbia di venti vertici piega un drappo con ventimila vertici."
+      },
+      {
+        "term": "Surface deform",
+        "definition": "Deformazione in cui i vertici seguono una superficie di controllo.",
+        "example": "Un adesivo segue la curva del parabrezza grazie a surface deform."
+      },
+      {
+        "term": "Cast",
+        "definition": "Modificatore che piega una mesh verso una forma sferica o cilindrica.",
+        "example": "Cast curva una tavola per ottenere lo schienale di una poltrona."
+      },
+      {
+        "term": "Smooth modifier",
+        "definition": "Modificatore che riduce le irregolarità mediano le posizioni dei vertici.",
+        "example": "Un passaggio di smooth elimina il tremolio di una scansione."
+      },
+      {
+        "term": "Corrective smooth",
+        "definition": "Smussamento che preserva i dettagli nelle zone piegate.",
+        "example": "Il gomito resta liscio senza perdere le pieghe del tessuto."
+      },
+      {
+        "term": "Data transfer",
+        "definition": "Trasferimento di attributi da una mesh sorgente a una destinazione.",
+        "example": "Le normali della versione alta vengono trasferite alla versione leggera."
+      },
+      {
+        "term": "Multiresolution",
+        "definition": "Sistema che conserva più livelli di dettaglio in un unico oggetto.",
+        "example": "Si passa dal livello uno al cinque per scolpire e poi si torna indietro."
+      },
+      {
+        "term": "Remesh voxel",
+        "definition": "Ricostruzione della mesh su una griglia di cubi di dimensione costante.",
+        "example": "Un remesh voxel unisce due parti fuse in un unico blocco continuo."
+      },
+      {
+        "term": "Remesh quad",
+        "definition": "Ricostruzione che genera prevalentemente quadrati regolari.",
+        "example": "Il remesh quad prepara una scultura per essere animata."
+      },
+      {
+        "term": "Decimate",
+        "definition": "Riduzione del numero di facce mantenendo approssimativamente la forma.",
+        "example": "Decimate porta un modello da 80.000 a 8.000 triangoli."
+      },
+      {
+        "term": "Triangulate",
+        "definition": "Conversione di poligoni in triangoli, richiesta da molti motori.",
+        "example": "Prima dell'export, triangulate trasforma tutti i quad."
+      },
+      {
+        "term": "Booleana",
+        "definition": "Operazione che combina due mesh per ottenere una nuova forma.",
+        "example": "Una booleana toglie il volume di un cilindro da un blocco."
+      },
+      {
+        "term": "Unione booleana",
+        "definition": "Operazione che fonde due volumi in un solo solido.",
+        "example": "L'unione di due cilindri forma un tubo a L."
+      },
+      {
+        "term": "Differenza booleana",
+        "definition": "Operazione che sottrae il volume di un oggetto da un altro.",
+        "example": "La differenza crea l'incavo per una presa in un pannello."
+      },
+      {
+        "term": "Intersezione booleana",
+        "definition": "Operazione che conserva solo la parte comune a due volumi.",
+        "example": "L'intersezione di due sfere lascia una lente a forma di disco."
+      },
+      {
+        "term": "Geometry Nodes",
+        "definition": "Sistema a nodi per generare e modificare geometria in modo procedurale.",
+        "example": "Un gruppo di nodi distribuisce duecento chiodi sulla superficie di un tavolo."
+      },
+      {
+        "term": "Gruppo di nodi",
+        "definition": "Insieme riutilizzabile di nodi con ingressi e uscite personalizzati.",
+        "example": "Il gruppo bordo arrotondato viene riapplicato a dieci oggetti."
+      },
+      {
+        "term": "Attributo",
+        "definition": "Dato associato a vertici, spigoli o facce, come colore o selezione.",
+        "example": "L'attributo spessore controlla quanto ogni bordo viene smussato."
+      },
+      {
+        "term": "Campo",
+        "definition": "Espressione che calcola un valore per ogni elemento della geometria.",
+        "example": "Un campo di rumore assegna a ogni vertice un'altezza diversa."
+      },
+      {
+        "term": "Istanza su punti",
+        "definition": "Nodo che colloca copie di un oggetto in corrispondenza di punti generati.",
+        "example": "Le sedie vengono istanziate sui punti di un layout di sala."
+      },
+      {
+        "term": "Curva in mesh",
+        "definition": "Conversione di una curva in tubi o nastri con spessore.",
+        "example": "Una curva di Bézier diventa il corrimano di una scala."
+      },
+      {
+        "term": "Mesh in curva",
+        "definition": "Conversione di una mesh in una curva modificabile.",
+        "example": "Una ringhiera viene trasformata in curva per allungarne i montanti."
+      },
+      {
+        "term": "Ricampionamento curva",
+        "definition": "Ridistribuzione uniforme dei punti lungo una curva.",
+        "example": "Il ricampionamento rende equidistanti i punti per istanziare i gradini."
+      },
+      {
+        "term": "Distribuisci punti",
+        "definition": "Nodo che genera punti su una superficie secondo una densità.",
+        "example": "Cento punti distribuiti su un prato diventano altrettanti ciuffi d'erba."
+      },
+      {
+        "term": "Realizza istanze",
+        "definition": "Conversione delle istanze in geometria reale e modificabile.",
+        "example": "Dopo realizza istanze, ogni albero ha una mesh indipendente."
+      },
+      {
+        "term": "Scultura digitale",
+        "definition": "Modellazione per aggiunta e rimozione di materia con pennelli, simile all'argilla.",
+        "example": "Una statua viene modellata a mano con pennelli di argilla digitale."
+      },
+      {
+        "term": "Modalità scultura",
+        "definition": "Ambiente di lavoro ottimizzato per pennelli e alta densità di vertici.",
+        "example": "Si entra in modalità scultura per aggiungere rughe a un volto."
+      },
+      {
+        "term": "Pennello",
+        "definition": "Strumento che modifica la superficie secondo forma, dimensione e intensità.",
+        "example": "Il pennello sposta solleva un'area del naso senza spostare la testa."
+      },
+      {
+        "term": "Dimensione pennello",
+        "definition": "Raggio dell'area interessata da ogni passata.",
+        "example": "Un pennello da venti centimetri scolpisce la schiena, uno da due le labbra."
+      },
+      {
+        "term": "Intensità pennello",
+        "definition": "Quantità di spostamento applicata per ogni passata.",
+        "example": "Intensità bassa permette di correggere gradualmente una gobba."
+      },
+      {
+        "term": "Falloff del pennello",
+        "definition": "Andamento dell'influenza dal centro verso il bordo del pennello.",
+        "example": "Un falloff morbido fonde la gamba con il bacino senza segni."
+      },
+      {
+        "term": "Pennello argilla",
+        "definition": "Pennello che accumula materiale mantenendo una superficie arrotondata.",
+        "example": "L'argilla digitale aggiunge volume ai muscoli del braccio."
+      },
+      {
+        "term": "Inflate",
+        "definition": "Pennello che gonfia l'area selezionata perpendicolarmente alla superficie.",
+        "example": "Inflate dà rotondità a un cuscino piatto."
+      },
+      {
+        "term": "Grab",
+        "definition": "Pennello che trascina i vertici seguendo il movimento del cursore.",
+        "example": "Con grab si allunga la punta di un naso."
+      },
+      {
+        "term": "Snake hook",
+        "definition": "Pennello che estrae una colonna di geometria seguendo il trascinamento.",
+        "example": "Un snake hook crea un dito partendo dalla mano."
+      },
+      {
+        "term": "Pennello sposta",
+        "definition": "Strumento che trasla i vertici con influenza graduale.",
+        "example": "Lo sposta corregge la simmetria di una spalla."
+      },
+      {
+        "term": "Pennello smussa",
+        "definition": "Pennello che appiana le irregolarità della superficie.",
+        "example": "Lo smussa elimina i piccoli segni lasciati dall'argilla."
+      },
+      {
+        "term": "Pennello piega",
+        "definition": "Pennello che crea pieghe nette simulando un taglio.",
+        "example": "La piega incide il solco di un gomito."
+      },
+      {
+        "term": "Pinch",
+        "definition": "Pennello che richiama i vertici verso il centro dell'area.",
+        "example": "Pinch assottiglia una piega del tessuto."
+      },
+      {
+        "term": "Flatten",
+        "definition": "Pennello che rende piatta un'area rispetto a un piano di riferimento.",
+        "example": "Flatten livella la base di una statua."
+      },
+      {
+        "term": "Scrape",
+        "definition": "Pennello che raschia via materiale e appiana in un solo gesto.",
+        "example": "Scrape uniforma la superficie di un muro scolpito."
+      },
+      {
+        "term": "Pennello disegna",
+        "definition": "Pennello che solleva materiale con un profilo duro e costante.",
+        "example": "Disegna traccia le linee di una corda sulla corteccia."
+      },
+      {
+        "term": "Pennello riempimento",
+        "definition": "Pennello che colma avvallamenti fino a un livello impostato.",
+        "example": "Il riempimento elimina una buca nella creta digitale."
+      },
+      {
+        "term": "Clay strips",
+        "definition": "Pennello che deposita strisce di argilla con sezione rettangolare.",
+        "example": "Clay strips costruisce i capelli ciocca per ciocca."
+      },
+      {
+        "term": "Maschera di scultura",
+        "definition": "Area protetta che impedisce ai pennelli di modificare la geometria.",
+        "example": "La maschera blocca il viso mentre si scolpiscono le orecchie."
+      },
+      {
+        "term": "Stencil",
+        "definition": "Immagine usata come sagoma per limitare l'azione del pennello.",
+        "example": "Uno stencil di squame ripete il motivo sulla schiena di un drago."
+      },
+      {
+        "term": "Alpha texture",
+        "definition": "Immagine in scala di grigi che definisce la forma del pennello.",
+        "example": "Un'alpha a puntini crea una texture di buccia con poche passate."
+      },
+      {
+        "term": "Simmetria di scultura",
+        "definition": "Modalità che riflette automaticamente le modifiche sull'asse scelto.",
+        "example": "Scolpendo un occhio, l'altro viene aggiornato in tempo reale."
+      },
+      {
+        "term": "Simmetria radiale",
+        "definition": "Simmetria attorno a un asse con più ripetizioni angolari.",
+        "example": "Otto ripetizioni radiali modellano i petali di un fiore."
+      },
+      {
+        "term": "Topologia dinamica",
+        "definition": "Tecnica che aggiunge e rimuove geometria solo dove serve durante la scultura.",
+        "example": "La topologia dinamica aggiunge vertici nei dettagli del viso."
+      },
+      {
+        "term": "Risoluzione voxel",
+        "definition": "Dimensione della griglia usata per ricostruire la mesh durante il remesh.",
+        "example": "Un voxel da due millimetri cattura le pieghe delle dita."
+      },
+      {
+        "term": "Dimensione del dettaglio",
+        "definition": "Soglia che determina il livello minimo di dettaglio mantenuto.",
+        "example": "Riducendo la dimensione del dettaglio spariscono le rughe fini."
+      },
+      {
+        "term": "Sottodivisione adattiva",
+        "definition": "Suddivisione che aumenta la densità solo nelle zone modificate.",
+        "example": "La fronte resta a bassa risoluzione mentre il naso guadagna vertici."
+      },
+      {
+        "term": "Livello di risoluzione",
+        "definition": "Livello gerarchico di dettaglio selezionabile durante la scultura.",
+        "example": "Si scolpisce al livello quattro e poi si torna al livello due per la forma."
+      },
+      {
+        "term": "Pennello pose",
+        "definition": "Strumento che piega un'area come se fosse un'articolazione.",
+        "example": "Il pennello pose piega un dito senza scolpire ogni falange."
+      },
+      {
+        "term": "Deformazione elastica",
+        "definition": "Modalità che fa seguire alla superficie un movimento elastico del cursore.",
+        "example": "L'elastico tende la pelle di una guancia quando si tira il labbro."
+      },
+      {
+        "term": "Pennello torsione",
+        "definition": "Pennello che ruota i vertici attorno all'asse del cursore.",
+        "example": "La torsione attorciglia una treccia di capelli."
+      },
+      {
+        "term": "Livello di scultura",
+        "definition": "Livello di archiviazione che separa forma grezza e dettagli fini.",
+        "example": "Il livello base contiene il cranio, il livello due le rughe."
+      },
+      {
+        "term": "Filtraggio mesh",
+        "definition": "Operazione che modifica l'intera mesh con filtri come smussa o indurisci.",
+        "example": "Un filtro indurisci accentua le creste di una roccia."
+      },
+      {
+        "term": "Smooth laplaciano",
+        "definition": "Algoritmo che sposta ogni vertice verso la media dei vicini.",
+        "example": "Lo smoothing laplaciano elimina il rumore di uno scanner."
+      },
+      {
+        "term": "Proiezione del dettaglio",
+        "definition": "Trasferimento di dettagli da una versione densa a una più leggera.",
+        "example": "Le increspature della scultura vengono proiettate sulla base mesh per l'export."
+      },
+      {
+        "term": "Curva di Bézier",
+        "definition": "Curva parametrizzata da punti di controllo e maniglie tangenti.",
+        "example": "Una maniglia di Bézier traccia il profilo arrotondato di una sedia."
+      },
+      {
+        "term": "Spline",
+        "definition": "Curva definita da una sequenza di punti di controllo.",
+        "example": "Una spline a sei punti disegna il percorso di una tubazione."
+      },
+      {
+        "term": "B-spline",
+        "definition": "Spline che usa funzioni di base per ottenere curve localmente modificabili.",
+        "example": "Spostando un punto di una B-spline cambia solo un tratto della curva."
+      },
+      {
+        "term": "NURBS",
+        "definition": "Rappresentazione matematica di curve e superfici razionali non uniformi.",
+        "example": "Una superficie NURBS descrive con esattezza la carrozzeria di un veicolo."
+      },
+      {
+        "term": "Punto di controllo",
+        "definition": "Punto che attrae la curva senza appartenere necessariamente ad essa.",
+        "example": "Aggiungendo un punto di controllo si solleva il centro dell'arco."
+      },
+      {
+        "term": "Maniglia di Bézier",
+        "definition": "Segmento che controlla la tangente e la curvatura in un punto.",
+        "example": "Allungando la maniglia si appiattisce la curva vicino al vertice."
+      },
+      {
+        "term": "Nodo della curva",
+        "definition": "Posizione sulla curva che separa due segmenti o due patch.",
+        "example": "Un nodo ripetuto crea una transizione brusca nel profilo."
+      },
+      {
+        "term": "Grado della curva",
+        "definition": "Grado polinomiale che determina la flessibilità della curva.",
+        "example": "Una curva di grado tre offre transizioni più morbide di una di grado uno."
+      },
+      {
+        "term": "Ordine della curva",
+        "definition": "Grado più uno, che fissa il numero di punti di controllo influenti.",
+        "example": "Con ordine quattro servono almeno quattro punti per definire il segmento."
+      },
+      {
+        "term": "Vettore dei nodi",
+        "definition": "Sequenza di parametri che regola la ripartizione dei segmenti.",
+        "example": "Un nodo ripetuto tre volte rende il profilo angoloso in quel punto."
+      },
+      {
+        "term": "Continuità G0",
+        "definition": "Continuità minima in cui due curve si incontrano senza essere tangenti.",
+        "example": "Due segmenti uniti con G0 mostrano uno spigolo."
+      },
+      {
+        "term": "Continuità G1",
+        "definition": "Continuità in cui le tangenti coincidono all'incontro.",
+        "example": "Un raccordo G1 tra due linee di carrozzeria non ha spigoli visibili."
+      },
+      {
+        "term": "Continuità G2",
+        "definition": "Continuità in cui coincide anche la curvatura.",
+        "example": "La riflessione sull'ala scorre senza interruzioni grazie a G2."
+      },
+      {
+        "term": "Tangenza",
+        "definition": "Condizione di due curve o superfici che hanno la stessa direzione in un punto.",
+        "example": "La tangenza garantisce che la maniglia sia allineata al bordo del tavolo."
+      },
+      {
+        "term": "Curvatura",
+        "definition": "Misura di quanto una curva si discosta da una retta in un punto.",
+        "example": "Curvatura elevata concentra lo sforzo nel collo della bottiglia."
+      },
+      {
+        "term": "Superficie NURBS",
+        "definition": "Superficie generata da due famiglie di curve NURBS.",
+        "example": "Una superficie NURBS modella il parafango con pochi punti di controllo."
+      },
+      {
+        "term": "Loft",
+        "definition": "Generazione di una superficie attraverso profili successivi.",
+        "example": "Tre profili circolari di raggio diverso generano un imbuto."
+      },
+      {
+        "term": "Sweep",
+        "definition": "Estrusione di un profilo lungo un percorso guida.",
+        "example": "Un profilo a L viene swept lungo il bordo di una cornice."
+      },
+      {
+        "term": "Rivoluzione",
+        "definition": "Generazione di una superficie ruotando un profilo attorno a un asse.",
+        "example": "Un profilo curvo ruotato di 360 gradi diventa una ciotola."
+      },
+      {
+        "term": "Estrusione lungo percorso",
+        "definition": "Creazione di geometria seguendo una curva come guida.",
+        "example": "Il cavo segue il percorso lungo la parete senza pieghe."
+      },
+      {
+        "term": "Profilo",
+        "definition": "Sezione trasversale usata per generare una superficie.",
+        "example": "Il profilo di una rotaia determina la forma del binario."
+      },
+      {
+        "term": "Sezione trasversale",
+        "definition": "Taglio ipotetico che mostra la forma interna di un oggetto.",
+        "example": "La sezione trasversale della tubazione rivela lo spessore della parete."
+      },
+      {
+        "term": "Tubo",
+        "definition": "Geometria cava generata da un profilo circolare lungo una curva.",
+        "example": "Un tubo da venti millimetri collega due serbatoi."
+      },
+      {
+        "term": "Rifilatura",
+        "definition": "Taglio di una superficie secondo il limite di un'altra.",
+        "example": "La rifilatura elimina la parte di superficie che esce dal riquadro della finestra."
+      },
+      {
+        "term": "Superficie di transizione",
+        "definition": "Patch che collega due superfici con continuità controllata.",
+        "example": "Una superficie di transizione raccorda la maniglia al corpo della valigia."
+      },
+      {
+        "term": "Modellazione parametrica",
+        "definition": "Modellazione in cui la forma è definita da parametri modificabili.",
+        "example": "Cambiando il parametro altezza la sedia si allunga di dieci centimetri."
+      },
+      {
+        "term": "Modellazione diretta",
+        "definition": "Modifica della geometria senza dipendere da una cronologia di operazioni.",
+        "example": "Si sposta una faccia con la modellazione diretta per provare una forma."
+      },
+      {
+        "term": "Modellazione solida",
+        "definition": "Costruzione di volumi chiusi con significato di corpo fisico.",
+        "example": "Un blocco solido viene forato per alloggiare una vite."
+      },
+      {
+        "term": "Modellazione superficiale",
+        "definition": "Costruzione di superfici aperte senza volume, usate come rivestimento.",
+        "example": "La carrozzeria è una superficie che verrà ispessita in seguito."
+      },
+      {
+        "term": "Albero delle feature",
+        "definition": "Struttura gerarchica delle operazioni che compongono un modello.",
+        "example": "Nell'albero, il foro dipende dal corpo che lo contiene."
+      },
+      {
+        "term": "Cronologia delle modifiche",
+        "definition": "Registro ordinato delle operazioni applicate al modello.",
+        "example": "La cronologia permette di tornare allo stato prima del foro."
+      },
+      {
+        "term": "Guscio",
+        "definition": "Trasformazione di un solido in una superficie con spessore uniforme.",
+        "example": "Il guscio crea il contenitore vuoto a partire dal solido pieno."
+      },
+      {
+        "term": "Spessore parete",
+        "definition": "Distanza tra le due superfici di un guscio.",
+        "example": "Una parete di tre millimetri è sufficiente per un contenitore in plastica."
+      },
+      {
+        "term": "Angolo di sformo",
+        "definition": "Inclinazione delle pareti che facilita l'estrazione da uno stampo.",
+        "example": "Un angolo di sformo di due gradi evita che il coperchio si incagli."
+      },
+      {
+        "term": "Tolleranza",
+        "definition": "Scarto massimo ammesso tra la geometria ideale e quella reale.",
+        "example": "Una tolleranza di 0,1 millimetri accetta piccole differenze tra i fori."
+      },
+      {
+        "term": "Assieme",
+        "definition": "Insieme di più parti posizionate e vincolate tra loro.",
+        "example": "L'assieme della sedia comprende gambe, seduta e viti."
+      },
+      {
+        "term": "UV mapping",
+        "definition": "Proiezione delle facce 3D su un piano 2D per assegnare le texture.",
+        "example": "Srotolando una scatola si ottengono sei quadrati affiancati."
+      },
+      {
+        "term": "Isola UV",
+        "definition": "Regione separata del layout UV che corrisponde a una parte della mesh.",
+        "example": "Ogni dito della mano ha la propria isola UV."
+      },
+      {
+        "term": "Cucitura UV",
+        "definition": "Linea in cui la superficie viene tagliata per essere srotolata.",
+        "example": "La cucitura corre lungo la schiena del personaggio per nasconderla."
+      },
+      {
+        "term": "Proiezione planare",
+        "definition": "Srotolamento parallelo a un piano, adatto a superfici piatte.",
+        "example": "Il pavimento usa proiezione planare dall'alto."
+      },
+      {
+        "term": "Proiezione cilindrica",
+        "definition": "Srotolamento attorno a un asse, adatto a forme cilindriche.",
+        "example": "Una lattina viene srotolata come un rettangolo curvo."
+      },
+      {
+        "term": "Proiezione sferica",
+        "definition": "Srotolamento a partire da un centro, adatto a forme rotonde.",
+        "example": "Una palla usa proiezione sferica con un polo in alto."
+      },
+      {
+        "term": "Proiezione a cubo",
+        "definition": "Srotolamento da sei direzioni, usato per oggetti complessi.",
+        "example": "Una roccia usa proiezione a cubo per evitare cuciture lunghe."
+      },
+      {
+        "term": "Unwrap automatico",
+        "definition": "Srotolamento calcolato dal software senza intervento manuale.",
+        "example": "L'unwrap automatico sistema rapidamente le isole di una scatola."
+      },
+      {
+        "term": "Packing UV",
+        "definition": "Disposizione delle isole UV per riempire lo spazio del texture atlas.",
+        "example": "Il packing riduce gli spazi vuoti e aumenta la densità di texel."
+      },
+      {
+        "term": "Sovrapposizione UV",
+        "definition": "Condizione in cui due isole occupano la stessa area della texture.",
+        "example": "Una sovrapposizione fa comparire la stessa scritta su due parti diverse."
+      },
+      {
+        "term": "Stiramento UV",
+        "definition": "Distorzione delle isole che altera le proporzioni della texture.",
+        "example": "Lo stiramento allunga le venature del legno su un lato del tavolo."
+      },
+      {
+        "term": "Densità di texel",
+        "definition": "Numero di texel per unità di superficie 3D.",
+        "example": "Due sedie della stessa scena devono avere la stessa densità di texel."
+      },
+      {
+        "term": "Padding UV",
+        "definition": "Margine vuoto intorno alle isole che evita la perdita di colore tra texture.",
+        "example": "Un padding di quattro pixel impedisce che un'isola perda nell'altra."
+      },
+      {
+        "term": "Gutter",
+        "definition": "Canale di separazione tra isole in una mappa di lightmap.",
+        "example": "Il gutter isola le zone illuminate delle pareti vicine."
+      },
+      {
+        "term": "UDIM",
+        "definition": "Sistema di tile UV che assegna a ogni isola una porzione di immagine dedicata.",
+        "example": "Il viso usa UDIM 1001 e il corpo UDIM 1002."
+      },
+      {
+        "term": "Tile UV",
+        "definition": "Singola porzione di spazio UV in una griglia di immagini.",
+        "example": "Ogni tile UDIM contiene una texture da 2048 pixel."
+      },
+      {
+        "term": "Atlante texture",
+        "definition": "Immagine unica che contiene le texture di più oggetti o isole.",
+        "example": "Un atlante raccoglie le texture di tutti i mobiletti di una stanza."
+      },
+      {
+        "term": "UV secondario",
+        "definition": "Secondo canale di coordinate UV, usato per lightmap o dettagli.",
+        "example": "Il canale due memorizza le UV della lightmap separatamente dal colore."
+      },
+      {
+        "term": "Lightmap UV",
+        "definition": "UV dedicate alla mappa di illuminazione, senza sovrapposizioni.",
+        "example": "Le lightmap UV devono avere un gutter per ogni parete."
+      },
+      {
+        "term": "Coordinate texture",
+        "definition": "Valori che indicano dove campionare una texture sulla superficie.",
+        "example": "Le coordinate texture derivano dalle UV dell'isola corrente."
+      },
+      {
+        "term": "Coordinate oggetto",
+        "definition": "Coordinate tratte dalla posizione locale della mesh, indipendenti dalle UV.",
+        "example": "Le coordinate oggetto fanno scorrere il motivo anche se le UV sono rotte."
+      },
+      {
+        "term": "Coordinate generate",
+        "definition": "Coordinate calcolate automaticamente dai limiti della mesh.",
+        "example": "Le coordinate generate adattano una texture a qualsiasi oggetto senza UV."
+      },
+      {
+        "term": "Proiezione camera",
+        "definition": "Proiezione della texture dalla posizione della camera, come un proiettore.",
+        "example": "Un graffiti viene proiettato sul muro dalla vista della camera."
+      },
+      {
+        "term": "Triplanar mapping",
+        "definition": "Mescolamento di tre proiezioni planari lungo gli assi principali.",
+        "example": "La roccia usa triplanar mapping per non mostrare cuciture."
+      },
+      {
+        "term": "Texture painting",
+        "definition": "Pittura diretta dei valori di una texture sulla superficie 3D.",
+        "example": "Si dipinge il rossore delle guance direttamente sul modello."
+      },
+      {
+        "term": "Baking",
+        "definition": "Trasferimento di dettagli da una mesh densa a una texture su quella leggera.",
+        "example": "I dettagli di un mattone scolpito diventano una normal map."
+      },
+      {
+        "term": "Bake normal map",
+        "definition": "Cottura delle normali ad alta risoluzione in un'immagine.",
+        "example": "La normal map cotta conserva le pieghe del tessuto sul modello leggero."
+      },
+      {
+        "term": "Bake occlusione ambientale",
+        "definition": "Cottura delle zone ombreggiate dai vicini in una texture.",
+        "example": "L'occlusione cotta scurisce gli angoli tra le gambe del tavolo."
+      },
+      {
+        "term": "Bake curvatura",
+        "definition": "Cottura di convessità e concavità in una mappa in scala di grigi.",
+        "example": "La curvatura cotta evidenzia i bordi da usare per l'usura."
+      },
+      {
+        "term": "Bake altezza",
+        "definition": "Cottura dell'informazione di rilievo in una height map.",
+        "example": "L'altezza cotta guida il parallasse sul muro."
+      },
+      {
+        "term": "Bake lightmap",
+        "definition": "Cottura dell'illuminazione statica in una texture dedicata.",
+        "example": "La luce del sole viene cotta nella lightmap del pavimento."
+      },
+      {
+        "term": "Cage di baking",
+        "definition": "Mesh di controllo che delimita la distanza di proiezione del bake.",
+        "example": "La cage evita che il rilievo della camicia coli sulla pelle."
+      },
+      {
+        "term": "Bake selezionato su attivo",
+        "definition": "Bake che proietta i dettagli dell'oggetto selezionato su quello attivo.",
+        "example": "Si cuoce la scultura ad alta risoluzione sulla base mesh leggera."
+      },
+      {
+        "term": "Spazio tangente",
+        "definition": "Sistema di riferimento locale usato per interpretare le normal map.",
+        "example": "Una normal map in spazio tangente segue la rotazione della parete."
+      },
+      {
+        "term": "Tangente",
+        "definition": "Asse locale lungo la direzione U della UV sulla superficie.",
+        "example": "La tangente orienta il canale rosso della normal map."
+      },
+      {
+        "term": "Bitangente",
+        "definition": "Asse locale lungo la direzione V, perpendicolare alla tangente.",
+        "example": "La bitangente determina il canale verde della normal map."
+      },
+      {
+        "term": "Convenzione canale verde",
+        "definition": "Scelta del segno del canale verde in una normal map, diversa tra API.",
+        "example": "Invertendo il verde, un solco appare come una cresta."
+      },
+      {
+        "term": "Normal map OpenGL",
+        "definition": "Convenzione in cui il canale verde punta verso l'alto nello spazio UV.",
+        "example": "Una normal map OpenGL usata come DirectX richiede l'inversione del verde."
+      },
+      {
+        "term": "Normal map DirectX",
+        "definition": "Convenzione con canale verde opposto a quella OpenGL.",
+        "example": "La mappa DirectX mantiene il rilievo corretto nel motore che la richiede."
+      },
+      {
+        "term": "Retopologia",
+        "definition": "Ricostruzione di una mesh pulita sopra una scultura ad alta densità.",
+        "example": "Dopo una scansione, una griglia a quad rende il personaggio animabile."
+      },
+      {
+        "term": "LOD",
+        "definition": "Versione progressivamente più semplice di un modello usata a distanza.",
+        "example": "L'albero vicino ha ventimila facce, quello lontano ottocento."
+      }
+    ]
+  },
+  {
+    "id": "animazione-e-rigging",
+    "name": "Animazione e rigging",
+    "description": "Timeline interpolazione e curve, armature e ossa, skinning e deformazione, IK FK e vincoli, animazione avanzata e dati, pipeline export e controllo qualità.",
+    "entries": [
+      {
+        "term": "Timeline",
+        "definition": "Asse temporale in cui si dispongono i fotogrammi e gli eventi dell'animazione.",
+        "example": "La timeline va dal fotogramma 1 al 96 per una sequenza di quattro secondi."
+      },
+      {
+        "term": "Fotogramma",
+        "definition": "Singolo istante dell'animazione, unità minima di misura del tempo.",
+        "example": "Al fotogramma 24 la mano raggiunge il manico della valigia."
+      },
+      {
+        "term": "Frame rate",
+        "definition": "Numero di fotogrammi mostrati al secondo, che determina la fluidità percepita.",
+        "example": "A 24 fotogrammi al secondo un gesto rapido risulta ancora leggibile."
+      },
+      {
+        "term": "Keyframe",
+        "definition": "Registro del valore di una proprietà in un istante preciso della timeline.",
+        "example": "Si inserisce un keyframe al fotogramma 1 con la mano abbassata e uno al 20 alzata."
+      },
+      {
+        "term": "F-curve",
+        "definition": "Curva che collega i keyframe e determina come un valore cambia nel tempo.",
+        "example": "Una curva a S fa partire e arrivare il movimento con dolcezza."
+      },
+      {
+        "term": "Interpolazione",
+        "definition": "Calcolo dei valori intermedi tra due keyframe, che definisce la fluidità del moto.",
+        "example": "Con interpolazione lineare il braccio sale a velocità costante."
+      },
+      {
+        "term": "Tangente",
+        "definition": "Direzione della curva in un keyframe, che controlla la velocità in ingresso e uscita.",
+        "example": "Tangenti piatte all'inizio e alla fine creano un arresto morbido."
+      },
+      {
+        "term": "Handle",
+        "definition": "Maniglia di controllo di un keyframe che modifica la forma della F-curve.",
+        "example": "Allungando l'handle si accelera l'uscita dal keyframe."
+      },
+      {
+        "term": "Easing",
+        "definition": "Variazione graduale della velocità tra due keyframe.",
+        "example": "L'easing rende naturale l'avvio di una porta che si apre."
+      },
+      {
+        "term": "Ease-in",
+        "definition": "Accelerazione progressiva all'inizio di un movimento.",
+        "example": "Il carrello parte lentamente e poi prende velocità."
+      },
+      {
+        "term": "Ease-out",
+        "definition": "Decelerazione progressiva verso la fine di un movimento.",
+        "example": "Il cassetto rallenta prima di fermarsi completamente."
+      },
+      {
+        "term": "Interpolazione lineare",
+        "definition": "Interpolazione a velocità costante, senza accelerazioni.",
+        "example": "Una lancetta a movimento lineare sembra meccanica."
+      },
+      {
+        "term": "Interpolazione a gradino",
+        "definition": "Interpolazione che mantiene un valore fino al keyframe successivo, senza transizione.",
+        "example": "Un semaforo cambia colore all'improvviso con interpolazione a gradino."
+      },
+      {
+        "term": "Interpolazione Bezier",
+        "definition": "Interpolazione controllata da tangenti regolabili, la più usata per movimenti organici.",
+        "example": "Il salto di un personaggio usa Bezier per gestire partenza e atterraggio."
+      },
+      {
+        "term": "Ciclo",
+        "definition": "Animazione in cui l'ultimo fotogramma ricalcola il primo, permettendo ripetizione continua.",
+        "example": "Una camminata di 24 fotogrammi si ripete all'infinito senza salti."
+      },
+      {
+        "term": "Ciclo con offset",
+        "definition": "Ripetizione che aggiunge uno spostamento costante a ogni iterazione.",
+        "example": "Il passo successivo avanza di mezzo metro mantenendo il ciclo identico."
+      },
+      {
+        "term": "Tweening",
+        "definition": "Generazione automatica dei fotogrammi intermedi tra due pose chiave.",
+        "example": "Il software crea 11 fotogrammi intermedi tra due posizioni della mano."
+      },
+      {
+        "term": "Inbetween",
+        "definition": "Fotogramma intermedio disegnato per rendere il movimento più espressivo.",
+        "example": "Un inbetween aggiunge una curva al polso durante il lancio."
+      },
+      {
+        "term": "Posa chiave",
+        "definition": "Posa significativa che definisce un momento importante dell'azione.",
+        "example": "La posa chiave del salto mostra il corpo sospeso con le braccia aperte."
+      },
+      {
+        "term": "Timing",
+        "definition": "Scelta di quando avvengono le azioni nella sequenza.",
+        "example": "Il tempismo corretto fa cadere il vaso proprio dopo il urto."
+      },
+      {
+        "term": "Spacing",
+        "definition": "Distanza tra posizioni consecutive, che determina la velocità percepita.",
+        "example": "Uno spacing fitto all'atterraggio rende l'impatto più pesante."
+      },
+      {
+        "term": "Ghosting",
+        "definition": "Visualizzazione sovrapposta di pose vicine per confrontare il movimento.",
+        "example": "Il ghosting mostra se il piede passa attraverso il pavimento."
+      },
+      {
+        "term": "Onion skin",
+        "definition": "Tecnica che mostra in trasparenza i fotogrammi precedenti e successivi.",
+        "example": "Con l'onion skin si corregge il tracciato di un gesto rapidissimo."
+      },
+      {
+        "term": "Playblast",
+        "definition": "Anteprima veloce a bassa qualità per controllare tempi e movimento prima del render.",
+        "example": "Si genera un playblast a 15 fotogrammi al secondo per la revisione."
+      },
+      {
+        "term": "Scrubbing",
+        "definition": "Trascinamento della testina di riproduzione lungo la timeline.",
+        "example": "Lo scrubbing permette di trovare il fotogramma esatto dell'impatto."
+      },
+      {
+        "term": "Range di riproduzione",
+        "definition": "Intervallo di fotogrammi che viene riprodotto o esportato.",
+        "example": "Il range va dal 12 al 48 per escludere l'attesa iniziale."
+      },
+      {
+        "term": "Marker timeline",
+        "definition": "Etichetta posizionata su un fotogramma per segnalare un evento.",
+        "example": "Un marker segna il fotogramma in cui si apre la porta."
+      },
+      {
+        "term": "Rimappatura temporale",
+        "definition": "Modifica della velocità di riproduzione di una porzione di animazione.",
+        "example": "La caduta viene rallentata a metà velocità nel tratto finale."
+      },
+      {
+        "term": "Offset temporale",
+        "definition": "Spostamento di una clip o di un canale lungo la timeline.",
+        "example": "Un offset di 6 fotogrammi sincronizza il passo con la musica."
+      },
+      {
+        "term": "Fotogramma congelato",
+        "definition": "Tecnica che blocca un'immagine per un certo numero di fotogrammi.",
+        "example": "Il fotogramma congelato sottolinea l'espressione sorpresa del personaggio."
+      },
+      {
+        "term": "Blur da movimento",
+        "definition": "Sfocatura che simula la scia di un oggetto in rapido movimento.",
+        "example": "Il blur da movimento rende leggibile il passaggio della palla."
+      },
+      {
+        "term": "Sottofotogramma",
+        "definition": "Frazione di fotogramma usata per calcoli di alta precisione o motion blur.",
+        "example": "Il motore campiona quattro sottofotogrammi per renderizzare la rotazione."
+      },
+      {
+        "term": "Dope sheet",
+        "definition": "Editor che mostra i keyframe come riquadri distribuiti lungo il tempo.",
+        "example": "Nel dope sheet si sposta in blocco l'intera sequenza di passi."
+      },
+      {
+        "term": "Graph editor",
+        "definition": "Editor che mostra le F-curve e permette di modificarne le tangenti.",
+        "example": "Nel graph editor si appiattisce la curva della rotella per evitare balzi."
+      },
+      {
+        "term": "Editor NLA",
+        "definition": "Interfaccia per organizzare e sovrapporre più azioni in strati temporali.",
+        "example": "Nell'editor NLA la camminata e il salto convivono su due tracce."
+      },
+      {
+        "term": "Azione",
+        "definition": "Blocco dati che raccoglie le animazioni di un oggetto o di un rig.",
+        "example": "L'azione camminata viene assegnata al personaggio e poi duplicata."
+      },
+      {
+        "term": "Armatura",
+        "definition": "Struttura di ossa collegate che definisce lo scheletro di un personaggio o oggetto.",
+        "example": "Un umanoide ha un'armatura con bacino, colonna, braccia e gambe."
+      },
+      {
+        "term": "Osso",
+        "definition": "Segmento rigido dell'armatura che ruota e trasla trascinando la geometria associata.",
+        "example": "L'osso dell'avambraccio ruota per piegare il gomito."
+      },
+      {
+        "term": "Testa osso",
+        "definition": "Estremità iniziale di un osso, corrispondente al suo punto di rotazione.",
+        "example": "La testa dell'osso del braccio coincide con il centro della spalla."
+      },
+      {
+        "term": "Coda osso",
+        "definition": "Estremità finale di un osso, che indica lunghezza e direzione.",
+        "example": "La coda dell'osso della mano punta verso le dita."
+      },
+      {
+        "term": "Roll dell'osso",
+        "definition": "Rotazione dell'osso attorno al proprio asse longitudinale.",
+        "example": "Un roll errato fa piegare il ginocchio di lato invece che in avanti."
+      },
+      {
+        "term": "Gerarchia",
+        "definition": "Relazione di parentela tra ossa: muovere un genitore trascina tutti i figli.",
+        "example": "Ruotando la spalla si muovono braccio, mano e dita."
+      },
+      {
+        "term": "Parent",
+        "definition": "Assegnazione di un osso o oggetto come genitore di un altro.",
+        "example": "Il martello viene messo in parent alla mano per seguirne i movimenti."
+      },
+      {
+        "term": "Child",
+        "definition": "Osso o oggetto subordinato che eredita le trasformazioni del genitore.",
+        "example": "L'avambraccio è child del braccio superiore."
+      },
+      {
+        "term": "Osso radice",
+        "definition": "Osso di primo livello da cui dipende tutta la gerarchia.",
+        "example": "L'osso radice del bacino controlla lo spostamento dell'intero personaggio."
+      },
+      {
+        "term": "Osso terminale",
+        "definition": "Osso senza figli, posto all'estremità di una catena.",
+        "example": "L'osso terminale di un dito non controlla nessun altro osso."
+      },
+      {
+        "term": "Connessione osso",
+        "definition": "Collegamento che unisce la coda di un osso alla testa del successivo.",
+        "example": "Con la connessione attiva, piegare il braccio non separa le ossa."
+      },
+      {
+        "term": "Ereditarietà trasformazione",
+        "definition": "Regola che determina quali movimenti del genitore passano al figlio.",
+        "example": "Disattivando l'ereditarietà, la mano resta ferma mentre il braccio ruota."
+      },
+      {
+        "term": "Inherit scale",
+        "definition": "Opzione che fa ereditare la scala del genitore da parte dell'osso figlio.",
+        "example": "Disattivandola, un osso non si allunga quando il genitore viene scalato."
+      },
+      {
+        "term": "Inherit rotation",
+        "definition": "Opzione che fa ereditare la rotazione del genitore da parte dell'osso figlio.",
+        "example": "Con questa opzione, ruotare la spalla ruota anche l'avambraccio."
+      },
+      {
+        "term": "Rig",
+        "definition": "Insieme di ossa, vincoli e controlli che rende un modello animabile in modo pratico.",
+        "example": "Un rig per una portiera ha un controllo per aprire e uno per il finestrino."
+      },
+      {
+        "term": "Controllo animazione",
+        "definition": "Elemento visibile e manipolabile che semplifica il comando di più ossa.",
+        "example": "Un controllo a forma di cubo apre la mano chiudendo cinque dita insieme."
+      },
+      {
+        "term": "Osso di controllo",
+        "definition": "Osso dedicato al comando, che non deforma direttamente la mesh.",
+        "example": "L'osso di controllo del piede comanda la catena IK della gamba."
+      },
+      {
+        "term": "Osso deformante",
+        "definition": "Osso che influenza direttamente i vertici della mesh tramite i pesi.",
+        "example": "L'osso deformante del polpaccio muove i vertici della gamba."
+      },
+      {
+        "term": "Osso non deformante",
+        "definition": "Osso usato solo come guida o controllo, escluso dallo skinning.",
+        "example": "L'osso di mira non deforma la mesh ma indirizza lo sguardo."
+      },
+      {
+        "term": "Forma personalizzata",
+        "definition": "Oggetto geometrico sostitutivo che rende riconoscibile un controllo in viewport.",
+        "example": "Un controllo personalizzato a forma di cerchio indica la rotazione del collo."
+      },
+      {
+        "term": "Colore controllo",
+        "definition": "Assegnazione cromatica alle ossa per distinguere controlli e gruppi funzionali.",
+        "example": "I controlli delle mani sono rossi, quelli dei piedi blu."
+      },
+      {
+        "term": "Livello osso",
+        "definition": "Gruppo di visibilità che organizza le ossa per categoria.",
+        "example": "Il livello viso viene nascosto mentre si anima il corpo."
+      },
+      {
+        "term": "Collezione ossa",
+        "definition": "Insieme nominato di ossa con impostazioni condivise di visibilità e selezione.",
+        "example": "La collezione mani può essere selezionata tutta con un clic."
+      },
+      {
+        "term": "Simmetria armatura",
+        "definition": "Specularità delle ossa da un lato all'altro del corpo.",
+        "example": "Spostando l'osso della spalla sinistra cambia anche quello destro."
+      },
+      {
+        "term": "Catena ossea",
+        "definition": "Sequenza di ossa collegate che funziona come un'unica unità.",
+        "example": "Una catena di quattro ossa compone la coda del personaggio."
+      },
+      {
+        "term": "Effettore finale",
+        "definition": "Ultimo elemento di una catena IK, che raggiunge il bersaglio.",
+        "example": "L'effettatore finale della gamba è il piede."
+      },
+      {
+        "term": "Bersaglio",
+        "definition": "Oggetto di riferimento verso cui una catena IK o un vincolo si orienta.",
+        "example": "Il bersaglio del braccio è la maniglia della borsa da afferrare."
+      },
+      {
+        "term": "B-Bone",
+        "definition": "Osso curvo a segmenti multipli che si piega in modo graduale.",
+        "example": "Una B-Bone con otto segmenti piega la colonna senza spigoli."
+      },
+      {
+        "term": "Segmenti B-Bone",
+        "definition": "Suddivisioni interne di un osso curvo che determinano la fluidità della piega.",
+        "example": "Aumentando i segmenti, la schiena si curva più morbida."
+      },
+      {
+        "term": "Curvatura B-Bone",
+        "definition": "Impostazione che regola la piegatura e il diametro dell'osso curvo.",
+        "example": "La curvatura B-Bone mantiene lo spessore del braccio piegato."
+      },
+      {
+        "term": "Spazio osso",
+        "definition": "Sistema di coordinate locale legato all'orientamento di un singolo osso.",
+        "example": "In spazio osso, l'asse Y punta sempre dalla testa verso la coda."
+      },
+      {
+        "term": "Coordinate locali osso",
+        "definition": "Valori di posizione e rotazione espressi rispetto all'osso genitore.",
+        "example": "La rotazione locale del polso è di 15 gradi verso l'interno."
+      },
+      {
+        "term": "Posa di riposo",
+        "definition": "Configurazione neutra di riferimento dell'armatura, senza animazioni applicate.",
+        "example": "La posa di riposo mostra il personaggio in piedi con le braccia lungo i fianchi."
+      },
+      {
+        "term": "Posa corrente",
+        "definition": "Configurazione dell'armatura in un dato fotogramma, risultato dell'animazione.",
+        "example": "La posa corrente al fotogramma 40 ha il braccio sollevato."
+      },
+      {
+        "term": "Matrice osso",
+        "definition": "Matrice di trasformazione che descrive posizione, rotazione e scala di un osso.",
+        "example": "La matrice osso viene usata per calcolare lo skinning di ogni vertice."
+      },
+      {
+        "term": "Modalità modifica armatura",
+        "definition": "Stato in cui si creano, spostano e collegano le ossa.",
+        "example": "In modalità modifica armatura si allunga l'osso della gamba."
+      },
+      {
+        "term": "Vincolo",
+        "definition": "Regola che limita o collega il movimento di un osso a un altro oggetto.",
+        "example": "Un vincolo impedisce al ginocchio di piegarsi all'indietro."
+      },
+      {
+        "term": "Skinning",
+        "definition": "Associazione dei vertici della mesh alle ossa, con pesi che determinano l'influenza.",
+        "example": "Un vertice del gomito ha peso 0,5 sul braccio e 0,5 sull'avambraccio."
+      },
+      {
+        "term": "Peso vertice",
+        "definition": "Valore tra 0 e 1 che indica quanto un osso influenzi un vertice.",
+        "example": "Peso 1 sulla mano significa che quella parte segue solo l'osso della mano."
+      },
+      {
+        "term": "Weight painting",
+        "definition": "Modalità di assegnazione dei pesi colorando i vertici della mesh.",
+        "example": "Si dipinge di rosso la spalla per dare massima influenza all'osso del braccio."
+      },
+      {
+        "term": "Influenza osso",
+        "definition": "Quantità di controllo che un osso esercita su una porzione di geometria.",
+        "example": "L'influenza dell'osso del pollice copre la metà interna della mano."
+      },
+      {
+        "term": "Normalizzazione pesi",
+        "definition": "Riscalcolo dei pesi perché la loro somma per ogni vertice sia uno.",
+        "example": "Dopo la normalizzazione, 0,6 e 0,4 diventano i soli valori attivi."
+      },
+      {
+        "term": "Deformazione mesh",
+        "definition": "Spostamento dei vertici provocato dal movimento delle ossa.",
+        "example": "La camicia si deforma seguendo la rotazione del torace."
+      },
+      {
+        "term": "Modificatore armatura",
+        "definition": "Modificatore che applica le trasformazioni dello scheletro alla mesh.",
+        "example": "Senza modificatore armatura, muovere le ossa non cambia la geometria."
+      },
+      {
+        "term": "Inviluppo osso",
+        "definition": "Regione automatica attorno a un osso che assegna pesi in base alla distanza.",
+        "example": "L'inviluppo del polpaccio copre anche parte del ginocchio."
+      },
+      {
+        "term": "Pesi automatici",
+        "definition": "Calcolo automatico dei pesi basato sulla vicinanza tra vertici e ossa.",
+        "example": "I pesi automatici bastano per un personaggio semplice ma non per una mano."
+      },
+      {
+        "term": "Linear blend skinning",
+        "definition": "Metodo classico che mescola linearmente le matrici delle ossa in base ai pesi.",
+        "example": "Con LBS il gomito piegato perde un po' di volume."
+      },
+      {
+        "term": "Dual quaternion skinning",
+        "definition": "Metodo di deformazione che preserva meglio il volume nelle rotazioni.",
+        "example": "La spalla mantiene la sua circonferenza con dual quaternion."
+      },
+      {
+        "term": "Smoothing pesi",
+        "definition": "Operazione che rende graduale la transizione tra zone con pesi diversi.",
+        "example": "Lo smoothing elimina la piega netta tra avambraccio e mano."
+      },
+      {
+        "term": "Copia pesi",
+        "definition": "Trasferimento dei pesi da una mesh a un'altra con topologia simile.",
+        "example": "I pesi del corpo vengono copiati sul vestito soprapposto."
+      },
+      {
+        "term": "Specchio pesi",
+        "definition": "Riflessione dei pesi da un lato del corpo all'altro.",
+        "example": "Dopo aver pesato la gamba sinistra, lo specchio pesi completa la destra."
+      },
+      {
+        "term": "Shape key",
+        "definition": "Variante di forma della mesh memorizzata come differenza dalla forma base.",
+        "example": "Una shape key apre la bocca senza muovere nessun osso."
+      },
+      {
+        "term": "Blend shape",
+        "definition": "Insieme di shape key combinabili per ottenere espressioni composite.",
+        "example": "Sorridere e strizzare l'occhio sono due blend shape attive insieme."
+      },
+      {
+        "term": "Valore shape key",
+        "definition": "Parametro numerico che determina quanto della variante di forma è attiva.",
+        "example": "A 0,7 la bocca è quasi completamente aperta."
+      },
+      {
+        "term": "Driver",
+        "definition": "Meccanismo che collega il valore di una proprietà al controllo di un'altra.",
+        "example": "Un driver apre la mano in base alla rotazione del polso."
+      },
+      {
+        "term": "Correzione piega",
+        "definition": "Shape key correttiva attivata solo in determinate posizioni per rimediare a deformazioni.",
+        "example": "Una correzione piega restaura il volume del gomito piegato a 90 gradi."
+      },
+      {
+        "term": "Deformazione spazio posa",
+        "definition": "Tecnica che applica correzioni in base alla posa corrente dell'armatura.",
+        "example": "La spalla cambia forma autonomamente quando il braccio si alza."
+      },
+      {
+        "term": "Sistema muscolare",
+        "definition": "struttura di controlli che simula il gonfiarsi dei muscoli sotto la pelle.",
+        "example": "Il bicipite si gonfia quando l'avambraccio ruota verso l'alto."
+      },
+      {
+        "term": "Mappa di tensione",
+        "definition": "Texture che registra quanto la superficie è stirata in una data posa.",
+        "example": "La mappa di tensione scurisce la camicia dove il gomito si tende."
+      },
+      {
+        "term": "Wrinkle map",
+        "definition": "Texture di rughe attivata in corrispondenza di pieghe articolari.",
+        "example": "Le rughe della manica compaiono solo quando il polso ruota."
+      },
+      {
+        "term": "Wrinkle normal map",
+        "definition": "Normal map di pieghe che aggiunge dettaglio di rilievo alla deformazione.",
+        "example": "La wrinkle normal map incide le linee del gomito sul tessuto."
+      },
+      {
+        "term": "Allungamento osso",
+        "definition": "Variazione controllata della lunghezza di un osso durante l'animazione.",
+        "example": "L'osso del collo si allunga di due centimetri nell'animazione cartoon."
+      },
+      {
+        "term": "Conservazione del volume",
+        "definition": "Tecnica che evita l'assottigliarsi della mesh nelle zone fortemente ruotate.",
+        "example": "La spalla conserva la circonferenza con dual quaternion."
+      },
+      {
+        "term": "Matrice di deformazione",
+        "definition": "Matrice che trasforma i vertici dalla posa di riposo alla posa corrente.",
+        "example": "La matrice di deformazione del polso ruota i vertici della mano."
+      },
+      {
+        "term": "Deformazione differenziale",
+        "definition": "Metodo che calcola la deformazione a partire dalla differenza tra due posizioni.",
+        "example": "La deformazione differenziale corregge lo scorrimento della pelle sul gomito."
+      },
+      {
+        "term": "Cache di deformazione",
+        "definition": "Registro precalcolato delle posizioni dei vertici per ogni fotogramma.",
+        "example": "La cache di deformazione evita di ricalcolare il tessuto a ogni playback."
+      },
+      {
+        "term": "Deformazione spline",
+        "definition": "Tecnica in cui una curva guida piega una catena di ossi o una mesh.",
+        "example": "Una spline IK piega la coda seguendo una curva a S."
+      },
+      {
+        "term": "IK",
+        "definition": "Sistema che calcola automaticamente le rotazioni delle ossa per portare un estremo a una posizione scelta.",
+        "example": "Spostando il controllo del piede, gamba e ginocchio si piegano da soli."
+      },
+      {
+        "term": "FK",
+        "definition": "Metodo in cui si ruotano le ossa una per una, dalla radice verso l'estremità.",
+        "example": "Per una coda si ruota prima la base e poi ogni segmento successivo."
+      },
+      {
+        "term": "Catena IK",
+        "definition": "Sequenza di ossa che risolve il movimento verso un bersaglio comune.",
+        "example": "La catena IK della gamba comprende coscia, tibia e piede."
+      },
+      {
+        "term": "Effettore IK",
+        "definition": "Punto finale della catena che deve raggiungere il bersaglio.",
+        "example": "L'effettore IK della mano è il palmo che afferra la maniglia."
+      },
+      {
+        "term": "Bersaglio IK",
+        "definition": "Riferimento spaziale che attrae l'effettore della catena.",
+        "example": "Il bersaglio IK del piede coincide con il gradino da calpestare."
+      },
+      {
+        "term": "Polo IK",
+        "definition": "Oggetto di riferimento che determina la direzione di piegatura del ginocchio o del gomito.",
+        "example": "Il polo IK davanti alla gamba fa piegare il ginocchio in avanti."
+      },
+      {
+        "term": "Angolo polo",
+        "definition": "Regolazione angolare che ruota il piano di piegatura della catena IK.",
+        "example": "Ruotando l'angolo polo, il gomito si piega verso il basso."
+      },
+      {
+        "term": "Iterazioni IK",
+        "definition": "Numero di passaggi di calcolo usati per avvicinare l'effettore al bersaglio.",
+        "example": "Con poche iterazioni, la mano non raggiunge esattamente la maniglia."
+      },
+      {
+        "term": "Tolleranza IK",
+        "definition": "Distanza minima accettabile tra effettore e bersaglio prima di fermare il calcolo.",
+        "example": "Una tolleranza di un millimetro basta per una presa corretta."
+      },
+      {
+        "term": "Limite rotazione",
+        "definition": "Vincolo che impedisce a un osso di superare un angolo impostato.",
+        "example": "Il limite rotazione blocca il ginocchio a 140 gradi di flessione."
+      },
+      {
+        "term": "Limite traslazione",
+        "definition": "Vincolo che limita lo spostamento di un osso lungo uno o più assi.",
+        "example": "Il cassetto può traslare solo in avanti di 30 centimetri."
+      },
+      {
+        "term": "Damped track",
+        "definition": "Vincolo che orienta un osso verso un bersaglio con smorzamento graduale.",
+        "example": "Lo sguardo segue la palla senza scatti bruschi."
+      },
+      {
+        "term": "Track to",
+        "definition": "Vincolo che punta un asse dell'osso verso un bersaglio mantenendo un asse up.",
+        "example": "La testa ruota per guardare il bersaglio con l'asse Z allineato."
+      },
+      {
+        "term": "Copy rotation",
+        "definition": "Vincolo che copia la rotazione di un altro osso o oggetto.",
+        "example": "L'occhio destro copia la rotazione dell'occhio sinistro."
+      },
+      {
+        "term": "Copy location",
+        "definition": "Vincolo che copia la posizione di un riferimento.",
+        "example": "Il cappello copia la posizione della testa."
+      },
+      {
+        "term": "Copy scale",
+        "definition": "Vincolo che copia la scala di un riferimento.",
+        "example": "La palla gonfiata copia la scala del controllo di dimensione."
+      },
+      {
+        "term": "Copy transforms",
+        "definition": "Vincolo che copia insieme posizione, rotazione e scala.",
+        "example": "La mano copia le trasformazioni del controllo IK."
+      },
+      {
+        "term": "Child of",
+        "definition": "Vincolo che rende un oggetto figlio di un altro mantenendo la posa corrente.",
+        "example": "La chiave resta attaccata alla mano senza ricostruire la gerarchia."
+      },
+      {
+        "term": "Stretch to",
+        "definition": "Vincolo che allunga un osso fino a raggiungere un bersaglio.",
+        "example": "La gomma si allunga quando l'estremo viene trascinato."
+      },
+      {
+        "term": "Transform constraint",
+        "definition": "Vincolo che mappa una trasformazione sorgente in una trasformazione di destinazione.",
+        "example": "La rotazione di una manopola controlla l'apertura di una valvola."
+      },
+      {
+        "term": "Limite distanza",
+        "definition": "Vincolo che mantiene un oggetto entro o fuori una distanza dal bersaglio.",
+        "example": "La catena non si allunga oltre 40 centimetri dal perno."
+      },
+      {
+        "term": "Locked track",
+        "definition": "Vincolo che punta un asse al bersaglio bloccando un altro asse.",
+        "example": "La bussola punta a nord senza ruotare attorno al proprio asse."
+      },
+      {
+        "term": "IK spline",
+        "definition": "Catena IK che segue una curva invece di un singolo bersaglio.",
+        "example": "Una corda di dieci ossi segue una curva disegnata a mano."
+      },
+      {
+        "term": "Lunghezza catena spline",
+        "definition": "Parametro che stabilisce quanti controlli della curva influenzano la catena.",
+        "example": "Con lunghezza tre, solo gli ultimi tre punti piegano la corda."
+      },
+      {
+        "term": "Influenza vincolo",
+        "definition": "Peso che determina quanto un vincolo modifica il movimento dell'osso.",
+        "example": "A metà influenza, la testa guarda il bersaglio solo parzialmente."
+      },
+      {
+        "term": "Offset vincolo",
+        "definition": "Traslazione o rotazione aggiuntiva applicata dopo il vincolo.",
+        "example": "L'offset inclina la lama di dieci gradi rispetto al braccio."
+      },
+      {
+        "term": "Modalità mix vincolo",
+        "definition": "Modalità che determina come il vincolo si combina con la trasformazione esistente.",
+        "example": "La modalità sovrascrive la rotazione invece di sommarla."
+      },
+      {
+        "term": "Switch IK-FK",
+        "definition": "Meccanismo che passa da controllo IK a controllo FK senza cambiare la posa.",
+        "example": "Il braccio passa a FK per una posa di tiro precisa."
+      },
+      {
+        "term": "Snap IK-FK",
+        "definition": "Operazione che allinea i controlli dei due sistemi al momento del cambio.",
+        "example": "Lo snap evita che il gomito salti quando si attiva la FK."
+      },
+      {
+        "term": "Blocco osso",
+        "definition": "Impostazione che impedisce la modifica di alcune trasformazioni dell'osso.",
+        "example": "Il blocco traslazione impedisce di spostare il bacino durante la camminata."
+      },
+      {
+        "term": "Rig delle dita",
+        "definition": "Insieme di ossa e controlli dedicati alle falangi della mano.",
+        "example": "Un rig delle dita permette di chiudere il pugno con un solo controllo."
+      },
+      {
+        "term": "Rig del piede",
+        "definition": "Struttura di ossa che gestisce caviglia, tallone e punta del piede.",
+        "example": "Il rig del piede mantiene la suola piatta durante il passo."
+      },
+      {
+        "term": "Rig spinale",
+        "definition": "Catena di ossa che controlla la flessione della colonna vertebrale.",
+        "example": "Un rig spinale a cinque ossa piega la schiena in avanti."
+      },
+      {
+        "term": "Rig facciale",
+        "definition": "Insieme di ossa e shape key dedicate alle espressioni del viso.",
+        "example": "Il rig facciale solleva le sopracciglia e apre le palpebre."
+      },
+      {
+        "term": "Blocco gimbal",
+        "definition": "Perdita di un grado di libertà quando due assi di rotazione coincidono.",
+        "example": "Con angoli Eulero il polso perde un asse quando guarda dritto."
+      },
+      {
+        "term": "Angoli Eulero",
+        "definition": "Rappresentazione della rotazione con tre angoli attorno agli assi.",
+        "example": "Gli angoli Eulero sono facili da leggere ma soffrono il blocco gimbal."
+      },
+      {
+        "term": "Quaternioni",
+        "definition": "Rappresentazione compatta della rotazione che evita il blocco gimbal.",
+        "example": "Le ossa della spalla usano quaternioni per rotazioni libere."
+      },
+      {
+        "term": "Animazione a strati",
+        "definition": "Tecnica che sovrappone più livelli di animazione sullo stesso personaggio.",
+        "example": "Un livello gestisce la camminata e un altro il respiro."
+      },
+      {
+        "term": "Blending animazioni",
+        "definition": "Fusione graduale tra due animazioni in base a un peso.",
+        "example": "Passando da camminata a corsa, le due clip vengono fuse al 50 per cento."
+      },
+      {
+        "term": "Blend tra pose",
+        "definition": "Mescolamento statico di due pose distinte.",
+        "example": "La posa finale è un mix 70 per cento saluto e 30 per cento pugno."
+      },
+      {
+        "term": "Animation clip",
+        "definition": "Porzione di animazione registrata e riutilizzabile come blocco autonomo.",
+        "example": "La clip apriporta dura 30 fotogrammi e viene richiamata a comando."
+      },
+      {
+        "term": "Motion capture",
+        "definition": "Registrazione del movimento di un attore tramite sensori o marcatori.",
+        "example": "La camminata vera dell'attore diventa la base dell'animazione del personaggio."
+      },
+      {
+        "term": "Retargeting",
+        "definition": "Trasferimento di un'animazione da uno scheletro a un altro con proporzioni diverse.",
+        "example": "Un movimento registrato su un attore viene adattato a un personaggio più basso."
+      },
+      {
+        "term": "Cleanup traccia",
+        "definition": "Pulizia dei dati di cattura eliminando jitter e salti.",
+        "example": "Il cleanup rimuove il tremolio del marcatore sul polso."
+      },
+      {
+        "term": "Traccia motion capture",
+        "definition": "Sequenza temporale dei dati grezzi catturati per un singolo punto o osso.",
+        "example": "La traccia del bacino mostra un picco sospetto da correggere."
+      },
+      {
+        "term": "Marker ottico",
+        "definition": "Punto riflettente applicato all'attore per essere seguito dalle telecamere.",
+        "example": "Un marker sul gomito permette di ricostruire l'angolo di flessione."
+      },
+      {
+        "term": "Mappatura scheletri",
+        "definition": "Corrispondenza stabilita tra le ossa del rig sorgente e quelle del rig destinazione.",
+        "example": "La mappatura collega l'osso coscia dell'attore a quello del personaggio."
+      },
+      {
+        "term": "Pose matching",
+        "definition": "Allineamento di una posa catturata a una posa di riferimento del rig.",
+        "example": "Il pose matching corregge l'inclinazione iniziale del bacino."
+      },
+      {
+        "term": "Root motion",
+        "definition": "Spostamento del personaggio contenuto nell'animazione stessa.",
+        "example": "La camminata avanza di mezzo metro per ciclo senza comandi esterni."
+      },
+      {
+        "term": "In-place animation",
+        "definition": "Animazione in cui il personaggio resta fermo mentre muove le gambe.",
+        "example": "L'animazione in place viene fatta scorrere dal motore su un nastro trasportatore."
+      },
+      {
+        "term": "Animazione procedurale",
+        "definition": "Movimento generato da regole o calcoli invece che da keyframe.",
+        "example": "Le gambe si adattano automaticamente ai gradini della scala."
+      },
+      {
+        "term": "Movimento a rumore",
+        "definition": "Oscillazione generata da una funzione di rumore per simulare micro-movimenti.",
+        "example": "Un rumore lento fa oscillare leggermente le foglie."
+      },
+      {
+        "term": "Animazione fisica",
+        "definition": "Movimento.calcolato dal motore fisico in base a forze e vincoli.",
+        "example": "Una scatola cade e rimbalza senza keyframe."
+      },
+      {
+        "term": "Simulazione tessuto",
+        "definition": "Calcolo della deformazione di un tessuto sotto gravità e urti.",
+        "example": "La bandiera sventola seguendo il vento e il movimento del palo."
+      },
+      {
+        "term": "Corpo morbido",
+        "definition": "Oggetto deformabile che reagisce a forze come gel o gomma.",
+        "example": "Una palla di gomma si schiaccia quando tocca il pavimento."
+      },
+      {
+        "term": "Corpo rigido",
+        "definition": "Oggetto non deformabile governato da leggi di urti e gravità.",
+        "example": "I piatti cadono dal tavolo e rimbalzano."
+      },
+      {
+        "term": "Sistema particellare",
+        "definition": "Insieme di piccoli elementi generati e aggiornati da regole.",
+        "example": "Le scintille seguono la traiettoria della falda tagliente."
+      },
+      {
+        "term": "Simulazione fluidi",
+        "definition": "Calcolo del comportamento di liquidi o gas nello spazio.",
+        "example": "L'acqua esce dal rubinetto e riempie il lavandino."
+      },
+      {
+        "term": "Cache Alembic",
+        "definition": "File che memorizza le posizioni della geometria fotogramma per fotogramma.",
+        "example": "La cache Alembic conserva la simulazione del tessuto senza ricalcolarla."
+      },
+      {
+        "term": "Cache USD",
+        "definition": "Archivio che descrive scene e animazioni in modo interoperabile tra software.",
+        "example": "La cache USD passa il movimento della folla da un software all'altro."
+      },
+      {
+        "term": "Libreria pose",
+        "definition": "Raccolta di pose salvate e riutilizzabili nel rig.",
+        "example": "La libreria pose contiene saluto, pugno e mano aperta."
+      },
+      {
+        "term": "Animazione riutilizzabile",
+        "definition": "Animazione salvata come asset da applicare a più personaggi compatibili.",
+        "example": "La stessa clip di corsa viene assegnata a tre guardie."
+      },
+      {
+        "term": "Striscia NLA",
+        "definition": "Blocco di animazione posizionato su una traccia dell'editor non lineare.",
+        "example": "Una striscia NLA contiene i 24 fotogrammi della camminata."
+      },
+      {
+        "term": "Traccia NLA",
+        "definition": "Livello dell'editor non lineare che ospita una o più strisce.",
+        "example": "La traccia due sovrappone il respiro alla camminata."
+      },
+      {
+        "term": "Fade NLA",
+        "definition": "Sfumatura in ingresso o uscita applicata a una striscia di animazione.",
+        "example": "Il fade NLA evita il salto tra camminata e salto."
+      },
+      {
+        "term": "Cucitura clip",
+        "definition": "Operazione che unisce due clip eliminando la discontinuità.",
+        "example": "La cucitura unisce la fine della corsa con l'inizio dell'arresto."
+      },
+      {
+        "term": "Espressione facciale",
+        "definition": "Configurazione dei controlli del viso che comunica uno stato emotivo.",
+        "example": "L'espressione sorpresa combina sopracciglia alte e bocca aperta."
+      },
+      {
+        "term": "Visema",
+        "definition": "Posa della bocca corrispondente a un suono del linguaggio.",
+        "example": "Il visema per la vocale A apre la bocca durante la battuta."
+      },
+      {
+        "term": "Sguardo",
+        "definition": "Direzione degli occhi controllata indipendentemente dalla testa.",
+        "example": "Lo sguardo segue il gatto mentre la testa resta ferma."
+      },
+      {
+        "term": "Movimento secondario",
+        "definition": "Movimento accessorio che accompagna l'azione principale.",
+        "example": "I capelli oscillano dopo che la testa si è fermata."
+      },
+      {
+        "term": "Seguito del movimento",
+        "definition": "Principio per cui le parti flessibili continuano a muoversi dopo il corpo.",
+        "example": "La coda continua a oscillare dopo l'arresto del personaggio."
+      },
+      {
+        "term": "Azione sovrapposta",
+        "definition": "Principio per cui più azioni avvengono in tempi diversi nello stesso gesto.",
+        "example": "Il braccio si ferma prima che la mano completi la rotazione."
+      },
+      {
+        "term": "Anticipazione",
+        "definition": "Movimento preparatorio che precede l'azione principale.",
+        "example": "Il personaggio si accovaccia prima di saltare."
+      },
+      {
+        "term": "Esportazione animazione",
+        "definition": "Salvataggio dell'animazione in un formato leggibile dal motore di destinazione.",
+        "example": "Si esporta la clip con la scala convertita in centimetri."
+      },
+      {
+        "term": "Formato FBX",
+        "definition": "Formato di interscambio che trasporta mesh, scheletro e animazione.",
+        "example": "L'FBX conserva le ossa e le F-curve per il motore."
+      },
+      {
+        "term": "Formato glTF",
+        "definition": "Formato compatto per la distribuzione di scene 3D e animazioni sul web.",
+        "example": "La clip viene esportata in glTF con le shape key incluse."
+      },
+      {
+        "term": "Formato Alembic",
+        "definition": "Formato a cache che memorizza geometria animata e simulazioni.",
+        "example": "L'Alembic contiene la deformazione del tessuto fotogramma per fotogramma."
+      },
+      {
+        "term": "Formato USD",
+        "definition": "Formato di descrizione di scene che supporta versioni e riferimenti compositi.",
+        "example": "USD permette di unire personaggio, animazione e scenografia in un unico archivio."
+      },
+      {
+        "term": "Esportazione ossa",
+        "definition": "Trasferimento della gerarchia dello scheletro nel file esportato.",
+        "example": "Senza esportazione ossa, il personaggio arriva senza rig nel motore."
+      },
+      {
+        "term": "Fattore di scala export",
+        "definition": "Coefficiente applicato alle coordinate durante l'esportazione.",
+        "example": "Con fattore 100, un metro diventa cento centimetri."
+      },
+      {
+        "term": "Compressione animazione",
+        "definition": "Riduzione delle dimensioni del file tramite compattazione dei dati temporali.",
+        "example": "La compressione dimezza il peso della clip senza perdere il movimento."
+      },
+      {
+        "term": "Quantizzazione canali",
+        "definition": "Riduzione della precisione dei valori di rotazione e posizione.",
+        "example": "La quantizzazione a 16 bit elimina ultimi decimali invisibili."
+      },
+      {
+        "term": "Frequenza di campionamento",
+        "definition": "Numero di campioni temporali conservati per secondo di animazione.",
+        "example": "Campionare a 30 Hz elimina i keyframe intermedi in eccesso."
+      },
+      {
+        "term": "Ottimizzazione keyframe",
+        "definition": "Rimozione dei keyframe ridondanti senza alterare il movimento.",
+        "example": "L'ottimizzazione elimina 40 chiavi su 60 di una rotazione lineare."
+      },
+      {
+        "term": "Baking curve",
+        "definition": "Conversione delle F-curve in una sequenza uniforme di valori.",
+        "example": "Dopo il baking curve, il movimento non dipende più dalle tangenti."
+      },
+      {
+        "term": "Bake animazione",
+        "definition": "Registrazione definitiva dell'animazione in forma di valori per ogni fotogramma.",
+        "example": "Il bake animazione congela il risultato dei vincoli IK."
+      },
+      {
+        "term": "Esportazione root motion",
+        "definition": "Opzione che include lo spostamento del personaggio nel file esportato.",
+        "example": "Con root motion attivo, il motore avanza il personaggio da solo."
+      },
+      {
+        "term": "Controllo qualità animazione",
+        "definition": "Verifica sistematica di movimenti, tempi e discontinuità prima della consegna.",
+        "example": "Il controllo qualità segnala un salto di due fotogrammi nel salto."
+      },
+      {
+        "term": "Validazione clip",
+        "definition": "Controllo che la clip rispetti durata, range e requisiti tecnici.",
+        "example": "La validazione rifiuta una clip di 25 fotogrammi invece di 24."
+      },
+      {
+        "term": "Controllo ciclo",
+        "definition": "Verifica che primo e ultimo fotogramma di un ciclo coincidano.",
+        "example": "Il controllo ciclo evidenzia un passo indietro di tre centimetri."
+      },
+      {
+        "term": "Foot sliding",
+        "definition": "Difetto in cui il piede scorre sul pavimento invece di restare fermo.",
+        "example": "Il foot sliding si corregge bloccando il piede per sei fotogrammi."
+      },
+      {
+        "term": "Interpenetrazione mesh",
+        "definition": "Difetto in cui due superfici si compenetrano visibilmente.",
+        "example": "La mano entra nella tasca per tre centimetri e va corretta."
+      },
+      {
+        "term": "Pop articolare",
+        "definition": "Salto improvviso di un'articolazione causato da vincoli o pesi errati.",
+        "example": "Il ginocchio scatta in avanti al fotogramma 18."
+      },
+      {
+        "term": "Jitter temporale",
+        "definition": "Vibrazione indesiderata di un movimento tra fotogrammi vicini.",
+        "example": "Il jitter temporale si elimina con un leggero smoothing della curva."
+      },
+      {
+        "term": "Percorso di movimento",
+        "definition": "Tracciato visivo che mostra la posizione di un oggetto nel tempo.",
+        "example": "Il percorso della palla evidenzia un rimbalzo troppo piatto."
+      },
+      {
+        "term": "Confronto ghost",
+        "definition": "Sovrapposizione di due versioni di un'animazione per valutare le differenze.",
+        "example": "Il confronto ghost mostra il vecchio salto rispetto al nuovo."
+      },
+      {
+        "term": "Revisione timing",
+        "definition": "Esame dedicato alla collocazione temporale degli eventi chiave.",
+        "example": "La revisione timing anticipa di due fotogrammi l'impatto del pugno."
+      },
+      {
+        "term": "Timecode",
+        "definition": "Notazione del tempo in ore, minuti, secondi e fotogrammi.",
+        "example": "Il timecode 00:00:03:12 indica il fotogramma 84 a 24 fps."
+      },
+      {
+        "term": "Sincronizzazione audio",
+        "definition": "Allineamento tra eventi animati e traccia sonora.",
+        "example": "Il passo coincide esattamente con il colpo di tamburo."
+      },
+      {
+        "term": "Durata clip",
+        "definition": "Numero di fotogrammi o secondi occupati da una clip.",
+        "example": "La clip di apertura dura 1,25 secondi."
+      },
+      {
+        "term": "Dissolvenza in entrata",
+        "definition": "Graduale comparsa di un'animazione o di un oggetto.",
+        "example": "Il personaggio appare gradualmente all'inizio della scena."
+      },
+      {
+        "term": "Dissolvenza in uscita",
+        "definition": "Graduale scomparsa di un'animazione o di un oggetto.",
+        "example": "La sagoma svanisce mentre si allontana nel buio."
+      },
+      {
+        "term": "Versionamento animazione",
+        "definition": "Organizzazione delle successive versioni di una clip durante la produzione.",
+        "example": "La versione 03 contiene il salto corretto rispetto alla 02."
+      },
+      {
+        "term": "Convenzione nomi clip",
+        "definition": "Regola di denominazione coerente per identificare animazioni e personaggi.",
+        "example": "Il nome guardia_camminata_loop rende immediato il contenuto della clip."
+      },
+      {
+        "term": "Rig di esportazione",
+        "definition": "Versione semplificata del rig inviata al motore.",
+        "example": "Il rig di esportazione rimuove i controlli di faccia non necessari."
+      },
+      {
+        "term": "Volume di collisione",
+        "definition": "Forma semplificata che rappresenta l'ingombro del personaggio per le urti.",
+        "example": "Un cilindro avvolge il corpo per evitare che la mano attraversi il muro."
+      },
+      {
+        "term": "Mappatura avatar",
+        "definition": "Associazione tra le ossa del modello e lo scheletro standard richiesto dal motore.",
+        "example": "La mappatura avatar collega l'osso della testa al nodo testa del motore."
+      },
+      {
+        "term": "Macchina a stati",
+        "definition": "Struttura che definisce quali animazioni sono attive e come si passa dall'una all'altra.",
+        "example": "La macchina a stati passa da fermo a corsa quando la velocità supera due."
+      },
+      {
+        "term": "Stato animazione",
+        "definition": "Nodo della macchina a stati che ospita una clip o un blend.",
+        "example": "Lo stato fermo contiene la clip di respirazione."
+      },
+      {
+        "term": "Transizione di stato",
+        "definition": "Passaggio graduale da uno stato animativo a un altro.",
+        "example": "La transizione dura 0,2 secondi tra camminata e corsa."
+      },
+      {
+        "term": "Condizione transizione",
+        "definition": "Regola che innesca il passaggio tra due stati.",
+        "example": "La condizione richiede che il piede tocchi il suolo."
+      },
+      {
+        "term": "Parametro animazione",
+        "definition": "Variabile numerica che controlla velocità o miscelazione delle clip.",
+        "example": "Il parametro velocità determina il peso tra camminata e corsa."
+      },
+      {
+        "term": "Albero di mescolamento",
+        "definition": "Struttura a nodi che combina più animazioni in base ai parametri.",
+        "example": "L'albero di mescolamento unisce otto clip di direzione in un solo movimento."
+      },
+      {
+        "term": "Maschera livello",
+        "definition": "Filtro che limita un'animazione a una parte del corpo.",
+        "example": "La maschera livello applica il saluto solo alle braccia."
+      },
+      {
+        "term": "Animazione additiva",
+        "definition": "Animazione che si somma a un'altra invece di sostituirla.",
+        "example": "Il respiro additivo si sovrappone alla corsa senza alterarla."
+      }
+    ]
+  },
+  {
+    "id": "shader-e-materiali",
+    "name": "Shader e materiali",
+    "description": "Fondamenti PBR e parametri fisici, texture e canali, grafo nodi e authoring, modelli di shading specializzati, mapping UV e baking, pipeline prestazioni e controllo materiali.",
+    "entries": [
+      {
+        "term": "Materiale",
+        "definition": "Insieme di parametri e texture assegnato a una mesh che ne determina l'aspetto visivo.",
+        "example": "Il materiale legno verniciato viene assegnato a tutte le sedie della scena."
+      },
+      {
+        "term": "Shader",
+        "definition": "Programma che calcola il colore di ogni pixel di una superficie in base a luce e vista.",
+        "example": "Uno shader PBR restituisce riflessi diversi a seconda dell'angolo di visione."
+      },
+      {
+        "term": "PBR",
+        "definition": "Modello di rendering che simula la luce con parametri fisici come roughness e metallic.",
+        "example": "Con PBR un metallo riflette l'ambiente, una parete opaca no."
+      },
+      {
+        "term": "Base color",
+        "definition": "Colore intrinseco della superficie, senza ombre né riflessi inseriti nella texture.",
+        "example": "La base color di un mattone è il suo rosso, non il rosso con ombre dipinte."
+      },
+      {
+        "term": "Roughness",
+        "definition": "Parametro che controlla le microscopiche irregolarità e quindi la nitidezza dei riflessi.",
+        "example": "Roughness bassa dà un effetto specchio, roughness alta una parete opaca."
+      },
+      {
+        "term": "Metallic",
+        "definition": "Parametro che indica se la superficie è metallo o materiale non metallico.",
+        "example": "Una maniglia di ottone ha metallic 1, una plastica ha metallic 0."
+      },
+      {
+        "term": "Riflettanza dielectrica",
+        "definition": "Frazione di luce riflessa da un materiale non metallico, quasi costante al variare del colore.",
+        "example": "La plastica riflette circa il quattro per cento della luce incidente."
+      },
+      {
+        "term": "Indice di rifrazione",
+        "definition": "Rapporto tra la velocità della luce nel vuoto e nel materiale, che determina la piegatura dei raggi.",
+        "example": "L'indice del vetro comune è circa 1,5."
+      },
+      {
+        "term": "Riflettanza F0",
+        "definition": "Valore di riflettanza quando la luce colpisce la superficie in modo perpendicolare.",
+        "example": "Il metallo ha F0 colorato, l'acqua ha F0 quasi bianco."
+      },
+      {
+        "term": "Specular",
+        "definition": "Parametro che regola l'intensità del riflesso speculare nei flussi non metallici.",
+        "example": "Aumentando lo specular, una ceramica lucida mostra un riflesso più forte."
+      },
+      {
+        "term": "Glossiness",
+        "definition": "Parametro inverso alla roughness, in cui valori alti indicano superfici più lucide.",
+        "example": "Una finitura lucida ha glossiness 0,9 e roughness 0,1."
+      },
+      {
+        "term": "Conservazione energia",
+        "definition": "Principio per cui la luce riflessa non può superare quella incidente.",
+        "example": "Il motore limita il riflesso per evitare superfici innaturalmente brillanti."
+      },
+      {
+        "term": "BRDF",
+        "definition": "Funzione che descrive come la luce viene riflessa da una superficie opaca in base alle direzioni.",
+        "example": "Il modello GGX è una BRDF usata per i riflessi dei metalli."
+      },
+      {
+        "term": "BSDF",
+        "definition": "Funzione generalizzata che descrive riflessione, trasmissione e diffusione della luce.",
+        "example": "Una BSDF con trasmissione modella il vetro trasparente."
+      },
+      {
+        "term": "BSSRDF",
+        "definition": "Funzione che descrive la diffusione della luce all'interno di un materiale prima di uscire.",
+        "example": "La BSSRDF simula la luce che attraversa la pelle e torna fuori arrossata."
+      },
+      {
+        "term": "Diffusione Lambertiana",
+        "definition": "Modello ideale in cui la luce viene riflessa uniformemente in tutte le direzioni.",
+        "example": "Una parete molto opaca usa diffusione lambertiana."
+      },
+      {
+        "term": "Riflessione di Fresnel",
+        "definition": "Fenomeno per cui la riflettanza aumenta con l'angolo di incidenza.",
+        "example": "L'acqua sembra specchiante se guardata quasi di taglio."
+      },
+      {
+        "term": "Equazione del rendering",
+        "definition": "Equazione che esprime la luce uscente come somma di emissione e contributi incidenti pesati.",
+        "example": "Il motore risolve l'equazione del rendering per ogni campione di luce."
+      },
+      {
+        "term": "Modello microfacet",
+        "definition": "Modello che tratta la superficie come una raccolta di minuscole facce speculari.",
+        "example": "Le microfacce spiegano perché una superficie ruvida ha riflessi sfumati."
+      },
+      {
+        "term": "Distribuzione GGX",
+        "definition": "Funzione di distribuzione delle microfacce con coda lunga, tipica dei riflessi realistici.",
+        "example": "GGX produce riflessi con alone allargato sui metalli spazzolati."
+      },
+      {
+        "term": "Termine di visibilità",
+        "definition": "Fattore che tiene conto dell'ombreggiamento e dell'occlusione tra microfacce.",
+        "example": "Il termine di visibilità scurisce i riflessi nelle zone scanalate."
+      },
+      {
+        "term": "Occlusione ambientale",
+        "definition": "Tecnica che approssima l'ombra indiretta nelle zone racchiuse dalla geometria vicina.",
+        "example": "L'occlusione ambientale scurisce il punto in cui due pareti si incontrano."
+      },
+      {
+        "term": "Emissione",
+        "definition": "Proprietà che fa emettere luce alla superficie indipendentemente dall'illuminazione della scena.",
+        "example": "Il display di un telefono usa emissione per apparire acceso al buio."
+      },
+      {
+        "term": "Colore emissivo",
+        "definition": "Tinta della luce generata dalla superficie.",
+        "example": "Un led rosso ha colore emissivo rosso anche se la base color è scura."
+      },
+      {
+        "term": "Intensità emissiva",
+        "definition": "Moltiplicatore che regola la quantità di luce emessa.",
+        "example": "Raddoppiando l'intensità emissiva, il pannello illumina di più la stanza."
+      },
+      {
+        "term": "Alpha",
+        "definition": "Canale che controlla l'opacità di una superficie, permettendo di mostrare ciò che c'è dietro.",
+        "example": "Una foglia usa alpha per ritagliare la sagoma da un rettangolare."
+      },
+      {
+        "term": "Test alpha",
+        "definition": "Tecnica che scarta completamente i pixel sotto una soglia di opacità.",
+        "example": "Con test alpha la rete di una zanzariera risulta nitida e senza bordi traslucidi."
+      },
+      {
+        "term": "Blending alpha",
+        "definition": "Tecnica che mescola il colore del pixel con lo sfondo in base all'opacità.",
+        "example": "Il blending alpha rende semi-trasparente il vetro di una finestra."
+      },
+      {
+        "term": "Opacità",
+        "definition": "Grado in cui una superficie blocca la luce che la attraversa.",
+        "example": "A opacità 0,3 si intravede il contenuto dietro il contenitore."
+      },
+      {
+        "term": "Trasmissione",
+        "definition": "Passaggio della luce attraverso il materiale senza essere assorbita.",
+        "example": "La trasmissione permette di vedere l'acqua dentro una caraffa di vetro."
+      },
+      {
+        "term": "Assorbimento luce",
+        "definition": "Perdita di intensità della luce mentre attraversa un materiale.",
+        "example": "Un vetro colorato assorbe parte dello spettro e appare verdastro."
+      },
+      {
+        "term": "Scattering sottocutaneo",
+        "definition": "Diffusione della luce nei tessuti translucidi prima che fuoriesca.",
+        "example": "Le orecchie arrossiscono quando la luce le attraversa."
+      },
+      {
+        "term": "Parametro spessore",
+        "definition": "Valore che indica la distanza percorsa dalla luce dentro il materiale.",
+        "example": "Con spessore ridotto, la cera sembra più trasparente."
+      },
+      {
+        "term": "Anisotropia",
+        "definition": "Proprietà di una superficie che riflette la luce in modo diverso secondo la direzione.",
+        "example": "Il metallo spazzolato mostra una striscia luminosa allungata."
+      },
+      {
+        "term": "Direzione anisotropica",
+        "definition": "Verso preferenziale delle microfacce allungate sulla superficie.",
+        "example": "La direzione anisotropica segue il senso di spazzolatura della padella."
+      },
+      {
+        "term": "Clearcoat",
+        "definition": "Strato trasparente superficiale che aggiunge un secondo riflesso sopra la base.",
+        "example": "La vernice lucida di un'auto ha un clearcoat sopra la base colorata."
+      },
+      {
+        "term": "Clearcoat roughness",
+        "definition": "Roughness specifica dello strato trasparente, indipendente da quella della base.",
+        "example": "Con clearcoat roughness bassa, la laccatura è perfettamente specchiante."
+      },
+      {
+        "term": "Texture",
+        "definition": "Immagine 2D usata per pilotare colore, rugosità, rilievo o altre proprietà di un materiale.",
+        "example": "Una texture di 2048 pixel per lato contiene le venature del legno."
+      },
+      {
+        "term": "Mappa roughness",
+        "definition": "Texture in scala di grigi che modula la rugosità pixel per pixel.",
+        "example": "La mappa roughness rende opaco il legno e lucido lo strato di vernice."
+      },
+      {
+        "term": "Mappa metallic",
+        "definition": "Texture che stabilisce quali zone della superficie sono metallo.",
+        "example": "La mappa metallic separa i bulloni dal corpo verniciato."
+      },
+      {
+        "term": "Mappa speculare",
+        "definition": "Texture che regola l'intensità del riflesso nelle zone non metalliche.",
+        "example": "La mappa speculare fa brillare solo le parti umide del marciapiede."
+      },
+      {
+        "term": "Normal map",
+        "definition": "Texture che codifica la direzione delle normali per simulare dettagli di rilievo senza geometria.",
+        "example": "Una normal map fa sembrare incisi i caratteri su una lastra piatta."
+      },
+      {
+        "term": "Bump map",
+        "definition": "Texture in scala di grigi che altera le normali in base al contrasto, creando rilievo semplificato.",
+        "example": "Una bump map dà alla carta una grana fine senza scolpire la mesh."
+      },
+      {
+        "term": "Height map",
+        "definition": "Texture che memorizza l'altezza del rilievo come valori di luminosità.",
+        "example": "La height map guida lo spostamento dei vertici di un terreno."
+      },
+      {
+        "term": "Displacement map",
+        "definition": "Texture che modifica realmente la posizione dei vertici, non solo le normali.",
+        "example": "La displacement map crea le scanalature vere di una facciata in pietra."
+      },
+      {
+        "term": "Parallax map",
+        "definition": "Tecnica che sposta le coordinate della texture in base all'angolo di vista per simulare profondità.",
+        "example": "Il parallasse fa sembrare profondi i mattoni di un muro piatto."
+      },
+      {
+        "term": "Mappa AO",
+        "definition": "Texture che memorizza l'occlusione ambientale precalcolata.",
+        "example": "La mappa AO scurisce le giunture tra le doghe del pavimento."
+      },
+      {
+        "term": "Cavity map",
+        "definition": "Texture che evidenzia le zone concave e convesse della superficie.",
+        "example": "La cavity map enfatizza i solchi della corteccia."
+      },
+      {
+        "term": "Curvature map",
+        "definition": "Texture che codifica convessità e concavità per guidare effetti di usura.",
+        "example": "La curvature map indirizza l'usura sui bordi sporgenti della moneta."
+      },
+      {
+        "term": "Mappa emissiva",
+        "definition": "Texture che definisce dove e quanto la superficie emette luce.",
+        "example": "La mappa emissiva accende solo i tasti di una tastiera."
+      },
+      {
+        "term": "Mappa alpha",
+        "definition": "Texture in scala di grigi che determina l'opacità di ogni pixel.",
+        "example": "La mappa alpha ritaglia la sagoma di una rete da un quadrato."
+      },
+      {
+        "term": "Mappa maschera",
+        "definition": "Texture di controllo che separa zone del materiale con proprietà diverse.",
+        "example": "La maschera sceglie dove applicare il fango sulla scarpa."
+      },
+      {
+        "term": "Mappa ORM",
+        "definition": "Texture che impacchetta occlusione, rugosità e metallicità nei tre canali.",
+        "example": "La mappa ORM riduce tre immagini a una sola nel motore."
+      },
+      {
+        "term": "Mappa di dettaglio",
+        "definition": "Texture aggiuntiva che aggiunge micro-dettagli a una superficie di base.",
+        "example": "La mappa di dettaglio aggiunge pori alla pelle a distanza ravvicinata."
+      },
+      {
+        "term": "Maschera dettaglio",
+        "definition": "Texture che limita l'applicazione della mappa di dettaglio ad alcune zone.",
+        "example": "La maschera dettaglio esclude le zone lisce del tessuto."
+      },
+      {
+        "term": "Grime map",
+        "definition": "Texture che aggiunge sporco e depositi nelle zone indicate.",
+        "example": "La grime map annerisce il fondo della pentola."
+      },
+      {
+        "term": "Wear map",
+        "definition": "Texture che definisce le zone soggette a usura e consumazione.",
+        "example": "La wear map schiarisce i bordi della valigia."
+      },
+      {
+        "term": "Usura dei bordi",
+        "definition": "Effetto che rende più chiaro o più ruvido il bordo esposto di un oggetto.",
+        "example": "L'usura dei bordi evidenzia gli angoli del mobile consumati dal tempo."
+      },
+      {
+        "term": "Flow map",
+        "definition": "Texture che codifica una direzione di scorrimento per animare superfici fluide.",
+        "example": "La flow map fa scorrere l'acqua lungo il canale."
+      },
+      {
+        "term": "Splat map",
+        "definition": "Texture che pesa la mescolanza di più materiali su un terreno.",
+        "example": "La splat map decide dove l'erba cede il posto alla sabbia."
+      },
+      {
+        "term": "Mappa peso",
+        "definition": "Texture che memorizza un valore di mescolamento per combinare due strati.",
+        "example": "La mappa peso passa gradualmente dal fango all'asfalto."
+      },
+      {
+        "term": "Lookup texture",
+        "definition": "Immagine usata come tabella di conversione per rimappare valori.",
+        "example": "La lookup texture trasforma una rampa di luminosità in una palette di colori."
+      },
+      {
+        "term": "Texture gradiente",
+        "definition": "Immagine con variazione continua di colore o luminosità.",
+        "example": "Un gradiente verticale simula il cielo sullo sfondo."
+      },
+      {
+        "term": "Risoluzione texture",
+        "definition": "Numero di pixel per lato di un'immagine, che determina il dettaglio disponibile.",
+        "example": "Una texture 4096 mostra dettagli nitidi da vicino, una 512 appare sfocata."
+      },
+      {
+        "term": "Formato texture",
+        "definition": "Codifica con cui i dati dell'immagine vengono salvati su file.",
+        "example": "Il formato PNG conserva l'alpha, il JPEG no."
+      },
+      {
+        "term": "Compressione texture",
+        "definition": "Riduzione dello spazio occupato da una texture in memoria.",
+        "example": "La compressione BC1 dimezza il consumo di memoria della texture."
+      },
+      {
+        "term": "Mipmap",
+        "definition": "Serie di versioni progressivamente più piccole di una texture per le distanze.",
+        "example": "La mipmap evita che il pavimento sfarfalli quando è lontano."
+      },
+      {
+        "term": "Filtrazione texture",
+        "definition": "Metodo con cui il motore combina i texel vicini durante il campionamento.",
+        "example": "La filtrazione bilineare smussa una texture vista in diagonale."
+      },
+      {
+        "term": "Filtrazione anisotropica",
+        "definition": "Filtrazione che mantiene la nitidezza sulle superfici molto inclinate.",
+        "example": "Otto campioni anisotropici rendono leggibile il marciapiede in lontananza."
+      },
+      {
+        "term": "Modalità ripetizione",
+        "definition": "Regola che stabilisce cosa succede quando le coordinate UV escono da zero e uno.",
+        "example": "Con repeat, il motivo del tessuto si ripete oltre il bordo."
+      },
+      {
+        "term": "Clamp texture",
+        "definition": "Modalità che blocca il campionamento all'ultimo pixel disponibile.",
+        "example": "Il clamp evita che la texture si ripeta oltre il bordo della parete."
+      },
+      {
+        "term": "Densità di texel",
+        "definition": "Numero di texel per unità di superficie 3D.",
+        "example": "Due sedie della scena devono avere la stessa densità di texel."
+      },
+      {
+        "term": "Impacchettamento canali",
+        "definition": "Tecnica che assegna mappe diverse ai canali rosso, verde, blu e alpha di una texture.",
+        "example": "R, G e B contengono occlusione, rugosità e metallicità."
+      },
+      {
+        "term": "Shader editor",
+        "definition": "Interfaccia a nodi in cui si costruisce il grafo di un materiale.",
+        "example": "Nello shader editor si collega la texture al nodo Principled."
+      },
+      {
+        "term": "Nodo",
+        "definition": "Blocco funzionale che elabora un dato e lo passa a un altro blocco.",
+        "example": "Il nodo Texture invia il colore all'ingresso Base color."
+      },
+      {
+        "term": "Grafo nodi",
+        "definition": "Rete di nodi collegati che descrive il calcolo delle proprietà del materiale.",
+        "example": "Il grafo unisce due texture con un Mix e invia il risultato allo shader."
+      },
+      {
+        "term": "Ingresso nodo",
+        "definition": "Porta che riceve un valore da un nodo precedente.",
+        "example": "L'ingresso Roughness riceve l'uscita della mappa di rugosità."
+      },
+      {
+        "term": "Uscita nodo",
+        "definition": "Porta che fornisce il risultato calcolato ai nodi successivi.",
+        "example": "L'uscita Colore della texture alimenta la Base color."
+      },
+      {
+        "term": "Presa nodo",
+        "definition": "Punto di collegamento visivo tra due nodi nel grafo.",
+        "example": "Si trascina dalla presa di destra a quella di sinistra per creare un collegamento."
+      },
+      {
+        "term": "Collegamento nodo",
+        "definition": "Connessione che trasporta un valore da un'uscita a un ingresso.",
+        "example": "Il collegamento tra rumore e colore crea una superficie variegata."
+      },
+      {
+        "term": "Nodo texture",
+        "definition": "Nodo che carica un'immagine e ne espone i canali.",
+        "example": "Il nodo texture carica la mappa di venature del legno."
+      },
+      {
+        "term": "Nodo RGB",
+        "definition": "Nodo che genera un colore costante o separa i canali di un colore.",
+        "example": "Un nodo RGB imposta la base color su un verde brillante."
+      },
+      {
+        "term": "Color ramp",
+        "definition": "Nodo che mappa un valore scalare su una sequenza di colori.",
+        "example": "La color ramp trasforma l'altezza in sfumature dal verde al bianco."
+      },
+      {
+        "term": "Nodo mix",
+        "definition": "Nodo che combina due valori secondo un fattore di peso.",
+        "example": "Il mix unisce due colori al 30 per cento."
+      },
+      {
+        "term": "Nodo mix shader",
+        "definition": "Nodo che mescola due shader in base a una maschera.",
+        "example": "Il mix shader alterna vetro e metallo secondo la mappa peso."
+      },
+      {
+        "term": "Add shader",
+        "definition": "Nodo che somma il contributo di due shader invece di mescolarli.",
+        "example": "Add shader unisce emissione e superficie opaca per un led acceso."
+      },
+      {
+        "term": "Nodo math",
+        "definition": "Nodo che esegue operazioni aritmetiche su valori scalari.",
+        "example": "Il nodo math dimezza il valore di roughness."
+      },
+      {
+        "term": "Nodo vector math",
+        "definition": "Nodo che esegue operazioni su vettori, come somme e prodotti.",
+        "example": "Il vector math ruota le coordinate UV di 45 gradi."
+      },
+      {
+        "term": "Separa RGB",
+        "definition": "Nodo che divide un colore nei canali rosso, verde e blu.",
+        "example": "Separa RGB estrae il canale rosso per usarlo come maschera."
+      },
+      {
+        "term": "Combina RGB",
+        "definition": "Nodo che costruisce un colore dai tre canali separati.",
+        "example": "Combina RGB ricompone la base color dopo aver alterato il verde."
+      },
+      {
+        "term": "Map range",
+        "definition": "Nodo che rimappa un intervallo di valori in un altro.",
+        "example": "Map range porta un'altezza da zero-dieci in un peso da zero-uno."
+      },
+      {
+        "term": "Nodo clamp",
+        "definition": "Nodo che limita un valore entro un intervallo stabilito.",
+        "example": "Il clamp impedisce che la roughness superi uno."
+      },
+      {
+        "term": "Nodo inverti",
+        "definition": "Nodo che capovolge un valore o un colore.",
+        "example": "L'inverti trasforma una maschera bianca in nera."
+      },
+      {
+        "term": "Nodo Fresnel",
+        "definition": "Nodo che calcola quanto la superficie è vista di taglio.",
+        "example": "Il Fresnel rende più riflettente il bordo di una sfera."
+      },
+      {
+        "term": "Layer weight",
+        "definition": "Nodo che fornisce pesi basati sull'angolo di vista per effetti di bordo.",
+        "example": "Layer weight schiarisce i contorni di un personaggio cartoon."
+      },
+      {
+        "term": "Nodo geometria",
+        "definition": "Nodo che espone informazioni sulla posizione e sulla normale della superficie.",
+        "example": "Il nodo geometria usa la normale per sfumare il colore."
+      },
+      {
+        "term": "Nodo UV map",
+        "definition": "Nodo che recupera le coordinate UV della mesh.",
+        "example": "Il nodo UV map indirizza la texture sull'isola corretta."
+      },
+      {
+        "term": "Nodo texture coordinate",
+        "definition": "Nodo che fornisce diverse origini di coordinate, come UV, oggetto o camera.",
+        "example": "Le coordinate camera proiettano un graffiti sul muro."
+      },
+      {
+        "term": "Nodo displacement",
+        "definition": "Nodo che sposta i vertici o simula rilievo in base a un'immagine.",
+        "example": "Il displacement solleva le scanalature di una superficie."
+      },
+      {
+        "term": "Nodo bump",
+        "definition": "Nodo che perturba le normali a partire da un segnale in scala di grigi.",
+        "example": "Il bump aggiunge la grana alla carta senza muovere la mesh."
+      },
+      {
+        "term": "Nodo normal map",
+        "definition": "Nodo che interpreta un'immagine come vettori normali in spazio tangente.",
+        "example": "Il nodo normal map applica i solchi incisi a una lastra piatta."
+      },
+      {
+        "term": "Principled BSDF",
+        "definition": "Nodo shader unico che raccoglie i parametri PBR principali in un solo blocco.",
+        "example": "Il Principled BSDF riceve base color, metallic e roughness dallo stesso grafo."
+      },
+      {
+        "term": "Nodo emissione",
+        "definition": "Nodo che restituisce luce emessa dalla superficie.",
+        "example": "Il nodo emissione accende la striscia luminosa del soffitto."
+      },
+      {
+        "term": "Nodo BSDF trasparente",
+        "definition": "Nodo che rende la superficie trasparente senza rifrangere la luce.",
+        "example": "Il BSDF trasparente cancella lo sfondo dietro il logo."
+      },
+      {
+        "term": "Nodo BSDF speculare",
+        "definition": "Nodo che produce riflessi speculari con controllo di colore e rugosità.",
+        "example": "Il BSDF speculare crea il bagliore sulla lama metallica."
+      },
+      {
+        "term": "Nodo BSDF diffuso",
+        "definition": "Nodo che modella la riflessione diffusa di una superficie opaca.",
+        "example": "Il BSDF diffuso rappresenta la parete di gesso."
+      },
+      {
+        "term": "Nodo output materiale",
+        "definition": "Nodo finale che chiude il grafo e invia il risultato al motore.",
+        "example": "Solo il nodo output materiale collega il grafo al rendering."
+      },
+      {
+        "term": "Gruppo di nodi",
+        "definition": "Insieme riutilizzabile di nodi con ingressi e uscite personalizzati.",
+        "example": "Il gruppo vernice opaca viene usato in venti materiali."
+      },
+      {
+        "term": "Nodo reroute",
+        "definition": "Nodo che devia un collegamento per mantenere il grafo leggibile.",
+        "example": "Il reroute evita che tre cavi si incrocino al centro del grafo."
+      },
+      {
+        "term": "Flusso metallico-ruvido",
+        "definition": "Metodo PBR che usa metallic e roughness come parametri di base.",
+        "example": "Il flusso metallico-ruvido è lo standard per le superfici fisiche."
+      },
+      {
+        "term": "Flusso speculare-glossiness",
+        "definition": "Metodo PBR che usa colore speculare e glossiness invece di metallic e roughness.",
+        "example": "Il flusso speculare-glossiness descrive meglio i materiali non metallici stratificati."
+      },
+      {
+        "term": "Shader Lambert",
+        "definition": "Shader classico a diffusione pura, senza riflesso speculare.",
+        "example": "Lo shader Lambert rende una superficie di gesso piatta e opaca."
+      },
+      {
+        "term": "Shader Phong",
+        "definition": "Shader che combina luce diffusa e riflesso speculare concentrato.",
+        "example": "Lo shader Phong dà un riflesso netto sulla palla da biliardo."
+      },
+      {
+        "term": "Shader Blinn-Phong",
+        "definition": "Variante dello shader Phong che usa la bisettrice per riflessi più efficienti.",
+        "example": "Blinn-Phong produce un riflesso più largo e morbido di Phong."
+      },
+      {
+        "term": "Shading Gooch",
+        "definition": "Shading non fotorealistico che interpreta la luce con tinte calde e fredde.",
+        "example": "Il Gooch evidenzia i contorni tecnici di un disegno ingegneristico."
+      },
+      {
+        "term": "Toon shading",
+        "definition": "Stile che quantizza l'illuminazione in bande di colore nette.",
+        "example": "Il toon shading disegna il personaggio con tre toni piatti."
+      },
+      {
+        "term": "Shading NPR",
+        "definition": "Insieme di tecniche che rinunciano al realismo per un aspetto illustrato.",
+        "example": "L'NPR applica contorni neri e ombre a macchia."
+      },
+      {
+        "term": "Surface shader",
+        "definition": "Shader che calcola l'aspetto della superficie in risposta alla luce.",
+        "example": "Il surface shader gestisce il colore della parete illuminata."
+      },
+      {
+        "term": "Volume shader",
+        "definition": "Shader che descrive la luce all'interno di un volume, non solo sulla superficie.",
+        "example": "Il volume shader rende la nebbia che assorbe la luce."
+      },
+      {
+        "term": "Shader particelle",
+        "definition": "Shader dedicato al colore e alla trasparenza delle particelle.",
+        "example": "Lo shader particelle fa sfumare il fumo in trasparenza."
+      },
+      {
+        "term": "Shader capelli",
+        "definition": "Shader che modella la riflessione lungo le fibre dei capelli.",
+        "example": "Lo shader capelli crea la striscia luminosa tipica dei capelli biondi."
+      },
+      {
+        "term": "Shader pelle",
+        "definition": "Shader che combina scattering sottocutaneo, rugosità e strati di separazione.",
+        "example": "Lo shader pelle addolcisce le ombre sul volto del personaggio."
+      },
+      {
+        "term": "Shader tessuto",
+        "definition": "Shader che simula la struttura delle fibre e la riflessione diffusa del tessuto.",
+        "example": "Lo shader tessuto mostra la trama della camicia in controluce."
+      },
+      {
+        "term": "Shader vetro",
+        "definition": "Shader che combina trasmissione, rifrazione e riflessione di Fresnel.",
+        "example": "Lo shader vetro deforma lo sfondo attraverso una bottiglia."
+      },
+      {
+        "term": "Shader acqua",
+        "definition": "Shader che mescola riflessione, trasparenza e increspature.",
+        "example": "Lo shader acqua riflette il cielo e lascia vedere i sassi sul fondo."
+      },
+      {
+        "term": "Shader metallo",
+        "definition": "Shader con base color colorata e riflessi metallici ad alta intensità.",
+        "example": "Lo shader metallo dà all'oro un riflesso caldo e saturato."
+      },
+      {
+        "term": "Shader legno",
+        "definition": "Shader che usa venature e variazioni di colore per simulare il legno.",
+        "example": "Lo shader legno ripete le venature sul ripiano del tavolo."
+      },
+      {
+        "term": "Shader marmo",
+        "definition": "Shader che genera vene irregolari con rumore e mappature di colore.",
+        "example": "Lo shader marmo produce striature grigie su sfondo bianco."
+      },
+      {
+        "term": "Shader procedurale",
+        "definition": "Shader i cui valori sono calcolati da funzioni matematiche invece che da immagini.",
+        "example": "Lo shader procedurale genera il legno senza nessuna texture."
+      },
+      {
+        "term": "Texture procedurale",
+        "definition": "Immagine generata da un algoritmo invece che disegnata a mano.",
+        "example": "La texture procedurale crea la grana del muro senza file immagine."
+      },
+      {
+        "term": "Rumore Perlin",
+        "definition": "Funzione di rumore coerente che produce variazioni organiche e continue.",
+        "example": "Il rumore Perlin crea le macchie del terreno."
+      },
+      {
+        "term": "Rumore Voronoi",
+        "definition": "Funzione che divide lo spazio in celle vicine a punti casuali.",
+        "example": "Il rumore Voronoi genera i ciottoli di una pavimentazione."
+      },
+      {
+        "term": "FBM",
+        "definition": "Somma di più livelli di rumore a frequenze crescenti per dettagli naturali.",
+        "example": "L'FBM aggiunge micro-variazioni alle nuvole."
+      },
+      {
+        "term": "Texture ondulata",
+        "definition": "Texture procedurale che genera bande regolari e ripetute.",
+        "example": "La texture ondulata disegna le righe di una tenda."
+      },
+      {
+        "term": "Rumore Musgrave",
+        "definition": "Rumore frattale con controllo su creste e rugosità del terreno.",
+        "example": "Il rumore Musgrave modella le creste di una catena montuosa."
+      },
+      {
+        "term": "Shader ambiente",
+        "definition": "Shader usato per lo sfondo che restituisce colore o luce in base alla direzione.",
+        "example": "Lo shader ambiente disegna il cielo dietro la scena."
+      },
+      {
+        "term": "HDRI",
+        "definition": "Immagine a gamma dinamica elevata usata come illuminazione e riflesso ambientale.",
+        "example": "L'HDRI illumina la scena con la luce di un cielo nuvoloso."
+      },
+      {
+        "term": "Sonda luminosa",
+        "definition": "Oggetto che campiona la luce indiretta in una zona della scena.",
+        "example": "La sonda luminosa illumina l'angolo buio di una stanza."
+      },
+      {
+        "term": "Sonda riflessioni",
+        "definition": "Oggetto che cattura l'ambiente circostante per i riflessi locali.",
+        "example": "La sonda riflessioni fa comparire il tavolo sul metallo lucido."
+      },
+      {
+        "term": "Mappa ambientale",
+        "definition": "Texture che rappresenta l'ambiente visibile intorno a un oggetto.",
+        "example": "La mappa ambientale avvolge il personaggio in un panorama."
+      },
+      {
+        "term": "Cubemap",
+        "definition": "Texture composta da sei facce che coprono tutte le direzioni.",
+        "example": "La cubemap fornisce i riflessi a una sfera metallica."
+      },
+      {
+        "term": "Armoniche sferiche",
+        "definition": "Rappresentazione compatta della luce ambiente mediante coefficienti sferici.",
+        "example": "Le armoniche sferiche approssimano l'illuminazione diffusa della stanza."
+      },
+      {
+        "term": "Lightmap",
+        "definition": "Texture che memorizza l'illuminazione statica calcolata in anticipo.",
+        "example": "La lightmap conserva le ombre del sole sul pavimento."
+      },
+      {
+        "term": "Mappa ombra",
+        "definition": "Texture generata dalla vista della luce per stabilire quali punti sono in ombra.",
+        "example": "La mappa ombra proietta l'ombra della sedia sul muro."
+      },
+      {
+        "term": "Mappa irradianza",
+        "definition": "Texture che memorizza la luce indiretta diffusa su una superficie.",
+        "example": "La mappa irradianza schiarisce il soffitto riflettendo il pavimento."
+      },
+      {
+        "term": "UV mapping",
+        "definition": "Proiezione delle facce 3D su un piano 2D per assegnare le texture.",
+        "example": "Srotolando una scatola si ottengono sei quadrati affiancati."
+      },
+      {
+        "term": "Isola UV",
+        "definition": "Regione separata del layout UV che corrisponde a una parte della mesh.",
+        "example": "Ogni dito della mano ha la propria isola UV."
+      },
+      {
+        "term": "Cucitura UV",
+        "definition": "Linea in cui la superficie viene tagliata per essere srotolata.",
+        "example": "La cucitura corre lungo la schiena del personaggio per nasconderla."
+      },
+      {
+        "term": "Proiezione UV",
+        "definition": "Metodo con cui la superficie 3D viene appiattita nel piano delle texture.",
+        "example": "La proiezione cilindrica appiattisce la lattina in un rettangolo."
+      },
+      {
+        "term": "Packing UV",
+        "definition": "Disposizione delle isole UV per riempire lo spazio del texture atlas.",
+        "example": "Il packing riduce gli spazi vuoti e aumenta la densità di texel."
+      },
+      {
+        "term": "Sovrapposizione UV",
+        "definition": "Condizione in cui due isole occupano la stessa area della texture.",
+        "example": "Una sovrapposizione fa comparire la stessa scritta su due parti diverse."
+      },
+      {
+        "term": "Distorzione UV",
+        "definition": "Alteramento delle proporzioni delle isole rispetto alla superficie 3D.",
+        "example": "La distorsione allunga le venature su un lato del tavolo."
+      },
+      {
+        "term": "Secondo canale UV",
+        "definition": "Insieme aggiuntivo di coordinate UV memorizzato sulla mesh.",
+        "example": "Il canale due conserva le UV della lightmap separatamente dal colore."
+      },
+      {
+        "term": "Lightmap UV",
+        "definition": "UV dedicate alla mappa di illuminazione, senza sovrapposizioni.",
+        "example": "Le lightmap UV devono avere un gutter tra le pareti."
+      },
+      {
+        "term": "UDIM",
+        "definition": "Sistema di tile UV che assegna a ogni isola una porzione di immagine dedicata.",
+        "example": "Il viso usa UDIM 1001 e il corpo UDIM 1002."
+      },
+      {
+        "term": "Atlante texture",
+        "definition": "Immagine unica che contiene le texture di più oggetti o isole.",
+        "example": "Un atlante raccoglie le texture di tutti i mobiletti di una stanza."
+      },
+      {
+        "term": "Triplanar mapping",
+        "definition": "Mescolamento di tre proiezioni planari lungo gli assi principali.",
+        "example": "La roccia usa triplanar mapping per non mostrare cuciture."
+      },
+      {
+        "term": "Box mapping",
+        "definition": "Proiezione delle texture da sei direzioni senza bisogno delle UV.",
+        "example": "Il box mapping textureggia una scatola con un solo comando."
+      },
+      {
+        "term": "Mapping cilindrico",
+        "definition": "Proiezione delle texture attorno a un asse cilindrico.",
+        "example": "Il mapping cilindrico avvolge l'etichetta attorno alla bottiglia."
+      },
+      {
+        "term": "Mapping sferico",
+        "definition": "Proiezione delle texture da un centro verso l'esterno.",
+        "example": "Il mapping sferico copre il globo senza cuciture laterali."
+      },
+      {
+        "term": "Mapping planare",
+        "definition": "Proiezione parallela a un piano, senza deformazioni prospettiche.",
+        "example": "Il mapping planare copre il pavimento con piastrelle regolari."
+      },
+      {
+        "term": "Mapping camera",
+        "definition": "Proiezione della texture dalla posizione della camera, come un proiettore.",
+        "example": "Un graffiti viene proiettato sul muro dalla vista della camera."
+      },
+      {
+        "term": "Pittura proiezione",
+        "definition": "Pittura di una texture applicando il colore come se fosse proiettato dalla vista.",
+        "example": "Si dipinge il segno sul muro guardandolo frontalmente in viewport."
+      },
+      {
+        "term": "Texture painting",
+        "definition": "Pittura diretta dei valori di una texture sulla superficie 3D.",
+        "example": "Si dipinge il rossore delle guance direttamente sul modello."
+      },
+      {
+        "term": "Baking texture",
+        "definition": "Trasferimento di dettagli da una versione densa a una texture su quella leggera.",
+        "example": "Le pieghe del tessuto vengono cotte in una mappa per il modello leggero."
+      },
+      {
+        "term": "Bake normal map",
+        "definition": "Cottura delle normali ad alta risoluzione in un'immagine.",
+        "example": "La normal map cotta conserva le pieghe sul modello leggero."
+      },
+      {
+        "term": "Bake occlusione ambientale",
+        "definition": "Cottura delle zone ombreggiate dai vicini in una texture.",
+        "example": "L'occlusione cotta scurisce gli angoli tra le gambe del tavolo."
+      },
+      {
+        "term": "Bake curvatura",
+        "definition": "Cottura di convessità e concavità in una mappa in scala di grigi.",
+        "example": "La curvatura cotta evidenzia i bordi da usare per l'usura."
+      },
+      {
+        "term": "Bake altezza",
+        "definition": "Cottura dell'informazione di rilievo in una height map.",
+        "example": "L'altezza cotta guida il parallasse sul muro."
+      },
+      {
+        "term": "Bake lightmap",
+        "definition": "Cottura dell'illuminazione statica in una texture dedicata.",
+        "example": "La luce del sole viene cotta nella lightmap del pavimento."
+      },
+      {
+        "term": "Cage di baking",
+        "definition": "Mesh di controllo che delimita la distanza di proiezione del bake.",
+        "example": "La cage evita che il rilievo della camicia coli sulla pelle."
+      },
+      {
+        "term": "Bake selezionato su attivo",
+        "definition": "Bake che proietta i dettagli dell'oggetto selezionato su quello attivo.",
+        "example": "Si cuoce la scultura ad alta risoluzione sulla base mesh leggera."
+      },
+      {
+        "term": "Spazio tangente",
+        "definition": "Sistema di riferimento locale usato per interpretare le normal map.",
+        "example": "Una normal map in spazio tangente segue la rotazione della parete."
+      },
+      {
+        "term": "Tangente",
+        "definition": "Asse locale lungo la direzione U della UV sulla superficie.",
+        "example": "La tangente orienta il canale rosso della normal map."
+      },
+      {
+        "term": "Bitangente",
+        "definition": "Asse locale lungo la direzione V, perpendicolare alla tangente.",
+        "example": "La bitangente determina il canale verde della normal map."
+      },
+      {
+        "term": "Convenzione canale verde",
+        "definition": "Scelta del segno del canale verde in una normal map, diversa tra API.",
+        "example": "Invertendo il verde, un solco appare come una cresta."
+      },
+      {
+        "term": "Normal map OpenGL",
+        "definition": "Convenzione in cui il canale verde punta verso l'alto nello spazio UV.",
+        "example": "Una normal map OpenGL usata come DirectX richiede l'inversione del verde."
+      },
+      {
+        "term": "Normal map DirectX",
+        "definition": "Convenzione con canale verde opposto a quella OpenGL.",
+        "example": "La mappa DirectX mantiene il rilievo corretto nel motore che la richiede."
+      },
+      {
+        "term": "ID materiale",
+        "definition": "Identificatore numerico che distingue zone con materiali diversi sulla mesh.",
+        "example": "L'ID materiale 2 assegna il tessuto allo schienale."
+      },
+      {
+        "term": "Attributo faccia",
+        "definition": "Valore memorizzato sulle facce, come colore o gruppo di materiale.",
+        "example": "L'attributo faccia seleziona le zone da cuocere nella normal map."
+      },
+      {
+        "term": "Istanza materiale",
+        "definition": "Materiale derivato da un altro che eredita i parametri e ne modifica alcuni.",
+        "example": "L'istanza rossa eredita la rugosità del materiale base e cambia solo il colore."
+      },
+      {
+        "term": "Materiale master",
+        "definition": "Materiale di partenza che definisce la struttura condivisa dalle istanze.",
+        "example": "Il materiale master contiene il grafo delle venature del legno."
+      },
+      {
+        "term": "Uniform shader",
+        "definition": "Valore passato allo shader che resta costante per tutti i pixel di una chiamata.",
+        "example": "Si anima l'uniform tempo per far scorrere le onde."
+      },
+      {
+        "term": "Parametro esposto",
+        "definition": "Controllo visibile all'utente che modifica un valore interno del materiale.",
+        "example": "Il parametro esposto intensità regola la luminosità del led."
+      },
+      {
+        "term": "Valore predefinito",
+        "definition": "Valore iniziale di un parametro quando non viene impostato dall'utente.",
+        "example": "Il valore predefinito di roughness è 0,5."
+      },
+      {
+        "term": "Variante materiale",
+        "definition": "Versione alternativa di un materiale per condizioni o qualità diverse.",
+        "example": "La variante mobile usa una texture più piccola della versione desktop."
+      },
+      {
+        "term": "Draw call",
+        "definition": "Comando di rendering con cui il motore disegna un gruppo di geometria con un materiale.",
+        "example": "Unire due mesh con lo stesso materiale riduce le draw call."
+      },
+      {
+        "term": "Slot materiale",
+        "definition": "Posizione nell'elenco dei materiali di un oggetto a cui è assegnato un materiale.",
+        "example": "Lo slot due contiene il tessuto della seduta."
+      },
+      {
+        "term": "Assegnazione materiale",
+        "definition": "Operazione che collega un materiale a una mesh o a parte di essa.",
+        "example": "Si assegna il metallo alle sole gambe del tavolo."
+      },
+      {
+        "term": "Slot multipli",
+        "definition": "Presenza di più materiali diversi sulla stessa mesh.",
+        "example": "La scatola usa tre slot per cartone, nastro e etichetta."
+      },
+      {
+        "term": "Compilazione shader",
+        "definition": "Traduzione del grafo del materiale in codice eseguibile dalla scheda grafica.",
+        "example": "La compilazione shader avviene al primo avvio della scena."
+      },
+      {
+        "term": "Variante shader",
+        "definition": "Versione del programma generata per una combinazione di opzioni del materiale.",
+        "example": "Una variante shader gestisce il percorso con ombre, un'altra senza."
+      },
+      {
+        "term": "Permutazione shader",
+        "definition": "Insieme di varianti generate da tutte le combinazioni delle parole chiave.",
+        "example": "Troppe permutazioni shader rallentano l'avvio del gioco."
+      },
+      {
+        "term": "Cache shader",
+        "definition": "Archivio dei programmi già compilati per evitare di ricompilarli.",
+        "example": "La cache shader riduce il tempo di caricamento della scena."
+      },
+      {
+        "term": "Profilazione shader",
+        "definition": "Analisi del costo di un materiale in termini di tempo e risorse.",
+        "example": "La profilazione shader mostra che il parallasse è il passo più costoso."
+      },
+      {
+        "term": "Costo di rendering",
+        "definition": "Tempo necessario alla scheda grafica per produrre l'immagine di un fotogramma.",
+        "example": "Il costo di rendering sale quando si attivano molte luci dinamiche."
+      },
+      {
+        "term": "Conteggio istruzioni",
+        "definition": "Numero di operazioni eseguite dallo shader per ogni pixel.",
+        "example": "Ridurre il conteggio istruzioni migliora la fluidità sui dispositivi deboli."
+      },
+      {
+        "term": "Campionamento texture",
+        "definition": "Lettura di un texel da una texture in un punto delle coordinate UV.",
+        "example": "Ogni campionamento texture aggiunge un accesso alla memoria."
+      },
+      {
+        "term": "Banda di memoria texture",
+        "definition": "Quantità di dati di texture trasferiti per secondo durante il rendering.",
+        "example": "Texture troppo grandi saturano la banda di memoria."
+      },
+      {
+        "term": "Bias mipmap",
+        "definition": "Scostamento applicato alla scelta del livello di mipmap.",
+        "example": "Un bias negativo rende la texture più nitida ma può generare sfarfallio."
+      },
+      {
+        "term": "Streaming texture",
+        "definition": "Caricamento progressivo delle texture in base alla distanza dalla camera.",
+        "example": "Lo streaming texture carica solo le immagini visibili in quel momento."
+      },
+      {
+        "term": "Texture virtuale",
+        "definition": "Sistema che campiona una texture enorme caricandone solo le parti necessarie.",
+        "example": "La texture virtuale copre un terreno esteso senza occupare tutta la memoria."
+      },
+      {
+        "term": "Array di texture",
+        "definition": "Collezione di immagini della stessa dimensione indicizzate da un numero.",
+        "example": "L'array di texture contiene le facce di tutti i personaggi."
+      },
+      {
+        "term": "Compressione BCn",
+        "definition": "Famiglia di formati compressi per texture usati dalle schede grafiche.",
+        "example": "La compressione BC7 mantiene dettagli migliori di BC1 sulle normal map."
+      },
+      {
+        "term": "Spazio colore sRGB",
+        "definition": "Spazio colore non lineare usato per le immagini destinate alla visualizzazione.",
+        "example": "Una texture sRGB viene convertita in lineare prima del calcolo della luce."
+      },
+      {
+        "term": "Spazio colore lineare",
+        "definition": "Spazio in cui i valori sono proporzionali alla luce fisica, usato per i calcoli.",
+        "example": "Le mappe di rugosità devono essere lette in spazio lineare."
+      },
+      {
+        "term": "Correzione gamma",
+        "definition": "Trasformazione che adatta i valori di luminosità tra spazio lineare e display.",
+        "example": "Senza correzione gamma, le ombre appaiono troppo scure."
+      },
+      {
+        "term": "Mappatura tonale",
+        "definition": "Conversione dei valori ad alta gamma dinamica in un intervallo visualizzabile.",
+        "example": "La mappatura tonale evita che le luci intense brucino diventando bianche."
+      },
+      {
+        "term": "Correzione colore",
+        "definition": "Regolazione finale di tono, contrasto e saturazione dell'immagine.",
+        "example": "La correzione colore raffredda le ombre della scena notturna."
+      },
+      {
+        "term": "High Dynamic Range",
+        "definition": "Intervallo di luminosità esteso che conserva dettagli nelle luci e nelle ombre.",
+        "example": "L'HDR permette di recuperare i dettagli del cielo sovraesposto."
+      },
+      {
+        "term": "Low Dynamic Range",
+        "definition": "Intervallo limitato di luminosità tipico dei formati di immagine comuni.",
+        "example": "Un file LDR perde i dettagli delle luci molto intense."
+      },
+      {
+        "term": "Profondità di bit",
+        "definition": "Numero di bit usati per memorizzare ogni canale di colore di un pixel.",
+        "example": "A 16 bit per canale le sfumature sono più fluide che a 8 bit."
+      },
+      {
+        "term": "Texture in virgola mobile",
+        "definition": "Texture che memorizza valori reali invece di interi quantizzati.",
+        "example": "Una texture in virgola mobile conserva mappe di altezza precise."
+      },
+      {
+        "term": "Anteprima materiale",
+        "definition": "Visualizzazione del materiale su una superficie campione prima dell'applicazione.",
+        "example": "L'anteprima materiale mostra il metallo su una sfera di prova."
+      },
+      {
+        "term": "Anteprima illuminazione",
+        "definition": "Modalità che mostra il materiale sotto la luce che sarà usata nella scena.",
+        "example": "L'anteprima illuminazione rivela riflessi invisibili con luce piatta."
+      },
+      {
+        "term": "Esportazione materiale",
+        "definition": "Salvataggio del materiale in un formato leggibile dall'applicazione di destinazione.",
+        "example": "L'esportazione materiale converte il grafo nodi in parametri del motore."
+      }
+    ]
+  }
+]

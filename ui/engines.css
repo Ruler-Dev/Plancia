@@ -1,0 +1,28 @@
+#engine-setup{margin-bottom:14px}
+#engine-setup .en-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
+#engine-setup h2{margin:0}
+#engine-setup h3{margin:22px 0 8px}
+#engine-setup [hidden]{display:none}
+#engine-setup .en-tabs{display:flex;flex-wrap:wrap;gap:6px}
+#engine-setup .en-tabs button[aria-pressed=true]{color:var(--accent);background:var(--accent-soft,var(--panel-2));border-color:var(--accent)}
+#engine-setup .en-versions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#engine-setup .en-notes{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px}
+#engine-setup .en-notes li{margin:3px 0}
+#engine-setup .en-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+#engine-setup .en-row>div:first-child{min-width:0}
+#engine-setup .en-row b{overflow-wrap:anywhere;font-weight:600}
+#engine-setup .en-row small{display:block;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
+#engine-setup .en-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+#engine-setup .en-row .bar{grid-column:1/-1}
+#engine-setup .en-search{display:flex;flex-wrap:wrap;gap:8px}
+#engine-setup .en-search input{flex:1 1 240px}
+#engine-setup .en-repos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#engine-setup .en-repos button{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#engine-setup .en-detail{border:1px solid var(--line);border-radius:var(--r,10px);padding:4px 14px 12px;margin-top:10px}
+#engine-setup .en-detail>p{margin:10px 0}
+#engine-setup .en-job{border:1px solid var(--line-2);border-radius:var(--r,10px);padding:12px 14px;margin-bottom:14px}
+#engine-setup .en-job pre{max-height:190px;overflow:auto;margin:8px 0 0;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+#engine-setup .en-job .bar{margin-top:9px}
+#engine-setup .en-report{margin:10px 0 0;font-size:12.5px;white-space:pre-line;overflow-wrap:anywhere}
+#engine-setup .en-report:empty{display:none}
+@media(max-width:640px){#engine-setup .en-row{grid-template-columns:1fr}#engine-setup .en-actions{justify-content:flex-start}#engine-setup .en-actions .btn{white-space:normal}}

@@ -1,0 +1,93 @@
+/* Pagina Modelli: prima il modello, poi la configurazione. Tutto sotto #view-modelli. */
+#view-modelli {
+  #presets { container-type: inline-size; }
+  #presets.none .ms-tools { display: none; }
+
+  /* Filtri */
+  .ms-tools { display: grid; gap: 12px; margin-bottom: 16px; }
+  .ms-find { display: flex; gap: 8px; }
+  .ms-find input { flex: 1; min-width: 0; min-height: 40px; padding-inline: 14px; border-radius: 8px; }
+  .ms-find select { flex: 0 1 170px; border-radius: 8px; }
+  .ms-find :is(input, select) { background: var(--rail); border-color: var(--line-2); }
+  #ms-filters { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .ms-set { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ms-set button {
+    min-height: 30px; padding: 4px 10px; border: 1px solid transparent; border-radius: 6px; background: none;
+    color: var(--muted); font-size: 13px; cursor: pointer; transition: background-color .12s, color .12s;
+  }
+  .ms-set button span { color: var(--faint); font-size: 12px; }
+  .ms-set button:hover { background: var(--panel-2); color: var(--text); }
+  .ms-set button[aria-pressed=true] { background: var(--panel-2); border-color: var(--line-2); color: var(--text); }
+  .ms-set button[data-ms=cap] { border-color: var(--line); }
+  .ms-set button[data-ms=cap][aria-pressed=true] { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+
+  #ms-note:not(:empty) { margin-bottom: 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--rail); color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  #ms-note b { color: var(--text); font-weight: 600; }
+  .ms-count { display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin-bottom: 8px; color: var(--faint); font-size: 12.5px; }
+
+  /* Un riquadro per modello, una riga per configurazione */
+  .ms-model { margin-bottom: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--rail); overflow: hidden; }
+  .ms-model.on { border-color: var(--line-2); }
+  .ms-model > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 14px 18px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .ms-model > header h3 { font: 600 16px/1.35 var(--display); letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .ms-model > header span { color: var(--faint); font-size: 12.5px; }
+  .ms-model > ul { list-style: none; margin: 0; padding: 0; }
+
+  .ms-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) 104px 76px 146px 128px; align-items: center; gap: 4px 14px; padding: 14px 18px 8px;
+    grid-template-areas: "name engine ctx state go" "about about about about about" "more more more more more";
+  }
+  .ms-row + .ms-row { border-top: 1px solid var(--line); }
+  .ms-row.active { background: var(--panel-2); box-shadow: inset 2px 0 var(--accent); }
+  .ms-name { grid-area: name; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+  .ms-name h4 { margin: 0; font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
+  .ms-row.off .ms-name h4 { color: var(--muted); }
+  .ms-cell { position: relative; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  .ms-cell:nth-of-type(2) { grid-area: engine; }
+  .ms-cell:nth-of-type(3) { grid-area: ctx; }
+  .ms-lab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ms-state { grid-area: state; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .ms-state i { flex: none; width: 8px; height: 8px; border: 1.5px solid var(--faint); border-radius: 50%; }
+  .ms-state:is(.ready, .external) { color: var(--ok); }
+  .ms-state:is(.starting, .stopping, .off) { color: var(--warn); }
+  .ms-state.failed { color: var(--bad); }
+  .ms-state:is(.ready, .external, .starting, .stopping, .failed) i { border-color: currentColor; background: currentColor; }
+  .ms-state.off i { border-color: currentColor; border-radius: 2px; }
+  .ms-go { grid-area: go; }
+  .ms-go .btn { width: 100%; padding-inline: 8px; }
+  .ms-go .btn:not(.danger, :disabled):hover { border-color: var(--accent); color: var(--accent); }
+
+  .ms-about { grid-area: about; }
+  .ms-about p { max-width: 88ch; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; text-wrap: pretty; overflow-wrap: anywhere; }
+  .ms-about p.warnline { margin-top: 6px; color: var(--warn); }
+  .ms-about p.badline { margin-top: 6px; color: var(--bad); }
+  .ms-about div { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .ms-about div:empty { display: none; }
+  .ms-tag { padding: 1px 7px; border: 1px solid var(--line-2); border-radius: 4px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .ms-tag.mine { color: var(--info); }
+
+  /* «Dettagli» e gli altri comandi stanno sulla stessa riga; aperto, occupa tutta la larghezza. */
+  .ms-more { grid-area: more; justify-self: end; align-self: start; z-index: 1; display: flex; gap: 4px; }
+  .pdet { grid-area: more; min-width: 0; border: 0; padding: 0; }
+  .pdet > summary { min-height: 28px; padding: 4px 2px; }
+  .pdet[open] { padding-bottom: 12px; }
+  .pdet h5 { margin: 16px 0 8px; font-size: 13px; font-weight: 600; }
+  .pdet > h5:first-of-type { margin-top: 10px; }
+
+  .ms-setup { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .ms-setup p { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+  @container (max-width: 660px) {
+    .ms-row {
+      grid-template-columns: auto auto minmax(0, 1fr) auto;
+      grid-template-areas: "name name name go" "engine ctx state state" "about about about about" "more more more more";
+      gap: 6px 16px;
+    }
+    .ms-go .btn { min-width: 116px; }
+  }
+  @container (max-width: 420px) {
+    .ms-find { flex-wrap: wrap; }
+    .ms-find select { flex: 1 1 100%; }
+    .ms-row { padding-inline: 14px; grid-template-areas: "name name name name" "engine ctx state state" "about about about about" "go go go go" "more more more more"; }
+  }
+}

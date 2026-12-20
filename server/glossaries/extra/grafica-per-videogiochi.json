@@ -1,0 +1,3902 @@
+[
+ {
+  "term": "N-gon",
+  "definition": "Faccia con più di quattro lati, che può creare problemi di deformazione e triangolazione in un modello da animare.",
+  "example": "Un N-gon a sei lati sulla guancia del personaggio si piega male e va ricostruito con quadrilateri."
+ },
+ {
+  "term": "Polo",
+  "definition": "Vertice in cui convergono un numero di spigoli diverso da quattro, che influenza il flusso delle linee della mesh.",
+  "example": "Il polo a cinque spigoli viene spostato su una zona rigida del volto, dove non deforma."
+ },
+ {
+  "term": "Edge loop",
+  "definition": "Sequenza continua di spigoli che gira attorno a una forma, usata per guidare deformazioni e dettagli.",
+  "example": "Un edge loop attorno alla bocca permette alle labbra di aprirsi senza strappi."
+ },
+ {
+  "term": "Edge ring",
+  "definition": "Serie di spigoli paralleli che attraversano una fila di facce e si selezionano insieme.",
+  "example": "Selezionando l'edge ring del cilindro si aggiungono tagli a distanza regolare."
+ },
+ {
+  "term": "Loop di supporto",
+  "definition": "Edge loop aggiunto vicino a uno spigolo per mantenerne la durezza dopo la suddivisione.",
+  "example": "Due loop ravvicinati ai bordi del cubo lo mantengono squadrato quando si attiva la suddivisione."
+ },
+ {
+  "term": "Bevel",
+  "definition": "Smusso con ampiezza e segmenti regolabili, usato per ammorbidire gli spigoli di superfici dure.",
+  "example": "Il bevel con tre segmenti rende i bordi della cassa credibili anche da vicino."
+ },
+ {
+  "term": "Catmull-Clark",
+  "definition": "Algoritmo di suddivisione che trasforma una mesh grossolana in una superficie liscia di quadrilateri.",
+  "example": "La mesh del volto, con poche facce, diventa liscia applicando due livelli di Catmull-Clark."
+ },
+ {
+  "term": "Geometria non manifold",
+  "definition": "Mesh con configurazioni impossibili in un solido reale, come spigoli condivisi da più di due facce.",
+  "example": "Due cubi uniti per uno spigolo creano una geometria non manifold che causa errori di stampa e boolean."
+ },
+ {
+  "term": "Mesh a tenuta stagna",
+  "definition": "Mesh senza buchi né spigoli aperti, che racchiude completamente un volume.",
+  "example": "Per essere stampata in 3D, la statua deve essere una mesh a tenuta stagna."
+ },
+ {
+  "term": "Normali invertite",
+  "definition": "Facce con normale rivolta verso l'interno, che appaiono scure o scompaiono a causa del culling.",
+  "example": "La parete sembra sparire perché le sue normali guardano verso la stanza sbagliata."
+ },
+ {
+  "term": "Geometria a doppia faccia",
+  "definition": "Superficie visibile da entrambi i lati, usata per foglie, tessuti e oggetti sottili.",
+  "example": "Il drappo è un singolo piano con materiale a doppia faccia, visibile da davanti e da dietro."
+ },
+ {
+  "term": "Loop cut",
+  "definition": "Strumento che inserisce un nuovo edge loop attraverso una fila di facce.",
+  "example": "Con un loop cut l'artista aggiunge un anello al centro del braccio per piegarlo meglio."
+ },
+ {
+  "term": "Knife",
+  "definition": "Strumento di modellazione che taglia liberamente le facce lungo linee tracciate dall'utente.",
+  "example": "Con il knife l'artista incide una linea diagonale sulla placca per ricavare una rientranza."
+ },
+ {
+  "term": "Weld dei vertici",
+  "definition": "Fusione di vertici vicini in un unico punto, usata per chiudere buchi e semplificare.",
+  "example": "Dopo l'importazione, si saldano i vertici entro un millimetro per eliminare le fessure."
+ },
+ {
+  "term": "Flusso degli spigoli",
+  "definition": "Andamento degli edge loop sulla mesh, che segue forma e deformazione del modello.",
+  "example": "Il flusso intorno al ginocchio segue la piega, permettendo una buona flessione."
+ },
+ {
+  "term": "NURBS",
+  "definition": "Superfici definite da curve matematiche e punti di controllo, comuni nella modellazione industriale.",
+  "example": "La carrozzeria è modellata in NURBS per ottenere curve perfettamente lisce."
+ },
+ {
+  "term": "Spline",
+  "definition": "Curva definita da punti di controllo, usata per percorsi, estrusioni e modellazione di forme.",
+  "example": "Il cavo è una spline estrusa lungo cui si genera la sezione circolare."
+ },
+ {
+  "term": "Deformatore a reticolo",
+  "definition": "Gabbia di punti di controllo che, spostata, deforma l'oggetto contenuto.",
+  "example": "Con il lattice, l'artista incurva l'intera spada senza toccarne i vertici."
+ },
+ {
+  "term": "Modifica proporzionale",
+  "definition": "Spostamento di una selezione che influenza gradualmente i vertici vicini.",
+  "example": "Trascinando un vertice del terreno con modifica proporzionale, si ottiene una collina morbida."
+ },
+ {
+  "term": "Modificatore speculare",
+  "definition": "Modificatore che duplica una metà del modello riflettendola, per lavorare in modo simmetrico.",
+  "example": "L'artista modella solo metà viso e il modificatore specchia l'altra."
+ },
+ {
+  "term": "Modificatore di serie",
+  "definition": "Modificatore che replica un oggetto più volte con una distanza o una trasformazione fissa.",
+  "example": "Il modificatore array crea cento pali di una recinzione partendo da uno."
+ },
+ {
+  "term": "Kitbashing",
+  "definition": "Assemblaggio di un nuovo modello usando parti di altri modelli già pronti.",
+  "example": "L'artista costruisce un veicolo spaziale con pezzi di motori, pannelli e antenne di una libreria."
+ },
+ {
+  "term": "Greebles",
+  "definition": "Piccoli elementi aggiunti a una superficie dura, come tubi e pannelli, per suggerire complessità.",
+  "example": "I greebles sul fianco della nave danno scala e un aspetto tecnologico."
+ },
+ {
+  "term": "Linee di pannello",
+  "definition": "Incisioni sottili sulla superficie di un oggetto meccanico che indicano giunti e sportelli.",
+  "example": "Le linee di pannello rendono l'armatura più credibile e spezzano le grandi superfici lisce."
+ },
+ {
+  "term": "Sculpting dinamico",
+  "definition": "Scultura in cui la mesh si ridistribuisce automaticamente mentre si lavora, aggiungendo poligoni dove servono.",
+  "example": "Con la topologia dinamica l'artista allunga un naso senza deformare la densità dei poligoni."
+ },
+ {
+  "term": "Rimesh voxel",
+  "definition": "Ricostruzione di una mesh a partire da una griglia di voxel, che produce una topologia uniforme.",
+  "example": "Prima di scolpire i dettagli, si applica un voxel remesh per ottenere poligoni omogenei."
+ },
+ {
+  "term": "Rimesh a quadrilateri",
+  "definition": "Algoritmo che converte una mesh irregolare in una a quadrilateri ordinati.",
+  "example": "Il quad remesh ricostruisce il busto scolpito con una topologia pulita e regolare."
+ },
+ {
+  "term": "Multirisoluzione",
+  "definition": "Struttura che permette di scolpire a più livelli di suddivisione, tornando a livelli più bassi per modifiche generali.",
+  "example": "L'artista modifica la forma a livello 1 e i dettagli del livello 5 si adattano."
+ },
+ {
+  "term": "Pennello di clay",
+  "definition": "Pennello di scultura che accumula materiale come argilla, dando forme piene.",
+  "example": "Con il clay buildup si costruiscono i muscoli del busto a strati."
+ },
+ {
+  "term": "Pennello alfa",
+  "definition": "Pennello che usa un'immagine in scala di grigi per imprimere una forma o texture sulla superficie.",
+  "example": "L'alpha di una pelle di rettile viene stampata sul braccio per creare scaglie."
+ },
+ {
+  "term": "Maschera di scultura",
+  "definition": "Selezione che protegge parti della mesh dalle modifiche o isola aree da lavorare.",
+  "example": "L'artista maschera il volto per spostare solo la nuca."
+ },
+ {
+  "term": "Poligruppo",
+  "definition": "Insieme di facce raggruppate con un identificatore, usato per selezionare o isolare parti.",
+  "example": "Ogni parte dell'armatura ha un poligruppo diverso per mascherarla rapidamente."
+ },
+ {
+  "term": "Sottostrumento",
+  "definition": "Parte separata di un modello scolpito, gestibile e modificabile in modo indipendente.",
+  "example": "La cintura è un sottostrumento a parte, con la sua mesh e la sua risoluzione."
+ },
+ {
+  "term": "Modellazione parametrica",
+  "definition": "Costruzione di forme tramite parametri e operazioni che si possono modificare dopo, senza rifare il lavoro.",
+  "example": "Cambiando il numero di gradini dalla finestra dei parametri, la scala si aggiorna."
+ },
+ {
+  "term": "Modellazione procedurale",
+  "definition": "Creazione di geometria tramite regole e grafi di nodi, rigenerabile al variare degli input.",
+  "example": "Un grafo genera edifici con altezza, finestre e tetto variabili."
+ },
+ {
+  "term": "Fotogrammetria",
+  "definition": "Ricostruzione di un modello 3D partendo da molte fotografie dello stesso oggetto da angolazioni diverse.",
+  "example": "L'artista scatta duecento foto a una roccia e le trasforma in un modello texturizzato."
+ },
+ {
+  "term": "Scansione laser",
+  "definition": "Acquisizione della forma di un oggetto reale tramite sensori che misurano le distanze.",
+  "example": "La statua viene scansionata con un laser e produce una nuvola di punti."
+ },
+ {
+  "term": "Nuvola di punti",
+  "definition": "Insieme di punti nello spazio 3D ottenuti da scansioni, privi di superfici.",
+  "example": "La stanza scansionata è una nuvola di milioni di punti da convertire in mesh."
+ },
+ {
+  "term": "Pulizia della scansione",
+  "definition": "Operazione di eliminare rumore, buchi e dettagli superflui da un modello ottenuto da scansione.",
+  "example": "La scansione viene ripulita, ritopologizzata e riportata a un budget di poligoni utilizzabile."
+ },
+ {
+  "term": "Voxel",
+  "definition": "Elemento di volume, equivalente 3D di un pixel, usato per rappresentare o modificare forme.",
+  "example": "La scultura è composta da piccoli cubi, ciascuno con un colore e una posizione."
+ },
+ {
+  "term": "Marching cubes",
+  "definition": "Algoritmo che ricava una superficie poligonale da dati volumetrici.",
+  "example": "Il terreno scavabile è ricavato da una griglia di densità con il marching cubes."
+ },
+ {
+  "term": "Campo di distanza con segno",
+  "definition": "Funzione che per ogni punto restituisce la distanza dalla superficie più vicina, con segno positivo fuori e negativo dentro.",
+  "example": "Lo shader disegna una forma di pietra usando un campo di distanza con segno."
+ },
+ {
+  "term": "Metaball",
+  "definition": "Forme sferiche che si fondono tra loro quando si avvicinano, creando superfici organiche.",
+  "example": "Due gocce di liquido si uniscono in un'unica forma grazie alle metaball."
+ },
+ {
+  "term": "Geometria istanziata",
+  "definition": "Copie di una stessa mesh condivise in memoria, ciascuna con una propria trasformazione.",
+  "example": "Mille sassi del terreno sono istanze di cinque mesh."
+ },
+ {
+  "term": "Cage",
+  "definition": "Versione semplificata di una mesh usata per guidare una suddivisione o una deformazione.",
+  "example": "La gabbia di cento poligoni controlla la forma dell'armatura da migliaia di poligoni."
+ },
+ {
+  "term": "Superficie di Bézier",
+  "definition": "Superficie definita da una griglia di punti di controllo di tipo Bézier, liscia e modificabile con pochi punti.",
+  "example": "La carlinga dell'aereo è una superficie di Bézier controllata da dodici punti."
+ },
+ {
+  "term": "Floater",
+  "definition": "Piccole parti di geometria applicate sopra una superficie senza esserne parte, usate per dettagli a basso costo.",
+  "example": "Bulloni e rivetti sono mesh separate posate sulla placca di metallo."
+ },
+ {
+  "term": "Triangoli sliver",
+  "definition": "Triangoli molto allungati che causano artefatti di interpolazione e inefficienza.",
+  "example": "La mesh ha triangoli sottili sul bordo del pavimento, che provocano sfarfallii."
+ },
+ {
+  "term": "Freeze delle trasformazioni",
+  "definition": "Operazione che applica scala, rotazione e posizione alla geometria, azzerando i valori dell'oggetto.",
+  "example": "Prima dell'esportazione, l'artista applica la scala per evitare un modello ingrandito nel motore."
+ },
+ {
+  "term": "Construction history",
+  "definition": "Registro delle operazioni di modellazione che permette di modificarle in seguito.",
+  "example": "Cambiando l'altezza del primo cilindro, tutta la costruzione si aggiorna."
+ },
+ {
+  "term": "Isola UV",
+  "definition": "Gruppo di facce connesse nello spazio UV, separato dagli altri gruppi da cuciture.",
+  "example": "Il braccio è un'isola UV distinta dal busto e si dispone liberamente nell'atlante."
+ },
+ {
+  "term": "Padding UV",
+  "definition": "Margine lasciato tra le isole UV, riempito con il colore dei bordi per evitare sbavature dalla compressione e dai mipmap.",
+  "example": "Con soli due pixel di padding, a distanza compare una linea scura tra le isole."
+ },
+ {
+  "term": "Dilatazione dei bordi",
+  "definition": "Estensione del colore delle isole oltre il loro contorno nella texture, che evita aloni sulle cuciture.",
+  "example": "Dopo il bake, un passaggio di dilatazione riempie i pixel vuoti attorno a ogni isola."
+ },
+ {
+  "term": "UDIM",
+  "definition": "Sistema che distribuisce le UV in più tessere numerate, ciascuna con una propria texture, per modelli molto dettagliati.",
+  "example": "Il volto del personaggio eroe usa quattro tessere UDIM, da 1001 a 1004."
+ },
+ {
+  "term": "UV specchiate",
+  "definition": "Tecnica che dispone sulla stessa area UV due parti simmetriche, per risparmiare spazio di texture.",
+  "example": "Le due ruote dell'auto condividono le stesse UV e dimezzano lo spazio usato."
+ },
+ {
+  "term": "Texture a scacchiera",
+  "definition": "Texture di controllo con quadrati alternati, che rivela distorsioni e densità non uniformi nelle UV.",
+  "example": "Applicando la scacchiera, l'artista vede quadrati stirati sul cappello e ricalcola le UV."
+ },
+ {
+  "term": "Canale UV",
+  "definition": "Insieme di coordinate di texture associate a una mesh, che può essere più di uno.",
+  "example": "Il canale 0 serve per i colori, il canale 1 per la lightmap."
+ },
+ {
+  "term": "Cottura dei dettagli",
+  "definition": "Trasferimento in texture di informazioni da un modello ad alto dettaglio a uno semplice.",
+  "example": "Dal modello scolpito si cuociono normali e occlusione sul modello leggero."
+ },
+ {
+  "term": "Gabbia di cottura",
+  "definition": "Mesh leggermente espansa che definisce da dove partono i raggi durante la cottura dei dettagli.",
+  "example": "Una gabbia troppo piccola fa mancare i dettagli, una troppo grande ne produce di errati."
+ },
+ {
+  "term": "Distanza dei raggi",
+  "definition": "Parametro che fissa quanto lontano si cercano i dettagli del modello alto durante il bake.",
+  "example": "Con la distanza dei raggi troppo breve, parti della scultura non vengono catturate."
+ },
+ {
+  "term": "Mappa di curvatura",
+  "definition": "Texture che indica dove la superficie è convessa o concava, usata per usura e bordi.",
+  "example": "La mappa di curvatura evidenzia gli spigoli per fare comparire graffi dove il metallo si consuma."
+ },
+ {
+  "term": "Mappa di posizione",
+  "definition": "Texture che memorizza le coordinate di ogni punto della superficie, usata per effetti procedurali.",
+  "example": "La mappa di posizione fornisce l'altezza di ogni pixel per creare un gradiente di sporco dal basso."
+ },
+ {
+  "term": "Mappa di spessore",
+  "definition": "Texture che indica quanto è spesso un oggetto in ogni punto, usata per la luce che lo attraversa.",
+  "example": "Le orecchie del personaggio ricevono luce rosata dove la mappa di spessore è bassa."
+ },
+ {
+  "term": "Normal map nello spazio tangente",
+  "definition": "Normal map relativa alla superficie, riutilizzabile su modelli deformati o ripetuti.",
+  "example": "La mappa nello spazio tangente funziona sul personaggio anche quando si muove."
+ },
+ {
+  "term": "Normal map nello spazio oggetto",
+  "definition": "Normal map con direzioni assolute rispetto all'oggetto, adatta a modelli rigidi ma non deformabili.",
+  "example": "La roccia statica usa una mappa nello spazio oggetto, con colori più variati."
+ },
+ {
+  "term": "Canale verde invertito",
+  "definition": "Differenza tra convenzioni di normal map, per cui il canale verde indica su o giù a seconda del motore.",
+  "example": "Importata da un altro software, la normal map appare con rilievi invertiti finché non si inverte il verde."
+ },
+ {
+  "term": "MikkTSpace",
+  "definition": "Standard per calcolare tangenti e bitangenti, che garantisce coerenza della normal map tra software diversi.",
+  "example": "Il bake e il motore usano MikkTSpace, quindi i rilievi risultano uguali."
+ },
+ {
+  "term": "Normal map di dettaglio",
+  "definition": "Seconda normal map ripetuta a scala piccola sopra quella principale, per aggiungere grana ravvicinata.",
+  "example": "La pelle mostra pori grazie a una normal map di dettaglio ripetuta sul viso."
+ },
+ {
+  "term": "Variazione macro",
+  "definition": "Modulazione di grande scala che spezza la ripetizione evidente di una texture.",
+  "example": "Una maschera di sporco a bassa frequenza rende irregolare il prato ripetuto."
+ },
+ {
+  "term": "Texture senza giunture",
+  "definition": "Texture progettata in modo che i bordi opposti combacino, permettendo ripetizioni senza linee visibili.",
+  "example": "Il muro di mattoni si ripete all'infinito senza interruzioni."
+ },
+ {
+  "term": "Mappatura triplanare",
+  "definition": "Proiezione di una texture sui tre assi, che evita stiramenti su forme senza UV.",
+  "example": "La roccia scolpita è texturizzata in modo triplanare e non ha cuciture."
+ },
+ {
+  "term": "Tiling stocastico",
+  "definition": "Tecnica che ruota o sposta casualmente porzioni di texture per eliminare la ripetizione visibile.",
+  "example": "Sul terreno le chiazze erbose non si ripetono grazie al tiling stocastico."
+ },
+ {
+  "term": "Splat map",
+  "definition": "Texture i cui canali indicano la presenza di materiali diversi, usata per miscelarli sul terreno.",
+  "example": "Il canale rosso dello splat map indica dove compare la sabbia, il verde dove compare l'erba."
+ },
+ {
+  "term": "Colore dei vertici",
+  "definition": "Colore memorizzato su ogni vertice, usato per maschere, variazioni o miscele di materiali.",
+  "example": "Il colore dei vertici decide dove la muffa appare sulla parete."
+ },
+ {
+  "term": "Mappa degli ID",
+  "definition": "Texture che assegna colori distinti a regioni diverse, usata per selezionarle nel texturing.",
+  "example": "Con la mappa ID l'artista sceglie in un clic tutta la cintura."
+ },
+ {
+  "term": "Mappa ORM",
+  "definition": "Texture con occlusione, rugosità e metallico impacchettati nei canali rosso, verde e blu.",
+  "example": "Una sola texture ORM sostituisce tre mappe separate."
+ },
+ {
+  "term": "Flusso di lavoro metallico-rugoso",
+  "definition": "Modello di materiale in cui colore base, metallico e rugosità definiscono l'aspetto.",
+  "example": "Il materiale è definito da colore base, metallico a 1 e rugosità a 0,3."
+ },
+ {
+  "term": "Flusso di lavoro con speculare",
+  "definition": "Modello di materiale in cui un colore speculare e una glossiness descrivono i riflessi.",
+  "example": "Nel flusso speculare, la mappa del colore dei riflessi indica la tinta del metallo."
+ },
+ {
+  "term": "Dispersione sotto la superficie",
+  "definition": "Fenomeno per cui la luce penetra in un materiale e riemerge diffusa, come in pelle e cera.",
+  "example": "Le orecchie traslucide mostrano un alone arancione grazie alla dispersione."
+ },
+ {
+  "term": "Clear coat",
+  "definition": "Livello trasparente e riflettente sopra un materiale, come la vernice di un'auto.",
+  "example": "La macchina ha un colore opaco sotto e un strato lucido che riflette il cielo."
+ },
+ {
+  "term": "Sheen",
+  "definition": "Effetto di riflesso morbido ai bordi di tessuti come velluto, dovuto alle fibre.",
+  "example": "Il velluto del divano ha una lucentezza chiara ai bordi."
+ },
+ {
+  "term": "Anisotropia",
+  "definition": "Proprietà per cui i riflessi si allungano in una direzione, tipica di metallo spazzolato e capelli.",
+  "example": "La pentola con superficie spazzolata mostra un riflesso allungato."
+ },
+ {
+  "term": "Iridescenza",
+  "definition": "Effetto per cui il colore cambia con l'angolo di vista, come nelle bolle di sapone.",
+  "example": "Le ali dell'insetto passano da verde a viola mentre la camera si sposta."
+ },
+ {
+  "term": "Trasmissione",
+  "definition": "Proprietà per cui la luce attraversa un materiale, come vetro o liquidi.",
+  "example": "Il vetro lascia vedere la stanza dietro con una leggera sfocatura."
+ },
+ {
+  "term": "Indice di rifrazione",
+  "definition": "Valore che indica di quanto la luce si piega entrando in un materiale trasparente.",
+  "example": "L'acqua ha indice 1,33 e il vetro circa 1,5."
+ },
+ {
+  "term": "Mappatura di parallasse",
+  "definition": "Tecnica che sposta le coordinate della texture in base all'angolo di vista, simulando profondità.",
+  "example": "Il pavimento di ciottoli sembra tridimensionale vedendolo di sbieco."
+ },
+ {
+  "term": "Occlusione per parallasse",
+  "definition": "Variante più accurata che simula profondità con occlusioni tra i rilievi.",
+  "example": "Le fessure fra i mattoni nascondono parti dei mattoni vicini."
+ },
+ {
+  "term": "Mappa di spostamento",
+  "definition": "Texture di altezza che sposta realmente i vertici di una mesh suddivisa.",
+  "example": "Con lo spostamento, le dune acquistano rilievo anche sul profilo."
+ },
+ {
+  "term": "Spostamento vettoriale",
+  "definition": "Mappa che sposta i vertici in tutte le direzioni, non solo lungo la normale.",
+  "example": "Con lo spostamento vettoriale si ottengono sporgenze e sottosquadri."
+ },
+ {
+  "term": "Mappa di rilievo",
+  "definition": "Texture in scala di grigi che simula piccoli rilievi modificando la luce, senza cambiare la forma.",
+  "example": "La grana del cuoio è una mappa di rilievo applicata sul divano."
+ },
+ {
+  "term": "Mappa di dettaglio",
+  "definition": "Texture ripetuta in piccola scala sopra il materiale per aggiungere grana da vicino.",
+  "example": "Avvicinandosi alla roccia compaiono fessure della mappa di dettaglio."
+ },
+ {
+  "term": "Materiale a strati",
+  "definition": "Materiale composto da più livelli sovrapposti, ciascuno con la propria maschera.",
+  "example": "Il muro ha strati di intonaco, mattoni, muschio e graffiti, combinabili."
+ },
+ {
+  "term": "Mescolanza per altezza",
+  "definition": "Miscela di due materiali in cui la transizione segue le altezze dei rilievi anziché una dissolvenza lineare.",
+  "example": "La sabbia riempie le fessure del selciato prima di coprire le pietre."
+ },
+ {
+  "term": "Usura procedurale",
+  "definition": "Effetto che genera graffi e consumo di vernice sui bordi in base alla geometria.",
+  "example": "Gli spigoli dell'armatura mostrano il metallo sotto la vernice, grazie all'usura."
+ },
+ {
+  "term": "Mappa di sporco",
+  "definition": "Texture che indica dove si accumulano polvere e sporco, spesso in cavità e basi.",
+  "example": "La mappa mostra sporco denso ai piedi del muro e meno in alto."
+ },
+ {
+  "term": "Texture grunge",
+  "definition": "Texture a macchie e imperfezioni usata come maschera per rovinare o variare un materiale.",
+  "example": "Una maschera grunge rompe l'uniformità della vernice sull'auto."
+ },
+ {
+  "term": "Materiale intelligente",
+  "definition": "Materiale che si adatta automaticamente alla geometria usando mappe baked come curvatura e occlusione.",
+  "example": "Applicando il materiale intelligente Ferro arrugginito, la ruggine appare dove si accumula l'umidità."
+ },
+ {
+  "term": "Pittura per proiezione",
+  "definition": "Tecnica di dipingere proiettando una texture da una vista sulla superficie del modello.",
+  "example": "La scritta viene proiettata sulla porta e dipinta con precisione."
+ },
+ {
+  "term": "Rampa di colore",
+  "definition": "Gradiente che associa valori di una mappa a colori, usato per colorare maschere.",
+  "example": "Una rampa di colore trasforma una mappa di altezza in una scala da blu a rosso."
+ },
+ {
+  "term": "Maschera procedurale",
+  "definition": "Maschera generata da regole e nodi, non dipinta a mano.",
+  "example": "La maschera procedurale seleziona solo le parti rivolte verso l'alto."
+ },
+ {
+  "term": "Maschera dei colori di squadra",
+  "definition": "Tecnica che usa una maschera per sostituire colori di una texture con quelli del team.",
+  "example": "La maschera isola le placche dell'armatura, che diventano blu o rosse secondo la squadra."
+ },
+ {
+  "term": "Hue shift",
+  "definition": "Variazione di tonalità applicata alla texture tramite shader per ottenere più versioni dello stesso asset.",
+  "example": "Lo stesso mantello esiste in verde, viola e rosso senza texture aggiuntive."
+ },
+ {
+  "term": "Hand-painted",
+  "definition": "Stile in cui le texture sono dipinte con aspetto pittorico e luci e ombre inclusi.",
+  "example": "Le casse in stile dipinto a mano mostrano pennellate e ombre disegnate."
+ },
+ {
+  "term": "Lumen",
+  "definition": "Unità di misura del flusso luminoso totale emesso da una sorgente.",
+  "example": "Una lampadina da 800 lumen illumina una stanza piccola, un faro da 20.000 lumen un parcheggio."
+ },
+ {
+  "term": "Lux",
+  "definition": "Unità che misura quanta luce arriva su una superficie, in lumen per metro quadrato.",
+  "example": "Una scrivania ben illuminata riceve circa 500 lux."
+ },
+ {
+  "term": "Candela",
+  "definition": "Unità di intensità luminosa di una sorgente in una data direzione.",
+  "example": "La torcia concentra il fascio e raggiunge un'intensità di 2000 candele."
+ },
+ {
+  "term": "Nit",
+  "definition": "Unità di luminanza, in candele per metro quadrato, usata per descrivere la luminosità degli schermi.",
+  "example": "Un display HDR può raggiungere picchi di 1000 nit."
+ },
+ {
+  "term": "Valore di esposizione",
+  "definition": "Numero che combina apertura, tempo di posa e sensibilità per indicare quanta luce riceve il sensore.",
+  "example": "La scena soleggiata ha un valore di esposizione intorno a 15."
+ },
+ {
+  "term": "Apertura del diaframma",
+  "definition": "Dimensione del foro attraverso cui passa la luce in un obiettivo, che regola luminosità e profondità di campo.",
+  "example": "Un diaframma ampio sfoca fortemente lo sfondo del ritratto."
+ },
+ {
+  "term": "Tempo di posa",
+  "definition": "Durata per cui il sensore o la pellicola ricevono luce, che influenza luminosità e sfocatura da movimento.",
+  "example": "Un tempo di un cinquantesimo di secondo lascia scie dietro il corridore."
+ },
+ {
+  "term": "Sensibilità ISO",
+  "definition": "Impostazione che amplifica il segnale del sensore, aumentando luminosità e rumore.",
+  "example": "Con ISO alto, l'immagine buia si illumina ma compare grana."
+ },
+ {
+  "term": "Profondità di campo",
+  "definition": "Distanza entro cui gli oggetti appaiono nitidi in un'immagine.",
+  "example": "Il personaggio a fuoco ha lo sfondo sfocato per via della profondità di campo ridotta."
+ },
+ {
+  "term": "Bokeh",
+  "definition": "Aspetto delle zone sfocate di un'immagine, in particolare delle luci puntiformi trasformate in dischi.",
+  "example": "Le luci della città sullo sfondo diventano cerchi morbidi."
+ },
+ {
+  "term": "Cerchio di confusione",
+  "definition": "Disco in cui si trasforma un punto sfocato, la cui dimensione stabilisce se un oggetto appare nitido.",
+  "example": "Il cerchio di confusione cresce con la distanza dal piano di messa a fuoco."
+ },
+ {
+  "term": "Sfocatura da movimento",
+  "definition": "Scia prodotta da oggetti o camera in movimento durante il tempo di esposizione.",
+  "example": "La ruota in rotazione appare sfocata mentre il corpo dell'auto resta nitido."
+ },
+ {
+  "term": "Lens flare",
+  "definition": "Aloni e cerchi luminosi causati dalla luce che rimbalza tra le lenti di una camera.",
+  "example": "Guardando il sole, compaiono cerchi di luce lungo la diagonale dello schermo."
+ },
+ {
+  "term": "Aberrazione cromatica",
+  "definition": "Frange colorate ai bordi degli oggetti, dovute alla diversa rifrazione dei colori nelle lenti.",
+  "example": "Ai bordi dello schermo compaiono lievi frange rosse e blu."
+ },
+ {
+  "term": "Vignettatura",
+  "definition": "Scurimento dei bordi dell'immagine rispetto al centro.",
+  "example": "La vignettatura concentra l'attenzione sul volto dell'eroe."
+ },
+ {
+  "term": "Grana della pellicola",
+  "definition": "Rumore visivo che imita la struttura della pellicola, aggiunto per dare un aspetto cinematografico.",
+  "example": "Un leggero velo di grana dà calore alle scene notturne."
+ },
+ {
+  "term": "Distorsione dell'obiettivo",
+  "definition": "Deformazione delle linee dritte vicino ai bordi, tipica dei grandangoli.",
+  "example": "Con il grandangolo le pareti ai bordi sembrano incurvarsi."
+ },
+ {
+  "term": "Correzione cromatica",
+  "definition": "Regolazione di colore, contrasto e saturazione dell'immagine finale per ottenere un aspetto voluto.",
+  "example": "La scena del deserto viene portata verso toni caldi e saturi."
+ },
+ {
+  "term": "Curva tonale",
+  "definition": "Funzione che mappa la luminosità reale della scena nella luminosità visualizzata, determinando contrasto e dettagli.",
+  "example": "Una curva a S dà contrasto più forte alle ombre e alle luci."
+ },
+ {
+  "term": "Tonemapping filmico",
+  "definition": "Algoritmo che comprime l'intervallo di luminosità con una resa simile a quella della pellicola.",
+  "example": "Il tonemapping filmico conserva i dettagli nelle nuvole molto luminose."
+ },
+ {
+  "term": "ACES",
+  "definition": "Sistema di gestione del colore usato nel cinema e nei giochi, con un percorso di trasformazione standard.",
+  "example": "Il motore usa ACES per ottenere una resa coerente tra schermi diversi."
+ },
+ {
+  "term": "Operatore di Reinhard",
+  "definition": "Funzione semplice di tonemapping che comprime i valori luminosi in modo graduale.",
+  "example": "Con Reinhard, i valori molto alti si avvicinano senza saturare bruscamente."
+ },
+ {
+  "term": "Correzione gamma",
+  "definition": "Trasformazione non lineare applicata ai valori di colore per adattarli alla percezione umana e agli schermi.",
+  "example": "Un'immagine non corretta appare troppo scura o slavata."
+ },
+ {
+  "term": "Flusso di lavoro lineare",
+  "definition": "Calcolo di illuminazione in spazio lineare, con conversione solo in fase di visualizzazione.",
+  "example": "Le luci sono sommate in spazio lineare e poi convertite in sRGB."
+ },
+ {
+  "term": "sRGB",
+  "definition": "Spazio colore standard per monitor e web, con gamma approssimata di 2,2.",
+  "example": "Le texture di colore vanno marcate come sRGB, mentre quelle dei dati restano lineari."
+ },
+ {
+  "term": "Rec. 709",
+  "definition": "Standard per televisione ad alta definizione, con una gamma di colori simile a sRGB.",
+  "example": "Il filmato è codificato in Rec. 709 per le televisioni normali."
+ },
+ {
+  "term": "Rec. 2020",
+  "definition": "Spazio colore molto ampio usato in televisione ad altissima definizione e HDR.",
+  "example": "Il video HDR usa Rec. 2020 per colori più saturi."
+ },
+ {
+  "term": "Gamma di colori",
+  "definition": "Insieme dei colori che uno spazio colore o un dispositivo può rappresentare.",
+  "example": "Il monitor wide gamut mostra verdi più intensi di quello standard."
+ },
+ {
+  "term": "Punto bianco",
+  "definition": "Colore considerato bianco in uno spazio colore, che definisce la dominante generale.",
+  "example": "Il punto bianco D65 corrisponde alla luce diurna media."
+ },
+ {
+  "term": "Temperatura di colore",
+  "definition": "Misura in kelvin del colore di una luce, da calde tonalità arancioni a fredde tonalità azzurre.",
+  "example": "Il tramonto ha 3000 K, il cielo coperto 7000 K."
+ },
+ {
+  "term": "Luce di rimbalzo",
+  "definition": "Luce che si riflette sulle superfici e illumina indirettamente altre zone.",
+  "example": "Il pavimento rosso tinge di rosa la parete bianca vicina."
+ },
+ {
+  "term": "Light leaking",
+  "definition": "Perdita di illuminazione o ombra che compare dove non dovrebbe, dovuta a problemi di bake o ombre.",
+  "example": "Un raggio di luce passa sotto il muro per via di una filtrazione."
+ },
+ {
+  "term": "Cottura delle luci",
+  "definition": "Precalcolo dell'illuminazione in texture, che risparmia calcoli a runtime ma non è modificabile.",
+  "example": "Le luci della stanza sono cotte in lightmap e non cambiano durante il gioco."
+ },
+ {
+  "term": "Radiosity",
+  "definition": "Metodo di illuminazione globale che calcola la luce diffusa scambiata tra le superfici.",
+  "example": "Il bagliore del pavimento che schiarisce il soffitto è calcolato con radiosity."
+ },
+ {
+  "term": "Path tracing",
+  "definition": "Tecnica di rendering che segue molti percorsi casuali della luce, producendo immagini fisicamente accurate ma costose.",
+  "example": "Il rendering notturno con path tracing mostra riflessi e ombre coerenti."
+ },
+ {
+  "term": "Mappatura dei fotoni",
+  "definition": "Metodo di illuminazione che lancia fotoni dalle luci e li memorizza per calcolare luce indiretta e caustiche.",
+  "example": "Il riflesso dell'acqua sulla parete è stimato con la mappatura dei fotoni."
+ },
+ {
+  "term": "Voxel GI",
+  "definition": "Metodo che approssima la luce indiretta usando una griglia di voxel della scena.",
+  "example": "La stanza riceve rimbalzi di luce dalla griglia a bassa risoluzione."
+ },
+ {
+  "term": "Illuminazione a sonde",
+  "definition": "Metodo che campiona la luce in punti sparsi e la interpola sugli oggetti dinamici.",
+  "example": "Il personaggio che entra in un tunnel si scurisce grazie alle sonde."
+ },
+ {
+  "term": "Armoniche sferiche",
+  "definition": "Rappresentazione compatta di una funzione sulla sfera, usata per codificare l'illuminazione ambientale.",
+  "example": "Ogni sonda memorizza nove coefficienti di armoniche sferiche."
+ },
+ {
+  "term": "Ambient cube",
+  "definition": "Rappresentazione dell'illuminazione ambientale con sei colori, uno per direzione.",
+  "example": "Le particelle usano un ambient cube per ricevere luce a basso costo."
+ },
+ {
+  "term": "Sonda di riflessione",
+  "definition": "Punto che cattura l'ambiente circostante in una cubemap, usata per i riflessi di oggetti vicini.",
+  "example": "La sonda nel corridoio fornisce i riflessi al pavimento lucido."
+ },
+ {
+  "term": "Proiezione a scatola",
+  "definition": "Correzione che adatta la cubemap alla forma di una stanza, per riflessi più coerenti.",
+  "example": "Il pavimento riflette le pareti nei punti giusti grazie alla proiezione a scatola."
+ },
+ {
+  "term": "HBAO",
+  "definition": "Algoritmo di occlusione ambientale in spazio schermo che stima l'apertura dell'orizzonte per ogni pixel.",
+  "example": "Con HBAO gli angoli e le fessure risultano più scuri."
+ },
+ {
+  "term": "GTAO",
+  "definition": "Variante di occlusione ambientale più precisa, con una resa più coerente dell'oscuramento.",
+  "example": "Con GTAO la zona sotto i tavoli ha un'ombra morbida e realistica."
+ },
+ {
+  "term": "Ombre di contatto",
+  "definition": "Ombre sottili generate in spazio schermo vicino ai punti di contatto, per dare stabilità agli oggetti.",
+  "example": "Le dita sul tavolo mostrano una sottile ombra di contatto."
+ },
+ {
+  "term": "PCF",
+  "definition": "Tecnica che campiona più punti nella shadow map per ammorbidire i bordi delle ombre.",
+  "example": "Con PCF a 16 campioni le ombre perdono la scalettatura."
+ },
+ {
+  "term": "PCSS",
+  "definition": "Tecnica che rende i bordi più sfocati man mano che l'ombra si allontana dall'oggetto.",
+  "example": "L'ombra del palo è netta ai piedi e sfocata in lontananza."
+ },
+ {
+  "term": "Ombre ray traced",
+  "definition": "Ombre calcolate lanciando raggi verso le luci, con alta precisione.",
+  "example": "Le foglie proiettano ombre esatte anche piccole grazie al ray tracing."
+ },
+ {
+  "term": "Light cookie",
+  "definition": "Texture applicata a una luce per modulare la forma proiettata, come finestre o fogliame.",
+  "example": "Il faro proietta ombre di una finestra con una maschera."
+ },
+ {
+  "term": "Profilo IES",
+  "definition": "File che descrive la distribuzione dell'intensità di una lampada reale, usato per luci realistiche.",
+  "example": "Il faretto usa un profilo IES con un fascio stretto e simmetrico."
+ },
+ {
+  "term": "Luce emissiva",
+  "definition": "Luce prodotta da superfici che emettono, come schermi o insegne al neon.",
+  "example": "L'insegna al neon illumina la strada con luce emissiva."
+ },
+ {
+  "term": "Cielo procedurale",
+  "definition": "Cielo generato in tempo reale in base a ora, posizione del sole e atmosfera.",
+  "example": "Il tramonto cambia colore da arancione a viola nel corso di dieci minuti."
+ },
+ {
+  "term": "Diffusione di Rayleigh",
+  "definition": "Dispersione della luce da parte di molecole d'aria, che rende il cielo azzurro.",
+  "example": "Il cielo è blu a mezzogiorno e rosso al tramonto per la dispersione di Rayleigh."
+ },
+ {
+  "term": "Diffusione di Mie",
+  "definition": "Dispersione della luce da particelle più grandi, come polvere e goccioline, che crea aloni biancastri.",
+  "example": "L'alone attorno al sole è dato dalla diffusione di Mie."
+ },
+ {
+  "term": "God rays",
+  "definition": "Fasci visibili di luce che attraversano un mezzo come nebbia o polvere.",
+  "example": "I raggi filtrano tra gli alberi mentre l'eroe cammina nel bosco."
+ },
+ {
+  "term": "Nebbia esponenziale in altezza",
+  "definition": "Nebbia la cui densità diminuisce con la quota, più fitta vicino al suolo.",
+  "example": "La valle è piena di nebbia che si dirada salendo sulle colline."
+ },
+ {
+  "term": "Raymarching",
+  "definition": "Tecnica di rendering che avanza lungo un raggio a piccoli passi per valutare volumi o campi di distanza.",
+  "example": "Le nuvole volumetriche sono disegnate con raymarching."
+ },
+ {
+  "term": "Caustiche",
+  "definition": "Figure luminose prodotte dalla luce che si concentra attraverso superfici trasparenti o riflettenti.",
+  "example": "Sul fondo della piscina compaiono reticoli di luce."
+ },
+ {
+  "term": "Onde di Gerstner",
+  "definition": "Modello matematico di onde che crea creste appuntite e movimento realistico dell'acqua.",
+  "example": "Il mare in tempesta usa onde di Gerstner sovrapposte."
+ },
+ {
+  "term": "Oceano FFT",
+  "definition": "Simulazione dell'oceano che genera onde a partire da uno spettro e le calcola con trasformate di Fourier.",
+  "example": "Il gioco di navigazione usa un oceano FFT con onde di molte dimensioni."
+ },
+ {
+  "term": "Schiuma",
+  "definition": "Effetto di bianchi che compaiono sulle creste delle onde o attorno agli oggetti nell'acqua.",
+  "example": "La schiuma si forma dove l'onda si frange sugli scogli."
+ },
+ {
+  "term": "Shading della pelle",
+  "definition": "Insieme di tecniche per rendere la pelle credibile, con dispersione sotto la superficie e riflessi.",
+  "example": "Le orecchie traslucide del personaggio sono rese con shading della pelle."
+ },
+ {
+  "term": "Shading degli occhi",
+  "definition": "Tecniche specifiche per iride, cornea e umidità, che rendono lo sguardo vivo.",
+  "example": "L'occhio ha una cornea trasparente e un'iride in rilievo."
+ },
+ {
+  "term": "Shading dei capelli",
+  "definition": "Modelli di illuminazione che riproducono i riflessi allungati e la trasparenza delle ciocche.",
+  "example": "I capelli biondi mostrano due riflessi, uno bianco e uno colorato."
+ },
+ {
+  "term": "Modello di Kajiya-Kay",
+  "definition": "Modello di illuminazione per capelli che considera la fibra come un cilindro sottile.",
+  "example": "I capelli del personaggio usano Kajiya-Kay per un riflesso allungato."
+ },
+ {
+  "term": "Fur shells",
+  "definition": "Tecnica che simula pelo con più strati semitrasparenti sovrapposti.",
+  "example": "Il gatto ha una pelliccia fatta di trenta gusci."
+ },
+ {
+  "term": "Pass di contorno",
+  "definition": "Linea scura disegnata attorno ai bordi di un modello in rendering non fotorealistico.",
+  "example": "Il personaggio cel shaded ha un contorno spesso che ne definisce la sagoma."
+ },
+ {
+  "term": "Rim light",
+  "definition": "Luce posta dietro un soggetto che ne illumina i contorni, separandolo dallo sfondo.",
+  "example": "La luce di bordo azzurra stacca l'eroe dalla parete scura."
+ },
+ {
+  "term": "Tratteggio",
+  "definition": "Rendering non fotorealistico che simula ombre con linee parallele o incrociate.",
+  "example": "Le zone scure del disegno animato sono coperte da un tratteggio."
+ },
+ {
+  "term": "Mezzatinta",
+  "definition": "Effetto di punti di dimensione variabile per simulare toni, tipico della stampa a fumetti.",
+  "example": "Le ombre sono rese con punti di mezzatinta, come nei fumetti."
+ },
+ {
+  "term": "Rendering pittorico",
+  "definition": "Stile non fotorealistico che imita la pittura, con pennellate e colori semplificati.",
+  "example": "La scena sembra un acquerello, con bordi sfumati e colori leggeri."
+ },
+ {
+  "term": "Pose to pose",
+  "definition": "Metodo di animazione che definisce prima le pose chiave e poi riempie gli intermedi.",
+  "example": "L'animatore disegna la posa di partenza, quella del colpo e quella finale, poi aggiunge i passaggi."
+ },
+ {
+  "term": "Straight ahead",
+  "definition": "Metodo di animazione che procede fotogramma dopo fotogramma dall'inizio alla fine, dando spontaneità.",
+  "example": "Le fiamme sono animate straight ahead, un frame alla volta, perché devono sembrare imprevedibili."
+ },
+ {
+  "term": "Timing",
+  "definition": "Numero di fotogrammi impiegati per un'azione, che ne determina velocità, peso e carattere.",
+  "example": "Un pugno in tre frame sembra veloce, in dodici sembra lento e pesante."
+ },
+ {
+  "term": "Spacing",
+  "definition": "Distanza tra le posizioni di un oggetto in fotogrammi successivi, che definisce accelerazioni e frenate.",
+  "example": "La palla ha spaziature piccole in cima all'arco e grandi vicino al suolo."
+ },
+ {
+  "term": "Slow in e slow out",
+  "definition": "Principio per cui un movimento parte e si ferma gradualmente, con più fotogrammi vicino agli estremi.",
+  "example": "Il braccio accelera lentamente e rallenta prima di arrivare alla posa."
+ },
+ {
+  "term": "Archi",
+  "definition": "Traiettorie curve seguite dalla maggior parte dei movimenti naturali.",
+  "example": "La mano che lancia segue un arco, non una linea retta."
+ },
+ {
+  "term": "Messa in scena",
+  "definition": "Principio con cui un'azione viene presentata in modo chiaro, attirando lo sguardo sull'elemento importante.",
+  "example": "La posa del personaggio ha una silhouette leggibile e il pubblico capisce subito cosa sta facendo."
+ },
+ {
+  "term": "Esagerazione",
+  "definition": "Accentuazione di pose o movimenti per rendere un'azione più espressiva.",
+  "example": "Prima di saltare, il personaggio si abbassa più del dovuto per far sentire la potenza."
+ },
+ {
+  "term": "Blocking",
+  "definition": "Fase in cui si definiscono le pose principali in modo grossolano, senza interpolazione fluida.",
+  "example": "L'animatore fissa le pose chiave con curve a gradino per decidere il ritmo."
+ },
+ {
+  "term": "Splining",
+  "definition": "Fase in cui si passa dalle pose a gradino a curve morbide tra le chiavi.",
+  "example": "Passando allo spline, l'animazione fluisce ma emergono ritardi da correggere."
+ },
+ {
+  "term": "Rifinitura",
+  "definition": "Fase finale in cui si correggono dettagli, sovrapposizioni e piccoli movimenti secondari.",
+  "example": "Nella rifinitura si aggiunge il leggero movimento dei capelli dopo l'arresto."
+ },
+ {
+  "term": "Graph editor",
+  "definition": "Strumento che mostra i valori animati come curve, per modificarne forma e tangenti.",
+  "example": "Nel graph editor l'animatore ammorbidisce la curva di rotazione del polso."
+ },
+ {
+  "term": "Dope sheet",
+  "definition": "Vista che mostra le chiavi in una griglia temporale, utile per spostarle e rilevare i tempi.",
+  "example": "Sul dope sheet l'animatore sposta in blocco le chiavi dopo il colpo."
+ },
+ {
+  "term": "Tangenti a gradino",
+  "definition": "Interpolazione che mantiene un valore fino alla chiave successiva, senza passaggi intermedi.",
+  "example": "Con le tangenti a gradino, la posa cambia di colpo, utile per il blocking."
+ },
+ {
+  "term": "Tangenti lineari",
+  "definition": "Interpolazione che collega due chiavi con una retta, producendo velocità costante.",
+  "example": "Il movimento del nastro trasportatore usa tangenti lineari."
+ },
+ {
+  "term": "Filtro di Eulero",
+  "definition": "Correzione che elimina salti bruschi nelle curve di rotazione dovuti a equivalenze tra angoli.",
+  "example": "Il filtro di Eulero elimina la rotazione improvvisa di 360 gradi."
+ },
+ {
+  "term": "Ordine di rotazione",
+  "definition": "Sequenza con cui vengono applicate le rotazioni sugli assi, che influenza il risultato.",
+  "example": "Per un arto si sceglie un ordine che evita il blocco cardanico."
+ },
+ {
+  "term": "Vincolo di orientamento",
+  "definition": "Vincolo che fa ruotare un oggetto in modo da puntare verso un altro.",
+  "example": "Gli occhi usano un vincolo di orientamento verso il bersaglio."
+ },
+ {
+  "term": "Vincolo di parentela",
+  "definition": "Vincolo che fa seguire a un oggetto la trasformazione di un altro, anche in modo temporaneo.",
+  "example": "La spada passa dalla mano al fodero grazie a un vincolo di parentela commutabile."
+ },
+ {
+  "term": "Passaggio IK FK",
+  "definition": "Interruttore che permette di animare un arto con cinematica diretta o inversa, secondo la necessità.",
+  "example": "Per la presa si usa l'IK, per il movimento libero l'FK."
+ },
+ {
+  "term": "Vettore polare",
+  "definition": "Controllo che indica la direzione verso cui piega un ginocchio o un gomito in una catena IK.",
+  "example": "Il vettore polare davanti al ginocchio ne impedisce il ribaltamento."
+ },
+ {
+  "term": "Controllo del rig",
+  "definition": "Oggetto selezionabile dall'animatore che pilota ossa e deformatori in modo semplice.",
+  "example": "Il cerchio attorno al polso permette di ruotare la mano senza toccare le ossa."
+ },
+ {
+  "term": "Orientamento dei giunti",
+  "definition": "Impostazione che allinea gli assi di un giunto al suo osso, per ottenere rotazioni coerenti.",
+  "example": "Dopo il riorientamento, la rotazione sull'asse X piega sempre il gomito."
+ },
+ {
+  "term": "Osso di torsione",
+  "definition": "Osso aggiunto lungo un arto per distribuire la rotazione ed evitare strozzature.",
+  "example": "Gli ossi di torsione dell'avambraccio evitano che il polso si strizzi."
+ },
+ {
+  "term": "Blendshape correttiva",
+  "definition": "Forma di correzione attivata da un angolo di un giunto per migliorare una deformazione difettosa.",
+  "example": "Quando il gomito si piega, la correttiva ripristina il volume del braccio."
+ },
+ {
+  "term": "Deformatore nello spazio delle pose",
+  "definition": "Sistema che attiva correzioni in base alla posa dello scheletro.",
+  "example": "Il deformatore corregge la spalla quando il braccio si alza sopra la testa."
+ },
+ {
+  "term": "Conservazione del volume",
+  "definition": "Principio per cui un oggetto deformato mantiene il proprio volume apparente.",
+  "example": "Quando il gomito si piega, il bicipite si gonfia per mantenere il volume."
+ },
+ {
+  "term": "Skinning lineare",
+  "definition": "Tecnica di deformazione che combina linearmente le trasformazioni delle ossa influenti.",
+  "example": "Lo skinning lineare è veloce ma può schiacciare il polso quando ruota."
+ },
+ {
+  "term": "Skinning con quaternioni duali",
+  "definition": "Tecnica di deformazione che preserva meglio il volume nelle rotazioni di torsione.",
+  "example": "Con quaternioni duali il polso non si assottiglia nella torsione."
+ },
+ {
+  "term": "Trasferimento dei pesi",
+  "definition": "Copia dei pesi di skinning da un modello a un altro, per risparmiare lavoro.",
+  "example": "I pesi del busto passano alla giacca con un trasferimento."
+ },
+ {
+  "term": "Posa a T",
+  "definition": "Posa di riferimento con braccia aperte in orizzontale, usata per rigging e retargeting.",
+  "example": "Il personaggio viene esportato in posa a T per facilitare il retargeting."
+ },
+ {
+  "term": "Posa a A",
+  "definition": "Posa di riferimento con braccia leggermente abbassate, che riduce le deformazioni delle spalle.",
+  "example": "Il modello nella posa a A ha spalle più naturali e pesi migliori."
+ },
+ {
+  "term": "Pulizia della cattura",
+  "definition": "Revisione e correzione dei dati di motion capture, eliminando rumore e errori.",
+  "example": "Dopo la sessione, si rimuovono i tremolii del polso e si sistemano i piedi."
+ },
+ {
+  "term": "Cattura con marcatori",
+  "definition": "Motion capture in cui telecamere seguono marcatori riflettenti applicati al performer.",
+  "example": "Il performer indossa una tuta con 50 marcatori."
+ },
+ {
+  "term": "Cattura inerziale",
+  "definition": "Motion capture basata su sensori di movimento indossati, senza telecamere.",
+  "example": "Con la tuta inerziale, l'attore può lavorare anche all'aperto."
+ },
+ {
+  "term": "Libreria di movimenti",
+  "definition": "Raccolta di animazioni pronte da riutilizzare, come camminate, corse e reazioni.",
+  "example": "Il team attinge alla biblioteca per animare gli abitanti del villaggio."
+ },
+ {
+  "term": "Ciclo di camminata",
+  "definition": "Animazione che si ripete in modo continuo e rappresenta il passo del personaggio.",
+  "example": "Il ciclo di camminata dura 32 frame e chiude con la posa di partenza."
+ },
+ {
+  "term": "Ciclo di corsa",
+  "definition": "Animazione ripetibile della corsa, con fasi di contatto, passaggio e volo.",
+  "example": "Nel ciclo di corsa ogni piede lascia il suolo per due frame."
+ },
+ {
+  "term": "Reazione al colpo",
+  "definition": "Animazione che mostra il personaggio colpito, indicando direzione e forza dell'impatto.",
+  "example": "Il colpo da sinistra fa ruotare il busto verso destra."
+ },
+ {
+  "term": "Animazione di morte",
+  "definition": "Sequenza che mostra la sconfitta di un personaggio, con possibili variazioni in base al colpo.",
+  "example": "Una caduta all'indietro per un colpo frontale, in avanti per uno alle spalle."
+ },
+ {
+  "term": "Locomozione",
+  "definition": "Insieme di animazioni che gestiscono il movimento del personaggio, tra cammino, corsa e curve.",
+  "example": "La locomozione mescola cammino e corsa in base alla velocità dello stick."
+ },
+ {
+  "term": "Visemi",
+  "definition": "Forme della bocca corrispondenti ai suoni del parlato, usate per animare la sincronizzazione labiale.",
+  "example": "Il suono M richiede labbra chiuse, mentre A richiede la bocca aperta."
+ },
+ {
+  "term": "FACS",
+  "definition": "Sistema che descrive i movimenti del volto tramite unità d'azione dei muscoli facciali.",
+  "example": "Il rig facciale combina unità d'azione come sollevare il sopracciglio e tirare l'angolo della bocca."
+ },
+ {
+  "term": "Rig facciale",
+  "definition": "Sistema di controllo di espressioni e parlato, basato su ossa, blendshape o entrambi.",
+  "example": "Il rig facciale ha 60 blendshape pilotate da pochi controlli sul viso."
+ },
+ {
+  "term": "Movimenti rapidi degli occhi",
+  "definition": "Piccoli spostamenti dello sguardo che rendono vivi gli occhi.",
+  "example": "Quando parla, il personaggio muove rapidamente gli occhi tra l'interlocutore e il vuoto."
+ },
+ {
+  "term": "Battito di palpebre",
+  "definition": "Animazione periodica delle palpebre, importante per il realismo.",
+  "example": "Il personaggio sbatte le palpebre ogni quattro secondi circa."
+ },
+ {
+  "term": "Layout",
+  "definition": "Fase in cui si definiscono inquadrature, posizione di camera e tempi delle scene.",
+  "example": "Nel layout il regista decide che la scena si apre con un'inquadratura larga."
+ },
+ {
+  "term": "Previsualizzazione",
+  "definition": "Versione semplice e rapida di una scena per decidere regia e tempi prima della produzione finale.",
+  "example": "La previs mostra la lotta con modelli grezzi e camera provvisoria."
+ },
+ {
+  "term": "Animatic",
+  "definition": "Sequenza di storyboard con tempi e suono, che dà un'idea del ritmo della scena.",
+  "example": "L'animatic della cutscene dura 45 secondi, con dialoghi provvisori."
+ },
+ {
+  "term": "Inquadratura",
+  "definition": "Unità di ripresa continua con una determinata camera, composizione e movimento.",
+  "example": "La cutscene è composta da dodici inquadrature, tra campi larghi e primi piani."
+ },
+ {
+  "term": "Rack focus",
+  "definition": "Spostamento della messa a fuoco da un soggetto a un altro, per guidare l'attenzione.",
+  "example": "La camera passa dal volto al fondo della stanza con un rack focus."
+ },
+ {
+  "term": "Dolly zoom",
+  "definition": "Effetto in cui la camera si avvicina mentre lo zoom si allarga, o viceversa, deformando la prospettiva.",
+  "example": "Nel momento di panico lo sfondo si dilata mentre il soggetto resta fermo."
+ },
+ {
+  "term": "Inquadratura di apertura",
+  "definition": "Immagine ampia che presenta luogo e contesto di una scena.",
+  "example": "La cutscene si apre sul castello al tramonto."
+ },
+ {
+  "term": "Raccordo sul movimento",
+  "definition": "Passaggio tra due inquadrature che sfrutta la continuità di un'azione per nascondere il taglio.",
+  "example": "Il personaggio apre la porta e il taglio avviene a metà del gesto."
+ },
+ {
+  "term": "Regola dei centottanta gradi",
+  "definition": "Principio per cui la camera deve restare su un lato dell'asse tra due soggetti per non disorientare.",
+  "example": "Nel dialogo, le camere restano sullo stesso lato dell'asse di conversazione."
+ },
+ {
+  "term": "Campo e controcampo",
+  "definition": "Alternanza di inquadrature tra due personaggi che parlano, tipica dei dialoghi.",
+  "example": "La conversazione alterna il primo piano di lui e quello di lei."
+ },
+ {
+  "term": "Primo piano",
+  "definition": "Inquadratura stretta su volto o dettaglio, per enfatizzare emozioni.",
+  "example": "Il primo piano mostra la paura negli occhi del protagonista."
+ },
+ {
+  "term": "Campo lungo",
+  "definition": "Inquadratura ampia che mostra il soggetto nel suo ambiente.",
+  "example": "In campo lungo, l'eroe appare minuscolo di fronte alla montagna."
+ },
+ {
+  "term": "Piano americano",
+  "definition": "Inquadratura che mostra il soggetto dalle ginocchia in su.",
+  "example": "Nel duello, il piano americano mostra mani e pistole."
+ },
+ {
+  "term": "Angolazione dal basso",
+  "definition": "Ripresa dal basso verso l'alto, che rende il soggetto imponente.",
+  "example": "Il boss è ripreso dal basso e appare gigantesco."
+ },
+ {
+  "term": "Angolazione dall'alto",
+  "definition": "Ripresa dall'alto verso il basso, che rende il soggetto piccolo o vulnerabile.",
+  "example": "Dall'alto, il personaggio sembra intrappolato nel labirinto."
+ },
+ {
+  "term": "Inquadratura inclinata",
+  "definition": "Ripresa con la camera ruotata, che comunica disagio o instabilità.",
+  "example": "L'immagine è inclinata durante la scena dell'allucinazione."
+ },
+ {
+  "term": "Carrellata",
+  "definition": "Movimento della camera che scorre accanto al soggetto o lo segue.",
+  "example": "La camera accompagna i protagonisti lungo il corridoio."
+ },
+ {
+  "term": "Ripresa a gru",
+  "definition": "Movimento verticale della camera, che sale o scende su un braccio.",
+  "example": "La cutscene finale termina con la camera che si solleva sulla città."
+ },
+ {
+  "term": "Frequenza di emissione",
+  "definition": "Numero di particelle generate al secondo da un emettitore.",
+  "example": "Il fumo del camino emette 30 particelle al secondo, il fuoco d'artificio 500 in un istante."
+ },
+ {
+  "term": "Burst di particelle",
+  "definition": "Emissione di molte particelle tutte insieme, in un momento definito.",
+  "example": "All'esplosione partono 200 scintille in un solo frame."
+ },
+ {
+  "term": "Vita della particella",
+  "definition": "Durata per cui una particella resta visibile prima di scomparire.",
+  "example": "Le scintille hanno vita di mezzo secondo, il fumo di quattro."
+ },
+ {
+  "term": "Velocità nel tempo",
+  "definition": "Modifica della velocità di una particella lungo la sua vita.",
+  "example": "Il fumo parte veloce e rallenta man mano che sale."
+ },
+ {
+  "term": "Dimensione nel tempo",
+  "definition": "Variazione della grandezza di una particella durante la sua vita.",
+  "example": "Le fiamme nascono piccole, si allargano e poi si restringono."
+ },
+ {
+  "term": "Colore nel tempo",
+  "definition": "Variazione di colore e opacità durante la vita di una particella.",
+  "example": "La scintilla passa da bianco a arancione e poi a rosso scuro."
+ },
+ {
+  "term": "Rumore di turbolenza",
+  "definition": "Perturbazione casuale e continua aggiunta al moto delle particelle per renderlo organico.",
+  "example": "Il fumo ondeggia grazie al rumore di turbolenza."
+ },
+ {
+  "term": "Rumore ricciolo",
+  "definition": "Campo di rumore senza divergenza che produce moti vorticosi credibili per fluidi e fumo.",
+  "example": "Con curl noise il fumo forma spirali senza accumularsi in un punto."
+ },
+ {
+  "term": "Campo vettoriale",
+  "definition": "Griglia di direzioni che guida il movimento delle particelle.",
+  "example": "Un campo vettoriale a vortice fa girare le foglie attorno alla torre."
+ },
+ {
+  "term": "Campo di forza",
+  "definition": "Zona che esercita una forza, come attrazione o repulsione, sulle particelle.",
+  "example": "Un campo radiale spinge le particelle fuori dal punto d'esplosione."
+ },
+ {
+  "term": "Collisione delle particelle",
+  "definition": "Interazione di particelle con la scena, per cui rimbalzano o scivolano su superfici.",
+  "example": "Le scintille rimbalzano sul pavimento prima di spegnersi."
+ },
+ {
+  "term": "Sotto-emettitore",
+  "definition": "Emettitore generato da una particella, come scintille che nascono da un proiettile.",
+  "example": "Quando il razzo esplode, ogni frammento emette una scia di fumo."
+ },
+ {
+  "term": "Nastro",
+  "definition": "Particella che forma una striscia continua tra punti consecutivi, usata per scie e fulmini.",
+  "example": "La scia della spada è un nastro che segue la lama."
+ },
+ {
+  "term": "Emissione da mesh",
+  "definition": "Generazione di particelle a partire dai vertici o dalle superfici di un modello.",
+  "example": "Il personaggio si dissolve in cenere emessa dalla propria mesh."
+ },
+ {
+  "term": "Particelle morbide",
+  "definition": "Particelle che sfumano vicino alle superfici, evitando linee nette dove intersecano la scena.",
+  "example": "Il fumo si fonde con il pavimento senza un bordo duro."
+ },
+ {
+  "term": "Dissolvenza in profondità",
+  "definition": "Attenuazione dell'opacità in base alla distanza da una superficie dietro di essa.",
+  "example": "La nebbia si attenua dove incontra il suolo."
+ },
+ {
+  "term": "Foschia di calore",
+  "definition": "Distorsione ondulata dell'aria sopra una fonte di calore.",
+  "example": "Sopra il fuoco, lo sfondo ondeggia leggermente."
+ },
+ {
+  "term": "Dissoluzione",
+  "definition": "Effetto in cui un oggetto scompare gradualmente secondo una soglia, spesso con bordo luminoso.",
+  "example": "Il nemico svanisce con un bordo arancione che brucia la sua silhouette."
+ },
+ {
+  "term": "Bagliore di Fresnel",
+  "definition": "Alone più intenso sui bordi di un oggetto, dipendente dall'angolo di vista.",
+  "example": "Lo scudo magico brilla ai bordi e resta trasparente al centro."
+ },
+ {
+  "term": "Scorrimento delle UV",
+  "definition": "Movimento continuo delle coordinate della texture, usato per fiamme, acqua o scie.",
+  "example": "La texture di energia scorre verso l'alto sul fascio."
+ },
+ {
+  "term": "Mappa di flusso",
+  "definition": "Texture che indica la direzione in cui far scorrere i dettagli di un'altra texture.",
+  "example": "Sul fiume, la mappa di flusso fa seguire alle onde la corrente."
+ },
+ {
+  "term": "Rampa di gradiente",
+  "definition": "Texture che trasforma valori in scala di grigi in colori, usata per effetti come fuoco.",
+  "example": "La rampa trasforma il rumore in fiamme da giallo a rosso scuro."
+ },
+ {
+  "term": "Erosione",
+  "definition": "Tecnica che usa una soglia per consumare progressivamente una maschera.",
+  "example": "Aumentando la soglia, il fumo si dissolve dai bordi verso il centro."
+ },
+ {
+  "term": "Simulazione di fumo",
+  "definition": "Calcolo fisico del movimento di gas e fumo in una griglia.",
+  "example": "La colonna di fumo si piega con il vento in modo naturale."
+ },
+ {
+  "term": "Simulazione del fuoco",
+  "definition": "Calcolo di combustione e propagazione di fiamme.",
+  "example": "Le fiamme si diffondono sul legno secco seguendo il vento."
+ },
+ {
+  "term": "SPH",
+  "definition": "Metodo in cui un fluido è rappresentato da molte particelle che interagiscono.",
+  "example": "Lo splash dell'acqua è fatto di decine di migliaia di particelle."
+ },
+ {
+  "term": "FLIP",
+  "definition": "Metodo ibrido per simulare fluidi che combina particelle e griglia, ottimo per schizzi e onde.",
+  "example": "Lo splash del mare nel trailer è calcolato con un solver FLIP."
+ },
+ {
+  "term": "Billboard",
+  "definition": "Quadrilatero che ruota sempre verso la camera, usato per particelle e alberi lontani.",
+  "example": "Le nuvole sono billboard sempre rivolti verso il giocatore."
+ },
+ {
+  "term": "Billboard con asse fisso",
+  "definition": "Billboard che ruota solo attorno a un asse, usato per alberi o fiamme verticali.",
+  "example": "Il cespuglio ruota attorno all'asse verticale e non si inclina."
+ },
+ {
+  "term": "Muzzle flash",
+  "definition": "Breve effetto luminoso all'uscita di un'arma da fuoco.",
+  "example": "Il fucile emette un lampo giallo di tre frame ogni sparo."
+ },
+ {
+  "term": "Tracer",
+  "definition": "Linea luminosa che mostra la traiettoria di un proiettile.",
+  "example": "I proiettili traccianti verdi tagliano la notte."
+ },
+ {
+  "term": "Onda d'urto",
+  "definition": "Anello di distorsione o luce che si propaga da un punto d'impatto.",
+  "example": "Dopo il salto del boss, l'onda d'urto si espande sul pavimento."
+ },
+ {
+  "term": "Aura",
+  "definition": "Alone luminoso attorno a un personaggio che indica uno stato, come potere o protezione.",
+  "example": "L'eroe potenziato è avvolto da un'aura dorata."
+ },
+ {
+  "term": "Fulmine procedurale",
+  "definition": "Fulmine generato con ramificazioni casuali, ogni volta diverso.",
+  "example": "Ogni scarica disegna una ramificazione diversa."
+ },
+ {
+  "term": "Fascio di energia",
+  "definition": "Effetto lineare luminoso che collega due punti, usato per raggi e laser.",
+  "example": "Il laser del drone è un fascio sottile con un nucleo bianco."
+ },
+ {
+  "term": "Hero effect",
+  "definition": "Effetto molto curato e visibile, destinato a momenti chiave del gioco.",
+  "example": "L'evocazione del drago è un effetto di eroe, con grande dettaglio e durata."
+ },
+ {
+  "term": "Budget degli effetti",
+  "definition": "Limite di costo, in particelle, overdraw e tempo di calcolo, assegnato agli effetti.",
+  "example": "Ogni esplosione può usare al massimo 300 particelle e quattro strati trasparenti."
+ },
+ {
+  "term": "Illuminazione a sei direzioni",
+  "definition": "Texture di fumo che memorizza luce da sei direzioni, per rilluminare le particelle.",
+  "example": "Il fumo riceve la luce dell'esplosione grazie alla mappa a sei direzioni."
+ },
+ {
+  "term": "Regola dei terzi",
+  "definition": "Linea guida compositiva che divide l'immagine in nove parti con due linee orizzontali e due verticali, ponendo i soggetti sulle intersezioni.",
+  "example": "Il personaggio è posto su un terzo dello schermo e l'orizzonte sulla linea inferiore."
+ },
+ {
+  "term": "Sezione aurea",
+  "definition": "Proporzione di circa 1,618 usata per organizzare forme e spazi in modo armonioso.",
+  "example": "Il logo divide la composizione in due parti secondo la sezione aurea."
+ },
+ {
+  "term": "Punto focale",
+  "definition": "Zona dell'immagine su cui si vuole attirare lo sguardo per prima.",
+  "example": "Nella scena, la torre illuminata è il punto focale."
+ },
+ {
+  "term": "Spazio negativo",
+  "definition": "Area vuota intorno o tra i soggetti, che dà respiro e definisce le forme.",
+  "example": "Il personaggio solitario sulla neve risalta grazie allo spazio negativo attorno."
+ },
+ {
+  "term": "Peso visivo",
+  "definition": "Capacità di un elemento di attirare l'attenzione in base a dimensione, colore e contrasto.",
+  "example": "Il rosso vivo ha più peso visivo del grigio dello sfondo."
+ },
+ {
+  "term": "Equilibrio compositivo",
+  "definition": "Distribuzione dei pesi visivi che dà stabilità a un'immagine, simmetrica o asimmetrica.",
+  "example": "Il castello a sinistra è bilanciato dal sole luminoso a destra."
+ },
+ {
+  "term": "Ripetizione e ritmo",
+  "definition": "Uso di elementi simili a intervalli regolari per creare coerenza e movimento visivo.",
+  "example": "Le colonne ripetute guidano lo sguardo lungo il corridoio."
+ },
+ {
+  "term": "Proporzione",
+  "definition": "Rapporto tra le dimensioni delle parti di un'immagine o di un oggetto.",
+  "example": "Il personaggio ha testa grande rispetto al corpo, in stile chibi."
+ },
+ {
+  "term": "Armonia cromatica",
+  "definition": "Combinazione di colori che risultano gradevoli insieme secondo schemi stabiliti.",
+  "example": "Il paesaggio usa tre tonalità di verde con accenti arancioni."
+ },
+ {
+  "term": "Colori analoghi",
+  "definition": "Colori vicini sulla ruota cromatica, che danno un risultato armonioso e morbido.",
+  "example": "Giallo, arancione e rosso creano un'atmosfera calda."
+ },
+ {
+  "term": "Colori complementari",
+  "definition": "Colori opposti sulla ruota cromatica, che si esaltano a vicenda.",
+  "example": "Il personaggio arancione risalta sullo sfondo azzurro."
+ },
+ {
+  "term": "Schema triadico",
+  "definition": "Combinazione di tre colori equidistanti sulla ruota cromatica.",
+  "example": "Rosso, giallo e blu danno un aspetto vivace e bilanciato."
+ },
+ {
+  "term": "Complementare diviso",
+  "definition": "Schema che usa un colore e i due adiacenti al suo complementare.",
+  "example": "Un cielo blu con tocchi di giallo e arancio."
+ },
+ {
+  "term": "Schema monocromatico",
+  "definition": "Uso di varianti di un solo colore, per luminosità e saturazione.",
+  "example": "La caverna è costruita con tonalità diverse di blu."
+ },
+ {
+  "term": "Tinta",
+  "definition": "Qualità che distingue un colore dagli altri, come rosso, verde o blu.",
+  "example": "Cambiando la tinta, il costume da rosso diventa viola."
+ },
+ {
+  "term": "Saturazione",
+  "definition": "Intensità di un colore, da grigio a pienamente vivido.",
+  "example": "Il paesaggio post-apocalittico ha saturazione bassa e colori spenti."
+ },
+ {
+  "term": "Luminosità",
+  "definition": "Chiarezza o scurezza di un colore, indipendentemente dalla tinta.",
+  "example": "Convertendo in bianco e nero, si verifica che le luminosità siano ben distinte."
+ },
+ {
+  "term": "Croma",
+  "definition": "Purezza di un colore, distinta dalla luminosità nei sistemi di colore percettivi.",
+  "example": "Un rosso di alto croma appare più acceso e artificiale."
+ },
+ {
+  "term": "Colori caldi e freddi",
+  "definition": "Distinzione percettiva tra rossi, arancioni e gialli, che avanzano, e blu e verdi, che arretrano.",
+  "example": "La luce calda della lampada contrasta con le ombre fredde della stanza."
+ },
+ {
+  "term": "Contrasto simultaneo",
+  "definition": "Fenomeno per cui un colore appare diverso a seconda di quelli che lo circondano.",
+  "example": "Il grigio su rosso sembra verdastro."
+ },
+ {
+  "term": "Colore locale",
+  "definition": "Colore proprio di un oggetto in luce neutra, senza influenze dall'ambiente.",
+  "example": "Il colore locale della mela è rosso, anche se la luce lo fa sembrare arancione."
+ },
+ {
+  "term": "Prospettiva atmosferica",
+  "definition": "Effetto per cui gli oggetti lontani appaiono più chiari, meno contrastati e più azzurri.",
+  "example": "Le montagne lontane sembrano sfumate e blu."
+ },
+ {
+  "term": "Prospettiva lineare",
+  "definition": "Sistema che rappresenta la profondità con linee che convergono verso punti di fuga.",
+  "example": "Le rotaie convergono verso un punto all'orizzonte."
+ },
+ {
+  "term": "Prospettiva a un punto",
+  "definition": "Prospettiva con un solo punto di fuga, adatta a corridoi e vedute frontali.",
+  "example": "Il corridoio visto di fronte ha tutte le linee che convergono al centro."
+ },
+ {
+  "term": "Prospettiva a due punti",
+  "definition": "Prospettiva con due punti di fuga, usata per rappresentare angoli di edifici.",
+  "example": "L'angolo del palazzo è disegnato con due punti di fuga all'orizzonte."
+ },
+ {
+  "term": "Prospettiva a tre punti",
+  "definition": "Prospettiva con tre punti di fuga, che rende l'altezza vertiginosa o l'effetto schiacciante.",
+  "example": "I grattacieli ripresi dal basso si restringono verso un terzo punto."
+ },
+ {
+  "term": "Linea dell'orizzonte",
+  "definition": "Linea all'altezza degli occhi dell'osservatore, su cui si trovano i punti di fuga.",
+  "example": "Abbassando la linea dell'orizzonte, il cielo occupa più spazio."
+ },
+ {
+  "term": "Punto di fuga",
+  "definition": "Punto in cui convergono le linee parallele rappresentate in prospettiva.",
+  "example": "Tutte le linee del pavimento si incontrano nel punto di fuga."
+ },
+ {
+  "term": "Scorcio",
+  "definition": "Rappresentazione di una forma vista lungo la direzione dello sguardo, che accorcia le proporzioni.",
+  "example": "Il braccio proteso verso l'osservatore appare molto corto con forte scorcio."
+ },
+ {
+  "term": "Disegno gestuale",
+  "definition": "Schizzo rapido che cattura il movimento e l'energia della posa.",
+  "example": "L'artista traccia in trenta secondi una linea d'azione che attraversa il corpo."
+ },
+ {
+  "term": "Linea d'azione",
+  "definition": "Curva principale che sintetizza il movimento di una posa.",
+  "example": "La linea d'azione del lanciatore si inarca dalla gamba alla mano."
+ },
+ {
+  "term": "Thumbnail",
+  "definition": "Piccoli schizzi rapidi per esplorare molte soluzioni compositive o di design.",
+  "example": "L'artista disegna venti miniature prima di scegliere la composizione."
+ },
+ {
+  "term": "Vista ortografica",
+  "definition": "Rappresentazione di un oggetto senza prospettiva, da fronte, lato e retro, utile alla modellazione.",
+  "example": "Le tre viste ortografiche del veicolo servono a modellarlo con precisione."
+ },
+ {
+  "term": "Turnaround",
+  "definition": "Insieme di viste di un personaggio da più angolazioni, per facilitare la modellazione.",
+  "example": "Il turnaround mostra fronte, tre quarti, profilo e schiena."
+ },
+ {
+  "term": "Scheda delle espressioni",
+  "definition": "Foglio che mostra le espressioni principali di un personaggio.",
+  "example": "La scheda mostra felice, arrabbiato, sorpreso e triste."
+ },
+ {
+  "term": "Scheda dei materiali",
+  "definition": "Foglio con annotazioni sui materiali di un design, per guidare la produzione.",
+  "example": "La scheda indica cuoio opaco, metallo brunito e tessuto di lana."
+ },
+ {
+  "term": "Paintover",
+  "definition": "Pittura applicata sopra una immagine 3D o foto per indicare modifiche o atmosfera.",
+  "example": "Il concept artist dipinge sopra il rendering per proporre colori e dettagli."
+ },
+ {
+  "term": "Photobashing",
+  "definition": "Tecnica che compone un concept partendo da fotografie combinate e ritoccate.",
+  "example": "La città è realizzata unendo foto di edifici e ritoccandole."
+ },
+ {
+  "term": "Matte painting",
+  "definition": "Dipinto di un ambiente usato come sfondo, spesso integrato con elementi 3D.",
+  "example": "La città lontana è un matte painting posizionato dietro la scena."
+ },
+ {
+  "term": "Concept di ambiente",
+  "definition": "Illustrazione che esplora atmosfera, struttura e colori di un luogo.",
+  "example": "Il concept mostra un bosco di cristalli sotto una luna doppia."
+ },
+ {
+  "term": "Design del personaggio",
+  "definition": "Processo di definire aspetto, costume e carattere visivo di un personaggio.",
+  "example": "Il design ricorda un cavaliere stanco, con armatura rattoppata."
+ },
+ {
+  "term": "Design del costume",
+  "definition": "Definizione di abiti e accessori, che comunicano ruolo e storia del personaggio.",
+  "example": "Il mantello logoro e la spilla dorata indicano un nobile decaduto."
+ },
+ {
+  "term": "Realismo",
+  "definition": "Stile che riproduce l'aspetto del mondo reale con dettagli e proporzioni fedeli.",
+  "example": "Il gioco di guida mostra auto con materiali e riflessi realistici."
+ },
+ {
+  "term": "Stilizzazione",
+  "definition": "Semplificazione o alterazione deliberata di forme e colori per ottenere un aspetto distintivo.",
+  "example": "Il villaggio ha case dalle linee morbide e tetti esagerati."
+ },
+ {
+  "term": "Voxel art",
+  "definition": "Arte costruita con piccoli cubi, che ricorda i pixel in tre dimensioni.",
+  "example": "Il castello è composto da cubi colorati."
+ },
+ {
+  "term": "Arte pixel",
+  "definition": "Stile in cui le immagini sono costruite pixel per pixel con risoluzione molto bassa.",
+  "example": "Il personaggio è alto sedici pixel e ha otto colori."
+ },
+ {
+  "term": "Stile cartoon",
+  "definition": "Aspetto fumettistico con contorni, colori piatti ed esagerazione.",
+  "example": "I personaggi hanno occhi grandi e contorni neri spessi."
+ },
+ {
+  "term": "Stile pittorico",
+  "definition": "Estetica che imita pittura a mano, con pennellate visibili e colori morbidi.",
+  "example": "I paesaggi sembrano dipinti a olio, con luci morbide."
+ },
+ {
+  "term": "Design piatto",
+  "definition": "Stile grafico senza ombre, rilievi e texture, con forme e colori semplici.",
+  "example": "L'interfaccia usa colori pieni e icone semplici."
+ },
+ {
+  "term": "Estetica retrò",
+  "definition": "Stile ispirato a epoche passate, per nostalgia o riferimento al medium.",
+  "example": "Il gioco imita le grafiche a 16 bit degli anni Novanta."
+ },
+ {
+  "term": "Cyberpunk",
+  "definition": "Estetica che unisce tecnologia avanzata e degrado urbano, con neon e atmosfere notturne.",
+  "example": "La città piovosa è illuminata da insegne al neon e pubblicità olografiche."
+ },
+ {
+  "term": "Steampunk",
+  "definition": "Estetica che immagina un mondo ottocentesco con tecnologia a vapore, ingranaggi e ottone.",
+  "example": "I dirigibili hanno eliche e caldaie, e i personaggi indossano occhiali con ingranaggi."
+ },
+ {
+  "term": "Solarpunk",
+  "definition": "Estetica ottimista che unisce natura, energie rinnovabili e architetture verdi.",
+  "example": "I grattacieli sono coperti da giardini e pannelli solari."
+ },
+ {
+  "term": "Art déco",
+  "definition": "Stile degli anni Venti e Trenta con linee geometriche, simmetrie e decori eleganti.",
+  "example": "L'hotel ha ingressi dorati e motivi a ventaglio."
+ },
+ {
+  "term": "Gotico",
+  "definition": "Stile caratterizzato da archi a sesto acuto, guglie e atmosfere cupe.",
+  "example": "La cattedrale ha guglie altissime e finestre decorate."
+ },
+ {
+  "term": "Brutalismo",
+  "definition": "Stile architettonico con volumi massicci di cemento a vista.",
+  "example": "Il bunker è un blocco di cemento senza decorazioni."
+ },
+ {
+  "term": "Low fantasy",
+  "definition": "Fantasy cupo e realistico, con poca magia visibile e mondi duri.",
+  "example": "Il villaggio fangoso e gli armamenti consunti sono tipici del fantasy basso."
+ },
+ {
+  "term": "Riferimenti visivi",
+  "definition": "Immagini raccolte per guidare lo stile, la palette e i dettagli di un progetto.",
+  "example": "L'artista raccoglie foto di rovine romaniche per il tempio."
+ },
+ {
+  "term": "Linguaggio visivo",
+  "definition": "Insieme coerente di forme, colori e regole grafiche che identifica un'opera.",
+  "example": "Nel gioco, il rosso e le forme angolose indicano sempre il pericolo."
+ },
+ {
+  "term": "Art test",
+  "definition": "Prova di un asset o di una scena per verificare stile e fattibilità prima della produzione.",
+  "example": "Il team realizza una stanza completa per valutare il livello di dettaglio."
+ },
+ {
+  "term": "Art bible",
+  "definition": "Documento che descrive stile, palette e regole di produzione dell'arte di un gioco.",
+  "example": "La guida spiega come disegnare alberi e quali colori usare."
+ },
+ {
+  "term": "Look development",
+  "definition": "Fase in cui si definisce l'aspetto finale di un asset o di una scena con luce, materiali e colori.",
+  "example": "Nel look development, il metallo viene testato con diverse luci."
+ },
+ {
+  "term": "Dithering",
+  "definition": "Tecnica che alterna pixel di due colori in schema regolare o casuale per simulare sfumature con una palette limitata.",
+  "example": "Il cielo passa dal blu al viola con un dithering a scacchiera di quattro livelli."
+ },
+ {
+  "term": "Dithering di Bayer",
+  "definition": "Dithering ordinato che usa una matrice fissa di soglie, producendo schemi regolari riconoscibili.",
+  "example": "L'immagine a quattro colori mostra la trama a reticolo tipica del dithering di Bayer."
+ },
+ {
+  "term": "Anti-aliasing manuale",
+  "definition": "Aggiunta a mano di pixel intermedi sui bordi per ammorbidire le scalette senza cambiare la palette.",
+  "example": "L'artista aggiunge pixel di mezzo tono lungo la diagonale della spada."
+ },
+ {
+  "term": "Jaggies",
+  "definition": "Effetto a gradini visibile lungo linee oblique o curve nelle immagini a bassa risoluzione.",
+  "example": "La linea del tetto mostra gradini irregolari che vanno ripuliti."
+ },
+ {
+  "term": "Pixel cluster",
+  "definition": "Insieme di pixel adiacenti dello stesso colore, la cui forma deve risultare pulita.",
+  "example": "Il cluster sulla guancia ha forma irregolare e va ridisegnato."
+ },
+ {
+  "term": "Banding",
+  "definition": "Strisce visibili di colore dovute a una quantizzazione grossolana o a una palette povera.",
+  "example": "Il cielo mostra bande evidenti perché ha pochi livelli di blu."
+ },
+ {
+  "term": "Color ramp",
+  "definition": "Sequenza di colori ordinati per luminosità, usata per ombreggiare un materiale.",
+  "example": "La pelle usa una rampa da cinque tonalità, dalla più scura alla più chiara."
+ },
+ {
+  "term": "Hue shifting",
+  "definition": "Tecnica che sposta la tonalità dei colori, per esempio verso il viola nelle ombre e il giallo nelle luci.",
+  "example": "Le ombre del terreno tendono al blu e le luci al giallo caldo."
+ },
+ {
+  "term": "Scambio di palette",
+  "definition": "Sostituzione dei colori di uno sprite con un'altra palette, per creare varianti.",
+  "example": "Lo stesso nemico appare rosso, verde o blu cambiando palette."
+ },
+ {
+  "term": "Colore indicizzato",
+  "definition": "Modalità in cui ogni pixel fa riferimento a una voce di una tavolozza.",
+  "example": "L'immagine usa 16 colori indicizzati e pesa pochissimo."
+ },
+ {
+  "term": "Palette limitata",
+  "definition": "Scelta di usare un numero ridotto di colori, per coerenza e stile.",
+  "example": "Il gioco usa soltanto 12 colori in tutto."
+ },
+ {
+  "term": "Animazione sub-pixel",
+  "definition": "Illusione di movimenti più piccoli di un pixel, ottenuta variando i colori dei pixel intorno.",
+  "example": "Il respiro del personaggio è reso cambiando di poco i toni dei pixel sul petto."
+ },
+ {
+  "term": "Tileset",
+  "definition": "Raccolta di piccole immagini riutilizzabili per comporre livelli in modo modulare.",
+  "example": "Il set da 64 tessere basta a costruire interni, esterni e caverne."
+ },
+ {
+  "term": "Autotile",
+  "definition": "Regole che scelgono la variante corretta di una tessera in base ai vicini.",
+  "example": "Tracciando una strada, le curve e le intersezioni compaiono da sole."
+ },
+ {
+  "term": "Rotazione di sprite",
+  "definition": "Algoritmo che ruota immagini a pixel art preservando i dettagli e senza introdurre sfocature.",
+  "example": "Con RotSprite, la rotazione della nave non rovina i dettagli."
+ },
+ {
+  "term": "Selout",
+  "definition": "Tecnica che colora il contorno di uno sprite con una tonalità scura del colore interno, invece del nero.",
+  "example": "Il contorno del drago è verde scuro, più morbido del nero."
+ },
+ {
+  "term": "Illuminazione in pixel art",
+  "definition": "Applicazione di luci e ombre con scelte coerenti di una sola fonte luminosa.",
+  "example": "Tutti gli sprite sono illuminati da sinistra in alto."
+ },
+ {
+  "term": "Filtro CRT",
+  "definition": "Effetto che imita lo schermo a tubo catodico, con curvatura, scanline e bagliori.",
+  "example": "Il gioco in pixel art ha un filtro CRT opzionale."
+ },
+ {
+  "term": "Linee di scansione",
+  "definition": "Righe orizzontali scure alternate, che simulano i monitor a tubo catodico.",
+  "example": "Le linee di scansione scuriscono una riga ogni due dell'immagine."
+ },
+ {
+  "term": "Risoluzione interna bassa",
+  "definition": "Disegno del gioco in una risoluzione ridotta, poi ingrandita per riempire lo schermo.",
+  "example": "Il gioco è disegnato a 320 per 180 e ingrandito per multipli interi."
+ },
+ {
+  "term": "Animazione scheletrica 2D",
+  "definition": "Animazione che muove parti di un personaggio 2D collegate da ossa, invece di disegnare ogni fotogramma.",
+  "example": "Il personaggio è formato da pezzi mobili collegati a uno scheletro."
+ },
+ {
+  "term": "Animazione a ritagli",
+  "definition": "Animazione in cui pezzi separati di un disegno sono mossi come marionette.",
+  "example": "Braccia e gambe sono sagome che ruotano attorno alle articolazioni."
+ },
+ {
+  "term": "Animazione fotogramma per fotogramma",
+  "definition": "Animazione tradizionale in cui ogni immagine viene disegnata a mano.",
+  "example": "Ogni passo della camminata è un disegno distinto, per un totale di dodici."
+ },
+ {
+  "term": "Rotoscopia",
+  "definition": "Tecnica di disegnare sopra riprese reali per ottenere movimenti naturali.",
+  "example": "L'animatore ricalca un video di una persona che corre."
+ },
+ {
+  "term": "Onion skin",
+  "definition": "Funzione che mostra in trasparenza i fotogrammi vicini per allineare i disegni.",
+  "example": "Con la carta cipolla l'animatore vede la posizione precedente e successiva."
+ },
+ {
+  "term": "Posa chiave",
+  "definition": "Immagine che definisce un momento importante di un'azione.",
+  "example": "Le pose chiave del salto sono accovacciata, apice e atterraggio."
+ },
+ {
+  "term": "Smear frame",
+  "definition": "Fotogramma deformato in modo estremo, per accentuare la velocità del movimento.",
+  "example": "Nel fendente compare un fotogramma di sbavatura con la lama allungata."
+ },
+ {
+  "term": "Linee di movimento",
+  "definition": "Tratti disegnati per indicare la direzione e la velocità di un'azione.",
+  "example": "Le linee dietro il pugno mostrano la traiettoria."
+ },
+ {
+  "term": "Specchiatura degli sprite",
+  "definition": "Riutilizzo dello stesso sprite rovesciato per rappresentare l'altra direzione.",
+  "example": "Il personaggio guarda a sinistra con lo sprite rovesciato."
+ },
+ {
+  "term": "Canale alfa",
+  "definition": "Informazione di trasparenza associata a ogni pixel di un'immagine.",
+  "example": "Lo sprite ha bordi semitrasparenti grazie al canale alfa."
+ },
+ {
+  "term": "Alfa premoltiplicato",
+  "definition": "Convenzione in cui i colori sono già moltiplicati per l'alfa, che evita aloni nel blending.",
+  "example": "Dopo il passaggio all'alfa premoltiplicato, scompare l'alone bianco attorno agli sprite."
+ },
+ {
+  "term": "Ritaglio degli sprite",
+  "definition": "Eliminazione dello spazio vuoto attorno a uno sprite, per risparmiare memoria.",
+  "example": "L'atlante ritaglia ogni sprite e salva l'offset originale."
+ },
+ {
+  "term": "Punto di ancoraggio",
+  "definition": "Punto dello sprite usato come riferimento per posizione e rotazione.",
+  "example": "L'ancora è ai piedi del personaggio, così sta sul pavimento."
+ },
+ {
+  "term": "Pixel non quadrati",
+  "definition": "Pixel con rapporto d'aspetto diverso da 1:1, tipici di alcune console storiche.",
+  "example": "L'immagine originale è stirata in orizzontale a causa dei pixel non quadrati."
+ },
+ {
+  "term": "Font bitmap",
+  "definition": "Carattere tipografico composto da immagini di pixel, adatto a giochi retrò.",
+  "example": "Il testo usa un font bitmap da 8 pixel di altezza."
+ },
+ {
+  "term": "Font vettoriale",
+  "definition": "Carattere definito da curve matematiche, scalabile senza perdita di qualità.",
+  "example": "Il titolo si ingrandisce senza sgranarsi grazie al font vettoriale."
+ },
+ {
+  "term": "Grafica vettoriale",
+  "definition": "Immagini definite da forme matematiche, scalabili senza perdere nitidezza.",
+  "example": "Le icone dell'interfaccia sono vettoriali e restano nitide su qualunque schermo."
+ },
+ {
+  "term": "Grafica raster",
+  "definition": "Immagini costituite da una griglia di pixel, dipendenti dalla risoluzione.",
+  "example": "La foto del fondale è raster e sgrana se ingrandita."
+ },
+ {
+  "term": "Compressione senza perdita",
+  "definition": "Riduzione di dimensione di un file senza alterare i dati originali.",
+  "example": "Lo sprite sheet in PNG pesa meno senza perdere nulla."
+ },
+ {
+  "term": "Formato PNG",
+  "definition": "Formato di immagine con compressione senza perdita e canale alfa.",
+  "example": "Gli sprite sono salvati in PNG per mantenere trasparenza e colori esatti."
+ },
+ {
+  "term": "Formato JPEG",
+  "definition": "Formato di immagine con compressione con perdita, adatto a fotografie.",
+  "example": "Lo sfondo fotografico in JPEG è leggero ma mostra artefatti sui bordi."
+ },
+ {
+  "term": "Budget di triangoli",
+  "definition": "Numero massimo di triangoli assegnato a un modello o a una scena per rispettare le prestazioni.",
+  "example": "Il personaggio principale ha un budget di 60.000 triangoli, le comparse di 8.000."
+ },
+ {
+  "term": "Budget di texture",
+  "definition": "Quantità massima di memoria o risoluzione assegnata alle texture di un asset o di una scena.",
+  "example": "Ogni prop ha un budget di una texture da 1024 per 1024."
+ },
+ {
+  "term": "Complessità dello shader",
+  "definition": "Costo di calcolo di uno shader per pixel, misurabile con strumenti di profilo.",
+  "example": "La vista di complessità segnala in rosso le foglie con shader troppo pesante."
+ },
+ {
+  "term": "Overdraw dei quadrilateri",
+  "definition": "Spreco di calcolo dovuto al fatto che la GPU elabora i pixel in blocchi 2 per 2, anche per triangoli piccoli.",
+  "example": "Triangoli minuscoli in lontananza causano overdraw dei quad e rallentano il frame."
+ },
+ {
+  "term": "Cache dei vertici",
+  "definition": "Piccola memoria della GPU che riutilizza vertici già trasformati, favorita da un buon ordinamento degli indici.",
+  "example": "Riordinando gli indici della mesh, la cache viene sfruttata meglio."
+ },
+ {
+  "term": "Buffer degli indici",
+  "definition": "Array di numeri che indica quali vertici formano ogni triangolo, evitando di duplicarli.",
+  "example": "Il quadrato usa quattro vertici e sei indici."
+ },
+ {
+  "term": "Buffer dei vertici",
+  "definition": "Blocco di memoria contenente gli attributi di ogni vertice, come posizione e normale.",
+  "example": "La mesh del personaggio è caricata in un buffer con posizione, UV e pesi."
+ },
+ {
+  "term": "Striscia di triangoli",
+  "definition": "Sequenza in cui ogni nuovo triangolo condivide due vertici con il precedente, riducendo i dati.",
+  "example": "Una striscia di dieci triangoli usa dodici vertici invece di trenta."
+ },
+ {
+  "term": "Catena di LOD",
+  "definition": "Insieme ordinato di versioni di un modello, con dettaglio decrescente, usate secondo la distanza.",
+  "example": "L'albero ha quattro livelli: 8000, 3000, 800 e 120 triangoli."
+ },
+ {
+  "term": "LOD gerarchico",
+  "definition": "Sostituzione di gruppi di oggetti con un unico modello semplificato quando sono lontani.",
+  "example": "Dieci case lontane vengono unite in un singolo blocco a bassa risoluzione."
+ },
+ {
+  "term": "Dissolvenza incrociata dei LOD",
+  "definition": "Transizione graduale tra due livelli di dettaglio, per evitare comparse improvvise.",
+  "example": "Passando da LOD0 a LOD1, i due modelli si dissolvono con un motivo punteggiato."
+ },
+ {
+  "term": "Occluditore",
+  "definition": "Oggetto semplice usato per nascondere ciò che sta dietro durante il culling.",
+  "example": "Un grande blocco invisibile dentro l'edificio fa scartare le stanze dietro di esso."
+ },
+ {
+  "term": "Risoluzione della lightmap",
+  "definition": "Dimensione in texel assegnata alla texture di illuminazione di un oggetto.",
+  "example": "La parete lunga ha lightmap 256, le casse 32."
+ },
+ {
+  "term": "Margine della lightmap",
+  "definition": "Spazio tra le isole di una lightmap, che evita sbavature di luce da isole vicine.",
+  "example": "Con margine di due texel scompaiono le linee di luce lungo le cuciture."
+ },
+ {
+  "term": "Raggruppamento statico",
+  "definition": "Unione di oggetti immobili in una sola mesh per ridurre le chiamate di disegno.",
+  "example": "Cento cespugli fermi sono fusi in un solo oggetto."
+ },
+ {
+  "term": "BC3",
+  "definition": "Formato che comprime colore e alfa, con migliore qualità del canale di trasparenza.",
+  "example": "La foglia con trasparenza usa BC3."
+ },
+ {
+  "term": "BC5",
+  "definition": "Formato a due canali pensato per normal map, che ricostruisce il terzo canale in shader.",
+  "example": "La normal map usa BC5 e il blu viene ricalcolato nello shader."
+ },
+ {
+  "term": "BC7",
+  "definition": "Formato di alta qualità per colore e alfa, più pesante in compressione.",
+  "example": "Il volto del protagonista usa BC7 per limitare gli artefatti."
+ },
+ {
+  "term": "ETC2",
+  "definition": "Formato di compressione diffuso sui dispositivi mobili.",
+  "example": "Su telefoni più vecchi le texture sono in ETC2."
+ },
+ {
+  "term": "Materiale master",
+  "definition": "Materiale base da cui si derivano molte istanze con parametri diversi.",
+  "example": "Il materiale master per la pietra ha parametri di colore e sporco."
+ },
+ {
+  "term": "Libreria di materiali",
+  "definition": "Raccolta di materiali pronti da riutilizzare in tutto il progetto.",
+  "example": "Gli artisti attingono dalla libreria per legno, metallo e stoffa."
+ },
+ {
+  "term": "Nomenclatura degli asset",
+  "definition": "Regole per nominare file e oggetti, per ritrovarli e gestirli in automatico.",
+  "example": "SM_Tavolo_01 indica una mesh statica, mentre T_Tavolo_BC è la texture di colore."
+ },
+ {
+  "term": "HLSL",
+  "definition": "Linguaggio di programmazione degli shader usato soprattutto con DirectX.",
+  "example": "Lo shader della pelle è scritto in HLSL."
+ },
+ {
+  "term": "GLSL",
+  "definition": "Linguaggio di programmazione degli shader usato con OpenGL e Vulkan.",
+  "example": "Lo shader dell'acqua per il browser è scritto in GLSL."
+ },
+ {
+  "term": "Funzione del materiale",
+  "definition": "Gruppo di nodi riutilizzabile in più materiali, per condividere la stessa logica.",
+  "example": "La funzione Sporco si usa in venti materiali."
+ },
+ {
+  "term": "Collezione di parametri",
+  "definition": "Insieme di valori globali che più materiali leggono e il gioco può modificare.",
+  "example": "Un parametro globale Bagnato regola tutte le superfici durante la pioggia."
+ },
+ {
+  "term": "Opacità a dithering",
+  "definition": "Trasparenza simulata scartando pixel secondo un motivo, che evita problemi di ordinamento.",
+  "example": "Il muro tra camera e personaggio sfuma con un'opacità a dithering."
+ },
+ {
+  "term": "Alpha to coverage",
+  "definition": "Tecnica che usa l'anti-aliasing multicampione per ammorbidire i bordi di trasparenze con soglia.",
+  "example": "Le foglie con alpha to coverage hanno bordi morbidi senza ordinamento."
+ },
+ {
+  "term": "Alpha hashing",
+  "definition": "Tecnica che usa soglie casuali per la trasparenza, resa stabile col TAA.",
+  "example": "La chioma sfuma in modo casuale ma uniforme grazie all'alpha hashing."
+ },
+ {
+  "term": "Animazione dei vertici nello shader",
+  "definition": "Movimento dei vertici calcolato dalla GPU, per vento, onde o deformazioni.",
+  "example": "Il vento piega le foglie spostando i vertici nello shader."
+ },
+ {
+  "term": "Vento procedurale",
+  "definition": "Movimento di vegetazione basato su funzioni matematiche, in funzione di direzione e forza del vento.",
+  "example": "Le chiome si piegano più in alto e meno vicino al tronco."
+ },
+ {
+  "term": "Ottave di rumore",
+  "definition": "Livelli sovrapposti di rumore a frequenze crescenti, che aggiungono dettaglio.",
+  "example": "Sei ottave danno colline grandi e rocce piccole."
+ },
+ {
+  "term": "Rumore cellulare",
+  "definition": "Rumore basato su punti sparsi e distanze, che crea celle simili a squame o crepe.",
+  "example": "Le crepe nella terra secca sono generate con rumore cellulare."
+ },
+ {
+  "term": "Mappa dei vettori di movimento",
+  "definition": "Texture che memorizza lo spostamento dei pixel, usata per sfocatura e anti-aliasing temporale.",
+  "example": "Il motion blur legge la mappa dei vettori per allungare i pixel in movimento."
+ },
+ {
+  "term": "Ricostruzione della posizione dalla profondità",
+  "definition": "Calcolo della posizione nel mondo di un pixel a partire dal buffer di profondità.",
+  "example": "Un decal si proietta sulla superficie ricostruendone la posizione dalla profondità."
+ },
+ {
+  "term": "Kit modulare",
+  "definition": "Insieme di elementi riutilizzabili, come pareti e pavimenti, progettati per combinarsi su una griglia.",
+  "example": "Con il kit modulare di dieci pezzi si assemblano interni diversi senza creare modelli nuovi."
+ },
+ {
+  "term": "Snap alla griglia",
+  "definition": "Allineamento automatico degli oggetti a una griglia, per far combaciare i moduli.",
+  "example": "Ogni parete è larga quattro metri e scatta sulla griglia."
+ },
+ {
+  "term": "Set dressing",
+  "definition": "Posizionamento di oggetti per dare vita e storia a un ambiente.",
+  "example": "La scrivania con tazze e carte racconta chi ci lavora."
+ },
+ {
+  "term": "Hero prop",
+  "definition": "Prop di grande importanza visiva, curato in dettaglio perché osservato da vicino.",
+  "example": "La spada al centro dell'altare è un oggetto principale con texture in alta risoluzione."
+ },
+ {
+  "term": "Foliage card",
+  "definition": "Piano con texture di foglie e trasparenza, usato per costruire chiome a basso costo.",
+  "example": "La chioma è composta da trecento carte con texture di foglie."
+ },
+ {
+  "term": "Alberi procedurali",
+  "definition": "Alberi generati da strumenti che combinano regole di ramificazione e variazioni.",
+  "example": "Il generatore produce venti varianti di quercia con diverse età."
+ },
+ {
+  "term": "Mappa di altezza del terreno",
+  "definition": "Immagine in scala di grigi in cui il valore indica l'altezza della superficie.",
+  "example": "Il bianco rappresenta le cime, il nero le valli."
+ },
+ {
+  "term": "Simulazione di erosione",
+  "definition": "Calcolo che imita l'azione di acqua e vento sul terreno per renderlo realistico.",
+  "example": "Dopo l'erosione, i pendii mostrano canali e depositi."
+ },
+ {
+  "term": "Strati del paesaggio",
+  "definition": "Materiali del terreno, come erba e roccia, miscelati con pennelli o regole.",
+  "example": "Si dipinge lo strato di terra sulle strade e quello di erba sui prati."
+ },
+ {
+  "term": "Spline per strade",
+  "definition": "Curva usata per modellare e texturizzare strade lungo il terreno.",
+  "example": "La strada si adatta al terreno seguendo una spline."
+ },
+ {
+  "term": "Spline per fiumi",
+  "definition": "Curva che guida la creazione di un corso d'acqua, con larghezza e profondità variabili.",
+  "example": "Il fiume si allarga dove la spline ha un valore maggiore."
+ },
+ {
+  "term": "Decal proiettato",
+  "definition": "Texture proiettata su qualsiasi superficie nella sua area, usata per macchie, graffiti o crepe.",
+  "example": "Le macchie di sangue si adattano a pareti e pavimenti."
+ },
+ {
+  "term": "Cliff mesh",
+  "definition": "Mesh riutilizzabili di rocce e pareti rocciose usate per costruire terreni in verticale.",
+  "example": "Il canyon è costruito con cinque modelli di scogliera ruotati e scalati."
+ },
+ {
+  "term": "Scatter",
+  "definition": "Posizionamento automatico di oggetti, come alberi e sassi, secondo regole e maschere.",
+  "example": "Gli alberi vengono distribuiti solo nelle aree con densità maggiore di 0,5."
+ },
+ {
+  "term": "Ground cover",
+  "definition": "Piccoli elementi sparsi sul suolo, come erba, sassi e foglie, che nascondono la superficie nuda.",
+  "example": "Il sentiero è circondato da copertura di erba alta e fiori."
+ },
+ {
+  "term": "Skydome",
+  "definition": "Modello a emisfero o texture che rappresenta il cielo attorno alla scena.",
+  "example": "Il tramonto è disegnato su una cupola attorno al mondo."
+ },
+ {
+  "term": "Skybox",
+  "definition": "Cubo con texture sui sei lati usato per mostrare il cielo e l'orizzonte.",
+  "example": "Lo skybox mostra montagne e nuvole sullo sfondo."
+ },
+ {
+  "term": "Cloudscape",
+  "definition": "Sistema di nuvole in tempo reale, spesso volumetriche e animate.",
+  "example": "Le nuvole si spostano nel cielo e cambiano forma durante il giorno."
+ },
+ {
+  "term": "Time of day",
+  "definition": "Variazione continua di luce, colori e cielo nel corso di un giorno di gioco.",
+  "example": "Dopo il tramonto si accendono i lampioni e compaiono le stelle."
+ },
+ {
+  "term": "Sistema meteo",
+  "definition": "Insieme di effetti e regole che gestisce pioggia, neve, vento e nebbia.",
+  "example": "Quando inizia il temporale, il cielo si scurisce e il vento aumenta."
+ },
+ {
+  "term": "Wetness dinamica",
+  "definition": "Aspetto delle superfici che diventano più scure e lucide quando piove.",
+  "example": "Dopo la pioggia l'asfalto riflette le luci della strada."
+ },
+ {
+  "term": "Accumulo di neve",
+  "definition": "Strato di neve che si forma sulle superfici rivolte verso l'alto.",
+  "example": "I tetti e i rami si coprono di neve, mentre i muri verticali restano scuri."
+ },
+ {
+  "term": "Interazione con la vegetazione",
+  "definition": "Reazione dell'erba e delle piante al passaggio di personaggi e veicoli.",
+  "example": "L'erba si piega quando il giocatore le passa attraverso."
+ },
+ {
+  "term": "Weathering",
+  "definition": "Applicazione di usura, sporco e ruggine per mostrare il passare del tempo.",
+  "example": "La porta di ferro presenta ruggine ai bordi e vernice scrostata."
+ },
+ {
+  "term": "Algoritmo del pittore",
+  "definition": "Metodo di rendering che disegna gli oggetti dal più lontano al più vicino, sovrascrivendo ciò che sta dietro.",
+  "example": "Il gioco 2D ordina gli sprite per profondità e li disegna in sequenza."
+ },
+ {
+  "term": "Ombreggiatura di Gouraud",
+  "definition": "Metodo che calcola l'illuminazione sui vertici e interpola i colori sulla faccia.",
+  "example": "Sulla sfera con pochi poligoni, i riflessi sembrano sfocati per via dell'ombreggiatura di Gouraud."
+ },
+ {
+  "term": "Ombreggiatura di Phong",
+  "definition": "Metodo che interpola le normali sulla faccia e calcola l'illuminazione per ogni pixel.",
+  "example": "Con Phong, il riflesso speculare appare nitido anche su una mesh semplice."
+ },
+ {
+  "term": "Modello di Blinn-Phong",
+  "definition": "Variante del modello di Phong che usa il vettore intermedio tra luce e vista per calcolare il riflesso.",
+  "example": "Il riflesso della lampada sul tavolo è calcolato con Blinn-Phong."
+ },
+ {
+  "term": "Riflessione lambertiana",
+  "definition": "Modello di superficie ideale che diffonde la luce in modo uguale in tutte le direzioni.",
+  "example": "Il gesso opaco ha riflessione quasi lambertiana, con luminosità indipendente dal punto di vista."
+ },
+ {
+  "term": "Modello di Oren-Nayar",
+  "definition": "Modello di diffusione per superfici ruvide che non seguono la legge di Lambert.",
+  "example": "Il disco della luna appare piatto, e Oren-Nayar ne riproduce la luminosità uniforme."
+ },
+ {
+  "term": "Modello di Cook-Torrance",
+  "definition": "Modello di riflessione basato sulle microfacce, base del rendering fisicamente basato.",
+  "example": "Il metallo graffiato è reso con Cook-Torrance, combinando distribuzione, geometria e Fresnel."
+ },
+ {
+  "term": "Distribuzione GGX",
+  "definition": "Funzione che descrive l'orientamento delle microfacce e produce riflessi con coda lunga e morbida.",
+  "example": "Il riflesso della lampada su metallo ha un alone morbido grazie a GGX."
+ },
+ {
+  "term": "Funzione di geometria di Smith",
+  "definition": "Termine che stima quanta luce è nascosta tra le microfacce, riducendo i riflessi a angoli radenti.",
+  "example": "Con Smith, i riflessi ai bordi risultano meno luminosi."
+ },
+ {
+  "term": "Approssimazione di Schlick",
+  "definition": "Formula semplice per stimare l'effetto Fresnel con pochi calcoli.",
+  "example": "Lo shader usa l'approssimazione di Schlick per i riflessi sull'acqua."
+ },
+ {
+  "term": "Conservazione dell'energia",
+  "definition": "Principio per cui una superficie non può riflettere più luce di quella che riceve.",
+  "example": "Quando aumenta il riflesso, la parte diffusa diminuisce per conservare l'energia."
+ },
+ {
+  "term": "Mappa di irradianza",
+  "definition": "Texture che memorizza la luce diffusa proveniente da ogni direzione, usata per illuminare con un ambiente.",
+  "example": "La mappa di irradianza dà luce morbida al personaggio all'aperto."
+ },
+ {
+  "term": "Mappa ambientale prefiltrata",
+  "definition": "Cubemap sfocata a livelli diversi per rappresentare riflessi di superfici più o meno ruvide.",
+  "example": "Le superfici ruvide leggono livelli più sfocati della mappa."
+ },
+ {
+  "term": "Illuminazione basata su immagini",
+  "definition": "Illuminazione che usa un'immagine dell'ambiente per illuminare e riflettere.",
+  "example": "Una foto panoramica di un cielo serve da fonte di luce e riflesso."
+ },
+ {
+  "term": "Shadow map a varianza",
+  "definition": "Tecnica che memorizza statistiche della profondità per ottenere ombre filtrabili.",
+  "example": "Le ombre morbide si ottengono filtrando la mappa a varianza."
+ },
+ {
+  "term": "Ombre a indurimento da contatto",
+  "definition": "Ombre che sono nitide vicino all'oggetto e sfocate in lontananza, come nella realtà.",
+  "example": "L'ombra del ramo è netta sul tronco e morbida sul terreno."
+ },
+ {
+  "term": "Ombre in spazio schermo",
+  "definition": "Ombre calcolate tracciando raggi nel buffer di profondità, per piccoli dettagli.",
+  "example": "Le sporgenze dei pori proiettano micro-ombre in spazio schermo."
+ },
+ {
+  "term": "Volumi d'ombra con stencil",
+  "definition": "Tecnica antica che costruisce volumi di ombra e li conta con lo stencil buffer.",
+  "example": "Il vecchio gioco usava i volumi d'ombra con stencil per ombre nette."
+ },
+ {
+  "term": "Decal differiti",
+  "definition": "Decal applicati dopo il G-buffer, che modificano i dati delle superfici già disegnate.",
+  "example": "I graffiti vengono proiettati dopo il G-buffer modificando colore e normali."
+ },
+ {
+  "term": "Rendering differito a tile",
+  "definition": "Variante del rendering differito che divide lo schermo in tile e assegna luci a ciascuna.",
+  "example": "Con deferred a tile, mille luci sono gestite con costo ridotto."
+ },
+ {
+  "term": "Depth peeling",
+  "definition": "Tecnica che disegna una scena trasparente strato per strato, dal più vicino al più lontano.",
+  "example": "Il vetro multi-strato viene disegnato con depth peeling."
+ },
+ {
+  "term": "SMAA",
+  "definition": "Tecnica post-processing che individua bordi in forma di gradini e li ammorbidisce.",
+  "example": "SMAA ripulisce i bordi con basso costo."
+ },
+ {
+  "term": "Supercampionamento",
+  "definition": "Anti-aliasing che disegna a risoluzione superiore e poi riduce l'immagine.",
+  "example": "Disegnando a 4K e riducendo a 1080p, i bordi risultano molto puliti."
+ },
+ {
+  "term": "Rendering a scacchiera",
+  "definition": "Tecnica che disegna metà dei pixel in un pattern a scacchiera e ricostruisce il resto.",
+  "example": "La console renderizza a scacchiera per raggiungere una risoluzione apparente maggiore."
+ },
+ {
+  "term": "Nitidezza adattiva",
+  "definition": "Filtro che aumenta il contrasto dei dettagli senza amplificare il rumore.",
+  "example": "Dopo l'upscaling, un passaggio di nitidezza recupera i dettagli."
+ },
+ {
+  "term": "Riflessi in spazio schermo gerarchici",
+  "definition": "Variante che usa piramidi di profondità per tracciare i riflessi in modo efficiente.",
+  "example": "I riflessi sul pavimento si calcolano con tracciamento gerarchico."
+ },
+ {
+  "term": "Riflessi con ray tracing",
+  "definition": "Riflessi calcolati lanciando raggi verso la scena reale, anche fuori dallo schermo.",
+  "example": "Il lucido pavimento mostra l'auto alle spalle del giocatore grazie al ray tracing."
+ },
+ {
+  "term": "Riduzione del rumore",
+  "definition": "Filtraggio che ripulisce immagini ottenute con pochi campioni, tipico del ray tracing in tempo reale.",
+  "example": "Il denoiser trasforma un'immagine granulosa in una pulita."
+ },
+ {
+  "term": "Campionamento per importanza",
+  "definition": "Tecnica che concentra i campioni nelle direzioni che contribuiscono di più alla luce.",
+  "example": "Il path tracer lancia più raggi verso la lampada."
+ },
+ {
+  "term": "Mappatura ambientale",
+  "definition": "Tecnica che simula riflessi mappando su un oggetto un'immagine dell'ambiente circostante.",
+  "example": "La sfera cromata riflette il cielo grazie a una mappa ambientale."
+ },
+ {
+  "term": "Matcap",
+  "definition": "Tecnica che usa una texture sferica per simulare illuminazione e materiale in base alla normale vista.",
+  "example": "Con una matcap, l'artista vede subito un materiale lucido senza luci."
+ },
+ {
+  "term": "Profilo di diffusione",
+  "definition": "Curva che descrive come la luce si diffonde sotto la pelle, usata per il rendering della cute.",
+  "example": "Il profilo rosso più ampio del verde rende l'orecchio caldo."
+ },
+ {
+  "term": "Dispersione in spazio schermo",
+  "definition": "Approssimazione che sfoca l'illuminazione sulla pelle nello spazio dell'immagine.",
+  "example": "La pelle appare morbida grazie alla dispersione in spazio schermo."
+ },
+ {
+  "term": "Wrap lighting",
+  "definition": "Trucco che permette alla luce di arrivare oltre il terminatore, per ammorbidire l'ombra.",
+  "example": "La mano sembra più morbida con una illuminazione avvolgente."
+ },
+ {
+  "term": "Half-Lambert",
+  "definition": "Modifica del termine diffuso che rimappa il coseno per rendere più morbida l'ombra.",
+  "example": "Il cartone usa metà Lambert per evitare ombre nere."
+ },
+ {
+  "term": "Rampa di toon",
+  "definition": "Texture che mappa la luminosità in tre o quattro livelli, per l'aspetto cartoon.",
+  "example": "La rampa a tre toni trasforma la luce in ombra, mezzatinta e luce."
+ },
+ {
+  "term": "Rilevamento dei bordi",
+  "definition": "Algoritmo che individua contorni nell'immagine per disegnare linee in post-processing.",
+  "example": "Il filtro di Sobel disegna linee scure sui bordi di profondità."
+ },
+ {
+  "term": "Posterizzazione",
+  "definition": "Riduzione del numero di toni di colore, per effetti grafici o stilistici.",
+  "example": "L'immagine ridotta a otto livelli di colore sembra un manifesto."
+ },
+ {
+  "term": "Effetto glitch",
+  "definition": "Distorsione digitale simulata con spostamenti di canali e blocchi di pixel.",
+  "example": "Quando l'impianto subisce danni, lo schermo mostra righe spostate e colori separati."
+ },
+ {
+  "term": "Rendering su texture",
+  "definition": "Disegno della scena su una texture, riutilizzabile poi come immagine in altre parti del gioco.",
+  "example": "La camera di sorveglianza è una texture aggiornata a bassa frequenza."
+ },
+ {
+  "term": "Specchio planare",
+  "definition": "Superficie che riflette fedelmente la scena rilanciando una seconda camera speculare.",
+  "example": "Il bagno ha uno specchio che mostra il personaggio con un secondo rendering."
+ },
+ {
+  "term": "Rendering di portali",
+  "definition": "Tecnica che disegna una scena vista attraverso un portale, con camera virtuale.",
+  "example": "Il portale mostra la stanza opposta in tempo reale."
+ },
+ {
+  "term": "Anatomia artistica",
+  "definition": "Studio di ossa e muscoli del corpo, applicato per rendere credibili forme e movimenti dei personaggi.",
+  "example": "Per scolpire il braccio, l'artista segue il bicipite, il deltoide e l'inserzione sul gomito."
+ },
+ {
+  "term": "Canone delle proporzioni",
+  "definition": "Sistema che misura il corpo in multipli della testa, per stabilire altezze e rapporti.",
+  "example": "Un eroe di otto teste è alto e slanciato, un personaggio chibi di due teste è tondeggiante."
+ },
+ {
+  "term": "Topologia del volto",
+  "definition": "Disposizione degli edge loop attorno a occhi, bocca e naso per facilitare le espressioni.",
+  "example": "I loop circolari di occhi e labbra permettono di chiudere le palpebre e di sorridere senza strappi."
+ },
+ {
+  "term": "Mappa delle rughe",
+  "definition": "Texture che aggiunge pieghe alla pelle quando il volto assume certe espressioni.",
+  "example": "Aggrottando la fronte, la mappa delle rughe attiva le linee tra le sopracciglia."
+ },
+ {
+  "term": "Mappa di tensione",
+  "definition": "Texture che indica dove la pelle è tesa o compressa, usata per modulare colori e dettagli.",
+  "example": "Quando si flette il gomito, l'interno si scurisce e l'esterno si schiarisce grazie alla mappa di tensione."
+ },
+ {
+  "term": "Hair cards",
+  "definition": "Piani con texture di ciocche, sovrapposti per creare capigliature a basso costo.",
+  "example": "L'acconciatura è formata da duecento carte con texture di ciocche."
+ },
+ {
+  "term": "Hair strands",
+  "definition": "Sistema in cui ogni capello è una singola curva, per risultati ad alta qualità.",
+  "example": "Il leone ha una criniera a fili con centomila capelli."
+ },
+ {
+  "term": "Groom",
+  "definition": "Insieme di curve, forme e parametri che definiscono capelli o pelliccia di un personaggio.",
+  "example": "Il groom del cane include sottopelo, pelo lungo e baffi."
+ },
+ {
+  "term": "Linea lacrimale",
+  "definition": "Strato di liquido e linea di lacrime che rende gli occhi lucidi e vivi.",
+  "example": "Il bordo umido sotto l'occhio riflette la luce e dà vita allo sguardo."
+ },
+ {
+  "term": "Simulazione di tessuti",
+  "definition": "Calcolo del movimento di abiti e stoffe in base a gravità, vento e collisioni.",
+  "example": "Il mantello si piega sul braccio e oscilla durante la corsa."
+ },
+ {
+  "term": "Cartamodello digitale",
+  "definition": "Disegno piatto dei pezzi di un abito, usato per costruire vestiti virtuali realistici.",
+  "example": "L'artista disegna i pannelli della giacca e li cuce sul manichino virtuale."
+ },
+ {
+  "term": "Proxy di abbigliamento",
+  "definition": "Mesh semplificata del corpo usata per nascondere parti coperte da abiti.",
+  "example": "Se il giocatore indossa i guanti, il motore nasconde le mani nude."
+ },
+ {
+  "term": "Personalizzazione dei personaggi",
+  "definition": "Sistema che permette di modificare aspetto, forme e abiti di un personaggio.",
+  "example": "Il creatore permette di regolare altezza, volto e tatuaggi."
+ },
+ {
+  "term": "Morph slider",
+  "definition": "Controlli che deformano il corpo o il viso tramite blendshape, per ottenere molte variazioni.",
+  "example": "Il cursore Mascella cambia la forma del mento in tempo reale."
+ },
+ {
+  "term": "Personaggi modulari",
+  "definition": "Personaggi composti da parti intercambiabili, come testa, busto e gambe.",
+  "example": "Il guerriero combina elmo, armatura e stivali scelti dal giocatore."
+ },
+ {
+  "term": "Scheletro condiviso",
+  "definition": "Scheletro unico utilizzato da più personaggi, che consente di riutilizzare animazioni.",
+  "example": "Tutti gli umanoidi usano lo stesso scheletro, quindi condividono le animazioni."
+ },
+ {
+  "term": "Variazione di colore della pelle",
+  "definition": "Sistema che permette di avere diverse tonalità di pelle partendo dalla stessa texture.",
+  "example": "Il parametro cambia melanina e rossore senza ricreare le mappe."
+ },
+ {
+  "term": "Scansione del volto",
+  "definition": "Acquisizione digitale del viso di una persona, usata per creare avatar o doppiatori virtuali.",
+  "example": "L'attore viene scansionato con 100 fotocamere per ricostruire il volto."
+ },
+ {
+  "term": "Digital double",
+  "definition": "Personaggio virtuale che riproduce l'aspetto di una persona reale.",
+  "example": "Il doppio digitale dell'attore appare nel gioco con volto e movimenti identici."
+ },
+ {
+  "term": "Dettagli primari, secondari e terziari",
+  "definition": "Livelli di dettaglio dal più grande, come la forma, al più piccolo, come pori e fibre.",
+  "example": "Il primario è la forma del naso, il secondario le pieghe, il terziario i pori."
+ },
+ {
+  "term": "Assemblaggio delle primitive",
+  "definition": "Fase della pipeline grafica che raggruppa i vertici in triangoli, linee o punti da elaborare.",
+  "example": "Dopo gli shader dei vertici, tre vertici consecutivi vengono assemblati in un triangolo."
+ },
+ {
+  "term": "Clipping",
+  "definition": "Taglio delle primitive che escono dal volume visibile, prima della rasterizzazione.",
+  "example": "Un triangolo che attraversa il bordo dello schermo viene tagliato e ne resta solo la parte visibile."
+ },
+ {
+  "term": "Divisione prospettica",
+  "definition": "Divisione delle coordinate per la componente omogenea, che produce l'effetto di rimpicciolimento con la distanza.",
+  "example": "Dopo la divisione prospettica, i vertici lontani si avvicinano al centro dello schermo."
+ },
+ {
+  "term": "Trasformazione della vista",
+  "definition": "Conversione delle coordinate normalizzate in pixel sulla finestra di disegno.",
+  "example": "Le coordinate da -1 a 1 diventano posizioni da 0 a 1920."
+ },
+ {
+  "term": "Early-Z",
+  "definition": "Verifica della profondità eseguita prima dello shader dei pixel, per scartare ciò che è nascosto.",
+  "example": "Con early-Z, il pixel dietro il muro non esegue lo shader costoso."
+ },
+ {
+  "term": "Z gerarchico",
+  "definition": "Struttura che memorizza la profondità massima o minima per blocchi di pixel, per scartare porzioni di triangoli.",
+  "example": "Il triangolo dietro la colonna viene scartato per blocchi da 8 per 8 pixel."
+ },
+ {
+  "term": "Bias di profondità",
+  "definition": "Piccola correzione della profondità nelle ombre, per evitare artefatti di auto-ombreggiatura.",
+  "example": "Un piccolo bias elimina le righe sul terreno, ma troppo bias stacca le ombre dai piedi."
+ },
+ {
+  "term": "Slope-scaled bias",
+  "definition": "Correzione di profondità che aumenta con l'inclinazione della superficie rispetto alla luce.",
+  "example": "Le facce quasi parallele alla luce ricevono più bias per non mostrare strisce."
+ },
+ {
+  "term": "Modalità di fusione",
+  "definition": "Regola che combina il colore appena disegnato con quello già presente nell'immagine.",
+  "example": "La fiamma usa fusione additiva e il fumo la fusione normale."
+ },
+ {
+  "term": "Fusione additiva",
+  "definition": "Modalità che somma i colori, adatta a luci, fuoco e scintille.",
+  "example": "Le scintille si sommano al fondo e diventano più luminose dove si sovrappongono."
+ },
+ {
+  "term": "Fusione moltiplicativa",
+  "definition": "Modalità che moltiplica i colori, scurendo l'immagine, usata per ombre e vetri colorati.",
+  "example": "Il vetro rosso moltiplica il colore dietro di sé e tinge la scena."
+ },
+ {
+  "term": "Maschera di scrittura",
+  "definition": "Impostazione che permette di scrivere solo su alcuni canali di colore o profondità.",
+  "example": "Il pass scrive solo il canale alfa e lascia intatto il colore."
+ },
+ {
+  "term": "Bersagli di rendering multipli",
+  "definition": "Possibilità di scrivere più immagini in un solo passaggio, usata nel G-buffer.",
+  "example": "Il pixel shader scrive colore, normali e rugosità in tre bersagli."
+ },
+ {
+  "term": "MSAA resolve",
+  "definition": "Operazione che combina i campioni di un'immagine multicampione in un'immagine normale.",
+  "example": "Dopo il disegno a 4 campioni, si risolve l'immagine prima del post-processing."
+ },
+ {
+  "term": "Stato del campionatore",
+  "definition": "Impostazioni con cui una texture viene letta, come filtraggio e modalità di ripetizione.",
+  "example": "Lo stato del campionatore sceglie filtro trilineare e ripetizione."
+ },
+ {
+  "term": "Filtro bilineare",
+  "definition": "Filtraggio che media i quattro texel più vicini per ammorbidire la texture ingrandita.",
+  "example": "Avvicinandosi al muro, la texture appare morbida e non a blocchi."
+ },
+ {
+  "term": "Filtro trilineare",
+  "definition": "Filtraggio che interpola anche tra due livelli di mipmap, evitando salti visibili.",
+  "example": "Sul pavimento, il passaggio tra livelli di dettaglio è graduale."
+ },
+ {
+  "term": "Modalità di ripetizione",
+  "definition": "Comportamento delle coordinate fuori dall'intervallo 0-1: ripetere, bloccare o specchiare.",
+  "example": "Con la ripetizione, la texture del mattone si ripete all'infinito."
+ },
+ {
+  "term": "Bias del livello di dettaglio",
+  "definition": "Valore che sposta la scelta del mipmap, rendendo la texture più nitida o più morbida.",
+  "example": "Con bias negativo di 0,5 le texture appaiono più nitide."
+ },
+ {
+  "term": "Formato RGBA8",
+  "definition": "Formato di colore con quattro canali da otto bit, uno per rosso, verde, blu e alfa.",
+  "example": "La texture di colore è RGBA8 e occupa quattro byte per pixel."
+ },
+ {
+  "term": "Formato half float",
+  "definition": "Formato con valori a 16 bit in virgola mobile, adatto a immagini HDR.",
+  "example": "Il buffer HDR usa formato half float per conservare valori superiori a uno."
+ },
+ {
+  "term": "Formato R11G11B10",
+  "definition": "Formato compatto che memorizza colori HDR in 32 bit, senza canale alfa.",
+  "example": "Il buffer della scena usa R11G11B10 per risparmiare banda."
+ },
+ {
+  "term": "Formato di profondità",
+  "definition": "Formato che memorizza il valore di profondità, spesso a 24 o 32 bit.",
+  "example": "Il buffer usa D32 a virgola mobile con stencil a parte."
+ },
+ {
+  "term": "Profondità logaritmica",
+  "definition": "Distribuzione della precisione della profondità che segue una scala logaritmica, per distanze enormi.",
+  "example": "Il simulatore spaziale usa profondità logaritmica per vedere pianeti e satelliti insieme."
+ },
+ {
+  "term": "OpenEXR",
+  "definition": "Formato di immagine ad alta gamma dinamica, usato per rendering e compositing.",
+  "example": "I rendering vengono salvati in EXR per conservare tutta la luminosità."
+ },
+ {
+  "term": "Immagine HDR",
+  "definition": "Immagine con valori di luminanza oltre l'intervallo 0-1, adatta a rappresentare luci intense.",
+  "example": "La mappa del cielo contiene il sole con valori centinaia di volte superiori al bianco."
+ },
+ {
+  "term": "Formato DDS",
+  "definition": "Contenitore di texture usato in giochi, che può includere formati compressi e mipmap.",
+  "example": "La texture compressa viene salvata in DDS con tutti i mipmap."
+ },
+ {
+  "term": "Formato TGA",
+  "definition": "Formato di immagine semplice con supporto per canale alfa, molto usato nei flussi di lavoro di gioco.",
+  "example": "Gli sprite vengono esportati in TGA non compresso prima dell'importazione."
+ },
+ {
+  "term": "Luminanza",
+  "definition": "Misura dell'intensità percepita di un colore, indipendente dal colore stesso.",
+  "example": "Convertendo in scala di grigi, la luminanza del giallo risulta più alta di quella del blu."
+ },
+ {
+  "term": "Crominanza",
+  "definition": "Informazione sul colore di un'immagine, separata dalla luminosità.",
+  "example": "Il video comprime la crominanza di più, perché l'occhio è meno sensibile."
+ },
+ {
+  "term": "Sottocampionamento della crominanza",
+  "definition": "Riduzione della risoluzione del colore rispetto alla luminosità, per risparmiare dati.",
+  "example": "Il formato 4:2:0 conserva la luminosità a piena risoluzione e il colore a metà."
+ },
+ {
+  "term": "Profilo ICC",
+  "definition": "Insieme di dati che descrive come interpretare i colori di un dispositivo o di un file.",
+  "example": "L'immagine con profilo AdobeRGB appare spenta se interpretata come sRGB."
+ },
+ {
+  "term": "Gestione del colore",
+  "definition": "Insieme di procedure per mantenere colori coerenti tra software e dispositivi.",
+  "example": "La pipeline converte ogni texture nello spazio di lavoro prima del rendering."
+ },
+ {
+  "term": "Funzione di trasferimento elettro-ottica",
+  "definition": "Funzione che lega il valore del segnale video alla luminosità emessa dallo schermo.",
+  "example": "Per l'HDR si usa una funzione PQ invece della gamma classica."
+ },
+ {
+  "term": "Curva PQ",
+  "definition": "Funzione di trasferimento che codifica luminanze fino a 10.000 nit, usata nell'HDR10.",
+  "example": "Il video HDR10 codifica le luci con la curva PQ."
+ },
+ {
+  "term": "Curva HLG",
+  "definition": "Funzione di trasferimento ibrida per HDR, compatibile con schermi non HDR.",
+  "example": "La trasmissione in HLG funziona anche su televisori meno recenti."
+ },
+ {
+  "term": "Mappatura della gamma di colore",
+  "definition": "Conversione di colori da uno spazio più ampio a uno più stretto, evitando colori impossibili.",
+  "example": "I colori saturi della scena HDR vengono compressi per lo schermo sRGB."
+ },
+ {
+  "term": "Adattamento dell'occhio",
+  "definition": "Simulazione dell'adattamento della vista a luce e buio, che modifica l'esposizione gradualmente.",
+  "example": "Uscendo dal tunnel, l'immagine è abbagliata per un attimo e poi si regola."
+ },
+ {
+  "term": "Istogramma di esposizione",
+  "definition": "Grafico della distribuzione dei livelli di luminosità, usato per regolare l'esposizione automatica.",
+  "example": "Il sistema legge l'istogramma e calcola un'esposizione media."
+ },
+ {
+  "term": "Compensazione dell'esposizione",
+  "definition": "Correzione manuale che schiarisce o scurisce l'immagine rispetto all'esposizione automatica.",
+  "example": "L'artista porta la compensazione a -1 per ottenere una notte più scura."
+ },
+ {
+  "term": "Bilanciamento del bianco",
+  "definition": "Regolazione che rende neutri i bianchi in base alla temperatura della luce.",
+  "example": "Nell'interno con luce calda, il bilanciamento toglie la dominante gialla."
+ },
+ {
+  "term": "Lunghezza focale",
+  "definition": "Distanza dell'obiettivo dal sensore, che determina l'ampiezza dell'inquadratura.",
+  "example": "Con 24 mm il campo è ampio, con 85 mm è stretto e ritrattistico."
+ },
+ {
+  "term": "Dimensione del sensore",
+  "definition": "Misura del sensore di una camera virtuale o reale, che influenza campo visivo e profondità di campo.",
+  "example": "Un sensore più grande dà profondità di campo più ridotta."
+ },
+ {
+  "term": "Obiettivo anamorfico",
+  "definition": "Lente che comprime l'immagine in orizzontale, creando riflessi allungati e sfocature ovali.",
+  "example": "I riflessi azzurri allungati nel trailer imitano un obiettivo anamorfico."
+ },
+ {
+  "term": "Angolo dell'otturatore",
+  "definition": "Parametro che definisce quanta parte del tempo di un fotogramma resta aperta l'esposizione, determinando la sfocatura da movimento.",
+  "example": "Con otturatore a 180 gradi la sfocatura è simile a quella del cinema."
+ },
+ {
+  "term": "Respiro dell'obiettivo",
+  "definition": "Variazione dell'ingrandimento mentre si cambia la messa a fuoco, tipica degli obiettivi reali.",
+  "example": "Cambiando fuoco, l'inquadratura si allarga leggermente."
+ },
+ {
+  "term": "Pila dei modificatori",
+  "definition": "Elenco ordinato di operazioni non distruttive applicate a un modello, modificabili in qualsiasi momento.",
+  "example": "Sul pilastro si impilano speculare, smusso e suddivisione, e si cambia l'ordine per vedere l'effetto."
+ },
+ {
+  "term": "Workflow non distruttivo",
+  "definition": "Modo di lavorare che conserva i passaggi intermedi, permettendo modifiche successive senza perdita.",
+  "example": "Cambiando un parametro iniziale, tutto il modello si aggiorna."
+ },
+ {
+  "term": "Nodi geometrici",
+  "definition": "Sistema di creazione di geometria tramite grafi di nodi, parametrico e riutilizzabile.",
+  "example": "Un grafo di nodi disperde alberi sul terreno con densità regolabile."
+ },
+ {
+  "term": "Gruppo di vertici",
+  "definition": "Insieme di vertici con nome, usato per pesi, maschere e selezioni.",
+  "example": "Il gruppo Testa assegna i vertici del cranio all'osso corrispondente."
+ },
+ {
+  "term": "Shape key",
+  "definition": "Sistema che memorizza variazioni di forma di una mesh, usate per espressioni e correzioni.",
+  "example": "Il sorriso è una chiave di forma attivabile con un cursore."
+ },
+ {
+  "term": "Driver",
+  "definition": "Valore che controlla un parametro in base a un altro, per automatizzare relazioni.",
+  "example": "Un driver apre il blendshape della palpebra quando l'osso si alza."
+ },
+ {
+  "term": "Armatura",
+  "definition": "Struttura di ossa usata per animare una mesh.",
+  "example": "L'armatura del personaggio ha 65 ossa, con gerarchia dal bacino ai polpastrelli."
+ },
+ {
+  "term": "Posa di riposo",
+  "definition": "Posa di default dello scheletro, in cui le ossa non hanno trasformazioni di animazione.",
+  "example": "Azzerando i controlli, il personaggio torna alla posa di riposo."
+ },
+ {
+  "term": "Editor non lineare",
+  "definition": "Strumento per sistemare, mescolare e ripetere azioni di animazione su una timeline.",
+  "example": "Nel NLA l'animatore concatena corsa, salto e atterraggio."
+ },
+ {
+  "term": "Passaggi di rendering",
+  "definition": "Immagini separate di componenti della scena, come diffuso, riflessi e ombre, per il compositing.",
+  "example": "Il rendering produce passaggi di diffuso e speculare per regolarli a parte."
+ },
+ {
+  "term": "Variabili di uscita arbitrarie",
+  "definition": "Dati aggiuntivi prodotti dal renderer, come profondità, normali o identificatori, per il compositing.",
+  "example": "Il passaggio di profondità serve a creare nebbia in post-produzione."
+ },
+ {
+  "term": "Cryptomatte",
+  "definition": "Sistema che produce maschere automatiche degli oggetti, utili per selezionarli nel compositing.",
+  "example": "Il compositor seleziona la ruota dell'auto con un clic su Cryptomatte."
+ },
+ {
+  "term": "Compositing",
+  "definition": "Combinazione di più immagini o passaggi di rendering in un'immagine finale.",
+  "example": "Rendering, nebbia e bagliori vengono sovrapposti in compositing."
+ },
+ {
+  "term": "Nodo di composizione",
+  "definition": "Elemento di un grafo che applica un'operazione, come sfocatura o correzione colore, alle immagini.",
+  "example": "Il nodo di sfocatura è collegato alla maschera della profondità."
+ },
+ {
+  "term": "Green screen",
+  "definition": "Sfondo uniforme usato per riprese da cui poi si rimuove il colore e si inserisce un altro sfondo.",
+  "example": "L'attore recita davanti a un telo verde e viene inserito nella scena virtuale."
+ },
+ {
+  "term": "Render farm",
+  "definition": "Insieme di computer che dividono il lavoro di rendering di immagini o animazioni.",
+  "example": "La sequenza di 2000 frame viene distribuita su cinquanta macchine."
+ },
+ {
+  "term": "Modalità di visualizzazione",
+  "definition": "Impostazione che cambia l'aspetto della vista 3D, come solida, wireframe o materiali.",
+  "example": "Si passa alla modalità wireframe per controllare la topologia."
+ },
+ {
+  "term": "Modalità di modifica",
+  "definition": "Modalità in cui si agisce sui componenti di una mesh, come vertici, spigoli e facce.",
+  "example": "Nella modalità di modifica l'artista sposta un vertice."
+ },
+ {
+  "term": "Modalità oggetto",
+  "definition": "Modalità in cui si lavora sugli oggetti interi, spostandoli o scalandoli.",
+  "example": "In modalità oggetto, si sposta l'intera sedia."
+ },
+ {
+  "term": "Orientamento di trasformazione",
+  "definition": "Sistema di assi usato dagli strumenti: globale, locale, normale o vista.",
+  "example": "Spostando in orientamento locale, il gizmo segue la rotazione dell'oggetto."
+ },
+ {
+  "term": "Origine al centro della geometria",
+  "definition": "Operazione che sposta il pivot al centro del modello, per ruotare e scalare in modo naturale.",
+  "example": "Dopo aver spostato l'origine al centro, la rotazione avviene attorno alla sfera."
+ },
+ {
+  "term": "Duplicati collegati",
+  "definition": "Copie di un oggetto che condividono la stessa mesh, quindi si aggiornano insieme.",
+  "example": "Cambiando una sedia, si modificano tutte le sedie collegate."
+ },
+ {
+  "term": "Studio dei valori",
+  "definition": "Immagine in scala di grigi che definisce luci e ombre di una composizione.",
+  "example": "Prima del colore, si studia il contrasto con cinque valori."
+ },
+ {
+  "term": "Grisaille",
+  "definition": "Pittura in toni di grigio, poi colorata con velature.",
+  "example": "Il concept viene dipinto in grigio e poi colorato con livelli di sovrapposizione."
+ },
+ {
+  "term": "Sottodipinto",
+  "definition": "Primo strato di pittura con colori e valori di base, su cui si aggiungono i dettagli.",
+  "example": "Sul sottodipinto in toni ocra si dipingono le luci."
+ },
+ {
+  "term": "Controllo dei bordi",
+  "definition": "Scelta di bordi nitidi o sfumati per guidare l'attenzione.",
+  "example": "Il volto ha bordi netti, le spalle sfumate."
+ },
+ {
+  "term": "Bordi persi e trovati",
+  "definition": "Alternanza di contorni evidenti e contorni che si fondono con lo sfondo, per creare profondità.",
+  "example": "Il mantello si fonde con l'ombra, mentre la mano ha un bordo netto."
+ },
+ {
+  "term": "Chiaroscuro",
+  "definition": "Uso del contrasto tra luce e ombra per modellare forme e creare atmosfera.",
+  "example": "Il volto emerge dal buio con una luce laterale intensa."
+ },
+ {
+  "term": "Ombra propria",
+  "definition": "Zona d'ombra su un oggetto dovuta alla sua forma, non a un altro oggetto.",
+  "example": "Il lato della sfera lontano dalla luce ha ombra propria."
+ },
+ {
+  "term": "Ombra portata",
+  "definition": "Ombra proiettata da un oggetto sulle superfici vicine.",
+  "example": "L'ombra del personaggio cade sul muro alle spalle."
+ },
+ {
+  "term": "Luce riflessa",
+  "definition": "Luce che rimbalza da una superficie vicina e schiarisce leggermente l'ombra.",
+  "example": "L'ombra della sfera appoggiata sul tavolo rosso ha un riflesso caldo."
+ },
+ {
+  "term": "Terminatore",
+  "definition": "Linea di passaggio tra la parte illuminata e quella in ombra di un oggetto.",
+  "example": "Sulla sfera il terminatore è una banda morbida in cui il colore si scurisce."
+ },
+ {
+  "term": "Copione dei colori",
+  "definition": "Sequenza di immagini di colore che mostra l'evoluzione emotiva di una storia attraverso la palette.",
+  "example": "Il copione del gioco passa da toni caldi a freddi mentre la minaccia cresce."
+ },
+ {
+  "term": "Struttura dei valori",
+  "definition": "Distribuzione di luci, mezzitoni e ombre in un'immagine, che ne determina la leggibilità.",
+  "example": "Con tre valori principali la scena risulta chiara anche in miniatura."
+ },
+ {
+  "term": "Notan",
+  "definition": "Disegno a due toni, chiaro e scuro, usato per studiare il bilanciamento di una composizione.",
+  "example": "Il notan mostra le macchie scure della foresta contro il cielo chiaro."
+ },
+ {
+  "term": "Test dello strizzare gli occhi",
+  "definition": "Controllo con cui si guarda un'immagine sfocata per verificare la leggibilità dei valori.",
+  "example": "Strizzando gli occhi, l'interfaccia sembra ancora ordinata in tre blocchi."
+ },
+ {
+  "term": "Peso del tratto",
+  "definition": "Spessore di una linea, usato per dare profondità e gerarchia.",
+  "example": "Il contorno esterno è più spesso di quello interno."
+ },
+ {
+  "term": "Contorno trasversale",
+  "definition": "Linee che seguono la superficie di una forma per mostrarne il volume.",
+  "example": "Le linee curve sul braccio ne mostrano la rotondità."
+ },
+ {
+  "term": "Modalità di fusione dei livelli",
+  "definition": "Regola con cui un livello si combina con quelli sottostanti, come moltiplica o schermo.",
+  "example": "Un livello in moltiplica scurisce le ombre sulla pittura."
+ },
+ {
+  "term": "Maschera di ritaglio",
+  "definition": "Livello che limita la visibilità di un altro alle sole aree sottostanti.",
+  "example": "Le texture del vestito sono limitate alla sagoma del vestito."
+ },
+ {
+  "term": "Livello di regolazione",
+  "definition": "Livello che modifica colore o contrasto dei livelli sotto senza alterarli.",
+  "example": "Un livello di curve schiarisce la scena senza toccare i pixel originali."
+ },
+ {
+  "term": "Oggetto avanzato",
+  "definition": "Livello che incapsula contenuti, permettendo modifiche non distruttive e ridimensionamenti senza perdita.",
+  "example": "L'icona è un oggetto avanzato, ingrandibile senza sfocarsi."
+ },
+ {
+  "term": "Sensibilità alla pressione",
+  "definition": "Funzione della tavoletta per cui il tratto cambia con la forza applicata.",
+  "example": "Premendo di più, il pennello diventa più spesso e scuro."
+ },
+ {
+  "term": "Spline IK",
+  "definition": "Rig in cui un'ossa segue una curva, usato per code, colonne e tentacoli.",
+  "example": "La coda del drago si piega lungo una spline guidata da pochi controlli."
+ },
+ {
+  "term": "Ribbon rig",
+  "definition": "Rig flessibile composto da un nastro deformabile, usato per arti elastici.",
+  "example": "Il braccio di gomma si allunga e si piega con un rig a nastro."
+ },
+ {
+  "term": "Arti elastici",
+  "definition": "Rig che permette di allungare le ossa oltre la lunghezza originale.",
+  "example": "Il personaggio cartoon allunga il braccio per prendere l'oggetto lontano."
+ },
+ {
+  "term": "Reverse foot",
+  "definition": "Struttura di controlli del piede che separa tallone, punta e rotazione, per camminate credibili.",
+  "example": "Con il reverse foot, l'animatore fa rotolare il piede dal tallone alla punta."
+ },
+ {
+  "term": "Passaggio di spazio",
+  "definition": "Funzione che cambia il sistema a cui un controllo è collegato, come mondo o testa, senza saltare.",
+  "example": "La spada passa dalla mano al fodero senza muoversi."
+ },
+ {
+  "term": "Libreria di pose",
+  "definition": "Raccolta di pose salvate da applicare rapidamente a un rig.",
+  "example": "L'animatore applica la posa Rabbia dalla libreria e poi la adatta."
+ },
+ {
+  "term": "Specchiatura delle pose",
+  "definition": "Copia di una posa sull'altro lato del corpo, con inversione corretta.",
+  "example": "La posa del braccio destro viene specchiata sul sinistro."
+ },
+ {
+  "term": "Chiave guidata",
+  "definition": "Relazione in cui un attributo guida un altro tramite una curva, usata per automatismi nei rig.",
+  "example": "Chiudendo il pugno, le dita ruotano con una chiave guidata."
+ },
+ {
+  "term": "Spring bone",
+  "definition": "Ossa che oscillano secondo una simulazione semplice, per capelli, code e accessori.",
+  "example": "Le ciocche e la coda del cappello seguono il movimento con ossa a molla."
+ },
+ {
+  "term": "Griglia di layout",
+  "definition": "Struttura di colonne e margini che organizza gli elementi dell'interfaccia in modo coerente.",
+  "example": "La griglia a dodici colonne guida la posizione di pannelli e pulsanti."
+ },
+ {
+  "term": "Griglia delle icone",
+  "definition": "Quadrato di riferimento con aree sicure e forme standard, per rendere coerenti le icone.",
+  "example": "Ogni icona è disegnata in una griglia 24 per 24 con margine di due pixel."
+ },
+ {
+  "term": "Allineamento ottico",
+  "definition": "Regolazione degli elementi in base a ciò che appare allineato all'occhio, non solo alle misure.",
+  "example": "Il triangolo del tasto Play è spostato a destra per sembrare centrato."
+ },
+ {
+  "term": "Adattamento ai pixel",
+  "definition": "Posizionamento di linee e forme sui confini dei pixel, per evitare sfocature.",
+  "example": "Le linee da un pixel cadono esattamente sui pixel interi e restano nitide."
+ },
+ {
+  "term": "Drop shadow",
+  "definition": "Ombra proiettata attorno a un elemento, che lo solleva dallo sfondo.",
+  "example": "Il pannello ha un'ombra esterna morbida che lo stacca dalla mappa."
+ },
+ {
+  "term": "Inner shadow",
+  "definition": "Ombra all'interno dei bordi di un elemento, che simula incavo o profondità.",
+  "example": "La barra della salute ha un'ombra interna che sembra incassata."
+ },
+ {
+  "term": "Outer glow",
+  "definition": "Alone luminoso attorno a un elemento, usato per evidenziare o attirare l'attenzione.",
+  "example": "L'icona selezionata ha un bagliore azzurro."
+ },
+ {
+  "term": "Contorno del testo",
+  "definition": "Linea attorno ai caratteri che ne migliora la leggibilità su sfondi variabili.",
+  "example": "Il testo bianco ha contorno scuro per leggersi sulle nuvole."
+ },
+ {
+  "term": "Sovrapposizione di gradiente",
+  "definition": "Sfumatura applicata sopra un elemento per dargli volume o luminosità.",
+  "example": "Il pulsante ha un gradiente dal chiaro in alto allo scuro in basso."
+ },
+ {
+  "term": "Interfaccia scheumorfica",
+  "definition": "Interfaccia che imita oggetti reali, con texture e rilievi.",
+  "example": "Il libro virtuale ha pagine che si sfogliano e copertina in pelle."
+ },
+ {
+  "term": "Rapporto di contrasto",
+  "definition": "Misura numerica della differenza di luminosità tra testo e sfondo, usata per l'accessibilità.",
+  "example": "Il testo grigio chiaro su bianco ha rapporto di contrasto troppo basso."
+ },
+ {
+  "term": "Famiglia di caratteri",
+  "definition": "Insieme di stili di uno stesso carattere tipografico, come regolare, corsivo e grassetto.",
+  "example": "L'interfaccia usa la famiglia Roboto in tre pesi."
+ },
+ {
+  "term": "Peso del carattere",
+  "definition": "Spessore dei tratti di un carattere, da sottile a nero.",
+  "example": "I titoli sono in peso bold e i testi in regular."
+ },
+ {
+  "term": "Serif",
+  "definition": "Carattere con piccoli prolungamenti alle estremità dei tratti.",
+  "example": "I testi di lore usano un serif per un tono solenne."
+ },
+ {
+  "term": "Sans-serif",
+  "definition": "Carattere senza prolungamenti, moderno e leggibile su schermo.",
+  "example": "L'HUD usa un sans-serif nitido."
+ },
+ {
+  "term": "Monospace",
+  "definition": "Carattere in cui tutte le lettere hanno la stessa larghezza.",
+  "example": "Il terminale dell'hacker è in carattere monospazio."
+ },
+ {
+  "term": "Crenatura",
+  "definition": "Regolazione dello spazio tra coppie di lettere.",
+  "example": "La coppia TA è avvicinata per migliorare l'aspetto del logo."
+ },
+ {
+  "term": "Interlinea",
+  "definition": "Distanza verticale tra le righe di un testo.",
+  "example": "L'interlinea al centoventi per cento rende più leggibili i paragrafi dei dialoghi."
+ },
+ {
+  "term": "Altezza della x",
+  "definition": "Altezza delle lettere minuscole senza aste, che influenza leggibilità e aspetto.",
+  "example": "Con una x alta, il testo è leggibile anche in piccolo."
+ },
+ {
+  "term": "Legatura",
+  "definition": "Fusione di due caratteri in un unico segno, come fi.",
+  "example": "Il font mostra una legatura tra f e i."
+ },
+ {
+  "term": "Hinting dei caratteri",
+  "definition": "Istruzioni che adattano i caratteri alla griglia dei pixel per migliorarne la nitidezza a piccole dimensioni.",
+  "example": "A 12 pixel il testo con hinting è più nitido."
+ },
+ {
+  "term": "Rendering sub-pixel",
+  "definition": "Tecnica che sfrutta i sottopixel rosso, verde e blu dello schermo per aumentare la nitidezza dei caratteri.",
+  "example": "Il testo sembra più preciso grazie al rendering sub-pixel."
+ },
+ {
+  "term": "Glifo",
+  "definition": "Singolo segno di un carattere tipografico, come lettera, numero o simbolo.",
+  "example": "Il font contiene glifi per lettere, numeri e simboli di valuta."
+ },
+ {
+  "term": "Pittogramma",
+  "definition": "Simbolo grafico che rappresenta un concetto con un'immagine semplificata.",
+  "example": "Un'icona di goccia indica la bevanda."
+ },
+ {
+  "term": "Emblema",
+  "definition": "Simbolo grafico che identifica un gruppo, spesso con forme complesse.",
+  "example": "Lo stemma della gilda mostra un lupo e due spade."
+ },
+ {
+  "term": "Araldica",
+  "definition": "Sistema di simboli e colori che identifica famiglie o fazioni, usato per emblemi e stendardi.",
+  "example": "Il leone rosso su campo oro è lo stemma della casata."
+ },
+ {
+  "term": "Logotipo",
+  "definition": "Parola o nome disegnato con un carattere distintivo che identifica un prodotto.",
+  "example": "Il titolo del gioco è un logotipo con lettere spezzate."
+ },
+ {
+  "term": "Illustrazione promozionale",
+  "definition": "Immagine pensata per presentare e vendere il gioco.",
+  "example": "La locandina mostra l'eroe, il drago e il castello in una composizione drammatica."
+ },
+ {
+  "term": "Capsula del negozio",
+  "definition": "Immagine principale mostrata nella pagina di un gioco nei negozi digitali.",
+  "example": "La capsula mostra logo e personaggio principale in un formato fisso."
+ },
+ {
+  "term": "Icona dell'applicazione",
+  "definition": "Immagine che rappresenta il gioco sullo schermo del dispositivo.",
+  "example": "L'icona mostra la spada su sfondo blu e deve riconoscersi anche a 48 pixel."
+ },
+ {
+  "term": "Fumetto di dialogo",
+  "definition": "Riquadro che contiene le parole di un personaggio, con una punta verso chi parla.",
+  "example": "Il fumetto con coda indica chi sta parlando."
+ },
+ {
+  "term": "Densità dei pixel per grado",
+  "definition": "Numero di pixel per grado del campo visivo di un visore, che determina la nitidezza percepita.",
+  "example": "Con 20 pixel per grado il testo piccolo resta poco leggibile nel visore."
+ },
+ {
+  "term": "Distanza di comfort",
+  "definition": "Intervallo di distanza dalla camera in cui gli oggetti si vedono bene in stereoscopia, di circa 0,5-20 metri.",
+  "example": "Un testo a dieci centimetri dal naso causa affaticamento visivo."
+ },
+ {
+  "term": "Conflitto vergenza-accomodazione",
+  "definition": "Disagio per cui gli occhi convergono su un oggetto vicino ma mettono a fuoco sullo schermo distante.",
+  "example": "Un oggetto troppo vicino al viso causa affaticamento per il conflitto vergenza-accomodazione."
+ },
+ {
+  "term": "Cinetosi virtuale",
+  "definition": "Malessere causato da movimenti visibili ma non percepiti dal corpo.",
+  "example": "La corsa continua con la visuale in movimento provoca nausea."
+ },
+ {
+  "term": "Ancoraggio visivo",
+  "definition": "Elemento fisso nel campo visivo, come l'abitacolo, che riduce la nausea.",
+  "example": "Il cruscotto dell'auto funge da riferimento stabile."
+ },
+ {
+  "term": "Snap turning",
+  "definition": "Rotazione della visuale a incrementi, anziché continua, per ridurre la nausea.",
+  "example": "Il giocatore ruota di 30 gradi a ogni pressione."
+ },
+ {
+  "term": "Passthrough a colori",
+  "definition": "Mostra l'ambiente reale ripreso dalle fotocamere del visore, integrato con elementi virtuali.",
+  "example": "Il mostro compare sul pavimento del soggiorno visto in passthrough."
+ },
+ {
+  "term": "Occlusione con ambiente reale",
+  "definition": "Capacità di nascondere oggetti virtuali dietro oggetti reali, per un'integrazione credibile.",
+  "example": "La palla virtuale scompare dietro il divano reale."
+ },
+ {
+  "term": "Stima della luce ambientale",
+  "definition": "Rilevazione della luce reale per illuminare oggetti virtuali in modo coerente.",
+  "example": "L'oggetto virtuale ha un'ombra che segue la lampada reale."
+ },
+ {
+  "term": "Mesh della stanza",
+  "definition": "Modello 3D dell'ambiente reale ricavato dai sensori del dispositivo.",
+  "example": "Il gioco usa la mesh della stanza per far rimbalzare la palla sulle pareti."
+ },
+ {
+  "term": "Marcatore di tracciamento",
+  "definition": "Immagine riconoscibile dalla camera, usata per ancorare contenuti virtuali nel mondo reale.",
+  "example": "Inquadrando la figurina, compare il personaggio animato."
+ },
+ {
+  "term": "Fotogrammetria con riferimento di scala",
+  "definition": "Uso di un oggetto di misura nota nelle foto per ottenere dimensioni reali nel modello.",
+  "example": "Un righello nella scena permette di scalare il modello a dimensioni corrette."
+ },
+ {
+  "term": "Allineamento delle fotocamere",
+  "definition": "Fase della fotogrammetria in cui il software calcola la posizione di ogni foto.",
+  "example": "Dopo l'allineamento, il software mostra una nuvola di punti e le fotocamere attorno."
+ },
+ {
+  "term": "Mesh densa",
+  "definition": "Modello ad altissima densità ottenuto dalla fotogrammetria, da ridurre prima dell'uso.",
+  "example": "La roccia scansionata ha venti milioni di triangoli e va ritopologizzata."
+ },
+ {
+  "term": "De-lighting",
+  "definition": "Rimozione delle ombre e dei riflessi dalle texture ottenute da scansioni, per avere colore puro.",
+  "example": "Prima di usarla, si toglie l'ombra del sole dalla texture del muro."
+ },
+ {
+  "term": "Fotografia con polarizzazione",
+  "definition": "Tecnica di scatto con filtri polarizzatori, che elimina i riflessi speculari per ottenere il colore diffuso.",
+  "example": "Per scansionare la pelle si usano luci polarizzate."
+ },
+ {
+  "term": "Scansione dei materiali",
+  "definition": "Acquisizione di campioni di materiali reali per ricavare mappe di colore, normali e rugosità.",
+  "example": "Un campione di tessuto viene scansionato sotto luci da angoli diversi."
+ },
+ {
+  "term": "Luci 2D",
+  "definition": "Sorgenti luminose pensate per giochi bidimensionali, che illuminano sprite e sfondi.",
+  "example": "La lanterna illumina il muro in pixel art con una luce 2D arancione."
+ },
+ {
+  "term": "Sprite con normali",
+  "definition": "Sprite accompagnato da una normal map, che permette di illuminarlo in modo dinamico in 2D.",
+  "example": "Con la normal map, il cavaliere in pixel art riceve luce dalla torcia."
+ },
+ {
+  "term": "Proiettore di ombre 2D",
+  "definition": "Elemento che blocca la luce nei giochi 2D, generando ombre.",
+  "example": "I muri sono proiettori di ombre per la luce della guardia."
+ },
+ {
+  "term": "Deformazione delle mesh 2D",
+  "definition": "Tecnica che applica una mesh a uno sprite e ne sposta i punti per animarlo.",
+  "example": "Il tessuto della bandiera ondeggia deformando la mesh dello sprite."
+ },
+ {
+  "term": "Produzione virtuale",
+  "definition": "Tecnica di ripresa con schermi LED che mostrano ambienti in tempo reale, spesso generati da un motore di gioco.",
+  "example": "Gli attori recitano davanti a una parete di schermi che mostra il deserto."
+ },
+ {
+  "term": "Camera tracking",
+  "definition": "Rilevamento della posizione della camera reale, per sincronizzare quella virtuale.",
+  "example": "La camera del set è tracciata e il fondale virtuale cambia prospettiva con lei."
+ },
+ {
+  "term": "Frustum interno",
+  "definition": "Porzione dello schermo LED mostrata con alta qualità, in base alla camera inquadrata.",
+  "example": "Solo la parte inquadrata dalla camera è disegnata in alta qualità."
+ },
+ {
+  "term": "Layer di pittura",
+  "definition": "Livello di un software di texturing in cui si dipinge colore o altre proprietà.",
+  "example": "Si aggiunge uno strato di pittura per le macchie d'olio."
+ },
+ {
+  "term": "Layer di riempimento",
+  "definition": "Livello che applica un materiale o un colore uniforme, controllato da una maschera.",
+  "example": "Uno strato di riempimento di ruggine viene mascherato dalla curvatura."
+ },
+ {
+  "term": "Generatore",
+  "definition": "Strumento che crea una maschera procedurale in base a geometria e mappe di cottura.",
+  "example": "Il generatore di usura trova i bordi consumati."
+ },
+ {
+  "term": "Ruggine",
+  "definition": "Strato corroso del metallo, con colore e rugosità caratteristici.",
+  "example": "Le giunture del cancello hanno chiazze di ruggine arancione."
+ },
+ {
+  "term": "Patina",
+  "definition": "Superficie alterata dal tempo, come verde del rame o ossidazione.",
+  "example": "La statua di bronzo presenta una patina verde."
+ },
+ {
+  "term": "Colature",
+  "definition": "Striature verticali dovute all'acqua che scivola sulle superfici, con sporco e ruggine.",
+  "example": "Sotto i bulloni, colature di ruggine scendono lungo la parete."
+ },
+ {
+  "term": "Light propagation volumes",
+  "definition": "Tecnica di illuminazione globale in tempo reale che diffonde la luce attraverso una griglia 3D di valori.",
+  "example": "Il fascio che rimbalza sul muro rosso tinge di rosa il pavimento vicino grazie a una griglia di propagazione."
+ },
+ {
+  "term": "Voxel cone tracing",
+  "definition": "Tecnica di illuminazione globale che lancia coni nella scena rappresentata come voxel, per stimare luce indiretta e riflessi.",
+  "example": "Il pavimento lucido riceve riflessi sfocati con coni lanciati in una scena voxelizzata."
+ },
+ {
+  "term": "Mappa d'ombra riflettente",
+  "definition": "Variante della shadow map che memorizza anche le superfici illuminate, usate come sorgenti di luce indiretta.",
+  "example": "Le pareti illuminate dal faro diventano piccole luci per la prima rimbalzo."
+ },
+ {
+  "term": "Cache dell'irradianza",
+  "definition": "Tecnica che calcola la luce indiretta in pochi punti e la riutilizza per punti vicini.",
+  "example": "La stanza calcola la luce indiretta su una griglia di punti e interpola il resto."
+ },
+ {
+  "term": "Path tracing bidirezionale",
+  "definition": "Variante che genera percorsi sia dalla camera sia dalle luci e li collega, ottima per luci indirette difficili.",
+  "example": "La stanza illuminata solo da una finestra converge più in fretta con il path tracing bidirezionale."
+ },
+ {
+  "term": "Campionamento dell'evento successivo",
+  "definition": "Tecnica che a ogni rimbalzo lancia un raggio verso una luce, per ridurre il rumore.",
+  "example": "L'immagine è meno rumorosa perché ogni punto controlla direttamente la lampada."
+ },
+ {
+  "term": "Roulette russa",
+  "definition": "Tecnica che termina a caso i percorsi di luce, compensando la probabilità per non introdurre distorsioni.",
+  "example": "Il path tracer interrompe i rimbalzi deboli con probabilità proporzionale all'energia."
+ },
+ {
+  "term": "Integrazione Monte Carlo",
+  "definition": "Stima di un integrale tramite campioni casuali, alla base del rendering fisicamente basato.",
+  "example": "Più campioni per pixel riducono il rumore dell'immagine."
+ },
+ {
+  "term": "Struttura di accelerazione",
+  "definition": "Struttura dati, come una gerarchia di volumi, che permette di trovare rapidamente quale triangolo colpisce un raggio.",
+  "example": "Il motore ricostruisce la struttura ogni volta che un oggetto si muove."
+ },
+ {
+  "term": "Shader di generazione dei raggi",
+  "definition": "Programma GPU che decide quali raggi lanciare per ciascun pixel nel ray tracing.",
+  "example": "Lo shader di generazione lancia un raggio per pixel, con piccolo jitter."
+ },
+ {
+  "term": "Shader di colpo più vicino",
+  "definition": "Programma eseguito quando un raggio colpisce una superficie, che calcola il colore o lancia altri raggi.",
+  "example": "Alla prima intersezione, lo shader legge il materiale e lancia un raggio d'ombra."
+ },
+ {
+  "term": "Shader di mancato colpo",
+  "definition": "Programma eseguito quando un raggio non colpisce nulla, che restituisce il colore del cielo.",
+  "example": "Se il raggio sfugge dalla scena, lo shader restituisce il colore dell'orizzonte."
+ },
+ {
+  "term": "Rendering ibrido",
+  "definition": "Combinazione di rasterizzazione per la geometria e ray tracing per ombre, riflessi o illuminazione.",
+  "example": "Il gioco disegna con rasterizzazione e aggiunge riflessi tramite raggi."
+ },
+ {
+  "term": "Accumulo temporale",
+  "definition": "Tecnica che combina il risultato di più frame per ridurre rumore o aumentare qualità.",
+  "example": "Le ombre morbide convergono in pochi frame grazie all'accumulo temporale."
+ },
+ {
+  "term": "Filtro varianza spazio-temporale",
+  "definition": "Algoritmo di denoising che usa informazioni di più frame e pixel vicini, guidate dalla varianza.",
+  "example": "SVGF toglie il rumore dalle ombre ray traced mantenendo i bordi."
+ },
+ {
+  "term": "ReSTIR",
+  "definition": "Famiglia di tecniche che riutilizza i campioni di luce tra pixel e frame, permettendo molte luci con pochi raggi.",
+  "example": "La strada con centinaia di insegne è illuminata con pochi raggi grazie a ReSTIR."
+ },
+ {
+  "term": "Value noise",
+  "definition": "Rumore ottenuto interpolando valori casuali posti su una griglia, semplice ma poco naturale.",
+  "example": "Le nuvole a blocchi mostrano il limite del value noise."
+ },
+ {
+  "term": "Rumore a gradienti",
+  "definition": "Rumore ottenuto interpolando gradienti casuali, che produce schemi più morbidi e naturali.",
+  "example": "Il terreno usa un rumore a gradienti per colline dolci."
+ },
+ {
+  "term": "Rumore simplex",
+  "definition": "Variante del rumore a gradienti con minor costo e meno artefatti direzionali.",
+  "example": "Il simplex noise genera nuvole 3D con meno difetti geometrici."
+ },
+ {
+  "term": "fBm",
+  "definition": "Somma di più ottave di rumore con ampiezze decrescenti, che dà aspetto naturale a terreni e nuvole.",
+  "example": "Sei ottave sommate danno un terreno con colline, rocce e ghiaia."
+ },
+ {
+  "term": "Deformazione del dominio",
+  "definition": "Tecnica che altera le coordinate di un rumore con un altro rumore, producendo forme organiche e vortici.",
+  "example": "Il marmo ha venature sinuose grazie alla deformazione del dominio."
+ },
+ {
+  "term": "Rumore a creste",
+  "definition": "Rumore ottenuto invertendo i valori assoluti, che crea creste affilate, ideale per montagne.",
+  "example": "Le catene montuose usano un rumore a creste per spigoli netti."
+ },
+ {
+  "term": "Rumore blu",
+  "definition": "Rumore con energia concentrata alle alte frequenze, che dà grana uniforme e poco visibile.",
+  "example": "Il dithering con rumore blu elimina le bande senza schemi evidenti."
+ },
+ {
+  "term": "Rumore bianco",
+  "definition": "Rumore completamente casuale, senza correlazione tra valori vicini.",
+  "example": "Il rumore bianco produce una grana irregolare, simile alla neve di un vecchio televisore."
+ },
+ {
+  "term": "Sequenze a bassa discrepanza",
+  "definition": "Serie di punti distribuiti in modo uniforme, usate per campionare meglio dei numeri casuali.",
+  "example": "La sequenza di Halton distribuisce i campioni nel pixel in modo omogeneo."
+ },
+ {
+  "term": "Semplificazione con errore quadratico",
+  "definition": "Algoritmo che riduce i triangoli scegliendo quali spigoli eliminare in base all'errore geometrico.",
+  "example": "Un modello di centomila triangoli scende a diecimila con poca perdita visibile."
+ },
+ {
+  "term": "Collasso di spigolo",
+  "definition": "Operazione che unisce due vertici di uno spigolo in uno, riducendo la mesh.",
+  "example": "Il decimatore collassa gli spigoli più corti uno alla volta."
+ },
+ {
+  "term": "Levigatura laplaciana",
+  "definition": "Operazione che sposta ogni vertice verso la media dei suoi vicini, ammorbidendo la mesh.",
+  "example": "La scansione rumorosa è addolcita con levigatura laplaciana."
+ },
+ {
+  "term": "Impacchettamento delle isole UV",
+  "definition": "Algoritmo che dispone le isole UV nello spazio disponibile con il minor spreco.",
+  "example": "L'impacchettamento automatico riempie il 90% dell'area della texture."
+ },
+ {
+  "term": "Angolo di levigatura",
+  "definition": "Soglia oltre la quale due facce adiacenti sono considerate spigolo vivo e non vengono smussate.",
+  "example": "Con angolo di 30 gradi, la scatola resta squadrata e il cilindro liscio."
+ },
+ {
+  "term": "Normali pesate",
+  "definition": "Calcolo delle normali dei vertici dando più peso alle facce più grandi o agli angoli più ampi.",
+  "example": "Lo spigolo smussato rimane netto anche con poche facce, grazie alle normali pesate."
+ },
+ {
+  "term": "Separazione delle normali",
+  "definition": "Duplicazione dei vertici sugli spigoli duri, per poter assegnare normali diverse.",
+  "example": "Il cubo ha ventiquattro vertici e non otto, perché ogni faccia ha normali distinte."
+ },
+ {
+  "term": "Triangolazione di Delaunay",
+  "definition": "Triangolazione di punti che massimizza l'angolo minimo dei triangoli, evitando triangoli sottili.",
+  "example": "Il terreno viene costruito collegando i punti con triangoli di Delaunay."
+ },
+ {
+  "term": "Inviluppo convesso",
+  "definition": "Più piccolo solido convesso che contiene un insieme di punti.",
+  "example": "La roccia viene semplificata con un inviluppo convesso per la collisione."
+ },
+ {
+  "term": "Frattura di Voronoi",
+  "definition": "Tecnica che rompe un oggetto in frammenti secondo celle di Voronoi intorno a punti sparsi.",
+  "example": "La lastra di vetro si spezza in schegge con frattura di Voronoi."
+ },
+ {
+  "term": "Geometria costruttiva solida",
+  "definition": "Metodo che costruisce solidi combinando forme con unione, sottrazione e intersezione.",
+  "example": "Una stanza è ottenuta sottraendo cubi da un blocco pieno."
+ },
+ {
+  "term": "Proiezione obliqua",
+  "definition": "Proiezione in cui una faccia dell'oggetto è disegnata frontalmente e la profondità è mostrata con linee oblique.",
+  "example": "Il gioco di avventura mostra edifici con facciata frontale e fianco inclinato."
+ },
+ {
+  "term": "Proiezione dimetrica",
+  "definition": "Proiezione assonometrica in cui due assi hanno la stessa scala e il terzo è diverso, comune nei giochi isometrici.",
+  "example": "Molti giochi isometrici usano una vista dimetrica con rapporto 2:1."
+ },
+ {
+  "term": "Sprite pre-renderizzati",
+  "definition": "Sprite ricavati da modelli 3D renderizzati in anticipo da varie angolazioni.",
+  "example": "I soldati sono modelli 3D renderizzati in otto direzioni e usati come sprite."
+ },
+ {
+  "term": "Sfondi pre-renderizzati",
+  "definition": "Immagini di ambienti 3D renderizzate in anticipo e usate come fondali fissi.",
+  "example": "Le stanze sono illustrazioni 3D fisse con personaggi poligonali sopra."
+ },
+ {
+  "term": "Pila di sprite",
+  "definition": "Tecnica che sovrappone strati di sprite per simulare volume 3D in un gioco 2D.",
+  "example": "L'auto è formata da venti strati sovrapposti e ruota con aspetto 3D."
+ },
+ {
+  "term": "Modo sette",
+  "definition": "Effetto retrò di piano texturizzato inclinato e ruotabile, usato nei giochi dei primi anni Novanta.",
+  "example": "Il circuito è un piano che ruota e si inclina, con sprite sopra."
+ },
+ {
+  "term": "Raycasting",
+  "definition": "Tecnica che lancia un raggio per ogni colonna dello schermo per disegnare corridoi in pseudo-3D.",
+  "example": "Il labirinto è disegnato con raycasting, come nei primi sparatutto."
+ },
+ {
+  "term": "Grafica 2,5D",
+  "definition": "Grafica che combina elementi 3D con movimento o prospettiva vincolati a un piano 2D.",
+  "example": "Il personaggio 3D si muove su un percorso laterale come in un platform."
+ },
+ {
+  "term": "Contrapposto",
+  "definition": "Posa in cui il peso poggia su una gamba, inclinando bacino e spalle in direzioni opposte.",
+  "example": "La statua del guerriero si appoggia sulla gamba destra con il bacino inclinato."
+ },
+ {
+  "term": "Spostamento del peso",
+  "definition": "Passaggio del peso del corpo da un appoggio a un altro, che rende credibile ogni movimento.",
+  "example": "Prima di sferrare il calcio, il personaggio sposta il peso sulla gamba d'appoggio."
+ },
+ {
+  "term": "Test della silhouette",
+  "definition": "Controllo che una posa sia leggibile in sola sagoma nera.",
+  "example": "La posa di lancio è chiara anche in silhouette, quindi funziona."
+ },
+ {
+  "term": "Luce principale",
+  "definition": "Luce dominante di una scena o di un ritratto, che definisce direzione e forma delle ombre.",
+  "example": "Una lampada da destra è la luce principale e getta ombra sul lato sinistro del volto."
+ },
+ {
+  "term": "Luce di riempimento",
+  "definition": "Luce più debole posta di fronte o lateralmente, che schiarisce le ombre prodotte dalla luce principale.",
+  "example": "La luce di riempimento al dieci per cento evita che l'ombra del volto sia completamente nera."
+ },
+ {
+  "term": "Backlight",
+  "definition": "Luce dietro al soggetto, che ne illumina il contorno e lo stacca dallo sfondo.",
+  "example": "Una luce alle spalle crea un bordo luminoso attorno ai capelli."
+ },
+ {
+  "term": "Illuminazione a tre punti",
+  "definition": "Schema classico che combina luce principale, di riempimento e controluce.",
+  "example": "Il personaggio nel menu è illuminato con tre punti per risaltare dallo sfondo."
+ },
+ {
+  "term": "Illuminazione Rembrandt",
+  "definition": "Schema in cui una luce laterale alta crea sulla guancia in ombra un triangolo di luce.",
+  "example": "Il ritratto del vecchio mostra un triangolino illuminato sotto l'occhio in ombra."
+ },
+ {
+  "term": "Illuminazione a farfalla",
+  "definition": "Schema con luce frontale alta che produce una piccola ombra sotto il naso, a forma di farfalla.",
+  "example": "Il volto della protagonista è illuminato dall'alto, con ombra sotto il naso."
+ },
+ {
+  "term": "Illuminazione divisa",
+  "definition": "Schema con luce da un lato che lascia metà del volto in ombra.",
+  "example": "Il villain è illuminato a metà, con l'altra metà nel buio."
+ },
+ {
+  "term": "High key",
+  "definition": "Stile di illuminazione luminoso, con poche ombre e basso contrasto.",
+  "example": "La scena di commedia è in chiave alta, con colori chiari e luminosi."
+ },
+ {
+  "term": "Low key",
+  "definition": "Stile di illuminazione scuro, con forti contrasti e ombre profonde.",
+  "example": "La scena noir usa una chiave bassa, con pochi tagli di luce nella stanza scura."
+ },
+ {
+  "term": "Luce motivata",
+  "definition": "Luce che sembra provenire da una fonte visibile nella scena, anche se è aggiunta dall'illuminatore.",
+  "example": "Una luce arancione sul volto sembra provenire dal camino acceso."
+ },
+ {
+  "term": "Ora d'oro",
+  "definition": "Periodo vicino a alba e tramonto, con luce calda, bassa e morbida.",
+  "example": "Il filmato si apre durante l'ora d'oro, con lunghe ombre dorate."
+ },
+ {
+  "term": "Ora blu",
+  "definition": "Periodo subito prima dell'alba o dopo il tramonto, con luce fredda e diffusa.",
+  "example": "La città è avvolta dall'ora blu, con le luci artificiali che si accendono."
+ },
+ {
+  "term": "Luce dura",
+  "definition": "Luce con ombre nette e bordi definiti, prodotta da una fonte piccola o lontana.",
+  "example": "Il sole a mezzogiorno getta ombre dure e contrastate."
+ },
+ {
+  "term": "Luce morbida",
+  "definition": "Luce con ombre sfumate, prodotta da fonti ampie o diffuse.",
+  "example": "Il cielo coperto produce ombre morbide e pelle uniforme."
+ },
+ {
+  "term": "Pannello riflettente",
+  "definition": "Superficie chiara che rimbalza luce verso il soggetto, schiarendo le ombre.",
+  "example": "Un pannello bianco sotto il mento rimanda luce sul volto."
+ },
+ {
+  "term": "Pannello d'ombra",
+  "definition": "Schermo che blocca la luce per evitare che raggiunga una zona.",
+  "example": "Un pannello nero evita che la luce investa lo sfondo."
+ },
+ {
+  "term": "Filtro colorato",
+  "definition": "Foglio trasparente colorato davanti a una luce, per modificarne la tinta.",
+  "example": "Il filtro blu trasforma la luce del lampione in luce lunare."
+ },
+ {
+  "term": "Lighting ratio",
+  "definition": "Rapporto tra l'intensità del lato più illuminato e di quello in ombra, che stabilisce il contrasto.",
+  "example": "Con rapporto 4:1 l'ombra è due stop più scura della luce."
+ },
+ {
+  "term": "Kicker",
+  "definition": "Luce da dietro e di lato che disegna un bordo luminoso sulle spalle e sul volto.",
+  "example": "La luce laterale evidenzia il profilo dell'eroe."
+ },
+ {
+  "term": "Luce d'accento",
+  "definition": "Piccola luce che mette in risalto un dettaglio, come un oggetto o un gioiello.",
+  "example": "Un fascio sottile illumina soltanto la spada sul tavolo."
+ },
+ {
+  "term": "Arte segnaposto",
+  "definition": "Modelli o immagini provvisori usati per costruire e testare il gioco prima delle risorse finali.",
+  "example": "Il nemico è un capsula grigia in attesa del modello definitivo."
+ },
+ {
+  "term": "Passata artistica",
+  "definition": "Fase in cui si migliora l'aspetto di un livello o di un asset con dettagli, luci e materiali.",
+  "example": "Dopo il blockout, il livello riceve la prima passata artistica."
+ },
+ {
+  "term": "Revisione artistica",
+  "definition": "Incontro in cui si valutano gli asset e si decidono modifiche e approvazioni.",
+  "example": "Il direttore artistico approva la roccia ma chiede più contrasto al muro."
+ },
+ {
+  "term": "Dailies",
+  "definition": "Revisione quotidiana del lavoro svolto, con commenti rapidi sul progresso.",
+  "example": "Ogni mattina il team guarda i video dell'animazione di ieri."
+ },
+ {
+  "term": "Consegna dell'asset",
+  "definition": "Passaggio di un asset da un reparto a un altro, con requisiti e documentazione.",
+  "example": "Il modellatore consegna al riggatore il personaggio con la posa di riposo."
+ },
+ {
+  "term": "Riferimento di produzione",
+  "definition": "Immagine o modello approvato che guida la realizzazione definitiva.",
+  "example": "Il concept finale del castello è il riferimento per il modello."
+ },
+ {
+  "term": "Atlante di decal",
+  "definition": "Texture che raccoglie molti decal diversi, per applicarli da un'unica immagine.",
+  "example": "Un atlante di cinquanta decal contiene graffiti, simboli e macchie."
+ },
+ {
+  "term": "Evidenziazione dei bordi",
+  "definition": "Effetto di luce sui bordi consumati, creato con mappe di curvatura.",
+  "example": "I bordi del metallo mostrano un bordo chiaro dove la vernice è caduta."
+ },
+ {
+  "term": "Bordo smussato simulato",
+  "definition": "Effetto con normal map che dà l'illusione di uno smusso senza aggiungere geometria.",
+  "example": "Le placche piatte sembrano smussate grazie a una normal map."
+ },
+ {
+  "term": "Cage skew",
+  "definition": "Errore di cottura in cui la gabbia deforma i dettagli, producendo righe sulla normal map.",
+  "example": "La normal map presenta strisce dovute a una gabbia sbilanciata."
+ },
+ {
+  "term": "Posa di contatto",
+  "definition": "Posa della camminata in cui il piede avanzato tocca il suolo.",
+  "example": "Nella posa di contatto il tallone anteriore sfiora il terreno."
+ },
+ {
+  "term": "Posa di abbassamento",
+  "definition": "Posa della camminata in cui il corpo raggiunge il punto più basso e il peso è sulla gamba che atterra.",
+  "example": "Il bacino scende al massimo nella posa di abbassamento."
+ },
+ {
+  "term": "Posa di passaggio",
+  "definition": "Posa della camminata in cui la gamba libera supera quella d'appoggio.",
+  "example": "Nella posa di passaggio il ginocchio piegato avanza."
+ },
+ {
+  "term": "Posa di sollevamento",
+  "definition": "Posa della camminata in cui il corpo è al punto più alto, con il peso sulla gamba d'appoggio.",
+  "example": "Il corpo si solleva sulla punta del piede d'appoggio."
+ },
+ {
+  "term": "Posa intermedia",
+  "definition": "Posa tra due pose chiave principali, che definisce la traiettoria del movimento.",
+  "example": "Tra la posa di partenza e quella d'arrivo, una posa intermedia fissa l'arco del braccio."
+ },
+ {
+  "term": "Pose estreme",
+  "definition": "Pose principali di un'azione, come inizio, culmine e fine.",
+  "example": "La posa estrema del salto è con le braccia alzate e le gambe distese."
+ },
+ {
+  "term": "Superamento della posa",
+  "definition": "Oscillazione oltre la posa finale prima di fermarsi, che esprime inerzia.",
+  "example": "La mano supera leggermente la posa e poi torna indietro."
+ },
+ {
+  "term": "Assestamento",
+  "definition": "Piccolo movimento di stabilizzazione dopo il superamento della posa.",
+  "example": "La testa oscilla due volte e si ferma, in un assestamento di pochi frame."
+ },
+ {
+  "term": "Moving hold",
+  "definition": "Posa mantenuta con piccoli movimenti, che evita l'aspetto rigido dell'immobilità.",
+  "example": "Durante il dialogo, il personaggio resta fermo ma respira e si sposta appena."
+ },
+ {
+  "term": "Curva di fusione",
+  "definition": "Funzione che stabilisce come due animazioni si mescolano durante una transizione.",
+  "example": "La curva ad S rende morbido il passaggio da cammino a corsa."
+ },
+ {
+  "term": "Riflettanza a incidenza normale",
+  "definition": "Frazione di luce riflessa da una superficie osservata perpendicolarmente, nota come F0.",
+  "example": "I dielettrici hanno F0 intorno a 0,04, mentre i metalli hanno F0 uguale al loro colore."
+ },
+ {
+  "term": "Dielettrico",
+  "definition": "Materiale non conduttivo, come legno, plastica o pelle, che riflette poca luce incolore e diffonde il resto.",
+  "example": "La plastica rossa ha un riflesso bianco debole e un colore diffuso rosso."
+ },
+ {
+  "term": "Conduttore",
+  "definition": "Materiale metallico che riflette quasi tutta la luce incidente, con tinta propria e nessuna componente diffusa.",
+  "example": "L'oro ha riflesso giallo e non mostra colore diffuso."
+ },
+ {
+  "term": "Occlusione speculare",
+  "definition": "Attenuazione dei riflessi in cavità, derivata dall'occlusione ambientale, per evitare riflessi falsi.",
+  "example": "Il fondo del pozzo non riflette il cielo, grazie all'occlusione speculare."
+ },
+ {
+  "term": "Normali piegate",
+  "definition": "Direzione media di apertura dell'ambiente per ogni punto, usata per un'illuminazione ambientale più precisa.",
+  "example": "Le normali piegate fanno entrare la luce del cielo solo dalle fessure."
+ },
+ {
+  "term": "Anti-aliasing speculare",
+  "definition": "Tecnica che aumenta la rugosità dove la normal map varia molto, evitando scintillii nei riflessi.",
+  "example": "Le onde dell'acqua lontana smettono di brillare grazie all'anti-aliasing speculare."
+ },
+ {
+  "term": "Filtraggio della rugosità",
+  "definition": "Adattamento della rugosità dei livelli di mipmap in base alla variazione delle normali.",
+  "example": "La rugosità nei mipmap aumenta dove la normal map ha molto dettaglio."
+ },
+ {
+  "term": "Fusione delle normal map",
+  "definition": "Metodi per combinare due normal map, come il blending reorientato, preservando entrambi i dettagli.",
+  "example": "La normal map di dettaglio viene fusa con quella base con il metodo reorientato."
+ },
+ {
+  "term": "Miscela con ripristino dell'orientamento",
+  "definition": "Tecnica di fusione di normal map che ruota il dettaglio secondo la normale di base.",
+  "example": "Il dettaglio dei pori segue la curvatura del naso con questa miscela."
+ },
+ {
+  "term": "Rifrazione in spazio schermo",
+  "definition": "Effetto che distorce l'immagine dietro un oggetto trasparente, leggendo lo schermo già disegnato.",
+  "example": "Il bicchiere deforma lo sfondo con rifrazione in spazio schermo."
+ },
+ {
+  "term": "Grab pass",
+  "definition": "Passaggio che copia l'immagine già disegnata in una texture, usata da effetti come rifrazione e distorsione.",
+  "example": "Lo shader del vetro legge il grab pass per distorcere la scena."
+ },
+ {
+  "term": "Interferenza a film sottile",
+  "definition": "Fenomeno ottico per cui strati sottilissimi creano colori variabili, come sull'olio o le bolle.",
+  "example": "La bolla di sapone mostra bande rosa e verdi per interferenza."
+ },
+ {
+  "term": "Traslucenza del fogliame",
+  "definition": "Passaggio di luce attraverso foglie sottili, che appaiono più chiare e verdi se controluce.",
+  "example": "Le foglie davanti al sole brillano di verde chiaro."
+ },
+ {
+  "term": "Modello di sheen di Charlie",
+  "definition": "Modello di distribuzione dei riflessi pensato per tessuti, con picco ai bordi.",
+  "example": "Il velluto del cuscino mostra un alone chiaro sui bordi con il modello Charlie."
+ },
+ {
+  "term": "Modello di Marschner",
+  "definition": "Modello fisico dei capelli che considera riflessione, trasmissione e doppia riflessione interna.",
+  "example": "I capelli biondi hanno due riflessi distinti grazie al modello di Marschner."
+ },
+ {
+  "term": "Dispersione sottosuperficiale separabile",
+  "definition": "Tecnica efficiente che applica la dispersione con due sfocature orientate, in spazio schermo.",
+  "example": "La pelle usa una dispersione separabile in due passate."
+ },
+ {
+  "term": "Trasmittanza",
+  "definition": "Frazione di luce che attraversa un oggetto sottile, come tessuto o foglia.",
+  "example": "La tenda lascia passare una luce calda quando il sole è dietro."
+ },
+ {
+  "term": "Texture space shading",
+  "definition": "Tecnica che calcola l'illuminazione nello spazio della texture, riutilizzandola tra frame e occhi.",
+  "example": "Nel visore, l'illuminazione di superfici lente viene riusata tra più frame."
+ },
+ {
+  "term": "Shading disaccoppiato",
+  "definition": "Separazione tra il calcolo della visibilità e quello dell'illuminazione, per risparmiare lavoro.",
+  "example": "Il motore calcola i materiali solo per i pixel realmente visibili."
+ },
+ {
+  "term": "Ordinamento per materiale",
+  "definition": "Raggruppamento dei pixel o degli oggetti per materiale, per ridurre i cambi di stato e migliorare il parallelismo.",
+  "example": "Il renderer raggruppa i pixel per materiale e li elabora insieme."
+ },
+ {
+  "term": "Array di cubemap",
+  "definition": "Insieme di cubemap indicizzabili in un'unica risorsa, usato per più sonde di riflessione.",
+  "example": "Cento sonde sono memorizzate in un array di cubemap."
+ },
+ {
+  "term": "Parallasse della cubemap",
+  "definition": "Correzione che adatta la cubemap alla geometria di un ambiente, migliorando la coerenza dei riflessi.",
+  "example": "Lo specchio mostra la stanza con prospettiva corretta grazie alla correzione di parallasse."
+ },
+ {
+  "term": "Doppio paraboloide",
+  "definition": "Mappatura che rappresenta l'ambiente con due dischi paraboloidi, alternativa alla cubemap.",
+  "example": "La mappa delle ombre omnidirezionali usa due paraboloidi."
+ },
+ {
+  "term": "Mappa del cielo con sole separato",
+  "definition": "Texture del cielo senza il disco solare, che viene aggiunto come luce separata.",
+  "example": "Il sole è una luce direzionale e il cielo ne è privo."
+ },
+ {
+  "term": "Riflessione del cielo",
+  "definition": "Contributo del cielo ai riflessi di una superficie, spesso approssimato con una cubemap.",
+  "example": "Il tetto dell'auto riflette il cielo nuvoloso."
+ },
+ {
+  "term": "Transizione di cubemap",
+  "definition": "Passaggio graduale tra due sonde di riflessione, per evitare scatti.",
+  "example": "Entrando nella stanza, i riflessi passano dolcemente dalla sonda esterna a quella interna."
+ },
+ {
+  "term": "Raccolta di luce in spazio schermo",
+  "definition": "Tecnica che stima l'illuminazione indiretta usando solo ciò che appare nell'immagine.",
+  "example": "Il bagliore del muro rosso colora i vicini grazie alla GI in spazio schermo."
+ },
+ {
+  "term": "Luminanza di una sorgente emissiva",
+  "definition": "Quantità di luce emessa da una superficie, che può essere trattata come luce nel calcolo indiretto.",
+  "example": "Lo schermo del televisore illumina la stanza di azzurro."
+ },
+ {
+  "term": "Normali dei vertici",
+  "definition": "Direzioni associate ai vertici, interpolate sulle facce per sfumare l'illuminazione.",
+  "example": "Le normali dei vertici di una sfera puntano tutte dal centro verso l'esterno."
+ },
+ {
+  "term": "Tangente per vertice",
+  "definition": "Vettore lungo la direzione della texture, necessario a interpretare le normal map.",
+  "example": "La mesh esportata include le tangenti per vertice."
+ },
+ {
+  "term": "Interpolazione prospettica",
+  "definition": "Interpolazione degli attributi sulla superficie che tiene conto della profondità, evitando distorsioni.",
+  "example": "La texture del pavimento resta dritta grazie all'interpolazione prospettica."
+ },
+ {
+  "term": "Campionamento anisotropo",
+  "definition": "Lettura della texture lungo una direzione allungata, per superfici viste di striscio.",
+  "example": "La strada lontana resta nitida con campionamento anisotropo 16x."
+ },
+ {
+  "term": "Gradiente delle coordinate",
+  "definition": "Variazione di una coordinata texture tra pixel vicini, usata per scegliere il livello di mipmap.",
+  "example": "Il calcolo dei gradienti permette alla GPU di scegliere il mipmap giusto."
+ },
+ {
+  "term": "Quad di pixel",
+  "definition": "Gruppo di 2 per 2 pixel elaborati insieme dalla GPU, che permette di calcolare derivate.",
+  "example": "Un triangolo di un solo pixel fa comunque eseguire un quad intero."
+ }
+]

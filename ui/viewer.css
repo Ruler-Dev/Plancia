@@ -1,0 +1,77 @@
+/* Visore: modelli 3D e anteprime isolate. Tutto vale solo dentro #view-viewer. */
+#view-viewer [hidden] { display: none !important; }
+#view-viewer .vw-back { margin-bottom: 14px; }
+#view-viewer .vw-open { flex: none; }
+#view-viewer .vw-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--gap, 16px); align-items: start; }
+#view-viewer .vw-grid .card { margin: 0; }
+#view-viewer .vw-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap, 16px); min-width: 0; }
+
+#view-viewer .vw-head { min-height: 36px; margin-bottom: 14px; }
+#view-viewer .vw-name { flex: 1 1 180px; min-width: 0; }
+#view-viewer .vw-name h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#view-viewer .vw-name small { display: block; min-height: 18px; }
+#view-viewer .vw-name small.bad { color: var(--bad); }
+
+#view-viewer .vw-stage { position: relative; height: clamp(320px, calc(100vh - 330px), 820px); overflow: hidden; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r, 8px); }
+#view-viewer .vw-stage.drop { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+#view-viewer .vw-stage:fullscreen { height: 100vh; border: 0; border-radius: 0; }
+#view-viewer .vw-pad { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+#view-viewer .vw-pad:active { cursor: grabbing; }
+#view-viewer .vw-pad:focus-visible::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: inherit; pointer-events: none; }
+#view-viewer .vw-pad canvas { position: absolute; inset: 0; display: block; pointer-events: none; }
+#view-viewer .vw-frame { position: absolute; inset: 0; }
+#view-viewer .vw-frame:empty { display: none; }
+#view-viewer .vw-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+#view-viewer .vw-notice { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px; text-align: center; background: var(--bg); color: var(--muted); }
+#view-viewer .vw-notice b { color: var(--text); font-size: 16px; font-weight: 600; }
+#view-viewer .vw-notice.bad b { color: var(--bad); }
+#view-viewer .vw-notice p { margin: 0; max-width: 52ch; text-wrap: balance; overflow-wrap: anywhere; }
+
+#view-viewer .vw-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+#view-viewer .vw-help { margin: 12px 0 0; }
+#view-viewer .vw-help:empty { display: none; }
+
+#view-viewer .vw-stats { margin: 10px 0 0; font-size: 13px; }
+#view-viewer .vw-stats > div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-top: 1px solid var(--line); }
+#view-viewer .vw-stats > div:first-child { border-top: 0; }
+#view-viewer .vw-stats dt { color: var(--muted); }
+#view-viewer .vw-stats dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#view-viewer .warnline { margin: 8px 0 0; }
+
+#view-viewer .vw-log { height: 150px; margin-top: 10px; padding: 8px 10px; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r, 8px); font: 12px/1.5 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; }
+#view-viewer .vw-log:empty::before { content: "Qui compaiono i messaggi e gli errori del contenuto."; color: var(--faint); }
+#view-viewer .vw-log .bad { color: var(--bad); }
+#view-viewer .vw-log .warn { color: var(--warn); }
+
+#view-viewer .vw-source { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#view-viewer .vw-source textarea { width: 100%; height: 300px; min-height: 160px; font: 12px/1.5 var(--mono); white-space: pre; overflow: auto; tab-size: 2; }
+
+@media (max-width: 1240px) { #view-viewer .vw-grid { grid-template-columns: minmax(0, 1fr) 300px; } }
+@media (max-width: 980px) { #view-viewer .vw-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 680px) { #view-viewer .vw-stage { height: 56vh; } }
+
+/* Anteprime dentro altre schede, per esempio nelle risposte del Benchmark. */
+.vw-embed { min-width: 0; }
+.vw-embed [hidden] { display: none !important; }
+.vw-embed-stage { position: relative; height: clamp(240px, 38vh, 420px); overflow: hidden; background: #0b111c; border: 1px solid var(--line-2); border-radius: var(--r, 8px); }
+.vw-embed-stage:fullscreen { height: 100vh; border: 0; border-radius: 0; }
+.vw-embed .vw-pad { position: absolute; inset: 0; cursor: grab; touch-action: none; outline: none; }
+.vw-embed .vw-pad:active { cursor: grabbing; }
+.vw-embed .vw-pad:focus::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: inherit; pointer-events: none; }
+.vw-embed .vw-pad canvas { position: absolute; inset: 0; display: block; pointer-events: none; }
+.vw-embed .vw-frame { position: absolute; inset: 0; }
+.vw-embed .vw-frame:empty { display: none; }
+.vw-embed .vw-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.vw-embed .vw-notice { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 18px; text-align: center; color: var(--muted); background: var(--bg); }
+.vw-embed .vw-notice b { color: var(--text); font-size: 15px; font-weight: 600; }
+.vw-embed .vw-notice.bad b, .vw-embed-bar .bad, .vw-embed-log .bad { color: var(--bad); }
+.vw-embed .vw-notice p { margin: 0; max-width: 46ch; font-size: 13px; text-wrap: balance; overflow-wrap: anywhere; }
+.vw-embed-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.vw-embed-bar select { max-width: 100%; }
+.vw-embed-bar small { margin-left: auto; }
+.vw-embed-bar [aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.vw-embed .vw-embed-bar + .vw-embed-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px 14px; margin: 10px 0 0; }
+.vw-embed-facts dt { color: var(--muted); font-size: 11.5px; }
+.vw-embed-facts dd { margin: 0; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.vw-embed-facts .warnline { grid-column: 1 / -1; margin: 0; }
+.vw-embed-log { max-height: 110px; overflow: auto; margin-top: 8px; padding: 7px 10px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r, 8px); font: 12px/1.5 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; color: var(--warn); }

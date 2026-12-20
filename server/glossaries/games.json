@@ -1,0 +1,3323 @@
+[
+  {
+    "id": "sviluppo-videogiochi",
+    "name": "Sviluppo videogiochi",
+    "description": "Dalla struttura del motore alla distribuzione: 210 termini ordinati per sottoaree (architettura e programmazione, rendering, fisica e audio, dati e QA, produzione, rete e governance).",
+    "entries": [
+      {
+        "term": "Motore di gioco",
+        "definition": "Software che fornisce rendering, fisica, audio, input e strumenti di editing su cui il team costruisce il gioco.",
+        "example": "Un duo apre l'editor, trascina una piattaforma e ha un personaggio che salta in mezz'ora."
+      },
+      {
+        "term": "Ciclo di gioco",
+        "definition": "Loop che a ogni frame legge l'input, aggiorna lo stato del mondo e disegna la scena.",
+        "example": "A 60 fps esegue sessanta aggiornamenti e sessanta disegni al secondo."
+      },
+      {
+        "term": "Timestep fisso",
+        "definition": "Intervallo costante con cui la simulazione avanza, indipendente dalla velocità di disegno.",
+        "example": "La fisica avanza a passi di 1/60 di secondo anche quando il rendering scende a 30 fps."
+      },
+      {
+        "term": "Interpolazione di stato",
+        "definition": "Tecnica che mescola due stati simulati per disegnare un frame fluido tra un tick e l'altro.",
+        "example": "Con tick a 30 Hz e schermo a 60 Hz, la posizione mostrata è a metà tra i due aggiornamenti."
+      },
+      {
+        "term": "Delta time",
+        "definition": "Tempo trascorso dal frame precedente, usato per scalare i movimenti.",
+        "example": "Una palla da 200 pixel al secondo avanza di 3,3 pixel per frame a 60 fps."
+      },
+      {
+        "term": "Entity Component System",
+        "definition": "Architettura che separa entità, componenti di dati e sistemi di logica.",
+        "example": "Aggiungere il componente Salute a un nemico lo rende curabile senza toccare il codice di movimento."
+      },
+      {
+        "term": "Scene graph",
+        "definition": "Struttura ad albero che organizza oggetti e trasformazioni in modo gerarchico.",
+        "example": "Muovere il nodo della torretta sposta anche la canna figlia."
+      },
+      {
+        "term": "Macchina a stati",
+        "definition": "Modello in cui l'oggetto si trova in uno stato alla volta e cambia secondo transizioni definite.",
+        "example": "Il nemico passa da Pattuglia ad Allarme solo quando il giocatore entra nel raggio di vista."
+      },
+      {
+        "term": "Event bus",
+        "definition": "Canale condiviso su cui i sistemi pubblicano e ricevono eventi senza conoscersi.",
+        "example": "Il sistema audio ascolta l'evento PortaAperta e riproduce il suono senza che la porta lo chiami."
+      },
+      {
+        "term": "Scripting di gioco",
+        "definition": "Codice di alto livello che definisce comportamenti e contenuti senza ricompilare il motore.",
+        "example": "Un livello scripta l'apertura del cancello dopo tre interruttori premuti."
+      },
+      {
+        "term": "Hot reload",
+        "definition": "Capacità di ricaricare codice o asset mentre il gioco è in esecuzione.",
+        "example": "Il designer cambia il valore del salto e lo vede subito senza riavviare."
+      },
+      {
+        "term": "Serializzazione",
+        "definition": "Conversione di oggetti e stato in un formato salvabile o trasmissibile.",
+        "example": "La partita salva posizione, inventario e missioni in un file binario."
+      },
+      {
+        "term": "Determinismo",
+        "definition": "Proprietà per cui gli stessi input producono sempre lo stesso risultato.",
+        "example": "Due replay della stessa partita mostrano gli stessi movimenti dei nemici."
+      },
+      {
+        "term": "Tick di simulazione",
+        "definition": "Singolo passo in cui il mondo viene aggiornato dalla logica.",
+        "example": "Ogni tick il server controlla colpi, movimenti e temporizzatori."
+      },
+      {
+        "term": "Job system",
+        "definition": "Sistema che distribuisce lavoro su più core della CPU.",
+        "example": "L'aggiornamento di mille alberi viene diviso in quattro job paralleli."
+      },
+      {
+        "term": "Pooling degli oggetti",
+        "definition": "Riutilizzo di istanze già create invece di crearne e distruggerne di nuove.",
+        "example": "I proiettili tornano nel pool e vengono riusati, evitando picchi di memoria."
+      },
+      {
+        "term": "Garbage collector",
+        "definition": "Meccanismo che libera automaticamente la memoria non più usata.",
+        "example": "Una pausa del garbage collector di 8 ms si nota come uno scatto."
+      },
+      {
+        "term": "Allocatore di memoria",
+        "definition": "Componente che gestisce richieste e rilascio di blocchi di memoria.",
+        "example": "Un allocatore a blocchi riduce la frammentazione nel caricamento dei livelli."
+      },
+      {
+        "term": "Multithreading",
+        "definition": "Esecuzione di più flussi di lavoro contemporaneamente.",
+        "example": "Il caricamento delle texture avviene su un thread separato dal rendering."
+      },
+      {
+        "term": "Profilazione",
+        "definition": "Misurazione del tempo e delle risorse consumate da ogni parte del gioco.",
+        "example": "Il profiler mostra che l'ombra dei nemici costa il 30% del frame."
+      },
+      {
+        "term": "Middleware",
+        "definition": "Componente di terze parti che risolve un problema specifico, come fisica o audio.",
+        "example": "Il team integra un motore fisico esterno invece di scriverlo da zero."
+      },
+      {
+        "term": "SDK",
+        "definition": "Kit di strumenti e librerie fornito da una piattaforma per integrarne le funzioni.",
+        "example": "L'SDK della console gestisce salvataggi e achievement."
+      },
+      {
+        "term": "Plugin",
+        "definition": "Estensione che aggiunge funzioni all'editor o al motore senza modificarlo.",
+        "example": "Un plugin importa i modelli nel formato dello studio con un clic."
+      },
+      {
+        "term": "API di modding",
+        "definition": "Interfaccia pubblica con cui le mod aggiungono contenuti senza toccare il codice interno.",
+        "example": "Una mod registra una nuova arma tramite l'API e la vede apparire nel negozio."
+      },
+      {
+        "term": "Architettura client-server",
+        "definition": "Modello in cui un server autoritativo gestisce lo stato e i client inviano comandi.",
+        "example": "Il server decide chi colpisce chi, anche se il client mostra un'anteprima."
+      },
+      {
+        "term": "Architettura peer-to-peer",
+        "definition": "Modello in cui i giocatori si scambiano stato senza un server centrale.",
+        "example": "In una partita a due, ogni client simula il proprio personaggio e sincronizza l'altro."
+      },
+      {
+        "term": "Rollback netcode",
+        "definition": "Tecnica che riavvolge e riesegue la simulazione quando arriva un input in ritardo.",
+        "example": "Un colpo arrivato 80 ms dopo viene applicato al passato e la scena si corregge."
+      },
+      {
+        "term": "Predizione del client",
+        "definition": "Esecuzione locale immediata delle azioni in attesa di conferma dal server.",
+        "example": "Il personaggio scatta subito e il server corregge la posizione se il comando era invalido."
+      },
+      {
+        "term": "Riconciliazione dello stato",
+        "definition": "Correzione graduale della simulazione locale con lo stato ricevuto dal server.",
+        "example": "La posizione locale viene allineata al server in tre frame senza teletrasporto visibile."
+      },
+      {
+        "term": "Tick rate",
+        "definition": "Frequenza con cui il server aggiorna lo stato di gioco.",
+        "example": "Un tick rate di 30 Hz aggiorna le posizioni trenta volte al secondo."
+      },
+      {
+        "term": "Interpolazione di rete",
+        "definition": "Ammorbidimento del movimento degli altri giocatori tra due aggiornamenti ricevuti.",
+        "example": "L'avversario si muove fluido anche se i pacchetti arrivano ogni 33 ms."
+      },
+      {
+        "term": "Matchmaking",
+        "definition": "Sistema che forma partite in base a abilità, latenza e preferenze.",
+        "example": "Due giocatori con livello simile e ping basso finiscono nella stessa stanza."
+      },
+      {
+        "term": "Lobby",
+        "definition": "Spazio condiviso in cui i giocatori si riuniscono prima della partita.",
+        "example": "La lobby mostra squadre, mappa scelta e countdown."
+      },
+      {
+        "term": "NAT traversal",
+        "definition": "Insieme di tecniche per collegare due reti private senza aprire porte manualmente.",
+        "example": "Due amici dietro router diversi si connettono grazie a un relay."
+      },
+      {
+        "term": "Server autoritativo",
+        "definition": "Server che detiene la verità sullo stato e valida le azioni dei client.",
+        "example": "Un client che dichiara di aver raccolto dieci monete viene ignorato se il server ne conta tre."
+      },
+      {
+        "term": "Pipeline di rendering",
+        "definition": "Sequenza di passaggi con cui la scena viene trasformata in immagine.",
+        "example": "La pipeline disegna ombre, geometria, trasparenze e interfaccia in ordine."
+      },
+      {
+        "term": "Forward rendering",
+        "definition": "Tecnica che calcola l'illuminazione di ogni oggetto mentre lo disegna.",
+        "example": "Con poche luci, il forward rendering evita passaggi extra sulla scena."
+      },
+      {
+        "term": "Deferred rendering",
+        "definition": "Tecnica che salva i dati delle superfici e applica le luci in un passaggio separato.",
+        "example": "Con cinquanta lampioni, il deferred mantiene il costo delle luci sotto controllo."
+      },
+      {
+        "term": "Draw call",
+        "definition": "Richiesta inviata alla GPU per disegnare un gruppo di oggetti con lo stesso materiale.",
+        "example": "Cento cespugli uniti in una mesh passano da cento draw call a una."
+      },
+      {
+        "term": "Batching",
+        "definition": "Unione di più oggetti in un solo invio alla GPU.",
+        "example": "Le rocce statiche dello stesso materiale vengono raggruppate in un batch."
+      },
+      {
+        "term": "Instancing",
+        "definition": "Disegno di molte copie dello stesso modello con una sola chiamata.",
+        "example": "Mille alberi identici vengono disegnati con una chiamata di istanza."
+      },
+      {
+        "term": "Culling",
+        "definition": "Scarto degli oggetti che non possono essere visti.",
+        "example": "Le stanze dietro il muro non vengono disegnate."
+      },
+      {
+        "term": "Occlusion culling",
+        "definition": "Scarto degli oggetti coperti da altri oggetti più vicini.",
+        "example": "Il castello oltre la collina non viene renderizzato."
+      },
+      {
+        "term": "Shadow map",
+        "definition": "Texture che memorizza la profondità vista da una luce per calcolare le ombre.",
+        "example": "La luce del sole proietta l'ombra del ponte sulla strada."
+      },
+      {
+        "term": "Mipmap",
+        "definition": "Serie di versioni ridotte della stessa texture per le distanze.",
+        "example": "Il pavimento lontano usa la mipmap più piccola e non tremola."
+      },
+      {
+        "term": "Anti-aliasing",
+        "definition": "Tecnica che riduce i bordi a scaletta.",
+        "example": "I cavi sottili diventano linee continue invece di puntini."
+      },
+      {
+        "term": "V-sync",
+        "definition": "Sincronizzazione del disegno con il refresh del monitor.",
+        "example": "Senza v-sync l'immagine si strappa durante la rotazione della camera."
+      },
+      {
+        "term": "Frame pacing",
+        "definition": "Distribuzione regolare del tempo tra un frame e l'altro.",
+        "example": "Sessanta frame al secondo distribuiti male sembrano meno fluidi di cinquanta regolari."
+      },
+      {
+        "term": "Risoluzione dinamica",
+        "definition": "Variazione automatica della risoluzione per mantenere il frame rate.",
+        "example": "In una scena affollata la risoluzione scende all'80% e risale appena possibile."
+      },
+      {
+        "term": "Upscaling",
+        "definition": "Ingrandimento dell'immagine a risoluzione inferiore per riempire lo schermo.",
+        "example": "Il gioco calcola a 720p e mostra a 1080p con un filtro di ingrandimento."
+      },
+      {
+        "term": "Ray tracing",
+        "definition": "Calcolo dei percorsi dei raggi luminosi per riflessi e ombre fisiche.",
+        "example": "Il vetro riflette il lampione con un percorso di raggio invece di una cubemap."
+      },
+      {
+        "term": "VRAM",
+        "definition": "Memoria dedicata della scheda grafica.",
+        "example": "Le texture in 4K occupano 6 GB di VRAM e costringono a ridurne la risoluzione."
+      },
+      {
+        "term": "Shader",
+        "definition": "Programma che calcola colore e illuminazione di vertici o pixel.",
+        "example": "Uno shader anima l'acqua facendo scorrere due texture."
+      },
+      {
+        "term": "Collision detection",
+        "definition": "Rilevamento delle intersezioni tra forme fisiche.",
+        "example": "Il proiettile controlla la capsula del nemico a ogni tick."
+      },
+      {
+        "term": "Corpo rigido",
+        "definition": "Oggetto fisico con massa, velocità e rotazione.",
+        "example": "Una cassa spinta rotola e si ferma contro il muro."
+      },
+      {
+        "term": "Raycast",
+        "definition": "Interrogazione della scena lungo una linea per trovare il primo ostacolo.",
+        "example": "Il mirino controlla se il muro copre il bersaglio."
+      },
+      {
+        "term": "Trigger volume",
+        "definition": "Volume invisibile che rileva l'ingresso senza bloccare il movimento.",
+        "example": "Entrare nella zona attiva il dialogo del guardiano."
+      },
+      {
+        "term": "Character controller",
+        "definition": "Componente che gestisce movimento e collisioni del personaggio.",
+        "example": "Il controller scivola lungo i muri invece di bloccarsi."
+      },
+      {
+        "term": "Navmesh",
+        "definition": "Rete di aree percorribili usata dai nemici per navigare.",
+        "example": "Il nemico aggira il tavolo seguendo il navmesh."
+      },
+      {
+        "term": "Ragdoll",
+        "definition": "Corpo fisico articolato che simula la caduta di un personaggio.",
+        "example": "Il soldato colpito cade con braccia e gambe mosse dalla fisica."
+      },
+      {
+        "term": "Vincolo fisico",
+        "definition": "Regola che limita il movimento tra due corpi.",
+        "example": "La cerniera permette alla porta di ruotare solo sull'asse verticale."
+      },
+      {
+        "term": "Tick fisico",
+        "definition": "Passo con cui la simulazione fisica avanza.",
+        "example": "A 60 tick la palla rimbalza con la stessa altezza a ogni prova."
+      },
+      {
+        "term": "Mixer audio",
+        "definition": "Strumento che somma e regola più sorgenti sonore.",
+        "example": "Il mixer abbassa la musica quando parte un dialogo."
+      },
+      {
+        "term": "Bus audio",
+        "definition": "Gruppo di canali con volume ed effetti comuni.",
+        "example": "Tutti gli effetti esplosivi passano sul bus Effetti."
+      },
+      {
+        "term": "Audio 3D",
+        "definition": "Suono posizionato nello spazio e attenuato dalla distanza.",
+        "example": "La cascata si sente più forte avvicinandosi."
+      },
+      {
+        "term": "Streaming audio",
+        "definition": "Caricamento progressivo dei suoni durante il gioco.",
+        "example": "La colonna sonora viene letta da disco mentre il livello è già giocabile."
+      },
+      {
+        "term": "Musica adattiva",
+        "definition": "Colonna sonora che cambia in base allo stato di gioco.",
+        "example": "Gli archi entrano quando il giocatore viene visto."
+      },
+      {
+        "term": "Ducking audio",
+        "definition": "Abbassamento automatico di un suono quando ne parte un altro.",
+        "example": "La musica scende di 6 dB durante la radio."
+      },
+      {
+        "term": "Spatializzazione",
+        "definition": "Calcolo della direzione da cui arriva un suono.",
+        "example": "Il passo alle spalle si sente nel canale posteriore."
+      },
+      {
+        "term": "Voice limit",
+        "definition": "Numero massimo di voci riprodotte contemporaneamente.",
+        "example": "Con trenta nemici, il limite di venti voci evita il caos sonoro."
+      },
+      {
+        "term": "Salvataggio",
+        "definition": "Scrittura dello stato di gioco su memoria o disco.",
+        "example": "Il salvataggio registra posizione, inventario e tempo di gioco."
+      },
+      {
+        "term": "Migrazione dello schema di salvataggio",
+        "definition": "Conversione dei vecchi salvataggi al formato nuovo.",
+        "example": "Un salvataggio della versione 1.0 apre la nuova mappa senza perdere oggetti."
+      },
+      {
+        "term": "Cloud save",
+        "definition": "Copia del salvataggio su un servizio remoto.",
+        "example": "Il progresso passa dalla console al computer dello stesso account."
+      },
+      {
+        "term": "Slot di salvataggio",
+        "definition": "Posto separato in cui conservare una partita.",
+        "example": "Tre slot permettono di provare scelte diverse senza sovrascriversi."
+      },
+      {
+        "term": "Checksum dei dati",
+        "definition": "Codice calcolato sul contenuto per rilevare corruzioni.",
+        "example": "Un salvataggio alterato non supera il checksum e viene rifiutato."
+      },
+      {
+        "term": "Localizzazione",
+        "definition": "Adattamento di testi e interfaccia a una lingua.",
+        "example": "Il menu tedesco usa parole più lunghe e allarga il pulsante."
+      },
+      {
+        "term": "Tabella di localizzazione",
+        "definition": "Foglio con chiavi e traduzioni separate dal codice.",
+        "example": "La chiave Menu.Start mostra Avvia in italiano e Start in inglese."
+      },
+      {
+        "term": "Pseudolocalizzazione",
+        "definition": "Traduzione finta con caratteri accentati per verificare i layout.",
+        "example": "I testi diventano più lunghi e rivelano etichette tagliate."
+      },
+      {
+        "term": "Controllo di versione",
+        "definition": "Sistema che registra la storia dei file e coordina il team.",
+        "example": "Due programmatori uniscono le modifiche senza perdere il lavoro."
+      },
+      {
+        "term": "Branch di sviluppo",
+        "definition": "Linea di lavoro separata per una funzionalità o una release.",
+        "example": "La correzione urgente vive su un branch mentre il resto continua."
+      },
+      {
+        "term": "Merge",
+        "definition": "Unione di due linee di modifiche.",
+        "example": "Il branch della nuova arma viene unito al ramo principale dopo i test."
+      },
+      {
+        "term": "Archiviazione di file di grandi dimensioni",
+        "definition": "Sistema che conserva asset pesanti fuori dal repository principale.",
+        "example": "I modelli da 200 MB restano in un archivio separato e vengono scaricati su richiesta."
+      },
+      {
+        "term": "Code review",
+        "definition": "Revisione del codice da parte di un collega prima dell'unione.",
+        "example": "La revisione trova un accesso nullo prima che arrivi in produzione."
+      },
+      {
+        "term": "Build automatica",
+        "definition": "Generazione della versione eseguibile senza intervento manuale.",
+        "example": "Ogni notte il server compila e pubblica la build per i test."
+      },
+      {
+        "term": "Build farm",
+        "definition": "Insieme di macchine dedicate alla compilazione.",
+        "example": "La farm produce in parallelo le versioni per tre piattaforme."
+      },
+      {
+        "term": "Integrazione continua",
+        "definition": "Pratica di compilare e testare a ogni modifica.",
+        "example": "Un errore di compilazione blocca l'unione e avvisa l'autore."
+      },
+      {
+        "term": "Consegna continua",
+        "definition": "Distribuzione automatica delle build validate agli ambienti interni.",
+        "example": "La build approvata arriva sul canale di test in dieci minuti."
+      },
+      {
+        "term": "Asset pipeline",
+        "definition": "Insieme di regole e strumenti che portano gli asset nel motore.",
+        "example": "Il modello esportato viene scalato e importato con un preset."
+      },
+      {
+        "term": "Impostazioni di importazione",
+        "definition": "Parametri con cui un asset viene convertito dal motore.",
+        "example": "La texture viene importata senza compressione per il menu."
+      },
+      {
+        "term": "Referenziazione degli asset",
+        "definition": "Modo in cui il gioco indica quale risorsa usare.",
+        "example": "Un identificatore stabile collega l'arma al suo modello anche dopo lo spostamento del file."
+      },
+      {
+        "term": "Build di debug",
+        "definition": "Versione con controlli e informazioni extra.",
+        "example": "La build di debug mostra i volumi di collisione."
+      },
+      {
+        "term": "Build di release",
+        "definition": "Versione ottimizzata destinata al pubblico.",
+        "example": "La release rimuove i log e attiva le ottimizzazioni."
+      },
+      {
+        "term": "Simboli di debug",
+        "definition": "Informazioni che collegano gli indirizzi di memoria al codice sorgente.",
+        "example": "I simboli permettono di leggere lo stack di un crash."
+      },
+      {
+        "term": "Crash reporting",
+        "definition": "Raccolta automatica dei dati quando il gioco si chiude per errore.",
+        "example": "Il report indica la funzione e la scheda video coinvolte."
+      },
+      {
+        "term": "Telemetria",
+        "definition": "Raccolta di eventi e misure d'uso.",
+        "example": "Il gioco registra quante volte si apre il menu delle impostazioni."
+      },
+      {
+        "term": "Test unitario",
+        "definition": "Verifica automatica di una singola funzione.",
+        "example": "Un test controlla che il danno sia zero quando la salute è zero."
+      },
+      {
+        "term": "Test di integrazione",
+        "definition": "Verifica del funzionamento congiunto di più sistemi.",
+        "example": "Il test compra un oggetto e controlla che l'oro scenda."
+      },
+      {
+        "term": "Test di regressione",
+        "definition": "Verifica che le funzioni esistenti non si siano rotte.",
+        "example": "Dopo la modifica al salto, il test ricontrolla tutte le piattaforme."
+      },
+      {
+        "term": "Test di durata",
+        "definition": "Prova prolungata per scoprire perdite e degrado.",
+        "example": "Otto ore di gioco automatico rivelano una perdita di memoria."
+      },
+      {
+        "term": "Matrice di compatibilità",
+        "definition": "Elenco di hardware e sistemi su cui provare il gioco.",
+        "example": "La matrice copre tre schede video e due versioni del sistema."
+      },
+      {
+        "term": "QA funzionale",
+        "definition": "Verifica che le funzioni si comportino come descritto.",
+        "example": "Il tester controlla che ogni porta si apra con la chiave giusta."
+      },
+      {
+        "term": "Bug triage",
+        "definition": "Classificazione e assegnazione dei difetti.",
+        "example": "Il bug del salvataggio passa a priorità alta e al programmatore dei dati."
+      },
+      {
+        "term": "Severità del bug",
+        "definition": "Gravità dell'impatto sul giocatore.",
+        "example": "Un blocco totale è critico, un testo storto è minore."
+      },
+      {
+        "term": "Riproduzione minima",
+        "definition": "Sequenza più breve che mostra un difetto.",
+        "example": "Aprire il menu e premere due volte Indietro fa sparire il cursore."
+      },
+      {
+        "term": "Certificazione di piattaforma",
+        "definition": "Verifica dei requisiti tecnici imposti dal produttore della piattaforma.",
+        "example": "La build supera i controlli su salvataggi e sospensione."
+      },
+      {
+        "term": "Prototipo",
+        "definition": "Versione grezza per verificare un'idea.",
+        "example": "Rettangoli colorati testano il salto prima della grafica."
+      },
+      {
+        "term": "Vertical slice",
+        "definition": "Porzione breve del gioco portata a qualità finale.",
+        "example": "Dieci minuti con audio e interfaccia definitivi mostrano il tono del gioco."
+      },
+      {
+        "term": "Milestone",
+        "definition": "Traguardo intermedio con data e risultato verificabile.",
+        "example": "A fine mese il livello deve essere completabile."
+      },
+      {
+        "term": "Documento di design tecnico",
+        "definition": "Descrizione di architettura, sistemi e vincoli tecnici.",
+        "example": "Il documento spiega come il server salva le partite."
+      },
+      {
+        "term": "Backlog",
+        "definition": "Elenco ordinato del lavoro da fare.",
+        "example": "Il backlog mette prima la correzione dei crash."
+      },
+      {
+        "term": "Sprint",
+        "definition": "Periodo breve con obiettivi concordati.",
+        "example": "Lo sprint di due settimane chiude il sistema di inventario."
+      },
+      {
+        "term": "Stima dello sforzo",
+        "definition": "Valutazione del tempo e delle risorse necessarie.",
+        "example": "La stima dice tre giorni per l'interfaccia di pausa."
+      },
+      {
+        "term": "Scope creep",
+        "definition": "Crescita incontrollata dei contenuti richiesti.",
+        "example": "Ogni riunione aggiunge una nuova arma e il team perde due settimane."
+      },
+      {
+        "term": "Feature freeze",
+        "definition": "Blocco dell'aggiunta di nuove funzioni.",
+        "example": "Dopo il blocco si correggono solo i difetti."
+      },
+      {
+        "term": "Content lock",
+        "definition": "Blocco dei contenuti, testi e asset.",
+        "example": "Dopo il blocco nessun modello viene sostituito."
+      },
+      {
+        "term": "Gold master",
+        "definition": "Versione finale inviata alla distribuzione.",
+        "example": "Il master supera i controlli e va in stampa."
+      },
+      {
+        "term": "Patch del primo giorno",
+        "definition": "Aggiornamento distribuito al lancio.",
+        "example": "La patch corregge un problema di salvataggio scoperto dopo la masterizzazione."
+      },
+      {
+        "term": "DLC",
+        "definition": "Contenuto aggiuntivo distribuito dopo l'uscita.",
+        "example": "Il DLC aggiunge una regione e due missioni."
+      },
+      {
+        "term": "Live ops",
+        "definition": "Gestione continua del gioco dopo il lancio.",
+        "example": "Il team programma eventi e bilanciamenti mensili."
+      },
+      {
+        "term": "Accesso anticipato",
+        "definition": "Vendita del gioco prima della versione completa.",
+        "example": "Gli acquirenti provano il primo capitolo e segnalano problemi."
+      },
+      {
+        "term": "Demo",
+        "definition": "Versione ridotta e gratuita per provare il gioco.",
+        "example": "La demo contiene il primo livello e finisce con un invito."
+      },
+      {
+        "term": "Negozio digitale",
+        "definition": "Piattaforma che distribuisce e vende il gioco.",
+        "example": "La scheda del negozio mostra requisiti e lingue."
+      },
+      {
+        "term": "Certificazione di età",
+        "definition": "Classificazione del contenuto per fasce d'età.",
+        "example": "La violenza stilizzata porta a un'etichetta per adolescenti."
+      },
+      {
+        "term": "Achievement",
+        "definition": "Obiettivo opzionale sbloccabile e visibile nel profilo.",
+        "example": "Completare il livello senza essere visti sblocca un obiettivo."
+      },
+      {
+        "term": "Cloud gaming",
+        "definition": "Esecuzione del gioco su server e trasmissione video al giocatore.",
+        "example": "Il gioco gira in remoto e il comando arriva con 40 ms di ritardo."
+      },
+      {
+        "term": "DRM",
+        "definition": "Sistema tecnico che limita l'uso non autorizzato del gioco.",
+        "example": "Il DRM verifica la licenza all'avvio."
+      },
+      {
+        "term": "Anti-tamper difensivo",
+        "definition": "Protezioni che rilevano modifiche non autorizzate ai file.",
+        "example": "Il controllo di integrità segnala un eseguibile alterato."
+      },
+      {
+        "term": "Accessibilità",
+        "definition": "Insieme di opzioni che rendono il gioco fruibile a più persone.",
+        "example": "La modalità senza lampeggi protegge chi ha fotosensibilità."
+      },
+      {
+        "term": "Rimappatura dei comandi",
+        "definition": "Possibilità di assegnare le azioni ai tasti preferiti.",
+        "example": "Il giocatore mette il salto sul tasto laterale del controller."
+      },
+      {
+        "term": "Sottotitoli",
+        "definition": "Testo delle battute e dei suoni rilevanti.",
+        "example": "I sottotitoli indicano anche il verso del vento."
+      },
+      {
+        "term": "Modalità assistita",
+        "definition": "Opzioni che riducono la difficoltà senza cambiare i contenuti.",
+        "example": "L'assistenza rallenta i nemici e allunga i tempi di reazione."
+      },
+      {
+        "term": "Privacy dei dati",
+        "definition": "Regole su raccolta, uso e conservazione dei dati personali.",
+        "example": "La telemetria non registra nomi reali."
+      },
+      {
+        "term": "Consenso dell'utente",
+        "definition": "Autorizzazione esplicita al trattamento dei dati.",
+        "example": "Il gioco chiede il consenso prima di inviare statistiche."
+      },
+      {
+        "term": "Registro degli eventi",
+        "definition": "Sequenza cronologica di ciò che il sistema ha fatto.",
+        "example": "Il registro mostra il login e la modifica del salvataggio."
+      },
+      {
+        "term": "Risposta agli incidenti",
+        "definition": "Procedura per contenere e correggere un problema grave.",
+        "example": "Un salvataggio corrotto attiva il blocco delle scritture e il ripristino."
+      },
+      {
+        "term": "Backup",
+        "definition": "Copia di sicurezza dei dati.",
+        "example": "Il backup notturno permette di recuperare i profili persi."
+      },
+      {
+        "term": "Integrità del salvataggio",
+        "definition": "Garanzia che i dati salvati non siano stati alterati o corrotti.",
+        "example": "La firma del salvataggio impedisce modifiche manuali."
+      },
+      {
+        "term": "Moderazione",
+        "definition": "Controllo dei contenuti e dei comportamenti degli utenti.",
+        "example": "Le segnalazioni di insulti vengono esaminate entro un giorno."
+      },
+      {
+        "term": "Segnalazione degli utenti",
+        "definition": "Strumento con cui i giocatori indicano comportamenti scorretti.",
+        "example": "Il pulsante segnala il messaggio offensivo alla squadra di moderazione."
+      },
+      {
+        "term": "Governance dei dati",
+        "definition": "Insieme di ruoli e regole che decidono chi accede ai dati.",
+        "example": "Solo il team di assistenza vede gli identificativi dei giocatori."
+      },
+      {
+        "term": "Latenza",
+        "definition": "Tempo che un pacchetto impiega ad arrivare e tornare.",
+        "example": "Con 120 ms di latenza il colpo arriva un decimo di secondo dopo."
+      },
+      {
+        "term": "Jitter",
+        "definition": "Variazione irregolare della latenza.",
+        "example": "Un jitter alto fa sobbalzare gli altri giocatori."
+      },
+      {
+        "term": "Perdita di pacchetti",
+        "definition": "Pacchetti che non raggiungono la destinazione.",
+        "example": "Il 2% di perdita costringe a reinviare gli input."
+      },
+      {
+        "term": "Banda",
+        "definition": "Quantità di dati trasferibili in un tempo dato.",
+        "example": "La voce consuma 30 kbps in più rispetto ai soli comandi."
+      },
+      {
+        "term": "Serializzazione binaria",
+        "definition": "Conversione compatta dello stato in byte.",
+        "example": "La posizione occupa sei byte invece di un testo JSON."
+      },
+      {
+        "term": "Compressione",
+        "definition": "Riduzione della dimensione dei dati trasmessi.",
+        "example": "Il livello compresso scende da 40 a 12 MB."
+      },
+      {
+        "term": "Crittografia del traffico",
+        "definition": "Protezione dei dati in transito tramite cifratura.",
+        "example": "Il login viaggia su una connessione cifrata."
+      },
+      {
+        "term": "Autenticazione",
+        "definition": "Verifica dell'identità di chi si connette.",
+        "example": "Il server rifiuta un token scaduto."
+      },
+      {
+        "term": "Sessione",
+        "definition": "Periodo e contesto di un utente connesso.",
+        "example": "Chiudere il gioco invalida la sessione dopo pochi minuti."
+      },
+      {
+        "term": "Token di sessione",
+        "definition": "Credenziale temporanea che rappresenta l'utente.",
+        "example": "Il token scade dopo un'ora e viene rinnovato."
+      },
+      {
+        "term": "Rate limiting",
+        "definition": "Limite al numero di richieste accettate.",
+        "example": "Dieci tentativi di accesso al minuto bloccano temporaneamente l'indirizzo."
+      },
+      {
+        "term": "Validazione dell'input",
+        "definition": "Controllo che i dati ricevuti siano plausibili.",
+        "example": "Una posizione fuori mappa viene scartata."
+      },
+      {
+        "term": "Autorizzazione lato server",
+        "definition": "Verifica che il client possa compiere l'azione richiesta.",
+        "example": "Il server nega l'acquisto se l'oro è insufficiente."
+      },
+      {
+        "term": "Logging strutturato",
+        "definition": "Registrazione di eventi in campi leggibili da strumenti.",
+        "example": "Ogni riga contiene utente, azione e esito."
+      },
+      {
+        "term": "Correlazione dei log",
+        "definition": "Collegamento di eventi diversi tramite un identificatore comune.",
+        "example": "Lo stesso identificativo segue la richiesta dal client al database."
+      },
+      {
+        "term": "Metriche",
+        "definition": "Misure aggregate sullo stato del servizio.",
+        "example": "La metrica mostra 2000 giocatori connessi."
+      },
+      {
+        "term": "Allarme",
+        "definition": "Notifica automatica quando una misura supera una soglia.",
+        "example": "Il tasso di errori oltre il 5% sveglia il turno di guardia."
+      },
+      {
+        "term": "Dashboard",
+        "definition": "Pannello che visualizza indicatori in tempo reale.",
+        "example": "La dashboard mostra latenza media e code di matchmaking."
+      },
+      {
+        "term": "Obiettivo di livello di servizio",
+        "definition": "Livello di qualità promesso, misurato su un periodo.",
+        "example": "Il 99,9% delle partite deve avviarsi entro dieci secondi."
+      },
+      {
+        "term": "Post-mortem",
+        "definition": "Analisi scritta di un incidente e delle sue cause.",
+        "example": "Il documento spiega perché il deploy ha svuotato i server."
+      },
+      {
+        "term": "Runbook",
+        "definition": "Procedura passo passo per gestire un'operazione o un guasto.",
+        "example": "Il runbook dice come riavviare il servizio senza perdere sessioni."
+      },
+      {
+        "term": "Ambiente di staging",
+        "definition": "Copia dell'ambiente reale usata per le prove.",
+        "example": "La build viene provata in staging prima della produzione."
+      },
+      {
+        "term": "Ambiente di produzione",
+        "definition": "Sistema reale usato dagli utenti.",
+        "example": "In produzione i log sono più severi e i dati sono reali."
+      },
+      {
+        "term": "Deploy graduale",
+        "definition": "Rilascio a una piccola percentuale di utenti.",
+        "example": "Il 5% dei giocatori riceve la nuova versione per una settimana."
+      },
+      {
+        "term": "Rollback",
+        "definition": "Ritorno alla versione precedente.",
+        "example": "Un aggiornamento difettoso viene annullato in dieci minuti."
+      },
+      {
+        "term": "Feature flag",
+        "definition": "Interruttore che attiva o disattiva una funzione senza nuovo rilascio.",
+        "example": "La nuova mappa resta spenta finché non è stabile."
+      },
+      {
+        "term": "Configurazione remota",
+        "definition": "Parametri modificabili dal server senza aggiornare il gioco.",
+        "example": "Il team abbassa il danno di un'arma con una modifica remota."
+      },
+      {
+        "term": "Scalabilità orizzontale",
+        "definition": "Aggiunta di altre macchine per gestire più carico.",
+        "example": "Altri tre server entrano quando le code superano i mille giocatori."
+      },
+      {
+        "term": "Bilanciamento del carico",
+        "definition": "Distribuzione del traffico tra più server.",
+        "example": "Il bilanciatore manda le nuove partite al nodo meno occupato."
+      },
+      {
+        "term": "Cache",
+        "definition": "Copia temporanea di dati per rispondere più in fretta.",
+        "example": "La classifica in cache si aggiorna ogni minuto."
+      },
+      {
+        "term": "CDN",
+        "definition": "Rete di server geograficamente distribuiti per consegnare file.",
+        "example": "La patch arriva dal nodo più vicino al giocatore."
+      },
+      {
+        "term": "Coda di messaggi",
+        "definition": "Canale asincrono che conserva i messaggi in attesa.",
+        "example": "Gli acquisti finiscono in coda e vengono elaborati in ordine."
+      },
+      {
+        "term": "Idempotenza",
+        "definition": "Proprietà per cui ripetere la stessa richiesta non cambia il risultato.",
+        "example": "Un acquisto reinviato non addebita due volte."
+      },
+      {
+        "term": "Timeout",
+        "definition": "Tempo massimo oltre il quale una richiesta viene abbandonata.",
+        "example": "Dopo cinque secondi il client mostra errore di connessione."
+      },
+      {
+        "term": "Retry con backoff",
+        "definition": "Nuovo tentativo con attesa crescente.",
+        "example": "Il client riprova dopo uno, due e quattro secondi."
+      },
+      {
+        "term": "Interfaccia utente",
+        "definition": "Insieme di schermate e controlli con cui il giocatore interagisce.",
+        "example": "L'interfaccia mostra salute, munizioni e obiettivo."
+      },
+      {
+        "term": "HUD",
+        "definition": "Informazioni sovrapposte alla scena durante il gioco.",
+        "example": "La barra della vita resta nell'angolo senza coprire il mirino."
+      },
+      {
+        "term": "Menu di pausa",
+        "definition": "Schermata che ferma o sospende il gioco.",
+        "example": "La pausa offre ripresa, impostazioni e uscita."
+      },
+      {
+        "term": "Mappatura dei comandi",
+        "definition": "Associazione tra azioni e dispositivi di input.",
+        "example": "La mappa mette Interagisci sul tasto E."
+      },
+      {
+        "term": "Deadzone",
+        "definition": "Zona morta della levetta che ignora piccoli spostamenti.",
+        "example": "Una deadzone del 10% evita che il personaggio cammini da solo."
+      },
+      {
+        "term": "Sensibilità",
+        "definition": "Rapporto tra movimento del dispositivo e rotazione della vista.",
+        "example": "La sensibilità alta gira la camera con un piccolo spostamento del mouse."
+      },
+      {
+        "term": "Rumble",
+        "definition": "Vibrazione del controller come risposta tattile.",
+        "example": "L'esplosione fa vibrare il controller per mezzo secondo."
+      },
+      {
+        "term": "Notifica di sistema",
+        "definition": "Messaggio della piattaforma mostrato durante il gioco.",
+        "example": "La notifica di batteria scarica appare sopra la scena."
+      },
+      {
+        "term": "Tutorial integrato",
+        "definition": "Insegnamento delle regole dentro il gioco.",
+        "example": "Il primo ostacolo richiede il salto e lo insegna senza testo."
+      },
+      {
+        "term": "Tooltip",
+        "definition": "Piccola etichetta che spiega un elemento al passaggio del cursore.",
+        "example": "Il tooltip dell'icona dice che l'oggetto cura 20 punti."
+      },
+      {
+        "term": "Internazionalizzazione",
+        "definition": "Progettazione del software perché supporti più lingue e formati.",
+        "example": "Le stringhe sono separate dal codice e i layout si adattano."
+      },
+      {
+        "term": "Formattazione delle date",
+        "definition": "Adattamento di data e ora alle convenzioni locali.",
+        "example": "La stessa data appare 20/12/2026 in Italia e 12/20/2026 altrove."
+      },
+      {
+        "term": "Font con supporto Unicode",
+        "definition": "Carattere tipografico che copre alfabeti e simboli diversi.",
+        "example": "Il font mostra correttamente le lettere accentate e i caratteri giapponesi."
+      },
+      {
+        "term": "Testo espandibile",
+        "definition": "Capacità di un layout di crescere con traduzioni più lunghe.",
+        "example": "Il pulsante tedesco resta leggibile perché la larghezza è flessibile."
+      },
+      {
+        "term": "Layout responsive",
+        "definition": "Disposizione che si adatta a dimensioni e proporzioni diverse.",
+        "example": "L'interfaccia passa da orizzontale a verticale sul telefono."
+      },
+      {
+        "term": "Safe area",
+        "definition": "Zona dello schermo non coperta da notch o bordi curvi.",
+        "example": "Il pulsante di pausa resta dentro l'area sicura."
+      },
+      {
+        "term": "Scala DPI",
+        "definition": "Adattamento delle dimensioni dell'interfaccia alla densità dello schermo.",
+        "example": "Lo stesso menu resta leggibile su uno schermo 4K."
+      },
+      {
+        "term": "Controller virtuale",
+        "definition": "Comandi su schermo che simulano un gamepad.",
+        "example": "La levetta virtuale appare sotto il pollice sinistro."
+      },
+      {
+        "term": "Input buffering",
+        "definition": "Memorizzazione temporanea di un comando premuto troppo presto.",
+        "example": "Il salto premuto poco prima di atterrare parte appena si tocca il suolo."
+      },
+      {
+        "term": "Coyote time",
+        "definition": "Breve tolleranza che permette di saltare dopo aver lasciato una piattaforma.",
+        "example": "Il personaggio salta ancora per 100 ms dopo il bordo."
+      },
+      {
+        "term": "Accodamento degli input",
+        "definition": "Conservazione dei comandi in attesa del momento valido.",
+        "example": "Tre colpi premuti di seguito vengono eseguiti in sequenza."
+      },
+      {
+        "term": "Aim assist",
+        "definition": "Aiuto leggero che avvicina la mira al bersaglio.",
+        "example": "Il mirino rallenta vicino al nemico senza agganciarlo."
+      },
+      {
+        "term": "Rimappatura accessibile",
+        "definition": "Assegnazione dei comandi a dispositivi alternativi.",
+        "example": "Un giocatore usa un sensore al soffio per il salto."
+      },
+      {
+        "term": "Screen reader",
+        "definition": "Voce sintetica che legge testi e menu.",
+        "example": "Il lettore annuncia il nome dell'oggetto selezionato."
+      },
+      {
+        "term": "Scala dei grigi",
+        "definition": "Modalità che rimuove il colore per distinguere le forme.",
+        "example": "La scala dei grigi aiuta chi non distingue rosso e verde."
+      },
+      {
+        "term": "Modalità daltonici",
+        "definition": "Palette e simboli alternativi per i diversi tipi di daltonismo.",
+        "example": "Le squadre rosse e verdi diventano blu e arancione con forme diverse."
+      },
+      {
+        "term": "Riduzione del motion blur",
+        "definition": "Opzione che elimina la sfocatura di movimento.",
+        "example": "Chi soffre di nausea disattiva la sfocatura e riduce il tremolio."
+      },
+      {
+        "term": "Intensità della vibrazione",
+        "definition": "Regolazione della forza del feedback tattile.",
+        "example": "Il giocatore abbassa la vibrazione al 30%."
+      },
+      {
+        "term": "Volume per categoria",
+        "definition": "Controllo separato di musica, effetti e voci.",
+        "example": "La musica scende a zero mentre gli effetti restano attivi."
+      },
+      {
+        "term": "Mixaggio dinamico",
+        "definition": "Bilanciamento automatico dei suoni in base al contesto.",
+        "example": "Durante il combattimento le voci dei nemici emergono."
+      },
+      {
+        "term": "Occlusione audio",
+        "definition": "Attenuazione dei suoni bloccati da pareti.",
+        "example": "La radio dietro il muro si sente smorzata."
+      },
+      {
+        "term": "Riverbero",
+        "definition": "Simulazione dei rimbalzi del suono in un ambiente.",
+        "example": "La grotta aggiunge coda al passo."
+      },
+      {
+        "term": "Priorità delle voci",
+        "definition": "Ordine con cui i suoni competono per le risorse disponibili.",
+        "example": "Il dialogo della missione vince sul rumore di fondo."
+      },
+      {
+        "term": "Sottotitoli descrittivi",
+        "definition": "Testo che indica anche suoni e musica, non solo le battute.",
+        "example": "Il sottotitolo segnala un tuono lontano."
+      },
+      {
+        "term": "Localizzazione dei contenuti generati",
+        "definition": "Adattamento di testi prodotti da sistemi automatici o comunità.",
+        "example": "I nomi delle creature generate ricevono una traduzione coerente."
+      }
+    ]
+  },
+  {
+    "id": "game-design",
+    "name": "Game design",
+    "description": "Dalle meccaniche al documento di progetto: 230 termini ordinati per sottoaree (fondamenti, sistemi e progressione, bilanciamento, level design, narrativa, test, documentazione, monetizzazione e generi).",
+    "entries": [
+      {
+        "term": "Meccanica",
+        "definition": "Regola che definisce cosa il giocatore può fare e come il sistema risponde.",
+        "example": "Lo scatto consuma energia che si ricarica stando fermi."
+      },
+      {
+        "term": "Dinamica",
+        "definition": "Comportamento che emerge dall'uso delle meccaniche.",
+        "example": "Poiché lo scatto consuma energia, i giocatori aspettano il momento giusto."
+      },
+      {
+        "term": "Estetica",
+        "definition": "Esperienza emotiva che il gioco vuole suscitare.",
+        "example": "Spazi ampi e vento solo vogliono dare solitudine."
+      },
+      {
+        "term": "Core loop",
+        "definition": "Ciclo di azioni ripetuto per la maggior parte del gioco.",
+        "example": "Esplora, raccogli, torna alla base, potenzia e riparti."
+      },
+      {
+        "term": "Gameplay loop",
+        "definition": "Sequenza di sfida, ricompensa e nuovo obiettivo.",
+        "example": "Sconfiggi un gruppo, ottieni una chiave, apri la porta successiva."
+      },
+      {
+        "term": "Agenzia del giocatore",
+        "definition": "Percezione di poter influire sulle scelte e sui risultati.",
+        "example": "Due strade con rischi diversi lasciano al giocatore la scelta."
+      },
+      {
+        "term": "Affordance",
+        "definition": "Caratteristica che suggerisce come usare un oggetto.",
+        "example": "La maniglia verticale suggerisce di tirare."
+      },
+      {
+        "term": "Significante",
+        "definition": "Indizio visivo o sonoro che indica un'azione possibile.",
+        "example": "La luce sopra la porta segnala che è apribile."
+      },
+      {
+        "term": "Mapping dei comandi",
+        "definition": "Corrispondenza tra comando e azione nel gioco.",
+        "example": "Il tasto in alto fa saltare, coerentemente con il movimento verso l'alto."
+      },
+      {
+        "term": "Feedback",
+        "definition": "Risposta immediata alle azioni del giocatore.",
+        "example": "Il colpo produce lampo, suono e tremolio."
+      },
+      {
+        "term": "Loop di feedback",
+        "definition": "Catena in cui il risultato di un'azione influenza le azioni successive.",
+        "example": "Più nemici sconfitti, più risorse per potenziare l'arma."
+      },
+      {
+        "term": "Scelta significativa",
+        "definition": "Decisione con conseguenze reali e compromessi.",
+        "example": "Scegliere la corazza pesante riduce la velocità."
+      },
+      {
+        "term": "Costo opportunità",
+        "definition": "Valore della migliore alternativa rinunciata.",
+        "example": "Comprare la spada impedisce di permettersi lo scudo."
+      },
+      {
+        "term": "Rischio e ricompensa",
+        "definition": "Relazione tra pericolo affrontato e beneficio ottenuto.",
+        "example": "La stanza del tesoro è sorvegliata ma contiene l'arma migliore."
+      },
+      {
+        "term": "Strategia dominante",
+        "definition": "Scelta che rende inutili le altre.",
+        "example": "Se un'arma vince ogni scontro, le altre non vengono usate."
+      },
+      {
+        "term": "Gameplay emergente",
+        "definition": "Comportamenti non previsti che nascono dall'interazione delle regole.",
+        "example": "I giocatori usano la spinta del vento per superare un muro."
+      },
+      {
+        "term": "Ludonarrazione",
+        "definition": "Coerenza tra ciò che il gioco racconta e ciò che fa giocare.",
+        "example": "Una storia sulla fame usa una barra delle risorse che cala sempre."
+      },
+      {
+        "term": "Immersione",
+        "definition": "Sensazione di essere dentro il mondo di gioco.",
+        "example": "L'interfaccia minima e i suoni ambientali tengono l'attenzione sulla scena."
+      },
+      {
+        "term": "Presenza",
+        "definition": "Percezione di trovarsi realmente nello spazio simulato.",
+        "example": "Il controller vibra quando la mano tocca la porta."
+      },
+      {
+        "term": "Diegesi",
+        "definition": "Tutto ciò che esiste nel mondo narrato.",
+        "example": "La barra della vita è un bracciale del personaggio, non un elemento esterno."
+      },
+      {
+        "term": "Sospensione dell'incredulità",
+        "definition": "Accettazione temporanea delle regole non realistiche.",
+        "example": "Il giocatore accetta di saltare tre metri perché il mondo è coerente."
+      },
+      {
+        "term": "Ritmo",
+        "definition": "Alternanza di tensione e calma.",
+        "example": "Dopo un combattimento lungo arriva una stanza silenziosa."
+      },
+      {
+        "term": "Pacing",
+        "definition": "Gestione della velocità con cui vengono introdotti eventi e sfide.",
+        "example": "Il primo capitolo introduce una meccanica alla volta."
+      },
+      {
+        "term": "Curva di apprendimento",
+        "definition": "Velocità con cui il giocatore acquisisce competenze.",
+        "example": "Le prime tre stanze insegnano salto, corsa e attacco."
+      },
+      {
+        "term": "Curva di difficoltà",
+        "definition": "Andamento della sfida nel tempo.",
+        "example": "La difficoltà sale dopo ogni boss e scende nei corridoi."
+      },
+      {
+        "term": "Flow",
+        "definition": "Stato di concentrazione in cui la sfida è commisurata all'abilità.",
+        "example": "Il giocatore perde il senso del tempo durante una serie di salti riusciti."
+      },
+      {
+        "term": "Frustrazione",
+        "definition": "Emozione negativa quando lo sforzo non produce progresso.",
+        "example": "Un salto troppo preciso ripetuto dieci volte fa abbandonare."
+      },
+      {
+        "term": "Ricompensa variabile",
+        "definition": "Premio con esito incerto che mantiene l'attesa.",
+        "example": "La cassa può contenere un oggetto comune o raro."
+      },
+      {
+        "term": "Ricompensa intrinseca",
+        "definition": "Soddisfazione che nasce dall'attività stessa.",
+        "example": "Eseguire un salto perfetto gratifica senza premi."
+      },
+      {
+        "term": "Ricompensa estrinseca",
+        "definition": "Premio esterno all'attività.",
+        "example": "La medaglia per aver completato il livello."
+      },
+      {
+        "term": "Motivazione",
+        "definition": "Spinta che porta il giocatore a continuare.",
+        "example": "La curiosità di vedere la stanza successiva."
+      },
+      {
+        "term": "Autodeterminazione",
+        "definition": "Bisogno di competenza, autonomia e relazione.",
+        "example": "Il giocatore sceglie il proprio stile e si sente capace."
+      },
+      {
+        "term": "Competenza",
+        "definition": "Percezione di migliorare e padroneggiare il gioco.",
+        "example": "Il tempismo sui colpi diventa naturale dopo un'ora."
+      },
+      {
+        "term": "Autonomia",
+        "definition": "Possibilità di scegliere come affrontare una situazione.",
+        "example": "Si può entrare dalla porta o dal tetto."
+      },
+      {
+        "term": "Relazione",
+        "definition": "Bisogno di sentirsi connessi a personaggi o altri giocatori.",
+        "example": "Il compagno commenta le scelte e crea legame."
+      },
+      {
+        "term": "Progressione",
+        "definition": "Crescita del personaggio o del giocatore nel tempo.",
+        "example": "Ogni missione sblocca un nuovo strumento."
+      },
+      {
+        "term": "Punti esperienza",
+        "definition": "Unità che misurano l'apprendimento e avvicinano al livello successivo.",
+        "example": "Sconfiggere un nemico dà 40 punti."
+      },
+      {
+        "term": "Livello",
+        "definition": "Gradino di crescita che sblocca benefici.",
+        "example": "Al livello 5 si ottiene un nuovo attacco."
+      },
+      {
+        "term": "Albero delle abilità",
+        "definition": "Mappa di potenziamenti con prerequisiti.",
+        "example": "Il ramo della difesa richiede prima la resistenza base."
+      },
+      {
+        "term": "Sblocco",
+        "definition": "Rimozione di un limite che rende disponibile un contenuto.",
+        "example": "Dopo il ponte si apre la mappa del deserto."
+      },
+      {
+        "term": "Gating",
+        "definition": "Blocco del progresso finché non si soddisfa una condizione.",
+        "example": "La porta resta chiusa senza le tre chiavi."
+      },
+      {
+        "term": "Requisito di accesso",
+        "definition": "Condizione necessaria per entrare o usare qualcosa.",
+        "example": "Il tempio richiede il livello 10."
+      },
+      {
+        "term": "Economia di gioco",
+        "definition": "Sistema di risorse, costi e ricompense.",
+        "example": "L'oro entra dalle missioni ed esce dagli acquisti."
+      },
+      {
+        "term": "Valuta",
+        "definition": "Risorsa usata come mezzo di scambio.",
+        "example": "I cristalli comprano oggetti rari."
+      },
+      {
+        "term": "Sink",
+        "definition": "Meccanismo che rimuove risorse dall'economia.",
+        "example": "Le riparazioni consumano oro."
+      },
+      {
+        "term": "Faucet",
+        "definition": "Meccanismo che immette risorse nell'economia.",
+        "example": "Ogni missione completata versa 100 monete."
+      },
+      {
+        "term": "Inflazione economica",
+        "definition": "Crescita delle risorse disponibili che svuota di valore i prezzi.",
+        "example": "Dopo cento ore il giocatore ha più oro di quanto possa spendere."
+      },
+      {
+        "term": "Tabella di loot",
+        "definition": "Elenco di oggetti possibili con le rispettive probabilità.",
+        "example": "La cassa dà il 70% di oggetti comuni e il 2% di rari."
+      },
+      {
+        "term": "Probabilità di drop",
+        "definition": "Possibilità che un oggetto compaia.",
+        "example": "La pozione cade una volta su cinque."
+      },
+      {
+        "term": "RNG",
+        "definition": "Generazione di risultati casuali governata da probabilità.",
+        "example": "Il danno varia tra 10 e 14 a ogni colpo."
+      },
+      {
+        "term": "Pity system",
+        "definition": "Garanzia che dopo molti tentativi arrivi il premio atteso.",
+        "example": "Dopo trenta casse senza raro, la trentunesima lo garantisce."
+      },
+      {
+        "term": "Crafting",
+        "definition": "Creazione di oggetti combinando materiali.",
+        "example": "Due assi e una corda producono un arco."
+      },
+      {
+        "term": "Inventario",
+        "definition": "Spazio in cui il giocatore conserva oggetti.",
+        "example": "L'inventario ha venti caselle e si riempie in fretta."
+      },
+      {
+        "term": "Loadout",
+        "definition": "Insieme di equipaggiamento scelto prima di un'attività.",
+        "example": "Il loadout da esplorazione porta corda e torcia."
+      },
+      {
+        "term": "Potenziamento",
+        "definition": "Miglioramento di un oggetto o statistica.",
+        "example": "La spada passa da 12 a 15 danni con una gemma."
+      },
+      {
+        "term": "Statistica",
+        "definition": "Valore numerico che descrive una capacità.",
+        "example": "La velocità determina di quanto si muove il personaggio."
+      },
+      {
+        "term": "Budget delle statistiche",
+        "definition": "Totale di punti distribuiti tra le capacità.",
+        "example": "Ogni personaggio ha 100 punti da dividere tra forza e agilità."
+      },
+      {
+        "term": "Scaling",
+        "definition": "Crescita dei valori in base a livello o difficoltà.",
+        "example": "I nemici aumentano di vita del 10% per ogni area."
+      },
+      {
+        "term": "Power creep",
+        "definition": "Aumento progressivo della potenza che rende obsoleti i contenuti vecchi.",
+        "example": "L'arma del terzo capitolo supera tutte quelle del primo."
+      },
+      {
+        "term": "Set di equipaggiamento",
+        "definition": "Gruppo di oggetti con bonus se indossati insieme.",
+        "example": "Tre pezzi del set riducono il costo delle abilità."
+      },
+      {
+        "term": "Rarità",
+        "definition": "Grado che indica quanto è raro e potente un oggetto.",
+        "example": "L'oggetto leggendario ha un effetto unico."
+      },
+      {
+        "term": "Durabilità",
+        "definition": "Usura che riduce l'efficacia di un oggetto.",
+        "example": "La spada si spezza dopo venti combattimenti."
+      },
+      {
+        "term": "Consumabile",
+        "definition": "Oggetto che si esaurisce con l'uso.",
+        "example": "La pozione cura e sparisce dall'inventario."
+      },
+      {
+        "term": "Ricetta",
+        "definition": "Insieme di ingredienti e condizioni per creare un oggetto.",
+        "example": "La ricetta del filtro richiede due erbe e un'ora di fuoco."
+      },
+      {
+        "term": "Risorsa",
+        "definition": "Materiale raccolto e usato per produrre o migliorare.",
+        "example": "Il ferro si estrae dalle miniere."
+      },
+      {
+        "term": "Catena di produzione",
+        "definition": "Sequenza di passaggi da materia prima a prodotto finito.",
+        "example": "Il grano diventa farina, poi pane."
+      },
+      {
+        "term": "Progressione orizzontale",
+        "definition": "Aggiunta di opzioni senza aumentare la potenza.",
+        "example": "Il nuovo strumento apre un percorso ma non aumenta i danni."
+      },
+      {
+        "term": "Progressione verticale",
+        "definition": "Aumento diretto di potenza.",
+        "example": "Ogni livello aggiunge 10 punti di attacco."
+      },
+      {
+        "term": "Prestigio",
+        "definition": "Ripartenza con bonus permanenti dopo aver raggiunto un limite.",
+        "example": "Ricominciare conserva il 10% dell'esperienza."
+      },
+      {
+        "term": "New Game Plus",
+        "definition": "Seconda partita con equipaggiamento e difficoltà maggiori.",
+        "example": "I nemici hanno il doppio della vita e le armi restano."
+      },
+      {
+        "term": "Bilanciamento",
+        "definition": "Aggiustamento di valori e regole per mantenere le scelte interessanti.",
+        "example": "Se una strategia vince sempre, il team ne aumenta il costo."
+      },
+      {
+        "term": "DPS",
+        "definition": "Danno inflitto al secondo.",
+        "example": "Un'arma da 30 danni ogni due secondi fa 15 DPS."
+      },
+      {
+        "term": "TTK",
+        "definition": "Tempo necessario per eliminare un bersaglio.",
+        "example": "Con 100 di vita e 25 DPS il bersaglio cade in quattro secondi."
+      },
+      {
+        "term": "Win rate",
+        "definition": "Percentuale di vittorie di una strategia o di un personaggio.",
+        "example": "Un personaggio al 60% di vittorie viene indebolito."
+      },
+      {
+        "term": "Curva dei costi",
+        "definition": "Andamento del prezzo al crescere della potenza.",
+        "example": "Il terzo potenziamento costa il doppio del secondo."
+      },
+      {
+        "term": "Curva dei danni",
+        "definition": "Andamento del danno rispetto al livello.",
+        "example": "Il danno cresce del 5% per livello, non del 50%."
+      },
+      {
+        "term": "Resistenza",
+        "definition": "Riduzione del danno subito.",
+        "example": "La corazza assorbe 10 danni su 30."
+      },
+      {
+        "term": "Sinergia",
+        "definition": "Combinazione che produce un effetto maggiore della somma.",
+        "example": "Il ghiaccio rallenta e la mazza colpisce più forte."
+      },
+      {
+        "term": "Counter",
+        "definition": "Opzione che contrasta una strategia specifica.",
+        "example": "Lo scudo ferma le frecce ma è lento contro la magia."
+      },
+      {
+        "term": "Meta di gioco",
+        "definition": "Insieme delle strategie considerate migliori in un dato momento.",
+        "example": "La comunità usa soprattutto squadre veloci."
+      },
+      {
+        "term": "Min-maxing",
+        "definition": "Ottimizzazione estrema di poche statistiche a scapito di altre.",
+        "example": "Il giocatore massimizza il danno e ignora la difesa."
+      },
+      {
+        "term": "Equilibrio di Nash",
+        "definition": "Situazione in cui nessuno migliora cambiando scelta da solo.",
+        "example": "Entrambi scelgono la stessa arma perché deviare peggiora."
+      },
+      {
+        "term": "Rubber banding",
+        "definition": "Aiuto ai giocatori in svantaggio per mantenere la partita incerta.",
+        "example": "L'ultimo riceve un potenziamento temporaneo."
+      },
+      {
+        "term": "Catch-up",
+        "definition": "Meccanismo che riduce il divario tra chi è avanti e chi è indietro.",
+        "example": "I bonus compaiono più vicini a chi è ultimo."
+      },
+      {
+        "term": "Difficoltà dinamica",
+        "definition": "Regolazione della sfida in base alla prestazione.",
+        "example": "Dopo tre sconfitte i nemici rallentano."
+      },
+      {
+        "term": "Spike di difficoltà",
+        "definition": "Aumento brusco e localizzato della sfida.",
+        "example": "Il corridoio con dieci nemici blocca molti giocatori."
+      },
+      {
+        "term": "Valle di difficoltà",
+        "definition": "Calo di sfida che dà respiro.",
+        "example": "Dopo il boss arriva una zona senza combattimenti."
+      },
+      {
+        "term": "Test di bilanciamento",
+        "definition": "Prova mirata a verificare i valori.",
+        "example": "Cento scontri simulati mostrano che l'arma A vince il 70% delle volte."
+      },
+      {
+        "term": "Foglio di calcolo dei valori",
+        "definition": "Tabella che raccoglie statistiche e formule.",
+        "example": "Il foglio calcola la vita effettiva per ogni livello."
+      },
+      {
+        "term": "Simulazione numerica",
+        "definition": "Esecuzione automatica di molti scontri per stimare i risultati.",
+        "example": "Mille partite simulate rivelano che la difesa è troppo forte."
+      },
+      {
+        "term": "Tolleranza",
+        "definition": "Margine accettabile di scostamento dai valori previsti.",
+        "example": "Un win rate tra 45% e 55% è considerato accettabile."
+      },
+      {
+        "term": "Margine di errore",
+        "definition": "Scarto dovuto a casualità o campione ridotto.",
+        "example": "Con cinquanta partite il margine è troppo alto per decidere."
+      },
+      {
+        "term": "Cap",
+        "definition": "Limite massimo oltre il quale un valore non cresce.",
+        "example": "La resistenza non supera l'80%."
+      },
+      {
+        "term": "Rendimenti decrescenti",
+        "definition": "Beneficio che cresce sempre meno con l'aumentare del valore.",
+        "example": "I primi dieci punti di difesa valgono più dei successivi."
+      },
+      {
+        "term": "Scaling dei nemici",
+        "definition": "Adattamento della forza dei nemici al livello del giocatore.",
+        "example": "Tornare nella prima area trova nemici più resistenti."
+      },
+      {
+        "term": "Budget di tempo",
+        "definition": "Durata prevista per completare un'attività.",
+        "example": "Ogni missione dovrebbe durare tra dieci e quindici minuti."
+      },
+      {
+        "term": "Densità dei nemici",
+        "definition": "Numero di avversari per area.",
+        "example": "La stanza piccola contiene al massimo tre nemici."
+      },
+      {
+        "term": "Tempo di recupero",
+        "definition": "Pausa dopo un'azione prima di poterla ripetere.",
+        "example": "Dopo il colpo pesante servono 0,8 secondi."
+      },
+      {
+        "term": "Cooldown",
+        "definition": "Attesa prima di riusare un'abilità.",
+        "example": "La cura torna disponibile dopo dodici secondi."
+      },
+      {
+        "term": "Costo di energia",
+        "definition": "Risorsa consumata da un'azione.",
+        "example": "Il colpo potente consuma metà della barra."
+      },
+      {
+        "term": "Gestione delle risorse",
+        "definition": "Capacità di decidere quando spendere e quando risparmiare.",
+        "example": "Tenere una pozione per il boss è una scelta strategica."
+      },
+      {
+        "term": "Trade-off",
+        "definition": "Scelta in cui migliorare una cosa peggiora un'altra.",
+        "example": "Più danno significa meno velocità."
+      },
+      {
+        "term": "Build",
+        "definition": "Combinazione di oggetti e abilità che definisce uno stile.",
+        "example": "La build del guaritore usa bastone e talismani."
+      },
+      {
+        "term": "Viability",
+        "definition": "Grado in cui una strategia è abbastanza efficace per essere usata.",
+        "example": "Dopo la modifica, la build di fuoco resta valida."
+      },
+      {
+        "term": "Tier list",
+        "definition": "Classifica delle opzioni per efficacia.",
+        "example": "La tier list mette la lancia in alto e il pugnale in basso."
+      },
+      {
+        "term": "Level design",
+        "definition": "Progettazione di spazi, percorsi e incontri.",
+        "example": "La stanza con due uscite costringe a scegliere."
+      },
+      {
+        "term": "Blockout",
+        "definition": "Prima versione del livello fatta di volumi semplici.",
+        "example": "Scatole grigie definiscono le dimensioni del castello."
+      },
+      {
+        "term": "Greybox",
+        "definition": "Livello giocabile con geometria neutra per testare il flusso.",
+        "example": "Il corridoio grigio viene provato prima delle texture."
+      },
+      {
+        "term": "Percorso critico",
+        "definition": "Sequenza obbligatoria per completare il livello.",
+        "example": "Il ponte è l'unico passaggio verso l'uscita."
+      },
+      {
+        "term": "Percorso opzionale",
+        "definition": "Strada secondaria con ricompense.",
+        "example": "La grotta laterale contiene una gemma."
+      },
+      {
+        "term": "Pacing del livello",
+        "definition": "Alternanza di tensione e pausa dentro il livello.",
+        "example": "Dopo la trappola arriva una stanza con una vista."
+      },
+      {
+        "term": "Beat",
+        "definition": "Unità di esperienza con un obiettivo emotivo.",
+        "example": "Il beat della scoperta mostra la città dall'alto."
+      },
+      {
+        "term": "Landmark",
+        "definition": "Elemento riconoscibile che orienta il giocatore.",
+        "example": "La torre rossa si vede da ogni punto della valle."
+      },
+      {
+        "term": "Linea di vista",
+        "definition": "Porzione di spazio visibile da un punto.",
+        "example": "Dalla collina si vede il ponte e il nemico."
+      },
+      {
+        "term": "Chokepoint",
+        "definition": "Passaggio stretto che concentra il movimento.",
+        "example": "Il ponte obbliga tutti a passare uno alla volta."
+      },
+      {
+        "term": "Arena",
+        "definition": "Spazio chiuso dedicato a un combattimento.",
+        "example": "La piazza si chiude con cancelli durante lo scontro."
+      },
+      {
+        "term": "Hub",
+        "definition": "Centro che collega più aree.",
+        "example": "La locanda dà accesso a tre regioni."
+      },
+      {
+        "term": "Shortcut",
+        "definition": "Scorciatoia che si apre dopo aver esplorato.",
+        "example": "La scala sbloccata evita di rifare il bosco."
+      },
+      {
+        "term": "Segreto",
+        "definition": "Contenuto nascosto fuori dal percorso principale.",
+        "example": "Dietro la cascata c'è una stanza con un'arma."
+      },
+      {
+        "term": "Checkpoint",
+        "definition": "Punto in cui il gioco salva e riparte dopo la morte.",
+        "example": "Il falò segna il punto di ripresa."
+      },
+      {
+        "term": "Punto di spawn",
+        "definition": "Luogo in cui compaiono personaggi o nemici.",
+        "example": "I nemici appaiono dietro la porta solo se il giocatore non guarda."
+      },
+      {
+        "term": "Flusso",
+        "definition": "Movimento naturale del giocatore attraverso lo spazio.",
+        "example": "Le luci guidano verso la scala senza frecce."
+      },
+      {
+        "term": "Leggibilità",
+        "definition": "Chiarezza con cui il giocatore capisce spazio e pericoli.",
+        "example": "Il bordo rosso segnala la piattaforma che crolla."
+      },
+      {
+        "term": "Gerarchia visiva",
+        "definition": "Ordine di importanza degli elementi sullo schermo.",
+        "example": "Il nemico grande è più visibile dei dettagli del muro."
+      },
+      {
+        "term": "Insegnamento ambientale",
+        "definition": "Apprendimento delle regole tramite l'ambiente.",
+        "example": "Una pozzanghera elettrica mostra che l'acqua conduce."
+      },
+      {
+        "term": "Tutorial contestuale",
+        "definition": "Istruzione che appare quando serve.",
+        "example": "Il messaggio del rampino compare davanti alla prima sporgenza."
+      },
+      {
+        "term": "Gating spaziale",
+        "definition": "Blocco del passaggio tramite geometria o requisito.",
+        "example": "Il muro alto richiede il doppio salto."
+      },
+      {
+        "term": "Loop di livello",
+        "definition": "Percorso che torna al punto di partenza.",
+        "example": "La scala riporta alla piazza dopo aver aperto il cancello."
+      },
+      {
+        "term": "Ritorno al hub",
+        "definition": "Rientro al centro dopo una missione.",
+        "example": "Il giocatore torna alla locanda per curarsi."
+      },
+      {
+        "term": "Densità di contenuti",
+        "definition": "Quantità di elementi interessanti per area.",
+        "example": "La mappa piccola ha un segreto ogni due minuti."
+      },
+      {
+        "term": "Vuoto di attraversamento",
+        "definition": "Tratto senza eventi tra due momenti importanti.",
+        "example": "La pianura vuota separa due città."
+      },
+      {
+        "term": "Barriera invisibile",
+        "definition": "Limite non visibile che impedisce il passaggio.",
+        "example": "Il giocatore non può scendere dalla scogliera."
+      },
+      {
+        "term": "Confine del mondo",
+        "definition": "Limite estremo della mappa.",
+        "example": "La nebbia segnala il bordo e riporta indietro."
+      },
+      {
+        "term": "Zona sicura",
+        "definition": "Area senza pericoli in cui riposare o prepararsi.",
+        "example": "La tenda cura e permette di cambiare equipaggiamento."
+      },
+      {
+        "term": "Zona di combattimento",
+        "definition": "Area in cui il gioco attiva gli scontri.",
+        "example": "Entrare nel cortile chiude i cancelli."
+      },
+      {
+        "term": "Spawn dinamico",
+        "definition": "Comparsa di nemici in base al comportamento del giocatore.",
+        "example": "Se il giocatore resta fermo, arrivano rinforzi."
+      },
+      {
+        "term": "Pattuglia",
+        "definition": "Percorso ripetuto da un nemico.",
+        "example": "La guardia cammina tra la porta e la torre."
+      },
+      {
+        "term": "Copertura",
+        "definition": "Elemento che protegge dai colpi.",
+        "example": "Il muretto blocca le frecce ma non le bombe."
+      },
+      {
+        "term": "Verticalità",
+        "definition": "Uso di più livelli di altezza nello spazio.",
+        "example": "I tetti offrono un percorso alternativo."
+      },
+      {
+        "term": "Scorciatoia sbloccabile",
+        "definition": "Passaggio chiuso che si apre con un'azione.",
+        "example": "Il ponte levatoio si abbassa dalla torre."
+      },
+      {
+        "term": "Narrative design",
+        "definition": "Progettazione di come la storia si intreccia con il gioco.",
+        "example": "Le missioni rivelano il passato del capitano."
+      },
+      {
+        "term": "Quest",
+        "definition": "Incarico con obiettivo e ricompensa.",
+        "example": "La quest chiede di trovare tre erbe."
+      },
+      {
+        "term": "Quest principale",
+        "definition": "Incarico che fa avanzare la storia.",
+        "example": "La missione del consiglio apre il finale."
+      },
+      {
+        "term": "Quest secondaria",
+        "definition": "Incarico opzionale che approfondisce il mondo.",
+        "example": "Aiutare il fabbro rivela la sua famiglia."
+      },
+      {
+        "term": "Missione",
+        "definition": "Unità di gioco con obiettivi e conclusione.",
+        "example": "La missione dura quindici minuti e finisce al faro."
+      },
+      {
+        "term": "Obiettivo narrativo",
+        "definition": "Traguardo della storia che il giocatore deve raggiungere.",
+        "example": "Trovare il fratello scomparso."
+      },
+      {
+        "term": "Macro-narrazione",
+        "definition": "Storia principale che attraversa tutto il gioco.",
+        "example": "La guerra tra due regni fa da sfondo."
+      },
+      {
+        "term": "Micro-narrazione",
+        "definition": "Storia breve e locale.",
+        "example": "Una lettera racconta la fine di un soldato."
+      },
+      {
+        "term": "Worldbuilding",
+        "definition": "Costruzione coerente del mondo, delle culture e delle regole.",
+        "example": "Le città usano la stessa architettura e la stessa moneta."
+      },
+      {
+        "term": "Lore",
+        "definition": "Insieme di conoscenze e storia del mondo.",
+        "example": "I libri spiegano perché le torri sono in rovina."
+      },
+      {
+        "term": "Environmental storytelling",
+        "definition": "Racconto affidato agli elementi dell'ambiente.",
+        "example": "Le sedie rovesciate suggeriscono una fuga."
+      },
+      {
+        "term": "Dialogo ramificato",
+        "definition": "Conversazione con scelte che cambiano il seguito.",
+        "example": "Dire la verità apre una missione diversa."
+      },
+      {
+        "term": "Albero di dialogo",
+        "definition": "Struttura delle battute e delle scelte.",
+        "example": "La prima risposta porta a due finali diversi."
+      },
+      {
+        "term": "Scelta morale",
+        "definition": "Decisione con valore etico e conseguenze.",
+        "example": "Salvare il villaggio o prendere il tesoro."
+      },
+      {
+        "term": "Conseguenza",
+        "definition": "Effetto duraturo di una scelta.",
+        "example": "Il mercante rifiuta di servire chi lo ha derubato."
+      },
+      {
+        "term": "Cutscene",
+        "definition": "Scena non interattiva che mostra eventi.",
+        "example": "La cutscene mostra il crollo del ponte."
+      },
+      {
+        "term": "Evento scriptato",
+        "definition": "Azione predeterminata che scatta a una condizione.",
+        "example": "Al terzo colpo il muro crolla."
+      },
+      {
+        "term": "Arco del personaggio",
+        "definition": "Evoluzione interiore di un personaggio.",
+        "example": "Il codardo diventa comandante."
+      },
+      {
+        "term": "Tema",
+        "definition": "Idea centrale che attraversa l'opera.",
+        "example": "Il tema del perdono guida le scelte."
+      },
+      {
+        "term": "Tono",
+        "definition": "Atmosfera emotiva complessiva.",
+        "example": "Il tono ironico smorza la violenza."
+      },
+      {
+        "term": "Voce narrante",
+        "definition": "Chi racconta gli eventi.",
+        "example": "La voce del diario commenta le missioni."
+      },
+      {
+        "term": "Punto di vista",
+        "definition": "Prospettiva da cui la storia è raccontata.",
+        "example": "Il racconto è filtrato dalla memoria del vecchio."
+      },
+      {
+        "term": "Canone",
+        "definition": "Insieme di fatti considerati ufficiali.",
+        "example": "Il fumetto aggiunge una città al canone."
+      },
+      {
+        "term": "Retcon",
+        "definition": "Modifica retroattiva di elementi già stabiliti.",
+        "example": "Il secondo capitolo cambia l'origine del protagonista."
+      },
+      {
+        "term": "Foreshadowing",
+        "definition": "Indizio anticipato di un evento futuro.",
+        "example": "Il sogno preannuncia il tradimento."
+      },
+      {
+        "term": "McGuffin",
+        "definition": "Oggetto che muove la trama senza essere il vero tema.",
+        "example": "La chiave apre la strada ma conta il viaggio."
+      },
+      {
+        "term": "Deus ex machina",
+        "definition": "Soluzione improvvisa e non preparata.",
+        "example": "Un drago salva il protagonista senza preavviso."
+      },
+      {
+        "term": "Ritmo narrativo",
+        "definition": "Velocità con cui la storia rivela informazioni.",
+        "example": "Tre capitoli rivelano un solo segreto."
+      },
+      {
+        "term": "Info dump",
+        "definition": "Grande quantità di informazioni riversata in una volta.",
+        "example": "Un monologo di dieci minuti spiega tutta la storia."
+      },
+      {
+        "term": "Show don't tell",
+        "definition": "Mostrare i fatti invece di spiegarli.",
+        "example": "La stanza distrutta racconta la battaglia senza dialoghi."
+      },
+      {
+        "term": "Testo ambientale",
+        "definition": "Scritti trovati nel mondo di gioco.",
+        "example": "La nota sul tavolo spiega la fuga."
+      },
+      {
+        "term": "Diario",
+        "definition": "Raccolta di appunti del protagonista.",
+        "example": "Il diario riassume le missioni completate."
+      },
+      {
+        "term": "Codex",
+        "definition": "Enciclopedia interna al gioco.",
+        "example": "Il codex descrive le creature incontrate."
+      },
+      {
+        "term": "Narratore inaffidabile",
+        "definition": "Voce che racconta una versione distorta dei fatti.",
+        "example": "Il protagonista omette ciò che ha fatto."
+      },
+      {
+        "term": "Finale multiplo",
+        "definition": "Conclusioni diverse in base alle scelte.",
+        "example": "Tre finali dipendono da chi ha sostenuto il protagonista."
+      },
+      {
+        "term": "Onboarding",
+        "definition": "Prime fasi in cui si insegnano le regole.",
+        "example": "Il primo livello introduce un solo comando."
+      },
+      {
+        "term": "Tutorial",
+        "definition": "Insegnamento guidato di una meccanica.",
+        "example": "Il tutorial mostra come bloccare e parare."
+      },
+      {
+        "term": "Opzioni di difficoltà",
+        "definition": "Livelli di sfida selezionabili.",
+        "example": "La modalità storia riduce i danni subiti."
+      },
+      {
+        "term": "Modalità accessibile",
+        "definition": "Insieme di aiuti che non cambiano la storia.",
+        "example": "L'invulnerabilità opzionale permette di godersi la trama."
+      },
+      {
+        "term": "Carico cognitivo",
+        "definition": "Quantità di informazioni che il giocatore deve gestire.",
+        "example": "Troppe barre e icone confondono nei primi minuti."
+      },
+      {
+        "term": "Retention",
+        "definition": "Percentuale di giocatori che tornano a giocare.",
+        "example": "Il 40% torna il giorno dopo l'installazione."
+      },
+      {
+        "term": "Churn",
+        "definition": "Abbandono del gioco da parte dei giocatori.",
+        "example": "Il calo è forte dopo il terzo livello."
+      },
+      {
+        "term": "Sessione di gioco",
+        "definition": "Periodo continuativo di utilizzo.",
+        "example": "La sessione media dura venticinque minuti."
+      },
+      {
+        "term": "KPI",
+        "definition": "Indicatore chiave usato per valutare il successo.",
+        "example": "Il KPI principale è la percentuale di tutorial completati."
+      },
+      {
+        "term": "Telemetria di design",
+        "definition": "Dati d'uso raccolti per migliorare il gioco.",
+        "example": "Il gioco registra in quale punto si abbandona il livello."
+      },
+      {
+        "term": "Imbuto di conversione",
+        "definition": "Sequenza di passaggi in cui si perde parte degli utenti.",
+        "example": "Dal menu al primo livello si perde il 20%."
+      },
+      {
+        "term": "Playtest",
+        "definition": "Sessione di prova con giocatori reali.",
+        "example": "Cinque persone provano la nuova stanza."
+      },
+      {
+        "term": "Prototipo cartaceo",
+        "definition": "Versione fatta di carta e segnalini per testare regole.",
+        "example": "Il combattimento viene provato con carte e dadi."
+      },
+      {
+        "term": "Test A/B",
+        "definition": "Confronto tra due varianti.",
+        "example": "Metà dei giocatori vede il pulsante rosso e metà blu."
+      },
+      {
+        "term": "Heatmap",
+        "definition": "Mappa che mostra dove i giocatori si fermano o muoiono.",
+        "example": "La mappa calda segnala il corridoio troppo difficile."
+      },
+      {
+        "term": "Coorte",
+        "definition": "Gruppo di giocatori con una caratteristica comune.",
+        "example": "La coorte di chi ha iniziato a dicembre gioca più a lungo."
+      },
+      {
+        "term": "Intervista post-test",
+        "definition": "Conversazione dopo la prova per capire l'esperienza.",
+        "example": "Il tester spiega di non aver capito il simbolo della chiave."
+      },
+      {
+        "term": "Osservazione moderata",
+        "definition": "Test in cui il ricercatore guida e osserva il giocatore.",
+        "example": "Il moderatore chiede di pensare ad alta voce."
+      },
+      {
+        "term": "Test di usabilità",
+        "definition": "Prova che verifica se l'interfaccia è comprensibile.",
+        "example": "Il tester non trova il tasto per tornare al menu."
+      },
+      {
+        "term": "Tasso di completamento",
+        "definition": "Percentuale di giocatori che finisce un contenuto.",
+        "example": "Il 65% completa il primo capitolo."
+      },
+      {
+        "term": "Documento di design",
+        "definition": "Testo che descrive obiettivi, regole, contenuti e criteri di successo.",
+        "example": "Il documento elenca le cinque armi e i loro ruoli."
+      },
+      {
+        "term": "One-pager",
+        "definition": "Sintesi di una pagina che presenta l'idea del gioco.",
+        "example": "Il foglio spiega in tre righe il pubblico e il divertimento centrale."
+      },
+      {
+        "term": "Pitch",
+        "definition": "Presentazione breve per convincere un partner o un finanziatore.",
+        "example": "Il pitch mostra dieci minuti di gioco e i numeri del mercato."
+      },
+      {
+        "term": "Pilastro di design",
+        "definition": "Principio guida che orienta le decisioni del progetto.",
+        "example": "Il pilastro della furtività impone che ogni livello abbia un percorso senza combattimento."
+      },
+      {
+        "term": "Specifica di funzionalità",
+        "definition": "Descrizione dettagliata di come deve funzionare una funzione.",
+        "example": "La specifica del rampino elenca raggio, tempi e casi limite."
+      },
+      {
+        "term": "Budget dei contenuti",
+        "definition": "Quantità pianificata di livelli, personaggi e asset.",
+        "example": "Il budget prevede sei biomi e quaranta armi."
+      },
+      {
+        "term": "MVP",
+        "definition": "Versione minima che dimostra il valore del progetto.",
+        "example": "L'MVP contiene un livello e una sola arma."
+      },
+      {
+        "term": "Vertical slice",
+        "definition": "Porzione breve a qualità finale usata come riferimento.",
+        "example": "La fetta mostra il tono del gioco in dieci minuti."
+      },
+      {
+        "term": "Revisione di design",
+        "definition": "Incontro in cui il team valuta una proposta o un livello.",
+        "example": "La revisione chiede di ridurre il numero di nemici nella prima stanza."
+      },
+      {
+        "term": "Foglio di tuning",
+        "definition": "Tabella dei valori modificabili durante i test.",
+        "example": "Il foglio raccoglie vita, danno e velocità di ogni nemico."
+      },
+      {
+        "term": "Diagramma di flusso",
+        "definition": "Schema visivo delle schermate e delle transizioni.",
+        "example": "Il diagramma mostra menu, partita e schermata di pausa."
+      },
+      {
+        "term": "Mockup",
+        "definition": "Rappresentazione visiva dell'interfaccia.",
+        "example": "Il mockup mostra la barra della vita sopra la mappa."
+      },
+      {
+        "term": "Wireframe",
+        "definition": "Schema essenziale della disposizione degli elementi.",
+        "example": "Il wireframe posiziona titolo, pulsanti e icona senza colori."
+      },
+      {
+        "term": "Criterio di accettazione",
+        "definition": "Condizione verificabile che definisce una funzione completata.",
+        "example": "La funzione è accettata quando il salvataggio sopravvive al riavvio."
+      },
+      {
+        "term": "Roadmap",
+        "definition": "Piano temporale di rilasci e contenuti.",
+        "example": "La roadmap prevede il capitolo due in primavera."
+      },
+      {
+        "term": "Monetizzazione",
+        "definition": "Insieme delle modalità con cui il gioco genera ricavi.",
+        "example": "Il gioco vende capitoli aggiuntivi e oggetti estetici."
+      },
+      {
+        "term": "Free-to-play",
+        "definition": "Modello in cui il gioco è gratuito e i ricavi vengono da acquisti opzionali.",
+        "example": "Chi non paga può completare tutta la storia."
+      },
+      {
+        "term": "Premium",
+        "definition": "Modello in cui il gioco si acquista una volta sola.",
+        "example": "Il prezzo include tutti i livelli e nessun annuncio."
+      },
+      {
+        "term": "Acquisto in-app",
+        "definition": "Pagamento effettuato dentro il gioco.",
+        "example": "Il giocatore compra un costume senza uscire dall'applicazione."
+      },
+      {
+        "term": "Valuta premium",
+        "definition": "Moneta acquistabile con denaro reale.",
+        "example": "I cristalli si comprano a pacchetti e non si guadagnano giocando."
+      },
+      {
+        "term": "Oggetto cosmetico",
+        "definition": "Elemento che cambia solo l'aspetto.",
+        "example": "Il cappello nuovo non modifica statistiche."
+      },
+      {
+        "term": "Pass stagionale",
+        "definition": "Percorso di ricompense valido per un periodo limitato.",
+        "example": "Completando le missioni della stagione si sbloccano costumi."
+      },
+      {
+        "term": "Cassa premio",
+        "definition": "Contenitore con esito casuale acquistabile.",
+        "example": "La cassa può dare un colore comune o uno raro."
+      },
+      {
+        "term": "Pubblicità con ricompensa",
+        "definition": "Annuncio volontario che concede un beneficio.",
+        "example": "Guardare il video raddoppia le monete della partita."
+      },
+      {
+        "term": "Dark pattern",
+        "definition": "Interfaccia progettata per spingere a scelte non desiderate.",
+        "example": "Il pulsante di acquisto è grande e quello di chiusura è minuscolo."
+      },
+      {
+        "term": "Trasparenza dei prezzi",
+        "definition": "Chiarezza su costi e probabilità prima dell'acquisto.",
+        "example": "La cassa mostra le probabilità di ogni oggetto."
+      },
+      {
+        "term": "Genere",
+        "definition": "Categoria che raggruppa giochi con strutture simili.",
+        "example": "Il gioco appartiene ai rompicapo con esplorazione."
+      },
+      {
+        "term": "Roguelike",
+        "definition": "Struttura a run ripetute con morte permanente e stanze generate.",
+        "example": "Ogni discesa cambia la mappa e perdi tutto morendo."
+      },
+      {
+        "term": "Metroidvania",
+        "definition": "Mondo interconnesso con abilità che aprono nuove aree.",
+        "example": "Il doppio salto sblocca la zona alta."
+      },
+      {
+        "term": "Sandbox",
+        "definition": "Gioco che dà strumenti e lascia libertà di soluzione.",
+        "example": "Il giocatore costruisce una catapulta con le assi."
+      },
+      {
+        "term": "Open world",
+        "definition": "Mondo ampio esplorabile in ordine libero.",
+        "example": "Le tre città si possono visitare in qualsiasi momento."
+      },
+      {
+        "term": "Puzzle",
+        "definition": "Gioco basato su problemi da risolvere.",
+        "example": "Le piattaforme vanno spostate per formare un ponte."
+      },
+      {
+        "term": "Gestionale",
+        "definition": "Gioco di amministrazione di risorse e sistemi.",
+        "example": "Il giocatore gestisce turni e magazzino."
+      },
+      {
+        "term": "Serious game",
+        "definition": "Gioco progettato per apprendere o allenare.",
+        "example": "Il simulatore insegna le procedure di sicurezza."
+      },
+      {
+        "term": "Battle royale",
+        "definition": "Partita con molti giocatori e area che si restringe.",
+        "example": "L'ultimo rimasto vince la partita."
+      }
+    ]
+  },
+  {
+    "id": "grafica-per-videogiochi",
+    "name": "Grafica per videogiochi",
+    "description": "Dalla geometria al frame finale: 220 termini ordinati per sottoaree (fondamenti 3D, modellazione e UV, texture e materiali, illuminazione, animazione, VFX e stile, pipeline e ottimizzazione).",
+    "entries": [
+      {
+        "term": "Vertice",
+        "definition": "Punto nello spazio che definisce un angolo della geometria.",
+        "example": "Il cubo ha otto vertici, uno per ogni angolo."
+      },
+      {
+        "term": "Spigolo",
+        "definition": "Segmento che collega due vertici.",
+        "example": "La faccia superiore della cassa è delimitata da quattro spigoli."
+      },
+      {
+        "term": "Faccia",
+        "definition": "Superficie piana delimitata da spigoli.",
+        "example": "Ogni faccia del dado è un quadrato."
+      },
+      {
+        "term": "Poligono",
+        "definition": "Figura chiusa formata da vertici e spigoli.",
+        "example": "Il tetto della casa è un poligono a quattro lati."
+      },
+      {
+        "term": "Mesh",
+        "definition": "Insieme di vertici, spigoli e facce che forma un oggetto.",
+        "example": "La mesh della roccia usa duecento triangoli."
+      },
+      {
+        "term": "Topologia",
+        "definition": "Modo in cui vertici e facce sono collegati.",
+        "example": "Una topologia pulita permette di animare il viso senza pieghe."
+      },
+      {
+        "term": "Quad",
+        "definition": "Faccia a quattro vertici usata nella modellazione.",
+        "example": "Il muro è costruito con una griglia di quad."
+      },
+      {
+        "term": "Triangolazione",
+        "definition": "Divisione delle facce in triangoli per il rendering.",
+        "example": "Il motore trasforma ogni quad in due triangoli."
+      },
+      {
+        "term": "Normale",
+        "definition": "Vettore perpendicolare alla superficie che indica la direzione della luce.",
+        "example": "La normale del pavimento punta verso l'alto."
+      },
+      {
+        "term": "Tangente",
+        "definition": "Vettore parallelo alla superficie usato per le mappe delle normali.",
+        "example": "La tangente segue l'asse orizzontale della texture."
+      },
+      {
+        "term": "Bitangente",
+        "definition": "Secondo vettore tangente, perpendicolare a normale e tangente.",
+        "example": "La bitangente completa la base per il calcolo del rilievo."
+      },
+      {
+        "term": "Trasformazione",
+        "definition": "Combinazione di posizione, rotazione e scala applicata a un oggetto.",
+        "example": "La sedia viene spostata e ruotata senza modificarne la mesh."
+      },
+      {
+        "term": "Pivot",
+        "definition": "Punto attorno a cui ruota e si scala un oggetto.",
+        "example": "Il pivot della porta è sul cardine, così ruota correttamente."
+      },
+      {
+        "term": "Origine",
+        "definition": "Punto di riferimento con coordinate zero.",
+        "example": "L'origine del livello coincide con l'ingresso della piazza."
+      },
+      {
+        "term": "Scala",
+        "definition": "Fattore che modifica la dimensione di un oggetto.",
+        "example": "La scala 0,5 dimezza l'albero senza ricostruirlo."
+      },
+      {
+        "term": "Rotazione",
+        "definition": "Orientamento di un oggetto rispetto agli assi.",
+        "example": "La rotazione di 90 gradi mette la panchina parallela al muro."
+      },
+      {
+        "term": "Quaternione",
+        "definition": "Rappresentazione della rotazione che evita blocchi e interpolazioni errate.",
+        "example": "La camera passa da una vista all'altra con un quaternione."
+      },
+      {
+        "term": "Spazio locale",
+        "definition": "Sistema di coordinate interno all'oggetto.",
+        "example": "Il sedile è a un metro dall'origine locale dell'auto."
+      },
+      {
+        "term": "Spazio mondiale",
+        "definition": "Sistema di coordinate comune a tutta la scena.",
+        "example": "La torre si trova a 300 metri dall'ingresso del villaggio."
+      },
+      {
+        "term": "Bounding box",
+        "definition": "Riquadro minimo che contiene un oggetto.",
+        "example": "Il riquadro della casa serve a scartarla rapidamente fuori schermo."
+      },
+      {
+        "term": "Bounding sphere",
+        "definition": "Sfera minima che contiene un oggetto.",
+        "example": "La sfera del proiettile è più semplice da testare del modello."
+      },
+      {
+        "term": "Volume di delimitazione",
+        "definition": "Forma semplificata usata per test rapidi di collisione o visibilità.",
+        "example": "La capsula del personaggio approssima il corpo."
+      },
+      {
+        "term": "Wireframe",
+        "definition": "Visualizzazione della sola struttura di spigoli.",
+        "example": "Il wireframe mostra le facce nascoste dietro il muro."
+      },
+      {
+        "term": "Normale della faccia",
+        "definition": "Direzione perpendicolare calcolata su una singola faccia.",
+        "example": "La normale della faccia superiore è verticale."
+      },
+      {
+        "term": "Vertice condiviso",
+        "definition": "Vertice usato da più facce adiacenti.",
+        "example": "Condividere i vertici evita crepe tra i triangoli."
+      },
+      {
+        "term": "Winding order",
+        "definition": "Ordine dei vertici che determina il lato frontale di una faccia.",
+        "example": "Un ordine invertito fa sparire il triangolo dal lato visibile."
+      },
+      {
+        "term": "Backface culling",
+        "definition": "Scarto delle facce rivolte dalla parte opposta alla camera.",
+        "example": "L'interno della scatola non viene disegnato."
+      },
+      {
+        "term": "Coordinata omogenea",
+        "definition": "Rappresentazione a quattro componenti usata nelle proiezioni.",
+        "example": "La coordinata w gestisce la prospettiva nella proiezione."
+      },
+      {
+        "term": "Matrice di trasformazione",
+        "definition": "Tabella numerica che applica spostamento, rotazione e scala.",
+        "example": "La matrice combina le tre operazioni in un solo calcolo."
+      },
+      {
+        "term": "Gerarchia di trasformazioni",
+        "definition": "Relazione in cui il movimento del padre si applica ai figli.",
+        "example": "Muovere il carro sposta anche le ruote figlie."
+      },
+      {
+        "term": "Box modeling",
+        "definition": "Costruzione del modello partendo da forme semplici e aggiungendo dettagli.",
+        "example": "La testa inizia da un cubo e riceve tagli per occhi e bocca."
+      },
+      {
+        "term": "Scultura digitale",
+        "definition": "Modellazione per accumulo o sottrazione di materia, come con l'argilla.",
+        "example": "Lo scultore aggiunge crepe alla roccia con un pennello."
+      },
+      {
+        "term": "Retopology",
+        "definition": "Ricostruzione di una superficie con una topologia pulita e leggera.",
+        "example": "Il modello scultoreo da un milione di facce viene ridotto a una rete animabile."
+      },
+      {
+        "term": "Suddivisione",
+        "definition": "Aumento della densità di facce per ottenere forme più morbide.",
+        "example": "La sfera liscia nasce da un cubo suddiviso tre volte."
+      },
+      {
+        "term": "Smussatura",
+        "definition": "Arrotondamento degli spigoli.",
+        "example": "Il bordo del tavolo viene smussato per non tagliare la luce."
+      },
+      {
+        "term": "Estrusione",
+        "definition": "Estrazione di nuova geometria da una faccia o uno spigolo.",
+        "example": "Estrudendo il tetto si crea il camino."
+      },
+      {
+        "term": "Inset",
+        "definition": "Creazione di una faccia più piccola all'interno di un'altra.",
+        "example": "L'inset sulla porta definisce la cornice."
+      },
+      {
+        "term": "Boolean",
+        "definition": "Combinazione di due solidi per unione, sottrazione o intersezione.",
+        "example": "La finestra viene sottratta dal muro con una differenza booleana."
+      },
+      {
+        "term": "Hard surface",
+        "definition": "Modellazione di oggetti rigidi e meccanici.",
+        "example": "L'armatura usa piastre nette e bulloni."
+      },
+      {
+        "term": "Modellazione organica",
+        "definition": "Modellazione di forme naturali e curve.",
+        "example": "Il drago richiede muscoli e pieghe della pelle."
+      },
+      {
+        "term": "High poly",
+        "definition": "Modello ad alta densità usato per dettaglio o cottura.",
+        "example": "Il busto high poly conserva ogni ruga."
+      },
+      {
+        "term": "Low poly",
+        "definition": "Modello leggero pensato per il gioco in tempo reale.",
+        "example": "Il soldato low poly ha cinquemila triangoli."
+      },
+      {
+        "term": "Decimazione",
+        "definition": "Riduzione automatica del numero di facce.",
+        "example": "La statua passa da centomila a diecimila triangoli."
+      },
+      {
+        "term": "UV unwrap",
+        "definition": "Distensione della superficie su un piano per applicare le texture.",
+        "example": "La sfera viene aperta come una mappa del mondo."
+      },
+      {
+        "term": "Cucitura UV",
+        "definition": "Linea lungo cui il modello viene tagliato per distenderlo.",
+        "example": "La cucitura sul retro della giacca nasconde il taglio."
+      },
+      {
+        "term": "Texel density",
+        "definition": "Numero di texel per unità di superficie.",
+        "example": "Il muro usa 512 texel per metro per restare nitido."
+      },
+      {
+        "term": "Atlas di texture",
+        "definition": "Immagine che raccoglie più texture per ridurre i cambi di materiale.",
+        "example": "Dieci oggetti della stanza condividono un atlante."
+      },
+      {
+        "term": "UV lightmap",
+        "definition": "Secondo insieme di coordinate dedicato all'illuminazione precalcolata.",
+        "example": "Il pavimento ha UV separati per non sovrapporre le ombre."
+      },
+      {
+        "term": "Overlap UV",
+        "definition": "Sovrapposizione di parti della mappa su una stessa area.",
+        "example": "Le due metà simmetriche della faccia condividono gli stessi UV."
+      },
+      {
+        "term": "Distorsione UV",
+        "definition": "Differenza di scala tra la texture e la superficie.",
+        "example": "La distorsione allunga le piastrelle sul soffitto curvo."
+      },
+      {
+        "term": "Proiezione planare",
+        "definition": "Assegnazione degli UV proiettando da un piano.",
+        "example": "Il quadro usa una proiezione planare frontale."
+      },
+      {
+        "term": "Proiezione cilindrica",
+        "definition": "Assegnazione degli UV avvolgendo la superficie attorno a un cilindro.",
+        "example": "La colonna riceve la texture arrotolandola."
+      },
+      {
+        "term": "Proiezione sferica",
+        "definition": "Assegnazione degli UV avvolgendo la superficie attorno a una sfera.",
+        "example": "Il globo usa una proiezione sferica."
+      },
+      {
+        "term": "Specchiatura",
+        "definition": "Duplicazione speculare della geometria per lavorare su metà modello.",
+        "example": "Metà del volto viene modellata e specchiata."
+      },
+      {
+        "term": "Duplicazione a serie",
+        "definition": "Ripetizione automatica di un elemento lungo una direzione.",
+        "example": "Le sbarre della ringhiera vengono ripetute ogni venti centimetri."
+      },
+      {
+        "term": "Superficie di suddivisione",
+        "definition": "Modificatore che leviga la mesh aumentando le facce.",
+        "example": "La carrozzeria diventa liscia con due livelli di suddivisione."
+      },
+      {
+        "term": "Normali personalizzate",
+        "definition": "Direzioni delle normali impostate manualmente per controllare l'ombreggiatura.",
+        "example": "Le normali personalizzate fanno sembrare curva una lamiera piatta."
+      },
+      {
+        "term": "Smoothing group",
+        "definition": "Gruppo di facce che condividono la stessa sfumatura.",
+        "example": "Il cilindro ha un gruppo per il lato liscio e uno per il bordo netto."
+      },
+      {
+        "term": "Shading flat",
+        "definition": "Ombreggiatura che mantiene visibile ogni faccia.",
+        "example": "Il cristallo usa shading flat per un aspetto sfaccettato."
+      },
+      {
+        "term": "Shading smooth",
+        "definition": "Ombreggiatura che interpola le normali tra le facce.",
+        "example": "La sfera appare curva anche con pochi triangoli."
+      },
+      {
+        "term": "Albedo",
+        "definition": "Colore di base della superficie senza illuminazione.",
+        "example": "L'albedo del prato è un verde uniforme."
+      },
+      {
+        "term": "Diffuse",
+        "definition": "Componente che descrive la luce riflessa in tutte le direzioni.",
+        "example": "La parete diffonde la luce del sole senza riflessi netti."
+      },
+      {
+        "term": "Roughness",
+        "definition": "Grado di rugosità che controlla l'ampiezza dei riflessi.",
+        "example": "Il metallo lucido ha rugosità bassa, la pietra alta."
+      },
+      {
+        "term": "Metallic",
+        "definition": "Parametro che distingue superfici metalliche da dielettriche.",
+        "example": "La lamiera ha metallic a uno, la ceramica a zero."
+      },
+      {
+        "term": "Specular",
+        "definition": "Intensità del riflesso speculare.",
+        "example": "Il vetro aumenta lo specular per sembrare bagnato."
+      },
+      {
+        "term": "Normal map",
+        "definition": "Texture che modifica la direzione della normale per fingere rilievi.",
+        "example": "Il muro piatto sembra di mattoni grazie alla normal map."
+      },
+      {
+        "term": "Height map",
+        "definition": "Texture in scala di grigi che descrive l'altezza della superficie.",
+        "example": "La height map scolpisce le fughe tra le pietre."
+      },
+      {
+        "term": "Ambient occlusion",
+        "definition": "Mappa che scurisce gli angoli e le cavità.",
+        "example": "L'occlusione ambientale annerisce il punto in cui il muro incontra il pavimento."
+      },
+      {
+        "term": "Emission",
+        "definition": "Colore emesso dalla superficie indipendentemente dalla luce.",
+        "example": "La lanterna usa emission per brillare di notte."
+      },
+      {
+        "term": "Opacità",
+        "definition": "Grado con cui la superficie lascia passare la luce.",
+        "example": "L'opacità al 50% rende il vetro smerigliato."
+      },
+      {
+        "term": "Maschera",
+        "definition": "Immagine in bianco e nero che limita dove si applica un effetto.",
+        "example": "La maschera permette di sporcare solo i bordi del muro."
+      },
+      {
+        "term": "PBR",
+        "definition": "Modello di materiale basato su proprietà fisiche come rugosità e metallic.",
+        "example": "Il rame usa la stessa base PBR del legno con valori diversi."
+      },
+      {
+        "term": "Grafo dei materiali",
+        "definition": "Rete di nodi che combina texture e operazioni per creare un materiale.",
+        "example": "Il grafo mescola due texture in base alla pendenza."
+      },
+      {
+        "term": "Tiling",
+        "definition": "Ripetizione della texture su una superficie.",
+        "example": "Il pavimento ripete la piastrella ogni metro."
+      },
+      {
+        "term": "Trim sheet",
+        "definition": "Texture unica con più dettagli usata su parti diverse del modello.",
+        "example": "La parete e la porta prendono porzioni diverse dello stesso trim."
+      },
+      {
+        "term": "Decal",
+        "definition": "Immagine proiettata sulla superficie per aggiungere un dettaglio.",
+        "example": "La crepa viene applicata come decal sul muro."
+      },
+      {
+        "term": "Texture procedurale",
+        "definition": "Texture generata da regole matematiche invece che dipinta.",
+        "example": "Il rumore procedurale crea venature del legno diverse per ogni asse."
+      },
+      {
+        "term": "Compressione delle texture",
+        "definition": "Riduzione dello spazio occupato dalle immagini.",
+        "example": "La compressione riduce la texture da 16 a 4 MB."
+      },
+      {
+        "term": "Mipmap",
+        "definition": "Serie di versioni ridotte della texture per le distanze.",
+        "example": "Il pavimento lontano usa la versione più piccola."
+      },
+      {
+        "term": "Filtro anisotropo",
+        "definition": "Filtro che mantiene nitide le texture viste di sbieco.",
+        "example": "La strada non si sfoca fino all'orizzonte."
+      },
+      {
+        "term": "Risoluzione della texture",
+        "definition": "Numero di pixel dell'immagine.",
+        "example": "La texture del viso usa 2048 per 2048 pixel."
+      },
+      {
+        "term": "Canale della texture",
+        "definition": "Componente separata, come rosso, verde, blu o alpha.",
+        "example": "La rugosità occupa il canale verde della texture combinata."
+      },
+      {
+        "term": "Texture array",
+        "definition": "Collezione di texture con stesso formato indicizzate in un'unica risorsa.",
+        "example": "Le varianti del muro stanno in un array e si scelgono per indice."
+      },
+      {
+        "term": "Cubemap",
+        "definition": "Insieme di sei immagini che formano un ambiente attorno a un punto.",
+        "example": "La cubemap del cielo si riflette sull'acqua."
+      },
+      {
+        "term": "HDRI",
+        "definition": "Immagine ad alta gamma dinamica usata per illuminare e riflettere.",
+        "example": "L'HDRI del tramonto dà luce calda alla scena."
+      },
+      {
+        "term": "Riflessione",
+        "definition": "Rimbalzo della luce sulla superficie.",
+        "example": "Lo specchio mostra il corridoio alle spalle."
+      },
+      {
+        "term": "Rifrazione",
+        "definition": "Deviazione della luce attraversando un materiale trasparente.",
+        "example": "La bottiglia deforma la vista dietro di sé."
+      },
+      {
+        "term": "Trasparenza",
+        "definition": "Proprietà che permette di vedere attraverso una superficie.",
+        "example": "La finestra mostra l'esterno con una leggera tinta."
+      },
+      {
+        "term": "Alpha test",
+        "definition": "Scarto dei pixel sotto una soglia di trasparenza.",
+        "example": "Le foglie usano alpha test per ritagliare il contorno."
+      },
+      {
+        "term": "Alpha blending",
+        "definition": "Miscelazione del colore con lo sfondo secondo la trasparenza.",
+        "example": "Il fumo si fonde gradualmente con l'aria."
+      },
+      {
+        "term": "Ordine di trasparenza",
+        "definition": "Sequenza con cui vengono disegnati gli oggetti trasparenti.",
+        "example": "Il vetro più vicino viene disegnato dopo quello lontano."
+      },
+      {
+        "term": "Packed texture",
+        "definition": "Texture che raccoglie più mappe in canali diversi.",
+        "example": "Rugosità, metallic e occlusione stanno in un solo file."
+      },
+      {
+        "term": "Maschera di rugosità",
+        "definition": "Mappa che varia la rugosità su parti diverse della superficie.",
+        "example": "La maschera rende lucidi i bordi consumati della corazza."
+      },
+      {
+        "term": "Texel",
+        "definition": "Pixel di una texture.",
+        "example": "La parete ha pochi texel e appare sfocata da vicino."
+      },
+      {
+        "term": "Spazio della texture",
+        "definition": "Sistema di coordinate da zero a uno usato per campionare l'immagine.",
+        "example": "Il centro della texture corrisponde a 0,5 in entrambi gli assi."
+      },
+      {
+        "term": "Illuminazione diretta",
+        "definition": "Luce che arriva alla superficie senza rimbalzi intermedi.",
+        "example": "Il sole illumina direttamente la facciata della chiesa."
+      },
+      {
+        "term": "Luce direzionale",
+        "definition": "Sorgente con raggi paralleli proveniente da distanza infinita.",
+        "example": "Il sole è simulato con una luce direzionale."
+      },
+      {
+        "term": "Luce puntiforme",
+        "definition": "Sorgente che emette in tutte le direzioni da un punto.",
+        "example": "La torcia illumina il cerchio attorno al personaggio."
+      },
+      {
+        "term": "Luce spot",
+        "definition": "Sorgente a cono con direzione e apertura.",
+        "example": "Il faro illumina solo la strada davanti a sé."
+      },
+      {
+        "term": "Luce ad area",
+        "definition": "Sorgente estesa che produce ombre morbide.",
+        "example": "La finestra proietta un rettangolo di luce sul pavimento."
+      },
+      {
+        "term": "Illuminazione globale",
+        "definition": "Luce che tiene conto dei rimbalzi tra le superfici.",
+        "example": "Il muro bianco schiarisce l'ombra del soffitto."
+      },
+      {
+        "term": "Illuminazione precalcolata",
+        "definition": "Luce calcolata una volta e salvata per l'uso in tempo reale.",
+        "example": "La cappella usa luci cotte e non costa nulla a runtime."
+      },
+      {
+        "term": "Illuminazione in tempo reale",
+        "definition": "Luce calcolata a ogni frame.",
+        "example": "La torcia del giocatore muove le ombre mentre cammina."
+      },
+      {
+        "term": "Shadow map",
+        "definition": "Texture di profondità vista da una luce per generare ombre.",
+        "example": "La luce direzionale proietta l'ombra dell'albero."
+      },
+      {
+        "term": "Cascata di ombre",
+        "definition": "Suddivisione della shadow map in zone a risoluzione diversa.",
+        "example": "Vicino alla camera le ombre sono nitide, in lontananza più morbide."
+      },
+      {
+        "term": "SSAO",
+        "definition": "Occlusione ambientale calcolata sull'immagine di profondità.",
+        "example": "L'SSAO scurisce lo spazio tra i libri dello scaffale."
+      },
+      {
+        "term": "SSR",
+        "definition": "Riflessi calcolati sullo schermo usando i pixel visibili.",
+        "example": "La pozzanghera riflette il lampione presente nell'inquadratura."
+      },
+      {
+        "term": "Bloom",
+        "definition": "Diffusione luminosa attorno alle sorgenti molto brillanti.",
+        "example": "Il bagliore del fuoco si allarga oltre il contorno."
+      },
+      {
+        "term": "Tonemapping",
+        "definition": "Conversione dei valori HDR in colori visualizzabili dallo schermo.",
+        "example": "Il tonemapping evita che il cielo bruci il bianco."
+      },
+      {
+        "term": "Esposizione",
+        "definition": "Regolazione della luminosità complessiva della scena.",
+        "example": "L'esposizione sale quando il personaggio entra in una grotta."
+      },
+      {
+        "term": "Spazio colore",
+        "definition": "Insieme di regole che interpretano i valori numerici come colori.",
+        "example": "Il gioco lavora in uno spazio lineare e converte solo alla fine."
+      },
+      {
+        "term": "Gamma",
+        "definition": "Curva che adatta la luminosità percepita ai valori del monitor.",
+        "example": "La correzione di gamma schiarisce le ombre troppo nere."
+      },
+      {
+        "term": "HDR",
+        "definition": "Gamma dinamica estesa che conserva dettagli in luci e ombre.",
+        "example": "Il sole HDR resta dettagliato anche dentro il bagliore."
+      },
+      {
+        "term": "LUT",
+        "definition": "Tabella che rimappa i colori per ottenere un look specifico.",
+        "example": "La LUT calda dà alla scena un tono da deserto."
+      },
+      {
+        "term": "Nebbia",
+        "definition": "Attenuazione progressiva degli oggetti con la distanza.",
+        "example": "La nebbia nasconde il confine della valle."
+      },
+      {
+        "term": "Volumetrico",
+        "definition": "Effetto che simula luce e ombre dentro un mezzo come fumo o polvere.",
+        "example": "I raggi entrano dalla finestra attraverso la polvere."
+      },
+      {
+        "term": "Riflesso planare",
+        "definition": "Riflesso calcolato rispecchiando la scena su un piano.",
+        "example": "Il lago mostra il riflesso della montagna."
+      },
+      {
+        "term": "Riflesso cubemap",
+        "definition": "Riflesso approssimato leggendo una cubemap dell'ambiente.",
+        "example": "La sfera d'acciaio riflette il cielo e le case vicine."
+      },
+      {
+        "term": "Light probe",
+        "definition": "Punto che campiona l'illuminazione dell'ambiente per gli oggetti vicini.",
+        "example": "Il personaggio che passa sotto il portico riceve la luce del portico."
+      },
+      {
+        "term": "Riflessione diffusa",
+        "definition": "Rimbalzo della luce in tutte le direzioni.",
+        "example": "La parete ruvida schiarisce la stanza in modo uniforme."
+      },
+      {
+        "term": "BRDF",
+        "definition": "Funzione che descrive come una superficie riflette la luce in ogni direzione.",
+        "example": "La BRDF del metallo concentra il riflesso nella direzione dello specchio."
+      },
+      {
+        "term": "Fresnel",
+        "definition": "Aumento dei riflessi ad angoli radenti.",
+        "example": "L'acqua riflette molto di più guardandola contro il sole."
+      },
+      {
+        "term": "Microfacce",
+        "definition": "Modello che descrive la rugosità come piccole facce orientate diversamente.",
+        "example": "Le microfacce allargano il riflesso sulla superficie opaca."
+      },
+      {
+        "term": "Ombra morbida",
+        "definition": "Ombra con bordo sfumato.",
+        "example": "La lampada al soffitto produce ombre sfumate."
+      },
+      {
+        "term": "Ombra dura",
+        "definition": "Ombra con contorno netto.",
+        "example": "Il sole a mezzogiorno produce ombre dai bordi precisi."
+      },
+      {
+        "term": "Shadow bias",
+        "definition": "Spostamento del campionamento che evita ombre errate.",
+        "example": "Il bias elimina le strisce scure sulle superfici illuminate."
+      },
+      {
+        "term": "Peter panning",
+        "definition": "Effetto per cui l'ombra si stacca dall'oggetto.",
+        "example": "Un bias troppo alto fa volare l'ombra del piede."
+      },
+      {
+        "term": "Shadow acne",
+        "definition": "Macchie a strisce causate da un confronto di profondità impreciso.",
+        "example": "La parete mostra righe scure se il bias è troppo basso."
+      },
+      {
+        "term": "Z-fighting",
+        "definition": "Sfarfallio di due superfici che occupano lo stesso piano.",
+        "example": "Il tappeto sul pavimento tremola perché è alla stessa altezza."
+      },
+      {
+        "term": "Depth buffer",
+        "definition": "Memoria della profondità di ogni pixel usata per nascondere le superfici coperte.",
+        "example": "Il muro davanti nasconde la sedia dietro grazie al depth buffer."
+      },
+      {
+        "term": "Rig",
+        "definition": "Insieme di ossa e controlli che permette di animare un modello.",
+        "example": "Il rig del cavaliere include colonna, braccia e gambe."
+      },
+      {
+        "term": "Osso",
+        "definition": "Segmento dello scheletro che muove una parte del modello.",
+        "example": "L'osso della coscia ruota per sollevare la gamba."
+      },
+      {
+        "term": "Giunto",
+        "definition": "Punto di collegamento tra due ossa.",
+        "example": "Il giunto del gomito permette di piegare l'avambraccio."
+      },
+      {
+        "term": "Skinning",
+        "definition": "Assegnazione dei vertici alle ossa perché seguano i movimenti.",
+        "example": "La pelle della spalla segue l'osso del braccio."
+      },
+      {
+        "term": "Weight painting",
+        "definition": "Disegno dei pesi con cui ogni osso influenza i vertici.",
+        "example": "Il peso sfuma tra bacino e coscia per evitare pieghe nette."
+      },
+      {
+        "term": "IK",
+        "definition": "Cinematica inversa: si muove l'estremità e le ossa si adattano.",
+        "example": "Il piede resta a terra mentre il ginocchio si piega."
+      },
+      {
+        "term": "FK",
+        "definition": "Cinematica diretta: si ruotano le ossa una per una.",
+        "example": "L'animatore ruota spalla, gomito e polso in sequenza."
+      },
+      {
+        "term": "Keyframe",
+        "definition": "Posizione chiave registrata in un certo istante.",
+        "example": "Il salto ha un keyframe di partenza, uno di apice e uno di atterraggio."
+      },
+      {
+        "term": "Curva di animazione",
+        "definition": "Grafico che descrive come cambia un valore nel tempo.",
+        "example": "La curva della velocità sale e scende durante il salto."
+      },
+      {
+        "term": "Easing",
+        "definition": "Accelerazione o rallentamento ai bordi di un movimento.",
+        "example": "La porta si apre lentamente e accelera a metà corsa."
+      },
+      {
+        "term": "Loop",
+        "definition": "Ripetizione continua di un'animazione.",
+        "example": "Il ciclo di camminata riparte senza stacco."
+      },
+      {
+        "term": "Blend tree",
+        "definition": "Rete che mescola più animazioni in base a parametri.",
+        "example": "La velocità mescola camminata e corsa."
+      },
+      {
+        "term": "Macchina a stati di animazione",
+        "definition": "Sistema che passa da un'animazione all'altra secondo condizioni.",
+        "example": "Il personaggio passa da corsa a salto quando lascia il suolo."
+      },
+      {
+        "term": "Mocap",
+        "definition": "Cattura del movimento di un attore reale.",
+        "example": "L'attore indossa marcatori e il salto viene registrato."
+      },
+      {
+        "term": "Root motion",
+        "definition": "Movimento del personaggio ricavato dall'animazione della radice.",
+        "example": "Il passo dell'animazione sposta davvero il corpo in avanti."
+      },
+      {
+        "term": "Animazione additiva",
+        "definition": "Animazione sovrapposta che modifica quella di base.",
+        "example": "La respirazione si aggiunge alla posa di riposo."
+      },
+      {
+        "term": "Layering",
+        "definition": "Sovrapposizione di più livelli di animazione.",
+        "example": "Il braccio mira mentre le gambe corrono."
+      },
+      {
+        "term": "Animazione facciale",
+        "definition": "Movimento di occhi, bocca e muscoli del viso.",
+        "example": "Il sopracciglio si alza durante la sorpresa."
+      },
+      {
+        "term": "Morph target",
+        "definition": "Forma alternativa del modello usata per deformazioni.",
+        "example": "Il sorriso è un morph target attivato gradualmente."
+      },
+      {
+        "term": "Sprite animation",
+        "definition": "Sequenza di immagini bidimensionali che crea movimento.",
+        "example": "Otto disegni del personaggio compongono il salto."
+      },
+      {
+        "term": "Frame",
+        "definition": "Singola immagine di una sequenza animata.",
+        "example": "L'animazione a dodici frame al secondo sembra a scatti."
+      },
+      {
+        "term": "Interpolazione",
+        "definition": "Calcolo dei valori intermedi tra due keyframe.",
+        "example": "La posizione a metà tempo è interpolata tra inizio e fine."
+      },
+      {
+        "term": "Anticipazione",
+        "definition": "Movimento preparatorio prima dell'azione principale.",
+        "example": "Il personaggio si abbassa prima di saltare."
+      },
+      {
+        "term": "Azione",
+        "definition": "Movimento principale di un gesto.",
+        "example": "Il braccio scatta in avanti nel pugno."
+      },
+      {
+        "term": "Recupero",
+        "definition": "Movimento che riporta il corpo alla posa neutra dopo l'azione.",
+        "example": "Dopo il pugno il braccio torna al fianco."
+      },
+      {
+        "term": "Follow-through",
+        "definition": "Continuazione del movimento dopo il suo apice.",
+        "example": "La coda continua a oscillare dopo che il corpo si ferma."
+      },
+      {
+        "term": "Overlap",
+        "definition": "Sfasamento temporale tra parti collegate.",
+        "example": "Il mantello arriva un istante dopo il busto."
+      },
+      {
+        "term": "Secondary motion",
+        "definition": "Movimento secondario che rende la posa più viva.",
+        "example": "Le orecchie rimbalzano a ogni passo."
+      },
+      {
+        "term": "Pose",
+        "definition": "Configurazione delle ossa in un istante.",
+        "example": "La posa di guardia tiene le braccia alte."
+      },
+      {
+        "term": "Bind pose",
+        "definition": "Posa neutra in cui il modello è stato legato allo scheletro.",
+        "example": "La bind pose ha braccia distese e gambe dritte."
+      },
+      {
+        "term": "Skeleton",
+        "definition": "Struttura gerarchica di tutte le ossa.",
+        "example": "Lo scheletro parte dal bacino e si dirama nelle membra."
+      },
+      {
+        "term": "Bone weight",
+        "definition": "Valore che indica quanto un osso influenza un vertice.",
+        "example": "Il vertice del gomito ha peso diviso tra due ossa."
+      },
+      {
+        "term": "Animation clip",
+        "definition": "Animazione completa e riutilizzabile.",
+        "example": "La clip del salto dura un secondo e mezzo."
+      },
+      {
+        "term": "Animation event",
+        "definition": "Segnale inviato in un punto preciso dell'animazione.",
+        "example": "Al frame di contatto parte il suono del passo."
+      },
+      {
+        "term": "Retargeting",
+        "definition": "Riutilizzo di un'animazione su uno scheletro diverso.",
+        "example": "La camminata dell'uomo viene adattata al gigante."
+      },
+      {
+        "term": "Particella",
+        "definition": "Piccolo elemento grafico gestito in grandi quantità.",
+        "example": "Migliaia di particelle formano la polvere sollevata dal passo."
+      },
+      {
+        "term": "Emettitore",
+        "definition": "Sorgente che genera particelle con regole proprie.",
+        "example": "L'emettitore della cascata produce schizzi verso il basso."
+      },
+      {
+        "term": "Sprite particle",
+        "definition": "Particella disegnata con un'immagine bidimensionale orientata verso la camera.",
+        "example": "Le scintille sono sprite che ruotano lentamente."
+      },
+      {
+        "term": "Flipbook",
+        "definition": "Animazione di particelle ottenuta scorrendo una sequenza di immagini.",
+        "example": "L'esplosione usa un flipbook di sedici fotogrammi."
+      },
+      {
+        "term": "Trail",
+        "definition": "Scia lasciata dietro un oggetto in movimento.",
+        "example": "La spada lascia una scia luminosa durante il fendente."
+      },
+      {
+        "term": "Effetto shader",
+        "definition": "Effetto visivo calcolato dal programma sulla superficie o sullo schermo.",
+        "example": "Lo shader crea increspature attorno al portale."
+      },
+      {
+        "term": "Distorsione",
+        "definition": "Deformazione dell'immagine per simulare calore, acqua o impatto.",
+        "example": "L'onda d'urto deforma il paesaggio per un istante."
+      },
+      {
+        "term": "Decal VFX",
+        "definition": "Effetto applicato come proiezione su una superficie.",
+        "example": "L'impronta di fuoco resta sul muro dopo l'esplosione."
+      },
+      {
+        "term": "Beam",
+        "definition": "Fascio allungato che collega due punti.",
+        "example": "Il raggio del laser unisce la torretta al bersaglio."
+      },
+      {
+        "term": "Mesh particle",
+        "definition": "Particella fatta di geometria tridimensionale.",
+        "example": "I detriti della roccia sono piccoli pezzi di mesh."
+      },
+      {
+        "term": "Simulazione",
+        "definition": "Calcolo del movimento delle particelle nel tempo.",
+        "example": "Il vento sposta il fumo verso destra."
+      },
+      {
+        "term": "GPU particle",
+        "definition": "Particelle calcolate sulla scheda grafica per gestirne molte di più.",
+        "example": "Centomila coriandoli animano la piazza senza pesare sulla CPU."
+      },
+      {
+        "term": "Grafo VFX",
+        "definition": "Editor a nodi per comporre effetti senza scrivere codice.",
+        "example": "Il grafo combina emissione, turbolenza e colore nel tempo."
+      },
+      {
+        "term": "Direzione artistica",
+        "definition": "Scelte coerenti di stile, forme e colori che rendono il gioco riconoscibile.",
+        "example": "Contorni spessi e colori desaturati danno un aspetto da fumetto."
+      },
+      {
+        "term": "Style guide",
+        "definition": "Documento che fissa regole visive per tutto il team.",
+        "example": "La guida vieta ombre nette e impone una palette di sei colori."
+      },
+      {
+        "term": "Palette",
+        "definition": "Insieme limitato di colori usato nel gioco.",
+        "example": "La palette del deserto usa ocra, ruggine e azzurro pallido."
+      },
+      {
+        "term": "Value",
+        "definition": "Luminosità relativa di un colore.",
+        "example": "Il value alto del cielo stacca la montagna scura."
+      },
+      {
+        "term": "Silhouette",
+        "definition": "Contorno riconoscibile di una figura.",
+        "example": "Il nemico si distingue dal profilo anche in controluce."
+      },
+      {
+        "term": "Shape language",
+        "definition": "Uso di forme per comunicare carattere.",
+        "example": "L'eroe usa forme tonde, il cattivo spigoli appuntiti."
+      },
+      {
+        "term": "Teoria del colore",
+        "definition": "Regole di armonia e contrasto tra colori.",
+        "example": "Il complementare arancione-blu separa il personaggio dallo sfondo."
+      },
+      {
+        "term": "Contrasto",
+        "definition": "Differenza di luminosità o colore tra elementi.",
+        "example": "La porta rossa risalta sul muro grigio."
+      },
+      {
+        "term": "Leggibilità visiva",
+        "definition": "Chiarezza con cui il giocatore distingue elementi e pericoli.",
+        "example": "Il bordo luminoso segnala la piattaforma calpestabile."
+      },
+      {
+        "term": "Gerarchia visiva",
+        "definition": "Ordine di importanza percepito tra gli elementi.",
+        "example": "Il boss occupa il centro e i dettagli restano sullo sfondo."
+      },
+      {
+        "term": "Mood board",
+        "definition": "Raccolta di immagini che definisce l'atmosfera.",
+        "example": "La bacheca raccoglie nebbia, boschi e luce invernale."
+      },
+      {
+        "term": "Concept art",
+        "definition": "Illustrazione esplorativa che definisce personaggi e ambienti.",
+        "example": "Il concept mostra tre versioni del mercato."
+      },
+      {
+        "term": "Key art",
+        "definition": "Immagine promozionale principale del gioco.",
+        "example": "La key art mostra l'eroe davanti alla città in fiamme."
+      },
+      {
+        "term": "UI art",
+        "definition": "Stile grafico di menu, icone e interfaccia.",
+        "example": "La UI imita pergamena e inchiostro."
+      },
+      {
+        "term": "Iconografia",
+        "definition": "Sistema coerente di simboli usati nell'interfaccia.",
+        "example": "La goccia indica sempre la risorsa acqua."
+      },
+      {
+        "term": "Tipografia",
+        "definition": "Scelta e uso dei caratteri di testo.",
+        "example": "Il titolo usa un carattere pesante e il corpo un carattere leggibile."
+      },
+      {
+        "term": "Cel shading",
+        "definition": "Ombreggiatura a fasce nette che imita il disegno animato.",
+        "example": "Il viso ha due toni distinti invece di una sfumatura continua."
+      },
+      {
+        "term": "LOD",
+        "definition": "Versioni a dettaglio decrescente dello stesso modello per le distanze.",
+        "example": "La torre usa diecimila triangoli da vicino e cinquecento da lontano."
+      },
+      {
+        "term": "Culling",
+        "definition": "Scarto degli oggetti non visibili prima del disegno.",
+        "example": "Le case dietro la collina non vengono inviate alla GPU."
+      },
+      {
+        "term": "Batching",
+        "definition": "Unione di più oggetti in una sola chiamata di disegno.",
+        "example": "Le assi dello steccato condividono un batch."
+      },
+      {
+        "term": "Instancing",
+        "definition": "Disegno di molte copie dello stesso modello in una chiamata.",
+        "example": "Le lanterne della piazza sono istanze dello stesso modello."
+      },
+      {
+        "term": "Draw call",
+        "definition": "Richiesta di disegno inviata alla scheda grafica.",
+        "example": "Ridurre le draw call da mille a cento alza il frame rate."
+      },
+      {
+        "term": "Overdraw",
+        "definition": "Disegno ripetuto degli stessi pixel da parte di superfici sovrapposte.",
+        "example": "Il fumo trasparente copre la scena e aumenta l'overdraw."
+      },
+      {
+        "term": "Fill rate",
+        "definition": "Quantità di pixel che la GPU può riempire per frame.",
+        "example": "Particelle grandi mettono sotto stress il fill rate."
+      },
+      {
+        "term": "Texture streaming",
+        "definition": "Caricamento delle texture solo quando servono.",
+        "example": "La stanza successiva carica le sue texture all'avvicinarsi."
+      },
+      {
+        "term": "Budget di memoria",
+        "definition": "Limite massimo di memoria assegnato a texture, mesh e audio.",
+        "example": "Il livello deve restare sotto i 3 GB di memoria."
+      },
+      {
+        "term": "Frame time",
+        "definition": "Tempo impiegato a produrre un singolo frame.",
+        "example": "Un frame time di 16,6 ms corrisponde a 60 fps."
+      },
+      {
+        "term": "Target fps",
+        "definition": "Frequenza di frame che il gioco punta a mantenere.",
+        "example": "Il target è 60 fps stabili sulla macchina minima."
+      },
+      {
+        "term": "Upscaling",
+        "definition": "Ingrandimento di un'immagine calcolata a risoluzione inferiore.",
+        "example": "Il gioco calcola a 900p e presenta a 1440p."
+      },
+      {
+        "term": "Profilazione GPU",
+        "definition": "Misura del tempo speso dalla scheda grafica in ogni passaggio.",
+        "example": "La profilazione mostra che le ombre costano 4 ms."
+      },
+      {
+        "term": "Compressione dei vertici",
+        "definition": "Riduzione dei dati necessari a descrivere i vertici.",
+        "example": "Le posizioni quantizzate dimezzano la memoria della mesh."
+      },
+      {
+        "term": "Merge dei materiali",
+        "definition": "Unione di materiali compatibili per ridurre le chiamate.",
+        "example": "Le cinque varianti di pietra diventano un solo materiale."
+      },
+      {
+        "term": "Atlante di sprite",
+        "definition": "Immagine che raccoglie più sprite per ridurre i cambi di texture.",
+        "example": "Le icone dell'inventario stanno in un solo atlante."
+      },
+      {
+        "term": "Export",
+        "definition": "Esportazione del modello o della scena dal programma di creazione.",
+        "example": "Il modello esce in formato standard con le unità in metri."
+      },
+      {
+        "term": "Import",
+        "definition": "Caricamento e conversione dell'asset nel motore.",
+        "example": "L'import crea automaticamente i livelli di dettaglio."
+      },
+      {
+        "term": "Convenzione di denominazione",
+        "definition": "Regole fisse per nominare file e oggetti.",
+        "example": "Ogni texture finisce con _albedo o _normal."
+      },
+      {
+        "term": "Review degli asset",
+        "definition": "Controllo condiviso di qualità e coerenza di un asset.",
+        "example": "La review segnala che la porta è troppo grande rispetto al muro."
+      },
+      {
+        "term": "Proxy mesh",
+        "definition": "Modello semplificato usato durante la lavorazione o le prove.",
+        "example": "La statua viene sostituita da un cilindro nei test di collisione."
+      },
+      {
+        "term": "Final asset",
+        "definition": "Versione definitiva e ottimizzata di una risorsa.",
+        "example": "Il final asset ha texture compresse e LOD pronti."
+      },
+      {
+        "term": "Blockout",
+        "definition": "Prima struttura del livello fatta di volumi semplici.",
+        "example": "Le scatole grigie definiscono le dimensioni della piazza."
+      },
+      {
+        "term": "Sculpt pass",
+        "definition": "Fase di scultura in cui si aggiungono i dettagli principali.",
+        "example": "Il pass aggiunge crepe e muscoli al busto."
+      },
+      {
+        "term": "Bake dei normali",
+        "definition": "Trasferimento del dettaglio dal modello pesante a quello leggero.",
+        "example": "Il low poly riceve le rughe del high poly tramite bake."
+      }
+    ]
+  }
+]

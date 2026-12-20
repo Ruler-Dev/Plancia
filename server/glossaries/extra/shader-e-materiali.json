@@ -1,0 +1,3977 @@
+[
+  {
+    "term": "Albedo",
+    "definition": "Frazione di luce incidente riflessa in modo diffuso da una superficie, senza componenti speculari.",
+    "example": "L'albedo del gesso è alta, circa 0,85, mentre quella del carbone è 0,04."
+  },
+  {
+    "term": "Lobo speculare",
+    "definition": "Distribuzione angolare della luce riflessa intorno alla direzione di riflessione ideale.",
+    "example": "Il lobo speculare dell'acciaio spazzolato è stretto in una direzione e largo nell'altra."
+  },
+  {
+    "term": "Lobo diffuso",
+    "definition": "Distribuzione della luce riflessa in modo diffuso, spesso approssimata come uniforme in tutte le direzioni.",
+    "example": "Il lobo diffuso del muro intonacato è quasi perfettamente lambertiano."
+  },
+  {
+    "term": "Funzione di distribuzione delle normali",
+    "definition": "Funzione che descrive quante microfacce hanno la normale allineata alla direzione di mezzo, definendo forma e ampiezza del riflesso.",
+    "example": "La NDF GGX produce code lunghe nei riflessi di una plastica opaca."
+  },
+  {
+    "term": "Distribuzione Beckmann",
+    "definition": "Modello gaussiano per la distribuzione delle microfacce, più rapido a decadere della GGX.",
+    "example": "Con Beckmann il riflesso sulla ceramica ha bordi più netti di quelli ottenuti con GGX."
+  },
+  {
+    "term": "Distribuzione Blinn",
+    "definition": "Modello di distribuzione delle microfacce basato su una potenza del coseno, derivato dal modello di Phong.",
+    "example": "La distribuzione Blinn è usata nei vecchi motori per riflessi economici."
+  },
+  {
+    "term": "Funzione di mascheramento e ombreggiatura",
+    "definition": "Termine geometrico che stima la quota di microfacce non visibili o in ombra, riducendo la luce riflessa a angoli radenti.",
+    "example": "La funzione di Smith attenua il riflesso a incidenza radente sul metallo ruvido."
+  },
+  {
+    "term": "Funzione di Smith",
+    "definition": "Modello che separa mascheramento e ombreggiatura, molto usato nei BRDF microfacet moderni.",
+    "example": "La funzione di Smith correlata ad altezza dà risultati migliori sui materiali ruvidi."
+  },
+  {
+    "term": "Modello Cook-Torrance",
+    "definition": "Modello di riflessione speculare basato su microfacce con termini di distribuzione, geometria e Fresnel.",
+    "example": "Il BRDF Cook-Torrance è alla base dei materiali PBR dei motori in tempo reale."
+  },
+  {
+    "term": "Approssimazione di Schlick",
+    "definition": "Formula rapida che stima il termine di Fresnel con F0 e il coseno dell'angolo di incidenza.",
+    "example": "L'approssimazione di Schlick fa salire la riflettanza al 100% a incidenza radente."
+  },
+  {
+    "term": "Fresnel per conduttori",
+    "definition": "Calcolo della riflettanza di metalli con indice di rifrazione complesso, con parte reale e coefficiente di estinzione.",
+    "example": "Il Fresnel per conduttori dell'oro dà il colore tipico con indici diversi nei tre canali."
+  },
+  {
+    "term": "Coefficiente di estinzione",
+    "definition": "Parte immaginaria dell'indice di rifrazione, che descrive quanto un materiale assorbe la luce.",
+    "example": "Il coefficiente di estinzione dell'argento è alto, quindi il materiale è opaco."
+  },
+  {
+    "term": "Indice di rifrazione complesso",
+    "definition": "Indice con parte reale e parte immaginaria, usato per descrivere metalli e materiali assorbenti.",
+    "example": "Il rame ha indice complesso diverso per rosso, verde e blu."
+  },
+  {
+    "term": "Modello di Oren-Nayar",
+    "definition": "Modello di diffusione che tiene conto della ruvidità, dove le superfici appaiono più piatte rispetto al modello lambertiano.",
+    "example": "Il modello di Oren-Nayar rende la luna meno scura ai bordi della sfera."
+  },
+  {
+    "term": "Modello Minnaert",
+    "definition": "Modello di illuminazione che regola l'oscuramento ai bordi, usato per superfici come la luna o il velluto.",
+    "example": "Con Minnaert il velluto mostra bordi più chiari."
+  },
+  {
+    "term": "Principled BRDF",
+    "definition": "Modello di materiale Disney con parametri artistici, come metallo, ruvidità, sheen e clearcoat, a base fisica.",
+    "example": "Il Principled BRDF permette di descrivere metallo e plastica con pochi cursori."
+  },
+  {
+    "term": "Distribuzione GTR",
+    "definition": "Famiglia di distribuzioni di microfacce con code regolabili, usata nel modello Disney.",
+    "example": "La GTR con gamma 1 è usata per il clearcoat, quella con gamma 2 per la base."
+  },
+  {
+    "term": "Sheen",
+    "definition": "Componente che simula la luce riflessa dalle fibre di un tessuto, con colore e bordi chiari.",
+    "example": "Lo sheen del velluto illumina i bordi del cuscino."
+  },
+  {
+    "term": "Distribuzione Charlie",
+    "definition": "Distribuzione di normali per tessuti, che produce un riflesso morbido e ampio ai bordi.",
+    "example": "La distribuzione Charlie riproduce la lucentezza del raso."
+  },
+  {
+    "term": "Modello di Ashikhmin",
+    "definition": "Modello di riflettanza per tessuti e superfici anisotrope, con distribuzioni a velluto o a fibre.",
+    "example": "Il modello di Ashikhmin rende morbido il drappeggio di velluto."
+  },
+  {
+    "term": "Retroriflessione",
+    "definition": "Riflessione che rimanda la luce verso la sorgente, tipica di catarifrangenti e polvere.",
+    "example": "La retroriflessione della vernice stradale illumina i fari."
+  },
+  {
+    "term": "Iridescenza",
+    "definition": "Variazione del colore con l'angolo di visione, dovuta a interferenza di strati sottili.",
+    "example": "L'iridescenza della bolla di sapone passa da magenta a verde."
+  },
+  {
+    "term": "Film sottile",
+    "definition": "Strato trasparente di spessore comparabile alla lunghezza d'onda della luce, che genera interferenza.",
+    "example": "Un film sottile di olio produce colori sull'acqua."
+  },
+  {
+    "term": "Dispersione",
+    "definition": "Variazione dell'indice di rifrazione con la lunghezza d'onda, che separa i colori in un prisma o in un diamante.",
+    "example": "La dispersione del diamante crea riflessi arcobaleno."
+  },
+  {
+    "term": "Numero di Abbe",
+    "definition": "Valore che misura la dispersione di un materiale trasparente; più è basso, più i colori si separano.",
+    "example": "Il vetro flint ha un numero di Abbe basso e dispersione evidente."
+  },
+  {
+    "term": "Legge di Beer-Lambert",
+    "definition": "Relazione che descrive l'assorbimento esponenziale della luce attraversando un mezzo.",
+    "example": "Per la legge di Beer-Lambert il vino rosso scurisce con lo spessore."
+  },
+  {
+    "term": "Coefficiente di assorbimento",
+    "definition": "Valore che misura la rapidità con cui un mezzo assorbe la luce per unità di distanza.",
+    "example": "Il coefficiente di assorbimento dell'acqua è maggiore per il rosso."
+  },
+  {
+    "term": "Coefficiente di scattering",
+    "definition": "Valore che misura quanto un mezzo devia la luce in direzioni diverse per unità di distanza.",
+    "example": "Il latte ha coefficiente di scattering molto alto."
+  },
+  {
+    "term": "Funzione di fase",
+    "definition": "Distribuzione angolare della luce diffusa da un mezzo partecipante.",
+    "example": "La funzione di fase di Mie descrive la luce diffusa dalle gocce della nebbia."
+  },
+  {
+    "term": "Henyey-Greenstein",
+    "definition": "Funzione di fase con un parametro di asimmetria, usata per nuvole, nebbia e pelle.",
+    "example": "Con g uguale a 0,8 la funzione di fase Henyey-Greenstein favorisce la luce in avanti."
+  },
+  {
+    "term": "Albedo di scattering singolo",
+    "definition": "Rapporto fra scattering ed estinzione, che indica quanta luce viene diffusa anziché assorbita.",
+    "example": "Il fumo bianco ha albedo di scattering singolo vicino a 1."
+  },
+  {
+    "term": "Mezzo partecipante",
+    "definition": "Volume che assorbe, emette o diffonde la luce, come nebbia, fumo o pelle.",
+    "example": "Il mezzo partecipante della nebbia riduce il contrasto con la distanza."
+  },
+  {
+    "term": "Profilo di diffusione",
+    "definition": "Funzione che descrive come la luce si propaga sotto la superficie prima di riemergere.",
+    "example": "Il profilo di diffusione della pelle ha code rosse più lunghe."
+  },
+  {
+    "term": "Random walk SSS",
+    "definition": "Metodo di subsurface scattering che segue percorsi casuali all'interno del volume, accurato ma costoso.",
+    "example": "Il random walk SSS rende fedeli le orecchie translucenti."
+  },
+  {
+    "term": "Traslucenza",
+    "definition": "Passaggio di luce diffusa attraverso un materiale sottile, senza immagine nitida.",
+    "example": "La traslucenza della foglia mostra le nervature controluce."
+  },
+  {
+    "term": "Retrodiffusione",
+    "definition": "Luce diffusa che riemerge nella direzione da cui è arrivata, tipica di nuvole e pelle.",
+    "example": "La retrodiffusione rende luminoso il bordo di una nuvola."
+  },
+  {
+    "term": "Caustica",
+    "definition": "Concentrazione di luce dovuta a riflessione o rifrazione, come il disegno luminoso sul fondo di una piscina.",
+    "example": "La caustica del bicchiere disegna una macchia luminosa sul tavolo."
+  },
+  {
+    "term": "Riflessione glossy",
+    "definition": "Riflessione parzialmente diffusa, con immagini sfocate, tipica di superfici lucide ma non perfette.",
+    "example": "La riflessione glossy sul pavimento mostra le luci sfocate."
+  },
+  {
+    "term": "Riflessione speculare perfetta",
+    "definition": "Riflessione ideale come uno specchio, con rimando nitido dell'immagine.",
+    "example": "La riflessione speculare perfetta dello specchio mostra la stanza."
+  },
+  {
+    "term": "Importance sampling",
+    "definition": "Tecnica di campionamento che concentra i raggi dove il contributo è più alto, riducendo il rumore.",
+    "example": "L'importance sampling del GGX riduce i fireflies nei riflessi."
+  },
+  {
+    "term": "Multiple importance sampling",
+    "definition": "Combinazione di strategie di campionamento per ridurre la varianza con luci e materiali diversi.",
+    "example": "Con il MIS le luci piccole e i materiali lucidi producono immagini più pulite."
+  },
+  {
+    "term": "Path tracing",
+    "definition": "Algoritmo che simula il percorso della luce con raggi casuali, ottenendo illuminazione globale fisicamente accurata.",
+    "example": "Il path tracing produce ombre morbide e rimbalzi di colore."
+  },
+  {
+    "term": "Firefly",
+    "definition": "Pixel isolato molto luminoso nel path tracing, dovuto a un campione con contributo anomalo.",
+    "example": "Le fireflies nelle caustiche vengono ridotte con il clamp."
+  },
+  {
+    "term": "Clamp dei campioni",
+    "definition": "Limite al valore massimo di un campione, che riduce il rumore a costo di energia persa.",
+    "example": "Il clamp a 10 elimina le fireflies ma attenua i riflessi intensi."
+  },
+  {
+    "term": "Rumore del render",
+    "definition": "Variazioni casuali tra pixel dovute al numero ridotto di campioni.",
+    "example": "Il rumore del render si riduce portando i campioni da 128 a 1024."
+  },
+  {
+    "term": "Denoiser",
+    "definition": "Algoritmo che riduce il rumore di un'immagine renderizzata usando informazioni come normali e albedo.",
+    "example": "Il denoiser OptiX pulisce il render con 64 campioni."
+  },
+  {
+    "term": "Campioni per pixel",
+    "definition": "Numero di raggi calcolati per ogni pixel di un'immagine, che determina rumore e tempo.",
+    "example": "Con 256 campioni per pixel il vetro risulta ancora rumoroso."
+  },
+  {
+    "term": "Rimbalzi di luce",
+    "definition": "Numero massimo di riflessioni o rifrazioni che un raggio può subire.",
+    "example": "Con 8 rimbalzi il vetro mostra la rifrazione multipla."
+  },
+  {
+    "term": "Profondità di diffusione",
+    "definition": "Numero di rimbalzi diffusi consentiti, che influisce sulla luce indiretta.",
+    "example": "Con profondità diffusa 3 la stanza è illuminata dalla luce riflessa dal pavimento."
+  },
+  {
+    "term": "Illuminazione globale",
+    "definition": "Calcolo della luce diretta e indiretta, con riflessioni tra le superfici.",
+    "example": "L'illuminazione globale tinge il soffitto di verde per il riflesso dell'erba."
+  },
+  {
+    "term": "Color bleeding",
+    "definition": "Trasferimento di colore da una superficie a quelle vicine, a causa della luce riflessa.",
+    "example": "Il color bleeding tinge di rosso la parete vicina al divano."
+  },
+  {
+    "term": "BRDF misurato",
+    "definition": "BRDF ottenuto da misure di materiali reali, memorizzato in tabelle.",
+    "example": "Il BRDF misurato di una vernice automobilistica ha un riflesso più fedele."
+  },
+  {
+    "term": "Database MERL",
+    "definition": "Insieme di BRDF isotropi misurati da materiali reali, usato per ricerca e confronto.",
+    "example": "Il materiale rosso del database MERL è usato come riferimento."
+  },
+  {
+    "term": "SVBRDF",
+    "definition": "BRDF che varia spazialmente sulla superficie, descritto da mappe di parametri.",
+    "example": "Lo SVBRDF del legno contiene albedo, ruvidità e normali per pixel."
+  },
+  {
+    "term": "BTF",
+    "definition": "Funzione di texture bidirezionale che memorizza l'aspetto di un materiale al variare di vista e luce.",
+    "example": "La BTF di un tessuto rende fedele l'effetto di ombreggiatura tra le fibre."
+  },
+  {
+    "term": "Scattering multiplo di microfacce",
+    "definition": "Correzione che considera la luce che rimbalza più volte tra microfacce, recuperando energia perduta nei materiali ruvidi.",
+    "example": "Lo scattering multiplo rende più luminoso un metallo molto ruvido."
+  },
+  {
+    "term": "Energia compensata",
+    "definition": "Aggiustamento del BRDF per recuperare l'energia che si perde nelle superfici molto ruvide.",
+    "example": "L'energia compensata evita che la sfera ruvida appaia troppo scura."
+  },
+  {
+    "term": "Look-up table del BRDF",
+    "definition": "Tabella precalcolata di valori del BRDF o del termine integrato, usata nei motori in tempo reale.",
+    "example": "La look-up table del BRDF viene letta nello shader per l'ambient specular."
+  },
+  {
+    "term": "Split-sum approximation",
+    "definition": "Approssimazione che separa l'integrale dell'illuminazione ambientale in due parti precalcolabili.",
+    "example": "La split-sum approximation consente riflessi IBL economici in tempo reale."
+  },
+  {
+    "term": "Image based lighting",
+    "definition": "Illuminazione basata su immagini, che usa una mappa ambientale come sorgente luminosa.",
+    "example": "L'IBL illumina il casco con una mappa di un cielo coperto."
+  },
+  {
+    "term": "Prefiltro della mappa ambientale",
+    "definition": "Mappa ambientale sfocata in più livelli secondo la ruvidità, usata per riflessi speculari rapidi.",
+    "example": "Il prefiltro genera cinque livelli di sfocatura per la cubemap."
+  },
+  {
+    "term": "Mappa di irradianza diffusa",
+    "definition": "Versione molto sfocata di una mappa ambientale, usata per l'illuminazione diffusa.",
+    "example": "La mappa di irradianza dà il colore ambientale alla statua."
+  },
+  {
+    "term": "Illuminazione area",
+    "definition": "Sorgente luminosa con superficie estesa, che produce ombre morbide e riflessi con forma.",
+    "example": "La luce area del softbox lascia un riflesso rettangolare sulla macchina."
+  },
+  {
+    "term": "Luce fotometrica",
+    "definition": "Sorgente definita da dati fotometrici reali, come lumen e distribuzione angolare.",
+    "example": "La luce fotometrica da 800 lumen illumina il tavolo."
+  },
+  {
+    "term": "Esposizione fisica",
+    "definition": "Insieme di valori di apertura, tempo e sensibilità che definisce la luminosità di un'immagine.",
+    "example": "Con esposizione fisica f/8, 1/125 e ISO 100 la scena all'aperto è bilanciata."
+  },
+  {
+    "term": "Formato PNG",
+    "definition": "Formato di immagine senza perdita con canale alpha, usato per texture di colore e maschere.",
+    "example": "La mappa del colore è salvata in PNG a 8 bit con alpha."
+  },
+  {
+    "term": "Formato JPEG",
+    "definition": "Formato con compressione con perdita, adatto a foto ma non a maschere o normal map.",
+    "example": "La texture di sfondo è salvata in JPEG al 90 per cento."
+  },
+  {
+    "term": "Formato TGA",
+    "definition": "Formato semplice senza perdita, molto diffuso nei flussi di lavoro di giochi per texture con alpha.",
+    "example": "Le texture del personaggio vengono esportate in TGA a 32 bit."
+  },
+  {
+    "term": "Formato EXR",
+    "definition": "Formato a virgola mobile con alta gamma dinamica, usato per render, displacement e dati lineari.",
+    "example": "La mappa di displacement a 32 bit è salvata in EXR."
+  },
+  {
+    "term": "Formato HDR RGBE",
+    "definition": "Formato che memorizza colore e un esponente comune, usato per mappe ambientali ad alta gamma dinamica.",
+    "example": "La mappa HDR del cielo è in formato RGBE a 4K."
+  },
+  {
+    "term": "Formato TIFF",
+    "definition": "Formato flessibile che supporta 8, 16 e 32 bit, spesso usato per stampa e displacement.",
+    "example": "La mappa di spostamento a 16 bit è consegnata in TIFF."
+  },
+  {
+    "term": "Formato DDS",
+    "definition": "Formato per texture GPU che può contenere mipmap e compressione BC.",
+    "example": "Il motore carica le texture in DDS già compresso."
+  },
+  {
+    "term": "Formato KTX2",
+    "definition": "Contenitore per texture GPU con supporto a compressione universale e mipmap.",
+    "example": "Le texture web sono salvate in KTX2 con Basis Universal."
+  },
+  {
+    "term": "Basis Universal",
+    "definition": "Formato di compressione che si traduce in diversi formati GPU a runtime, riducendo il peso dei file.",
+    "example": "Basis Universal comprime la texture a 200 KB e la trasforma in BC7 o ASTC."
+  },
+  {
+    "term": "ASTC",
+    "definition": "Formato di compressione per texture con dimensione di blocco regolabile, usato nei dispositivi mobili.",
+    "example": "La texture usa ASTC 6x6 per bilanciare qualità e peso."
+  },
+  {
+    "term": "ETC2",
+    "definition": "Formato di compressione per GPU mobili, incluso in OpenGL ES 3.0.",
+    "example": "Su Android la texture con alpha usa ETC2 RGBA."
+  },
+  {
+    "term": "PVRTC",
+    "definition": "Formato di compressione usato nelle GPU PowerVR dei dispositivi Apple più vecchi.",
+    "example": "Il gioco per iPhone antico usava texture PVRTC a 4 bit."
+  },
+  {
+    "term": "BC1",
+    "definition": "Formato di compressione di blocchi a 4 bit per pixel, adatto a colori senza alpha o con alpha a un bit.",
+    "example": "La texture del terreno usa BC1 per risparmiare memoria."
+  },
+  {
+    "term": "BC3",
+    "definition": "Formato di compressione con canale alpha separato, utile per trasparenze graduali.",
+    "example": "Le foglie usano BC3 per mantenere l'alpha morbida."
+  },
+  {
+    "term": "BC4",
+    "definition": "Formato di compressione a un solo canale, adatto a roughness, altezza e maschere.",
+    "example": "La mappa altezza è compressa in BC4 con 8 byte per blocco."
+  },
+  {
+    "term": "BC5",
+    "definition": "Formato di compressione a due canali, usato per le normal map con ricostruzione del terzo valore.",
+    "example": "La normal map usa BC5 e ricostruisce Z nello shader."
+  },
+  {
+    "term": "BC6H",
+    "definition": "Formato di compressione per texture ad alta gamma dinamica, usato per mappe ambientali.",
+    "example": "La mappa del cielo è in BC6H e occupa un quarto dello spazio."
+  },
+  {
+    "term": "BC7",
+    "definition": "Formato di compressione di alta qualità a 8 bit per pixel, per colori con o senza alpha.",
+    "example": "La texture del volto usa BC7 per ridurre l'effetto banding."
+  },
+  {
+    "term": "Artefatti di compressione",
+    "definition": "Difetti dovuti alla compressione, come blocchi visibili, sfumature e perdita di dettagli.",
+    "example": "Gli artefatti di compressione sono visibili nei gradienti dei cieli."
+  },
+  {
+    "term": "Ricostruzione della normale Z",
+    "definition": "Calcolo della terza componente della normale a partire da X e Y, usato con formati a due canali.",
+    "example": "Lo shader ricostruisce la normale Z con una radice quadrata."
+  },
+  {
+    "term": "Normal map a 16 bit",
+    "definition": "Normal map con precisione maggiore, che riduce le bande nelle superfici lisce.",
+    "example": "La normal map a 16 bit elimina le bande sulla carrozzeria."
+  },
+  {
+    "term": "Banding",
+    "definition": "Gradini visibili in un gradiente dovuti a precisione di colore insufficiente.",
+    "example": "Il banding è visibile nel cielo al tramonto a 8 bit."
+  },
+  {
+    "term": "Dithering",
+    "definition": "Aggiunta di un rumore minimo per rompere il banding e simulare più livelli.",
+    "example": "Il dithering elimina le bande nella vignettatura."
+  },
+  {
+    "term": "ACES",
+    "definition": "Sistema di gestione del colore standard per cinema e produzione, con spazi e trasformazioni definiti.",
+    "example": "Il progetto usa ACES per mantenere coerenza tra rendering e composizione."
+  },
+  {
+    "term": "Rec.709",
+    "definition": "Standard di colore per HD, con primari e gamma definiti, spesso usato per il video.",
+    "example": "Il render finale viene convertito in Rec.709 per la televisione."
+  },
+  {
+    "term": "Display P3",
+    "definition": "Spazio colore più ampio del sRGB, usato da molti schermi moderni.",
+    "example": "Le immagini per telefono sono esportate in Display P3."
+  },
+  {
+    "term": "AgX",
+    "definition": "Trasformazione di visualizzazione di Blender che gestisce meglio i colori saturi con gamma dinamica ampia.",
+    "example": "Con AgX la luce molto intensa non diventa un bianco innaturale."
+  },
+  {
+    "term": "Filmic",
+    "definition": "Trasformazione di visualizzazione per gamma dinamica ampia, con curva simile alla pellicola.",
+    "example": "La vista Filmic mostra dettagli nelle luci intense."
+  },
+  {
+    "term": "OpenColorIO",
+    "definition": "Libreria per la gestione del colore, usata da molti software per conversioni coerenti tra spazi.",
+    "example": "La pipeline usa OpenColorIO per mantenere i colori fra programmi."
+  },
+  {
+    "term": "LUT di colore",
+    "definition": "Tabella che trasforma i colori d'ingresso in colori d'uscita, usata per color grading.",
+    "example": "La LUT dà un tono caldo al film."
+  },
+  {
+    "term": "Tone mapping Reinhard",
+    "definition": "Operatore che comprime la gamma dinamica con una curva semplice che mappa le luci alte verso il bianco.",
+    "example": "Il tone mapping Reinhard evita che le luci siano bruciate."
+  },
+  {
+    "term": "Tone mapping ACES",
+    "definition": "Operatore con curva a S che dà contrasto e saturazione simili al cinema.",
+    "example": "Il tone mapping ACES mantiene dettagli sia nelle ombre sia nelle luci."
+  },
+  {
+    "term": "Tone mapping Hable",
+    "definition": "Operatore filmico usato in alcuni giochi, con curva che conserva i dettagli nelle ombre.",
+    "example": "Il tone mapping Hable fu usato in giochi ad alto budget."
+  },
+  {
+    "term": "Bilanciamento del bianco",
+    "definition": "Regolazione che rende neutro un colore di riferimento per compensare la luce.",
+    "example": "Il bilanciamento del bianco a 5600 K riporta neutro il cielo."
+  },
+  {
+    "term": "Esposizione automatica",
+    "definition": "Adattamento della luminosità dell'immagine in base alla scena, simulando l'occhio o la camera.",
+    "example": "L'esposizione automatica schiarisce l'immagine all'uscita dal tunnel."
+  },
+  {
+    "term": "Tiling UV",
+    "definition": "Ripetizione della texture attraverso la scala delle coordinate UV.",
+    "example": "Il tiling UV 4x4 ripete il mattone quattro volte per lato."
+  },
+  {
+    "term": "Offset UV",
+    "definition": "Spostamento della texture sulla superficie, regolato nei parametri del materiale.",
+    "example": "L'offset UV sposta il motivo di mezza unità."
+  },
+  {
+    "term": "Rotazione UV",
+    "definition": "Rotazione della texture attorno al centro, utile per variazioni e orientamenti.",
+    "example": "La rotazione UV di 90° orienta le venature in senso orizzontale."
+  },
+  {
+    "term": "Blend overlay",
+    "definition": "Modalità di miscela che scurisce le ombre e schiarisce le luci, con effetto di contrasto.",
+    "example": "Il blend overlay aggiunge la grana al colore base."
+  },
+  {
+    "term": "Blend multiply",
+    "definition": "Modalità che moltiplica i colori, scurendo il risultato; usata per ombre e sporco.",
+    "example": "Il multiply applica l'occlusione sul colore."
+  },
+  {
+    "term": "Blend soft light",
+    "definition": "Modalità di miscela morbida che schiarisce e scurisce con meno contrasto dell'overlay.",
+    "example": "La soft light aggiunge una leggera variazione di tono."
+  },
+  {
+    "term": "Height blending",
+    "definition": "Miscela di due materiali guidata da mappe di altezza, che fa emergere un materiale dalle fessure dell'altro.",
+    "example": "Con height blending la terra riempie gli spazi tra i ciottoli."
+  },
+  {
+    "term": "Texture bombing",
+    "definition": "Tecnica che sparge copie casuali di piccole texture per rompere la ripetizione.",
+    "example": "Il texture bombing rompe la ripetizione dell'erba."
+  },
+  {
+    "term": "Tiling stocastico",
+    "definition": "Metodo che combina blocchi casuali di texture per evitare ripetizioni visibili.",
+    "example": "Il tiling stocastico elimina la ripetizione sul terreno."
+  },
+  {
+    "term": "Wang tiles",
+    "definition": "Insieme di tessere con bordi compatibili, combinabili in modo casuale per coprire superfici senza ripetizione.",
+    "example": "Le Wang tiles generano una pavimentazione irregolare."
+  },
+  {
+    "term": "Blending di normali UDN",
+    "definition": "Metodo semplice per sommare due normal map, aggiungendo i valori X e Y.",
+    "example": "Il blending UDN aggiunge la normal map di dettaglio a quella base."
+  },
+  {
+    "term": "Blending di normali Whiteout",
+    "definition": "Metodo di combinazione di normali che conserva meglio la direzione, con somma e moltiplicazione di Z.",
+    "example": "Whiteout mantiene più nitido il dettaglio sul tessuto."
+  },
+  {
+    "term": "Blending di normali RNM",
+    "definition": "Metodo di miscela di normal map che ruota la normale di dettaglio sulla base, più accurato.",
+    "example": "RNM gestisce meglio le pendenze della normal map base."
+  },
+  {
+    "term": "Variazione macro",
+    "definition": "Texture a bassa frequenza che rompe l'uniformità del materiale su grandi aree.",
+    "example": "La variazione macro aggiunge macchie chiare e scure sul terreno."
+  },
+  {
+    "term": "Blend per distanza",
+    "definition": "Cambio graduale tra texture in base alla distanza dalla camera, per evitare ripetizioni e aliasing.",
+    "example": "Il blend per distanza sostituisce la normal map di dettaglio con una versione più sfocata."
+  },
+  {
+    "term": "Parallax occlusion mapping",
+    "definition": "Tecnica che simula la profondità con tracciamento di raggi sul campo di altezza, senza geometria aggiuntiva.",
+    "example": "Il parallax occlusion mapping dà profondità ai mattoni."
+  },
+  {
+    "term": "Relief mapping",
+    "definition": "Tecnica di mappatura in cui si segue un raggio nella heightmap per ottenere occlusioni e autoombreggiatura.",
+    "example": "Il relief mapping mostra le fessure tra le pietre."
+  },
+  {
+    "term": "Steep parallax mapping",
+    "definition": "Variante del parallax che suddivide il raggio in strati, riducendo gli errori.",
+    "example": "Con lo steep parallax i gradini del pavimento appaiono più credibili."
+  },
+  {
+    "term": "Bump offset",
+    "definition": "Parallax semplice che sposta le coordinate in base all'altezza e alla direzione di visione.",
+    "example": "Il bump offset dà profondità alla crepa con costo minimo."
+  },
+  {
+    "term": "Intensità normal map",
+    "definition": "Parametro che scala l'effetto della normal map, aumentando o diminuendo il rilievo.",
+    "example": "Con intensità 0,6 la normal map della pelle è meno marcata."
+  },
+  {
+    "term": "Inverti canale verde",
+    "definition": "Operazione che inverte il canale G della normal map per passare da OpenGL a DirectX.",
+    "example": "Si inverte il canale verde per importare nel motore."
+  },
+  {
+    "term": "Normal map in spazio oggetto",
+    "definition": "Normal map con direzioni relative all'oggetto e non alla superficie, non riutilizzabile su mesh deformate.",
+    "example": "La normal map in spazio oggetto è usata per un oggetto rigido."
+  },
+  {
+    "term": "Mappa di spostamento vettoriale",
+    "definition": "Mappa che memorizza uno spostamento tridimensionale per ogni punto, per forme complesse come orecchie.",
+    "example": "La mappa vettoriale genera le sporgenze della testa senza geometria."
+  },
+  {
+    "term": "Mappa di spessore",
+    "definition": "Mappa che indica lo spessore locale del materiale, usata per traslucenza e subsurface.",
+    "example": "La mappa di spessore dà più luce alle orecchie."
+  },
+  {
+    "term": "Mappa di trasmissione",
+    "definition": "Mappa che controlla quanta luce passa attraverso un materiale.",
+    "example": "La mappa di trasmissione rende il vetro smerigliato parzialmente trasparente."
+  },
+  {
+    "term": "Mappa di colore dello scattering",
+    "definition": "Mappa che definisce il colore della luce diffusa sotto la superficie, usata per la pelle.",
+    "example": "La mappa di scattering rende rosa le orecchie e giallo il palmo."
+  },
+  {
+    "term": "Mappa di tinta",
+    "definition": "Mappa che definisce zone da colorare in modo variabile con un colore scelto nel gioco.",
+    "example": "La mappa di tinta consente di cambiare il colore della giacca."
+  },
+  {
+    "term": "Maschera di personalizzazione",
+    "definition": "Mappa che separa le zone che il giocatore può ricolorare.",
+    "example": "La maschera di personalizzazione ha canali per primario, secondario e metallo."
+  },
+  {
+    "term": "Mappa di opacità a soglia",
+    "definition": "Mappa che definisce trasparenza e viene tagliata a una soglia per evitare ordinamenti.",
+    "example": "La mappa di soglia ritaglia le foglie senza bordi sfumati."
+  },
+  {
+    "term": "Maschera di materiale",
+    "definition": "Mappa che indica dove applicare ciascun materiale in uno shader a strati.",
+    "example": "La maschera di materiale separa legno, metallo e vernice."
+  },
+  {
+    "term": "Nodo Bevel",
+    "definition": "Nodo di Blender che altera le normali per simulare uno smusso arrotondato lungo gli spigoli senza modificare la geometria.",
+    "example": "Il nodo Bevel con raggio 2 mm fa riflettere la luce sui bordi del cubo."
+  },
+  {
+    "term": "Nodo Ambient Occlusion",
+    "definition": "Nodo di Blender che calcola l'occlusione ambientale per ogni punto della superficie, tracciando raggi.",
+    "example": "Il nodo Ambient Occlusion scurisce le fessure del muro e viene moltiplicato sul colore."
+  },
+  {
+    "term": "Nodo Wireframe",
+    "definition": "Nodo di Blender che restituisce una maschera dei bordi della mesh, usata per effetti di griglia.",
+    "example": "Il nodo Wireframe disegna i bordi luminosi dell'ologramma."
+  },
+  {
+    "term": "Nodo Object Info",
+    "definition": "Nodo di Blender che fornisce proprietà dell'oggetto, come posizione, colore casuale e indice.",
+    "example": "Object Info con Random assegna un tono diverso a ogni pietra."
+  },
+  {
+    "term": "Nodo Particle Info",
+    "definition": "Nodo di Blender che fornisce dati su ciascuna particella, come età, dimensione e velocità.",
+    "example": "Particle Info colora le scintille in base all'età."
+  },
+  {
+    "term": "Nodo Light Path",
+    "definition": "Nodo di Blender che indica il tipo di raggio, utile per effetti che dipendono dal percorso della luce.",
+    "example": "Light Path distingue camera ray da shadow ray per far sparire l'ombra."
+  },
+  {
+    "term": "Nodo Attribute",
+    "definition": "Nodo di Blender che legge un attributo della geometria o dell'oggetto, come colore di vertice o proprietà.",
+    "example": "Il nodo Attribute legge la maschera di usura salvata nei vertici."
+  },
+  {
+    "term": "Nodo Vertex Color",
+    "definition": "Nodo di Blender che restituisce il colore memorizzato nei vertici della mesh.",
+    "example": "Il nodo Vertex Color indica dove far crescere il muschio."
+  },
+  {
+    "term": "Nodo Tangent",
+    "definition": "Nodo di Blender che restituisce il vettore tangente per effetti anisotropi.",
+    "example": "Il nodo Tangent orienta le striature dell'alluminio spazzolato."
+  },
+  {
+    "term": "Texture Brick",
+    "definition": "Nodo di Blender che genera un motivo di mattoni con colori e malta modificabili.",
+    "example": "La Brick Texture crea un muro con 10 file di mattoni."
+  },
+  {
+    "term": "Texture Checker",
+    "definition": "Nodo di Blender che genera una scacchiera con due colori e scala regolabile.",
+    "example": "La Checker Texture diventa un pavimento in marmo bianco e nero."
+  },
+  {
+    "term": "Texture Gradient",
+    "definition": "Nodo di Blender che crea un gradiente lineare, quadratico, sferico o radiale.",
+    "example": "Il Gradient Texture crea un passaggio dal blu al bianco per il cielo."
+  },
+  {
+    "term": "Texture Magic",
+    "definition": "Nodo di Blender che genera motivi colorati e psichedelici con funzioni trigonometriche.",
+    "example": "La Magic Texture produce un disegno colorato per un tessuto fantasy."
+  },
+  {
+    "term": "Texture Wave",
+    "definition": "Nodo di Blender che produce onde o anelli con distorsione e rumore, utile per legno e marmo.",
+    "example": "La Wave Texture ad anelli simula le venature del tronco."
+  },
+  {
+    "term": "Texture Noise",
+    "definition": "Nodo di Blender che genera rumore frattale con scala, dettaglio e rugosità.",
+    "example": "La Noise Texture con dettaglio 8 simula il terreno ruvido."
+  },
+  {
+    "term": "Texture Voronoi",
+    "definition": "Nodo di Blender che genera celle di Voronoi, con parametri di distanza e randomizzazione.",
+    "example": "La Voronoi Texture a F1 crea le placche della pelle di un rettile."
+  },
+  {
+    "term": "Texture White Noise",
+    "definition": "Nodo di Blender che genera rumore bianco indipendente per ogni valore di ingresso.",
+    "example": "White Noise assegna un valore casuale diverso a ogni cella."
+  },
+  {
+    "term": "Texture Gabor",
+    "definition": "Nodo di Blender che genera rumore orientato, utile per fibre e superfici anisotrope.",
+    "example": "La Gabor Texture crea la grana direzionale del legno."
+  },
+  {
+    "term": "Texture Sky",
+    "definition": "Nodo di Blender che genera un cielo fisico con sole, atmosfera e nuvole.",
+    "example": "La Sky Texture imposta l'ora del giorno con l'elevazione del sole a 30°."
+  },
+  {
+    "term": "Texture Environment",
+    "definition": "Nodo di Blender che usa un'immagine come ambiente a 360°.",
+    "example": "La Environment Texture carica la mappa HDRI per illuminare la scena."
+  },
+  {
+    "term": "Texture IES",
+    "definition": "Nodo di Blender che usa un file IES per simulare la distribuzione luminosa di una lampada reale.",
+    "example": "La Texture IES riproduce il cono di una luce da soffitto."
+  },
+  {
+    "term": "Point Density",
+    "definition": "Nodo di Blender che crea una densità volumetrica da punti, per nuvole o fumo.",
+    "example": "Il Point Density trasforma le particelle in una nuvola volumetrica."
+  },
+  {
+    "term": "Nodo Blackbody",
+    "definition": "Nodo di Blender che converte una temperatura in colore del corpo nero.",
+    "example": "Il Blackbody a 2700 K produce il colore di una lampadina calda."
+  },
+  {
+    "term": "Nodo Wavelength",
+    "definition": "Nodo di Blender che converte una lunghezza d'onda in colore visibile.",
+    "example": "Il nodo Wavelength a 550 nm dà un verde."
+  },
+  {
+    "term": "Nodo Shader to RGB",
+    "definition": "Nodo di Blender che trasforma il risultato di uno shader in colore, utile per effetti non fotorealistici.",
+    "example": "Shader to RGB e Color Ramp creano una scala di toni per un cartoon."
+  },
+  {
+    "term": "Nodo RGB to BW",
+    "definition": "Nodo di Blender che converte un colore in scala di grigi.",
+    "example": "RGB to BW produce una maschera dall'immagine a colori."
+  },
+  {
+    "term": "Nodo Mapping",
+    "definition": "Nodo di Blender che trasforma coordinate con traslazione, rotazione e scala.",
+    "example": "Il Mapping scala di 3 la texture di rumore."
+  },
+  {
+    "term": "Nodo Vector Rotate",
+    "definition": "Nodo di Blender che ruota un vettore attorno a un asse, con angolo e centro.",
+    "example": "Vector Rotate ruota le venature di 45 gradi."
+  },
+  {
+    "term": "Nodo Vector Transform",
+    "definition": "Nodo di Blender che converte un vettore tra spazi, come mondo, oggetto e camera.",
+    "example": "Vector Transform porta la normale dallo spazio mondo a quello camera."
+  },
+  {
+    "term": "Principled Volume",
+    "definition": "Nodo di Blender che descrive un volume con densità, colore, emissione e anisotropia.",
+    "example": "Il Principled Volume rende la nebbia leggera della valle."
+  },
+  {
+    "term": "Volume Scatter",
+    "definition": "Nodo di Blender che diffonde la luce in un volume con anisotropia regolabile.",
+    "example": "Il Volume Scatter crea raggi di luce visibili nella stanza polverosa."
+  },
+  {
+    "term": "Volume Absorption",
+    "definition": "Nodo di Blender che assorbe la luce in un volume, colorandola secondo il colore scelto.",
+    "example": "Il Volume Absorption rende l'acqua più scura con la profondità."
+  },
+  {
+    "term": "Principled Hair BSDF",
+    "definition": "Shader di Blender per peli e capelli, con modelli Chiang e Huang e controlli di melanina e tinta.",
+    "example": "Il Principled Hair BSDF con melanina 0,8 dà capelli scuri."
+  },
+  {
+    "term": "Toon BSDF",
+    "definition": "Shader di Blender non fotorealistico con transizioni nette tra ombra e luce.",
+    "example": "Il Toon BSDF applica un'ombreggiatura a gradini sul personaggio."
+  },
+  {
+    "term": "Sheen BSDF",
+    "definition": "Shader di Blender per riflessioni leggere sui bordi, come tessuti.",
+    "example": "Il Sheen BSDF aggiunge velluto alla poltrona."
+  },
+  {
+    "term": "Translucent BSDF",
+    "definition": "Shader di Blender che trasmette la luce attraverso una superficie sottile con diffusione.",
+    "example": "Il Translucent BSDF fa trasparire la luce attraverso la foglia."
+  },
+  {
+    "term": "Refraction BSDF",
+    "definition": "Shader di Blender che piega la luce senza riflessione, per vetro e liquidi.",
+    "example": "Il Refraction BSDF con IOR 1,45 rifrange la scena dietro il bicchiere."
+  },
+  {
+    "term": "Glass BSDF",
+    "definition": "Shader di Blender che combina riflessione e rifrazione per il vetro.",
+    "example": "Il Glass BSDF con roughness 0,05 simula vetro leggermente satinato."
+  },
+  {
+    "term": "Glossy BSDF",
+    "definition": "Shader di Blender per riflessioni speculari non metalliche o metalliche.",
+    "example": "Il Glossy BSDF con colore bianco crea uno specchio."
+  },
+  {
+    "term": "Holdout",
+    "definition": "Shader di Blender che rende trasparente un oggetto nel render finale, mascherando ciò che è dietro.",
+    "example": "Holdout ritaglia l'oggetto dall'immagine per la composizione."
+  },
+  {
+    "term": "Nodo Mix Color",
+    "definition": "Nodo di Blender che miscela due colori con modalità come Multiply, Overlay e Screen.",
+    "example": "Il Mix Color in Multiply scurisce il colore base con la mappa AO."
+  },
+  {
+    "term": "AOV Output",
+    "definition": "Nodo di Blender che esporta un valore o colore del materiale come passaggio di render personalizzato.",
+    "example": "L'AOV Output salva la maschera della ruggine per il compositing."
+  },
+  {
+    "term": "Unreal Material Editor",
+    "definition": "Editor a nodi di Unreal Engine per creare materiali con espressioni collegate agli input del materiale.",
+    "example": "Nel Material Editor si collegano texture e parametri al Base Color."
+  },
+  {
+    "term": "Texture Sample",
+    "definition": "Nodo di Unreal che legge una texture alle coordinate UV indicate.",
+    "example": "Il Texture Sample legge la mappa del colore."
+  },
+  {
+    "term": "Panner",
+    "definition": "Nodo di Unreal che fa scorrere le coordinate UV nel tempo, per animare texture.",
+    "example": "Il Panner fa scorrere l'acqua con velocità 0,1 su U."
+  },
+  {
+    "term": "Rotator",
+    "definition": "Nodo di Unreal che ruota le coordinate UV attorno a un punto.",
+    "example": "Il Rotator fa girare la texture della ventola."
+  },
+  {
+    "term": "Lerp",
+    "definition": "Nodo che interpola linearmente tra due valori in base a un fattore.",
+    "example": "Il Lerp mescola erba e roccia secondo la maschera."
+  },
+  {
+    "term": "Parametro scalare",
+    "definition": "Valore numerico esposto da un materiale e modificabile nelle istanze.",
+    "example": "Il parametro scalare Rugosità va da 0 a 1."
+  },
+  {
+    "term": "Parametro vettoriale",
+    "definition": "Valore con più componenti, come un colore, esposto per le istanze del materiale.",
+    "example": "Il parametro vettoriale Colore Base cambia la tinta della giacca."
+  },
+  {
+    "term": "Parametro texture",
+    "definition": "Texture esposta da un materiale per essere sostituita nelle istanze.",
+    "example": "Il parametro texture Normal consente di cambiare il rilievo."
+  },
+  {
+    "term": "Static Switch Parameter",
+    "definition": "Parametro di Unreal che sceglie una parte del grafo a tempo di compilazione, creando permutazioni.",
+    "example": "Lo Static Switch attiva il ramo con dettaglio extra."
+  },
+  {
+    "term": "Material Function",
+    "definition": "Gruppo di nodi riutilizzabile in più materiali di Unreal.",
+    "example": "La Material Function Blend Normale è usata da dieci materiali."
+  },
+  {
+    "term": "Material Parameter Collection",
+    "definition": "Insieme di parametri globali di Unreal che possono essere modificati da gameplay e usati da più materiali.",
+    "example": "La collezione di parametri controlla il vento in tutti i materiali."
+  },
+  {
+    "term": "Custom node HLSL",
+    "definition": "Nodo di Unreal che permette di scrivere codice HLSL dentro il materiale.",
+    "example": "Il nodo Custom calcola un rumore con una funzione HLSL."
+  },
+  {
+    "term": "World Position Offset",
+    "definition": "Input di Unreal che sposta i vertici dell'oggetto nello spazio mondo, per animazioni di vento o onde.",
+    "example": "Il World Position Offset fa ondeggiare l'erba."
+  },
+  {
+    "term": "Pixel Depth Offset",
+    "definition": "Input di Unreal che modifica la profondità del pixel, usato per fondere decal o foglie con la geometria.",
+    "example": "Il Pixel Depth Offset elimina la linea netta dove la roccia entra nel terreno."
+  },
+  {
+    "term": "Depth Fade",
+    "definition": "Nodo di Unreal che rende un materiale traslucido più trasparente vicino a un'altra superficie.",
+    "example": "Il Depth Fade ammorbidisce la linea dove l'acqua incontra la riva."
+  },
+  {
+    "term": "Scene Depth",
+    "definition": "Nodo di Unreal che legge la profondità della scena dietro la superficie.",
+    "example": "Scene Depth permette di disegnare una schiuma lungo le intersezioni."
+  },
+  {
+    "term": "Scene Color",
+    "definition": "Nodo di Unreal che legge il colore della scena già disegnata dietro un materiale traslucido.",
+    "example": "Scene Color distorce lo sfondo per un effetto di rifrazione."
+  },
+  {
+    "term": "Material Attributes",
+    "definition": "Nodo di Unreal che trasporta tutti gli attributi di un materiale come un unico pacchetto, facilitando gli strati.",
+    "example": "Material Attributes combina due strati di materiale."
+  },
+  {
+    "term": "Blend mode Masked",
+    "definition": "Modalità di Unreal che rende i pixel completamente opachi o completamente scartati secondo una soglia.",
+    "example": "La rete metallica usa il blend mode Masked."
+  },
+  {
+    "term": "Blend mode Translucent",
+    "definition": "Modalità di Unreal con trasparenza graduale, ordinata in profondità.",
+    "example": "Il vetro usa il blend mode Translucent con opacità 0,2."
+  },
+  {
+    "term": "Blend mode Additive",
+    "definition": "Modalità di Unreal che somma il colore del materiale allo sfondo, usata per luci ed effetti.",
+    "example": "Il bagliore del fuoco usa Additive."
+  },
+  {
+    "term": "Shading model Subsurface",
+    "definition": "Modello di ombreggiatura di Unreal per materiali che diffondono la luce, come cera o pelle.",
+    "example": "La candela usa il modello Subsurface con colore giallo."
+  },
+  {
+    "term": "Shading model Clear Coat",
+    "definition": "Modello di ombreggiatura di Unreal con una seconda riflessione trasparente, come nelle vernici auto.",
+    "example": "La carrozzeria usa Clear Coat per un riflesso extra."
+  },
+  {
+    "term": "Shading model Two Sided Foliage",
+    "definition": "Modello di Unreal che fa passare la luce attraverso le foglie.",
+    "example": "Il fogliame usa Two Sided Foliage per illuminarsi controluce."
+  },
+  {
+    "term": "Shading model Single Layer Water",
+    "definition": "Modello di Unreal per superfici d'acqua con assorbimento, rifrazione e riflessi.",
+    "example": "Il lago usa Single Layer Water con assorbimento verde."
+  },
+  {
+    "term": "Shading model Eye",
+    "definition": "Modello di Unreal per l'occhio, con cornea, iride e sclera.",
+    "example": "Il modello Eye gestisce la rifrazione della cornea."
+  },
+  {
+    "term": "Layered Material",
+    "definition": "Sistema di Unreal per creare materiali modulari composti da strati con maschere e parametri.",
+    "example": "Il materiale a strati combina metallo, vernice e polvere."
+  },
+  {
+    "term": "Runtime Virtual Texture",
+    "definition": "Texture virtuale di Unreal generata a runtime per fondere terreni e oggetti con colori e normali.",
+    "example": "La Runtime Virtual Texture fa assumere ai massi il colore del terreno."
+  },
+  {
+    "term": "Substrate",
+    "definition": "Sistema di materiali di Unreal che permette di combinare strati fisici in modo modulare e fisicamente coerente.",
+    "example": "Con Substrate si descrive una vernice sopra un metallo con un velo di polvere."
+  },
+  {
+    "term": "Shader Graph",
+    "definition": "Editor a nodi di Unity per creare shader senza scrivere codice.",
+    "example": "Nello Shader Graph si crea un effetto di dissolvenza con soglia e rumore."
+  },
+  {
+    "term": "Blackboard",
+    "definition": "Pannello di Shader Graph che elenca proprietà, parole chiave e categorie.",
+    "example": "Nel Blackboard si aggiungono le proprietà Colore e Smoothness."
+  },
+  {
+    "term": "Sub Graph",
+    "definition": "Gruppo di nodi di Shader Graph riutilizzabile in più grafi.",
+    "example": "Il Sub Graph Triplanar è usato da tre materiali."
+  },
+  {
+    "term": "Master Stack",
+    "definition": "Insieme di blocchi di output di un grafo Shader Graph, come Base Color, Normal e Smoothness.",
+    "example": "Il Master Stack collega il colore al Base Color."
+  },
+  {
+    "term": "Custom Function node",
+    "definition": "Nodo di Shader Graph che permette di inserire codice HLSL personalizzato.",
+    "example": "Il Custom Function node applica un filtro di blur al campione."
+  },
+  {
+    "term": "Fresnel Effect node",
+    "definition": "Nodo di Shader Graph che calcola l'effetto di Fresnel con potenza regolabile.",
+    "example": "Il Fresnel Effect crea un alone sul bordo dell'ologramma."
+  },
+  {
+    "term": "Keyword di shader",
+    "definition": "Parametro booleano o enumerato che attiva o disattiva varianti dello shader.",
+    "example": "La keyword USE_RIM attiva l'effetto di bordo luminoso."
+  },
+  {
+    "term": "Tile Sampler",
+    "definition": "Nodo di Substance Designer che distribuisce copie di un pattern secondo parametri come numero, offset e casualità.",
+    "example": "Il Tile Sampler genera un muro di pietre irregolari."
+  },
+  {
+    "term": "Shape Splatter",
+    "definition": "Nodo di Substance Designer che sparge istanze di una forma con trasformazioni casuali.",
+    "example": "Lo Shape Splatter disperde sassolini sulla ghiaia."
+  },
+  {
+    "term": "FX-Map",
+    "definition": "Nodo di Substance Designer che compone pattern con quadranti ricorsivi e regole di sovrapposizione.",
+    "example": "L'FX-Map crea una pavimentazione a spina di pesce."
+  },
+  {
+    "term": "Gradient Map",
+    "definition": "Nodo di Substance Designer che colora un'immagine in scala di grigi con un gradiente.",
+    "example": "Il Gradient Map trasforma l'altezza in un colore da marrone a ocra."
+  },
+  {
+    "term": "Histogram Scan",
+    "definition": "Nodo di Substance Designer che isola un intervallo di valori di un'immagine, creando una maschera.",
+    "example": "Histogram Scan estrae i picchi più alti come maschera di usura."
+  },
+  {
+    "term": "Directional Warp",
+    "definition": "Nodo di Substance Designer che deforma un'immagine in una direzione guidata da un'altra immagine.",
+    "example": "Directional Warp trascina il pattern lungo la direzione della vena."
+  },
+  {
+    "term": "Slope Blur",
+    "definition": "Nodo di Substance Designer che sfoca lungo la pendenza di una mappa, per ottenere erosioni e striature.",
+    "example": "Slope Blur crea striature di sporco sotto le sporgenze."
+  },
+  {
+    "term": "Flood Fill",
+    "definition": "Nodo di Substance Designer che identifica le isole di una maschera e le colora o le numera.",
+    "example": "Flood Fill assegna un valore casuale a ogni mattone."
+  },
+  {
+    "term": "Pixel Processor",
+    "definition": "Nodo di Substance Designer che permette di eseguire una funzione su ogni pixel con grafo di funzioni.",
+    "example": "Il Pixel Processor calcola un filtro personalizzato."
+  },
+  {
+    "term": "Function Graph",
+    "definition": "Grafo di Substance Designer che calcola valori da usare come parametri di altri nodi.",
+    "example": "Il Function Graph imposta l'angolo di ogni mattone."
+  },
+  {
+    "term": "HBAO",
+    "definition": "Nodo di Substance Designer che calcola l'occlusione ambientale da una mappa altezza.",
+    "example": "HBAO scurisce le fessure tra le piastrelle."
+  },
+  {
+    "term": "Edge Detect",
+    "definition": "Nodo di Substance Designer che isola i bordi di un'immagine, utile per usura e smussi.",
+    "example": "Edge Detect produce la maschera dei bordi scheggiati."
+  },
+  {
+    "term": "Material Blend",
+    "definition": "Nodo di Substance Designer che miscela due materiali completi con maschera e altezza.",
+    "example": "Material Blend unisce pietra e muschio."
+  },
+  {
+    "term": "Smart material",
+    "definition": "Materiale di Substance Painter che combina livelli, maschere e generatori e si adatta alle mappe baked della mesh.",
+    "example": "Lo smart material Acciaio Graffiato applica usura sui bordi e polvere nelle cavità."
+  },
+  {
+    "term": "Smart mask",
+    "definition": "Maschera di Substance Painter che usa le mappe baked per produrre automaticamente usura, sporco o accumulo.",
+    "example": "La smart mask Edge Wear isola gli spigoli per far emergere il metallo."
+  },
+  {
+    "term": "Generatore",
+    "definition": "Effetto di Substance Painter che crea una maschera procedurale basata su curvatura, occlusione o posizione.",
+    "example": "Il generatore Dirt riempie le cavità con sporcizia."
+  },
+  {
+    "term": "Fill layer",
+    "definition": "Livello di Substance Painter che riempie l'intera superficie con colore o texture, con maschera opzionale.",
+    "example": "Il fill layer di ruggine copre il serbatoio con maschera di usura."
+  },
+  {
+    "term": "Paint layer",
+    "definition": "Livello di Substance Painter dove si dipinge a mano su uno o più canali.",
+    "example": "Nel paint layer si aggiunge un graffio sul bordo."
+  },
+  {
+    "term": "Effetto filtro",
+    "definition": "Effetto di Substance Painter applicato a un livello o a una maschera per modificare dettagli e valori.",
+    "example": "Il filtro Blur Slope sfuma lo sporco verso il basso."
+  },
+  {
+    "term": "Anchor point",
+    "definition": "Punto di ancoraggio di Substance Painter che salva il risultato di un canale per riutilizzarlo in altri livelli.",
+    "example": "L'anchor point su roughness permette di riusare la rugosità in un'altra maschera."
+  },
+  {
+    "term": "Livello di cartella",
+    "definition": "Gruppo di livelli di Substance Painter con maschera e proprietà condivise.",
+    "example": "La cartella Ruggine contiene colore, rugosità e altezza."
+  },
+  {
+    "term": "Canale di altezza",
+    "definition": "Canale di Substance Painter che definisce il rilievo, convertito in normal map e usato per fondere livelli.",
+    "example": "Il canale altezza dà rilievo ai chiodi."
+  },
+  {
+    "term": "Mappa baked in Substance",
+    "definition": "Mappa generata da una mesh high poly, come normali, AO e curvatura, usata dai generatori.",
+    "example": "La mappa di curvatura baked guida l'usura sugli spigoli."
+  },
+  {
+    "term": "Pennello con proiezione",
+    "definition": "Pennello di Substance Painter che proietta una texture o un alpha sulla mesh.",
+    "example": "Il pennello con proiezione applica una grana di pelle."
+  },
+  {
+    "term": "Particle brush",
+    "definition": "Pennello di Substance Painter che spruzza particelle con fisica, come polvere o graffi.",
+    "example": "Il particle brush lascia sporcizia sulle pieghe."
+  },
+  {
+    "term": "Clone tool",
+    "definition": "Strumento che duplica una zona di pittura in un'altra con offset.",
+    "example": "Il clone tool copia un graffio sul lato opposto."
+  },
+  {
+    "term": "Texture set",
+    "definition": "Insieme di mappe associate a un materiale di Substance Painter, con risoluzione indipendente.",
+    "example": "Il personaggio ha tre texture set: corpo, testa e armatura."
+  },
+  {
+    "term": "Risoluzione per texture set",
+    "definition": "Impostazione che assegna una risoluzione diversa a ciascun texture set.",
+    "example": "Il corpo usa 4K, l'arma 2K e gli accessori 1K."
+  },
+  {
+    "term": "Shader di anteprima",
+    "definition": "Shader utilizzato per visualizzare il materiale nel viewport, come PBR Metal Rough.",
+    "example": "Lo shader PBR Metal Rough mostra il materiale con riflesso ambientale."
+  },
+  {
+    "term": "Preset di esportazione",
+    "definition": "Configurazione che stabilisce quali mappe, formati e canali vengono esportati per un motore.",
+    "example": "Il preset Unreal Engine esporta la mappa ORM e la normale DirectX."
+  },
+  {
+    "term": "Template di esportazione",
+    "definition": "Schema di nomi e canali per assegnare le mappe esportate ai materiali del motore.",
+    "example": "Il template usa il suffisso _BaseColor e _Normal."
+  },
+  {
+    "term": "Substance Alchemist",
+    "definition": "Software per creare materiali da foto con delighting, tiling e generazione di mappe.",
+    "example": "Alchemist trasforma la foto di un muro in un materiale PBR."
+  },
+  {
+    "term": "Substance Sampler",
+    "definition": "Strumento per generare materiali da foto e immagini, con AI e controlli procedurali.",
+    "example": "Sampler produce un materiale PBR da una fotografia dell'asfalto."
+  },
+  {
+    "term": "Substance Source",
+    "definition": "Libreria di materiali procedurali di Adobe che si possono modificare con parametri.",
+    "example": "Un materiale di Source viene regolato in colore e usura."
+  },
+  {
+    "term": "SBSAR",
+    "definition": "Formato di Substance che contiene un materiale procedurale con parametri esposti.",
+    "example": "Il file SBSAR espone i parametri di usura e colore."
+  },
+  {
+    "term": "Quixel Megascans",
+    "definition": "Libreria di scansioni di materiali e oggetti reali, con texture ad alta qualità.",
+    "example": "Il suolo roccioso viene preso da Megascans."
+  },
+  {
+    "term": "Quixel Mixer",
+    "definition": "Strumento per mescolare materiali e scansioni, e dipingere o scolpire texture.",
+    "example": "Mixer unisce roccia e muschio con maschere di altezza."
+  },
+  {
+    "term": "Poly Haven",
+    "definition": "Archivio gratuito di materiali, modelli e HDRI con licenza liberamente utilizzabile.",
+    "example": "L'HDRI per l'illuminazione viene da Poly Haven."
+  },
+  {
+    "term": "ambientCG",
+    "definition": "Libreria di texture PBR gratuite con diverse risoluzioni e mappe.",
+    "example": "Il materiale Asphalt 12 è preso da ambientCG."
+  },
+  {
+    "term": "Scansione materiali con stereo fotometrico",
+    "definition": "Tecnica che ricava normali e riflettanza di un materiale fotografandolo con luci da direzioni diverse.",
+    "example": "La stereo fotometrica ricostruisce le pieghe del cuoio."
+  },
+  {
+    "term": "Gray card",
+    "definition": "Cartoncino grigio medio usato per bilanciare l'esposizione e il colore nelle foto di riferimento.",
+    "example": "La gray card nell'immagine permette di calibrare il bianco."
+  },
+  {
+    "term": "Color checker",
+    "definition": "Tabella di colori campione usata per calibrare le fotografie di texture.",
+    "example": "Il color checker ha 24 patch di riferimento."
+  },
+  {
+    "term": "Cross polarization",
+    "definition": "Tecnica che usa filtri polarizzatori incrociati per eliminare i riflessi dalle foto di materiali.",
+    "example": "Con la cross polarization si ottiene un albedo senza riflessi."
+  },
+  {
+    "term": "Valori di riferimento PBR",
+    "definition": "Intervalli fisicamente plausibili di albedo e riflettanza, per evitare materiali irreali.",
+    "example": "Nei valori di riferimento la neve ha albedo di circa 0,9."
+  },
+  {
+    "term": "Istanza di materiale",
+    "definition": "Variante di un materiale master con parametri diversi, senza ricompilare lo shader.",
+    "example": "L'istanza Rosso modifica solo colore e rugosità."
+  },
+  {
+    "term": "Texture hand-painted",
+    "definition": "Texture dipinta a mano con pennelli e colori diretti, senza processi fotografici.",
+    "example": "Il villaggio ha texture hand-painted con ombre dipinte."
+  },
+  {
+    "term": "Texture fotografica",
+    "definition": "Texture ricavata da fotografie, con dettaglio realistico ma da ripulire da luce e riflessi.",
+    "example": "La texture fotografica del muro viene trattata con delighting."
+  },
+  {
+    "term": "Pixel art texture",
+    "definition": "Texture a bassa risoluzione con pixel visibili, usata per stile retrò.",
+    "example": "Le pixel art texture sono 16x16 con filtro nearest."
+  },
+  {
+    "term": "Filtro nearest",
+    "definition": "Campionamento che prende il pixel più vicino senza interpolazione, mantenendo bordi netti.",
+    "example": "Il filtro nearest mantiene nitidi i pixel della texture."
+  },
+  {
+    "term": "Filtro bilineare",
+    "definition": "Campionamento che interpola linearmente tra quattro pixel vicini.",
+    "example": "Il filtro bilineare ammorbidisce la texture ingrandita."
+  },
+  {
+    "term": "Filtro trilineare",
+    "definition": "Campionamento che interpola anche tra due livelli di mipmap, evitando transizioni visibili.",
+    "example": "Il filtro trilineare rende graduale il passaggio tra mip."
+  },
+  {
+    "term": "Texture clamp",
+    "definition": "Modalità che estende il valore del bordo oltre l'intervallo 0-1.",
+    "example": "Il clamp evita che la luce di una decal si ripeta."
+  },
+  {
+    "term": "Texture mirror",
+    "definition": "Modalità che riflette la texture a ogni ripetizione, eliminando le giunture ai bordi.",
+    "example": "Con mirror il tessuto si ripete senza cucitura visibile."
+  },
+  {
+    "term": "Texture border",
+    "definition": "Modalità che usa un colore costante fuori dall'intervallo 0-1.",
+    "example": "Il border nero evita che la lightmap sbavi."
+  },
+  {
+    "term": "Texture 3D",
+    "definition": "Texture a tre dimensioni, usata per volumi, nuvole o LUT.",
+    "example": "La texture 3D contiene la densità della nuvola."
+  },
+  {
+    "term": "Texture cubica",
+    "definition": "Texture composta da sei facce che rappresenta l'ambiente nelle direzioni principali.",
+    "example": "La cubemap del cielo è usata per i riflessi."
+  },
+  {
+    "term": "Texture array cubemap",
+    "definition": "Insieme di più cubemap in un'unica risorsa, per sonde multiple.",
+    "example": "Il texture array di cubemap contiene le sonde di riflessione della città."
+  },
+  {
+    "term": "Texture render target",
+    "definition": "Texture in cui la GPU disegna l'immagine, usata per specchi, schermi e post-effetti.",
+    "example": "Il render target mostra la camera di sicurezza sul monitor."
+  },
+  {
+    "term": "Specchio planare",
+    "definition": "Riflessione calcolata renderizzando la scena da un punto speculare rispetto a un piano.",
+    "example": "Lo specchio planare del bagno riflette l'intera stanza."
+  },
+  {
+    "term": "Texture di rumore blu",
+    "definition": "Texture con distribuzione uniforme di rumore a banda alta, usata per campionare e dithering.",
+    "example": "Il rumore blu riduce l'aliasing delle ombre morbide."
+  },
+  {
+    "term": "Atlante di sprite con alpha",
+    "definition": "Texture che raccoglie sprite con trasparenza, per particelle e UI.",
+    "example": "L'atlante di fumo contiene sedici sprite."
+  },
+  {
+    "term": "Flipbook",
+    "definition": "Sequenza di immagini in una griglia riprodotta nel tempo da uno shader per simulare animazioni.",
+    "example": "Il flipbook di fuoco passa tra 64 fotogrammi."
+  },
+  {
+    "term": "Texture di movimento vettoriale",
+    "definition": "Mappa che indica la direzione del movimento per interpolare fra fotogrammi di un flipbook.",
+    "example": "I vettori di movimento ammorbidiscono la transizione del fumo."
+  },
+  {
+    "term": "Mappa di flusso animata",
+    "definition": "Mappa di direzioni che sposta le coordinate di una texture nel tempo, usata per acqua o lava.",
+    "example": "La mappa di flusso guida la corrente del fiume."
+  },
+  {
+    "term": "Vertex shader",
+    "definition": "Programma eseguito per ogni vertice che calcola posizione sullo schermo e dati da passare alle fasi successive.",
+    "example": "Il vertex shader sposta i vertici dell'erba con una funzione seno."
+  },
+  {
+    "term": "Fragment shader",
+    "definition": "Programma eseguito per ogni frammento che determina il colore finale del pixel.",
+    "example": "Il fragment shader legge la texture e applica l'illuminazione."
+  },
+  {
+    "term": "Pixel shader",
+    "definition": "Nome usato in DirectX per il fragment shader, che calcola il colore di ciascun pixel.",
+    "example": "Il pixel shader dell'acqua mescola riflessi e trasparenza."
+  },
+  {
+    "term": "Geometry shader",
+    "definition": "Stadio opzionale che elabora primitive intere e può generare altra geometria.",
+    "example": "Il geometry shader trasforma ogni punto in un quad per le particelle."
+  },
+  {
+    "term": "Tessellation shader",
+    "definition": "Stadio che suddivide patch in triangoli più piccoli, per aumentare il dettaglio.",
+    "example": "La tessellation suddivide il terreno vicino alla camera."
+  },
+  {
+    "term": "Compute shader",
+    "definition": "Programma per calcoli generici sulla GPU, non legato direttamente al disegno.",
+    "example": "Il compute shader aggiorna la posizione di un milione di particelle."
+  },
+  {
+    "term": "Mesh shader programmabile",
+    "definition": "Stadio programmabile che lavora su gruppi di vertici e primitive, sostituendo la pipeline tradizionale.",
+    "example": "Il mesh shader seleziona i meshlet visibili prima del rasterizzatore."
+  },
+  {
+    "term": "Uniform",
+    "definition": "Variabile costante in una fase di disegno, uguale per tutti i vertici e i pixel.",
+    "example": "L'uniform u_time fa animare l'onda."
+  },
+  {
+    "term": "Varying",
+    "definition": "Valore passato dal vertex shader al fragment shader, interpolato tra i vertici.",
+    "example": "Il varying v_uv trasporta le coordinate texture al pixel shader."
+  },
+  {
+    "term": "Attributo di vertice shader",
+    "definition": "Dato associato a ogni vertice, come posizione, normale e UV, letto dal vertex shader.",
+    "example": "L'attributo a_position viene letto dal buffer dei vertici."
+  },
+  {
+    "term": "Sampler",
+    "definition": "Oggetto che definisce come leggere una texture, con filtro e modalità di ripetizione.",
+    "example": "Il sampler trilineare con ripetizione legge la texture del muro."
+  },
+  {
+    "term": "Interpolatore",
+    "definition": "Dato calcolato tra due stadi, interpolato sulla superficie del triangolo.",
+    "example": "Gli interpolatori trasportano normale e UV al fragment shader."
+  },
+  {
+    "term": "Derivate dello schermo",
+    "definition": "Variazioni di un valore tra pixel vicini, calcolate con funzioni come ddx e ddy.",
+    "example": "Le derivate dello schermo servono a ricavare la normale da una height map."
+  },
+  {
+    "term": "fwidth",
+    "definition": "Funzione che somma i valori assoluti delle derivate in x e y, usata per antialiasing nei bordi.",
+    "example": "Con fwidth i bordi dei glifi risultano morbidi."
+  },
+  {
+    "term": "Discard",
+    "definition": "Istruzione che scarta il pixel corrente, senza scriverlo nel buffer.",
+    "example": "Il discard elimina i pixel con alpha sotto 0,5."
+  },
+  {
+    "term": "Step",
+    "definition": "Funzione che restituisce 0 o 1 a seconda che un valore superi una soglia.",
+    "example": "Step(0.5, x) crea un bordo netto."
+  },
+  {
+    "term": "Smoothstep",
+    "definition": "Funzione che interpola con curva a S tra due soglie, ammorbidendo le transizioni.",
+    "example": "Smoothstep addolcisce il bordo della maschera."
+  },
+  {
+    "term": "Mix e Lerp",
+    "definition": "Funzioni che interpolano linearmente tra due valori in base a un fattore.",
+    "example": "Mix(a, b, 0.3) dà il 30 per cento di b."
+  },
+  {
+    "term": "Saturate",
+    "definition": "Funzione che limita un valore tra 0 e 1.",
+    "example": "Saturate impedisce al colore di superare il bianco."
+  },
+  {
+    "term": "Frac",
+    "definition": "Funzione che restituisce la parte frazionaria di un numero, usata per ripetere pattern.",
+    "example": "Frac(uv * 4) ripete la texture quattro volte."
+  },
+  {
+    "term": "Floor e ceil",
+    "definition": "Funzioni che arrotondano rispettivamente verso il basso e verso l'alto, usate per creare griglie.",
+    "example": "Floor(uv * 8) crea celle quadrate di una griglia."
+  },
+  {
+    "term": "Reflect",
+    "definition": "Funzione che calcola il vettore riflesso rispetto a una normale.",
+    "example": "Reflect(-V, N) restituisce la direzione per leggere la cubemap."
+  },
+  {
+    "term": "Refract",
+    "definition": "Funzione che calcola il vettore rifratto in base a normale e rapporto di indici.",
+    "example": "Refract(V, N, 0.66) piega il raggio nel vetro."
+  },
+  {
+    "term": "Matrice TBN",
+    "definition": "Matrice che trasforma vettori dallo spazio tangente a quello mondo, formata da tangente, bitangente e normale.",
+    "example": "Il fragment shader costruisce la matrice TBN per applicare la normal map."
+  },
+  {
+    "term": "SampleLevel",
+    "definition": "Funzione che campiona una texture a un livello di mipmap esplicito.",
+    "example": "SampleLevel viene usata nel vertex shader per leggere l'altezza."
+  },
+  {
+    "term": "SampleGrad",
+    "definition": "Funzione che campiona una texture con derivate fornite dal programmatore.",
+    "example": "SampleGrad evita errori di mip nei rami condizionali."
+  },
+  {
+    "term": "Branching dinamico",
+    "definition": "Uso di condizioni nello shader, che può far divergere i thread di un gruppo e rallentare l'esecuzione.",
+    "example": "Il branching dinamico costa meno quando tutti i pixel prendono lo stesso ramo."
+  },
+  {
+    "term": "Divergenza dei thread",
+    "definition": "Situazione in cui thread di uno stesso gruppo seguono percorsi diversi, riducendo l'efficienza della GPU.",
+    "example": "La divergenza dei thread rallenta lo shader del bordo."
+  },
+  {
+    "term": "Early-Z",
+    "definition": "Ottimizzazione che scarta i pixel nascosti prima di eseguire il fragment shader.",
+    "example": "Con early-Z attivo gli oggetti coperti non eseguono lo shader costoso."
+  },
+  {
+    "term": "Depth prepass",
+    "definition": "Passaggio che disegna solo la profondità prima del colore, per ridurre l'overdraw.",
+    "example": "La depth prepass elimina il costo dello shading sui pixel nascosti."
+  },
+  {
+    "term": "Constant buffer",
+    "definition": "Blocco di memoria che contiene costanti inviate alla GPU, come matrici e parametri del materiale.",
+    "example": "Il constant buffer contiene la matrice mondo e il colore base."
+  },
+  {
+    "term": "Structured buffer",
+    "definition": "Buffer di dati strutturati leggibile dagli shader, usato per istanze e dati personalizzati.",
+    "example": "Il structured buffer contiene le trasformazioni delle istanze."
+  },
+  {
+    "term": "Gruppo di thread",
+    "definition": "Insieme di thread che condividono memoria e si eseguono insieme in un compute shader.",
+    "example": "Il gruppo di thread 8x8 elabora un blocco dell'immagine."
+  },
+  {
+    "term": "Memoria condivisa di gruppo",
+    "definition": "Memoria veloce accessibile a tutti i thread di un gruppo.",
+    "example": "La memoria di gruppo conserva i pixel letti per il blur."
+  },
+  {
+    "term": "Occupazione della GPU",
+    "definition": "Percentuale di unità di calcolo attive rispetto al massimo possibile.",
+    "example": "Con occupazione al 40 per cento lo shader spreca risorse."
+  },
+  {
+    "term": "Registro di shader",
+    "definition": "Memoria locale per le variabili di un thread, che limita la parallelizzazione se usata troppo.",
+    "example": "L'uso di molti registri riduce il numero di thread attivi."
+  },
+  {
+    "term": "Precisione half",
+    "definition": "Numero a virgola mobile a 16 bit, più veloce ma meno preciso del float a 32 bit.",
+    "example": "Il colore viene calcolato in half per risparmiare banda."
+  },
+  {
+    "term": "Precisione float",
+    "definition": "Numero a virgola mobile a 32 bit, necessario per posizioni e profondità.",
+    "example": "Le coordinate mondo sono in precisione float per evitare errori."
+  },
+  {
+    "term": "Funzione hash",
+    "definition": "Funzione che trasforma un valore in un numero pseudocasuale, usata per rumore e variazione.",
+    "example": "La funzione hash dà un valore casuale a ogni cella."
+  },
+  {
+    "term": "Rumore di valore",
+    "definition": "Rumore ottenuto interpolando valori casuali sui nodi di una griglia.",
+    "example": "Il rumore di valore genera nuvole semplici."
+  },
+  {
+    "term": "Rumore gradiente",
+    "definition": "Rumore ottenuto interpolando gradienti casuali, come il Perlin.",
+    "example": "Il rumore gradiente produce un terreno più naturale."
+  },
+  {
+    "term": "Rumore Simplex",
+    "definition": "Variante del rumore Perlin con griglia simpliciale, più efficiente e con meno artefatti direzionali.",
+    "example": "Il rumore simplex 3D anima il fuoco."
+  },
+  {
+    "term": "Rumore cellulare",
+    "definition": "Rumore basato sulla distanza dai punti casuali più vicini, noto anche come Worley.",
+    "example": "Il rumore cellulare crea le crepe del fango secco."
+  },
+  {
+    "term": "Rumore ridged",
+    "definition": "Rumore con picchi acuti ottenuti invertendo il valore assoluto, tipico di montagne e fulmini.",
+    "example": "Il rumore ridged forma le creste della montagna."
+  },
+  {
+    "term": "Turbolenza",
+    "definition": "Somma di ottave di rumore in valore assoluto, che produce forme irregolari e contrastate.",
+    "example": "La turbolenza genera le nuvole di fumo."
+  },
+  {
+    "term": "Domain warping",
+    "definition": "Distorsione delle coordinate con un rumore prima di usarle per un altro rumore, per ottenere forme organiche.",
+    "example": "Il domain warping dà al marmo venature fluide."
+  },
+  {
+    "term": "Curl noise",
+    "definition": "Rumore derivato da un campo vettoriale a divergenza nulla, usato per movimenti fluidi di particelle.",
+    "example": "Il curl noise guida il fumo senza accumuli."
+  },
+  {
+    "term": "Distanza con segno",
+    "definition": "Funzione che restituisce la distanza dal bordo di una forma, negativa all'interno.",
+    "example": "Con una funzione di distanza con segno si disegna un cerchio perfetto."
+  },
+  {
+    "term": "SDF di forme",
+    "definition": "Insieme di funzioni di distanza per figure come cerchi, rettangoli e linee, usate per disegnare in shader.",
+    "example": "Le SDF di forme creano l'interfaccia senza texture."
+  },
+  {
+    "term": "Raymarching",
+    "definition": "Tecnica che avanza lungo un raggio con passi guidati da una funzione di distanza, per disegnare volumi e forme.",
+    "example": "Il raymarching mostra una sfera fusa con un cubo."
+  },
+  {
+    "term": "Sphere tracing",
+    "definition": "Tipo di raymarching che avanza di una distanza sicura data dalla funzione SDF.",
+    "example": "Lo sphere tracing trova l'intersezione in 30 passi."
+  },
+  {
+    "term": "Effetto di Fresnel nel shader",
+    "definition": "Calcolo che schiarisce i bordi di un oggetto in base all'angolo tra vista e normale.",
+    "example": "L'effetto di Fresnel aggiunge un alone ai bordi dell'ologramma."
+  },
+  {
+    "term": "Dissolvenza con soglia",
+    "definition": "Effetto che nasconde progressivamente un oggetto usando un rumore e una soglia animata.",
+    "example": "La dissolvenza con soglia cancella l'armatura con un bordo incandescente."
+  },
+  {
+    "term": "Effetto di bordo emissivo",
+    "definition": "Bagliore applicato lungo il limite di una dissolvenza o di una forma.",
+    "example": "Il bordo emissivo arancione segue la soglia della dissolvenza."
+  },
+  {
+    "term": "Scroll UV",
+    "definition": "Spostamento delle coordinate UV nel tempo per animare texture, come nastri trasportatori.",
+    "example": "Lo scroll UV fa scorrere l'acqua del ruscello."
+  },
+  {
+    "term": "Distorsione UV",
+    "definition": "Alterazione delle coordinate UV con un rumore o una mappa per deformare l'immagine.",
+    "example": "La distorsione UV crea l'effetto di calore sopra il fuoco."
+  },
+  {
+    "term": "Screen space UV",
+    "definition": "Coordinate calcolate sullo schermo, usate per pattern che non seguono la geometria.",
+    "example": "Lo screen space UV fissa la texture di sporco alla camera."
+  },
+  {
+    "term": "Coordinate mondo per texture",
+    "definition": "Uso della posizione nel mondo come UV per ripetere texture senza dipendere dalla mesh.",
+    "example": "Le coordinate mondo applicano la stessa roccia a muri diversi."
+  },
+  {
+    "term": "Normalizzazione",
+    "definition": "Operazione che porta un vettore a lunghezza uno, essenziale nei calcoli di illuminazione.",
+    "example": "La normale interpolata va normalizzata nel fragment shader."
+  },
+  {
+    "term": "Vettore half",
+    "definition": "Vettore a metà tra luce e vista, usato nei modelli Blinn-Phong e microfacet.",
+    "example": "Il vettore half determina la posizione del riflesso."
+  },
+  {
+    "term": "Attenuazione della luce",
+    "definition": "Riduzione dell'intensità di una luce con la distanza.",
+    "example": "L'attenuazione per distanza al quadrato rende il punto luce più realistico."
+  },
+  {
+    "term": "Spot cone",
+    "definition": "Angolo che definisce il cono di illuminazione di un faro.",
+    "example": "Lo spot cone di 30° illumina un cerchio sul pavimento."
+  },
+  {
+    "term": "Ombra morbida PCF",
+    "definition": "Tecnica che campiona più volte la shadow map per ammorbidire i bordi dell'ombra.",
+    "example": "Il PCF a 16 campioni ammorbidisce le ombre del sole."
+  },
+  {
+    "term": "Forward rendering",
+    "definition": "Metodo che calcola illuminazione e colore di ogni oggetto durante il disegno, con costo che cresce con il numero di luci.",
+    "example": "Il forward rendering è adatto a VR perché supporta bene MSAA."
+  },
+  {
+    "term": "Deferred rendering",
+    "definition": "Metodo che salva i dati della superficie in più buffer e calcola l'illuminazione in un passaggio successivo.",
+    "example": "Il deferred rendering gestisce centinaia di luci puntiformi."
+  },
+  {
+    "term": "G-buffer",
+    "definition": "Insieme di texture che memorizzano normali, colore, rugosità e profondità nel deferred rendering.",
+    "example": "Il G-buffer contiene albedo, normali e metallic."
+  },
+  {
+    "term": "Forward+",
+    "definition": "Variante del forward rendering che suddivide lo schermo in tile e assegna a ciascuno le luci rilevanti.",
+    "example": "Il Forward+ gestisce molte luci con trasparenze corrette."
+  },
+  {
+    "term": "Clustered shading",
+    "definition": "Tecnica che suddivide il volume visibile in cluster tridimensionali per assegnare le luci a ciascun blocco.",
+    "example": "Il clustered shading riduce il costo delle luci in scene profonde."
+  },
+  {
+    "term": "Tiled deferred",
+    "definition": "Variante del deferred che calcola l'illuminazione per tile dello schermo, raggruppando le luci.",
+    "example": "Il tiled deferred usa compute shader per la lista di luci."
+  },
+  {
+    "term": "MSAA",
+    "definition": "Antialiasing che campiona più punti per pixel sui bordi dei triangoli, con costo moderato.",
+    "example": "Con MSAA 4x i bordi delle ringhiere sono più lisci."
+  },
+  {
+    "term": "FXAA",
+    "definition": "Antialiasing di post-processing economico che leviga i bordi analizzando l'immagine finale.",
+    "example": "FXAA ammorbidisce i bordi ma sfoca leggermente il dettaglio."
+  },
+  {
+    "term": "SMAA",
+    "definition": "Antialiasing morfologico di post-processing che rileva e ricostruisce i bordi con qualità superiore a FXAA.",
+    "example": "SMAA mantiene nitidi i testi mentre leviga le linee."
+  },
+  {
+    "term": "TAA",
+    "definition": "Antialiasing temporale che accumula campioni da più fotogrammi, usando vettori di movimento.",
+    "example": "Il TAA elimina lo sfarfallio dei capelli ma può causare ghosting."
+  },
+  {
+    "term": "Ghosting temporale",
+    "definition": "Scia visibile dietro oggetti in movimento, dovuta alla riproiezione dei fotogrammi precedenti.",
+    "example": "Il ghosting temporale lascia un'ombra dietro il proiettile."
+  },
+  {
+    "term": "Jitter della camera",
+    "definition": "Spostamento sub-pixel della camera a ogni fotogramma, usato dal TAA per campionare più punti.",
+    "example": "Il jitter di Halton 8 campioni migliora la ricostruzione."
+  },
+  {
+    "term": "Upscaling temporale",
+    "definition": "Ricostruzione di un'immagine ad alta risoluzione da un render a risoluzione minore, usando più fotogrammi.",
+    "example": "L'upscaling temporale porta il render da 1080p a 4K."
+  },
+  {
+    "term": "DLSS",
+    "definition": "Tecnologia NVIDIA di upscaling con reti neurali e dati temporali.",
+    "example": "Il DLSS in modalità qualità aumenta i fotogrammi al secondo del 40 per cento."
+  },
+  {
+    "term": "FSR",
+    "definition": "Tecnologia AMD di upscaling con algoritmi spaziali e temporali, compatibile con più hardware.",
+    "example": "L'FSR consente di giocare a 60 fps sulla console portatile."
+  },
+  {
+    "term": "Frame generation",
+    "definition": "Tecnica che crea fotogrammi intermedi per aumentare la fluidità percepita.",
+    "example": "La frame generation raddoppia i fotogrammi mostrati."
+  },
+  {
+    "term": "Shadow map",
+    "definition": "Texture di profondità renderizzata dalla luce, usata per determinare se un punto è in ombra.",
+    "example": "La shadow map del sole è 4096 pixel."
+  },
+  {
+    "term": "Cascaded shadow map",
+    "definition": "Insieme di shadow map con risoluzione diversa per le varie distanze dalla camera.",
+    "example": "Le quattro cascate danno ombre nitide vicino e più morbide lontano."
+  },
+  {
+    "term": "Bias delle ombre",
+    "definition": "Valore che sposta il confronto di profondità per evitare striature sulla superficie.",
+    "example": "Un bias troppo basso crea shadow acne sul pavimento."
+  },
+  {
+    "term": "Shadow acne",
+    "definition": "Artefatto di striature sulle superfici illuminate dovute a imprecisione della shadow map.",
+    "example": "Lo shadow acne scompare aumentando il bias."
+  },
+  {
+    "term": "Peter panning",
+    "definition": "Effetto in cui l'ombra appare staccata dall'oggetto a causa di un bias eccessivo.",
+    "example": "Il peter panning solleva l'ombra dei piedi del personaggio."
+  },
+  {
+    "term": "Variance shadow map",
+    "definition": "Tecnica che memorizza media e varianza della profondità, consentendo filtri morbidi.",
+    "example": "La VSM ammorbidisce i bordi ma può creare perdite di luce."
+  },
+  {
+    "term": "Percentage closer soft shadows",
+    "definition": "Tecnica che varia la sfocatura dell'ombra in base alla distanza dall'oggetto che la proietta.",
+    "example": "Con PCSS le ombre sono più nette vicino ai piedi."
+  },
+  {
+    "term": "Ray traced shadows",
+    "definition": "Ombre calcolate con ray tracing, più precise e senza artefatti di risoluzione.",
+    "example": "Le ombre ray traced mostrano penombre corrette."
+  },
+  {
+    "term": "SSAO",
+    "definition": "Occlusione ambientale calcolata nello spazio schermo usando profondità e normali.",
+    "example": "L'SSAO scurisce gli angoli senza costo di geometria."
+  },
+  {
+    "term": "GTAO",
+    "definition": "Occlusione ambientale basata su orizzonti, con risultati più vicini a quelli fisici.",
+    "example": "Il GTAO conserva meglio le piccole cavità."
+  },
+  {
+    "term": "SSR",
+    "definition": "Riflessioni calcolate nello spazio schermo, tracciando raggi nel buffer di profondità.",
+    "example": "Le SSR mostrano il cielo sul pavimento bagnato."
+  },
+  {
+    "term": "SSGI",
+    "definition": "Illuminazione globale approssimata nello spazio schermo, con rimbalzi di luce dall'immagine visibile.",
+    "example": "L'SSGI tinge la parete con il colore del tappeto."
+  },
+  {
+    "term": "Illuminazione globale voxel",
+    "definition": "Tecnica che calcola la luce indiretta usando una griglia di voxel della scena.",
+    "example": "La GI voxel aggiorna la luce se si apre una finestra."
+  },
+  {
+    "term": "Lumen",
+    "definition": "Sistema di illuminazione globale dinamica di Unreal Engine, basato su tracciamento di raggi e SDF.",
+    "example": "Lumen riflette la luce del sole all'interno della stanza."
+  },
+  {
+    "term": "Light probe",
+    "definition": "Sonda che campiona l'illuminazione in un punto per applicarla agli oggetti dinamici.",
+    "example": "I light probe del corridoio illuminano il personaggio in movimento."
+  },
+  {
+    "term": "Reflection probe",
+    "definition": "Sonda che cattura l'ambiente in una cubemap per i riflessi speculari.",
+    "example": "La reflection probe della stanza dà riflessi sul metallo."
+  },
+  {
+    "term": "Reflection capture",
+    "definition": "Cattura dell'ambiente in Unreal, usata per i riflessi locali.",
+    "example": "La reflection capture sferica copre la sala centrale."
+  },
+  {
+    "term": "Parallax correction",
+    "definition": "Correzione che adatta i riflessi di una cubemap alla forma dell'ambiente reale.",
+    "example": "La correzione parallasse mantiene allineato il riflesso sul pavimento."
+  },
+  {
+    "term": "Lightmap direzionale",
+    "definition": "Lightmap che memorizza anche la direzione dominante della luce, per applicare normal map.",
+    "example": "La lightmap direzionale conserva il rilievo della parete."
+  },
+  {
+    "term": "Baked lighting",
+    "definition": "Illuminazione calcolata in anticipo e salvata in texture, usata per oggetti statici.",
+    "example": "Con baked lighting la stanza ha ombre morbide senza costo a runtime."
+  },
+  {
+    "term": "Luce stazionaria",
+    "definition": "Luce con posizione fissa e componenti in parte precalcolate e in parte dinamiche.",
+    "example": "La luce stazionaria mantiene l'ombra dinamica del personaggio."
+  },
+  {
+    "term": "Luce mobile",
+    "definition": "Luce completamente dinamica, che può cambiare posizione e intensità durante il gioco.",
+    "example": "La torcia è una luce mobile con ombre."
+  },
+  {
+    "term": "Volumetric fog",
+    "definition": "Nebbia calcolata in un volume dalla camera, che interagisce con luci e ombre.",
+    "example": "La volumetric fog mostra raggi di luce attraverso la finestra."
+  },
+  {
+    "term": "Light shafts",
+    "definition": "Raggi di luce visibili in un mezzo con particelle, creati da occlusione o volumi.",
+    "example": "I light shafts attraversano la foresta."
+  },
+  {
+    "term": "Bloom",
+    "definition": "Effetto che crea un alone attorno alle zone molto luminose.",
+    "example": "Il bloom fa brillare i lampioni nella notte."
+  },
+  {
+    "term": "Depth of field",
+    "definition": "Effetto che sfoca ciò che è fuori dal piano di messa a fuoco.",
+    "example": "Con depth of field lo sfondo si sfoca dietro il personaggio."
+  },
+  {
+    "term": "Motion blur per oggetto",
+    "definition": "Sfocatura applicata agli oggetti in movimento in base alla loro velocità.",
+    "example": "Il motion blur per oggetto evidenzia la rapidità dell'auto."
+  },
+  {
+    "term": "Motion blur della camera",
+    "definition": "Sfocatura derivata dal movimento della camera tra fotogrammi.",
+    "example": "Il motion blur della camera accompagna la rotazione veloce."
+  },
+  {
+    "term": "Color grading",
+    "definition": "Correzione artistica del colore e del contrasto dell'immagine finale.",
+    "example": "Il color grading rende freddi i toni della scena."
+  },
+  {
+    "term": "Tone curve",
+    "definition": "Curva che mappa i valori di luminosità dell'immagine in valori visualizzabili.",
+    "example": "La tone curve schiaccia le luci per mantenere dettaglio."
+  },
+  {
+    "term": "Vignettatura post-process",
+    "definition": "Effetto che scurisce i bordi dello schermo per concentrare l'attenzione sul centro.",
+    "example": "La vignettatura aggiunge tensione nella scena."
+  },
+  {
+    "term": "Lens flare",
+    "definition": "Riflessi interni dell'obiettivo che appaiono quando una sorgente luminosa colpisce la lente.",
+    "example": "Il lens flare compare quando il sole entra nell'inquadratura."
+  },
+  {
+    "term": "Film grain",
+    "definition": "Rumore che imita la grana della pellicola, aggiungendo texture all'immagine.",
+    "example": "Il film grain leggero aiuta a mascherare il banding."
+  },
+  {
+    "term": "Chromatic aberration",
+    "definition": "Separazione dei colori ai bordi, come nelle lenti reali, usata per realismo o effetto danno.",
+    "example": "La chromatic aberration aumenta quando il giocatore viene colpito."
+  },
+  {
+    "term": "Risoluzione dinamica",
+    "definition": "Adattamento della risoluzione di render in base al carico della GPU per mantenere il frame rate.",
+    "example": "La risoluzione dinamica scende al 70 per cento nelle esplosioni."
+  },
+  {
+    "term": "Variable rate shading",
+    "definition": "Tecnica che riduce la frequenza di calcolo del colore in alcune zone dello schermo.",
+    "example": "Il variable rate shading risparmia lavoro nelle aree periferiche."
+  },
+  {
+    "term": "Foveated rendering",
+    "definition": "Tecnica che renderizza a piena risoluzione solo la zona dove guarda l'utente.",
+    "example": "Il foveated rendering riduce il costo su visore VR."
+  },
+  {
+    "term": "Order independent transparency",
+    "definition": "Tecniche che ordinano o approssimano la trasparenza senza dover ordinare gli oggetti.",
+    "example": "La OIT evita che i capelli trasparenti appaiano scambiati."
+  },
+  {
+    "term": "Alpha to coverage",
+    "definition": "Tecnica che trasforma l'alpha in copertura MSAA per bordi più morbidi nelle foglie.",
+    "example": "Alpha to coverage rende morbide le foglie senza ordinamento."
+  },
+  {
+    "term": "Ordinamento della trasparenza",
+    "definition": "Disposizione degli oggetti traslucidi dal più lontano al più vicino per una corretta miscela.",
+    "example": "L'ordinamento della trasparenza evita che il vetro copra le particelle."
+  },
+  {
+    "term": "Depth peeling",
+    "definition": "Tecnica che estrae strati di profondità per gestire la trasparenza senza ordinamento.",
+    "example": "Il depth peeling mostra l'interno di un oggetto vetroso."
+  },
+  {
+    "term": "Pre-multiplied alpha",
+    "definition": "Convenzione in cui il colore è già moltiplicato per l'alpha, utile per miscele corrette.",
+    "example": "Il pre-multiplied alpha evita aloni scuri attorno al fumo."
+  },
+  {
+    "term": "Pixel overdraw",
+    "definition": "Scrittura ripetuta dello stesso pixel da più oggetti sovrapposti, che spreca risorse.",
+    "example": "Il pixel overdraw delle particelle di fumo riduce il frame rate."
+  },
+  {
+    "term": "Limite di riempimento",
+    "definition": "Capacità massima di pixel che la GPU può elaborare per secondo.",
+    "example": "Le particelle grandi saturano il limite di riempimento."
+  },
+  {
+    "term": "Banda di memoria",
+    "definition": "Quantità di dati che la GPU può leggere e scrivere nell'unità di tempo.",
+    "example": "Texture non compresse aumentano il consumo di banda di memoria."
+  },
+  {
+    "term": "VRAM",
+    "definition": "Memoria dedicata della scheda grafica, che ospita texture, buffer e target di rendering.",
+    "example": "Le texture a 8K riempiono la VRAM da 8 GB."
+  },
+  {
+    "term": "Ray tracing in tempo reale",
+    "definition": "Uso di raggi su GPU per riflessi, ombre e illuminazione globale in tempo reale.",
+    "example": "Il ray tracing in tempo reale mostra la strada riflessa nelle vetrine."
+  },
+  {
+    "term": "Struttura di accelerazione",
+    "definition": "Struttura dati, come BVH, usata per trovare rapidamente le intersezioni dei raggi.",
+    "example": "La struttura di accelerazione viene ricostruita quando si muove un oggetto."
+  },
+  {
+    "term": "Denoising in tempo reale",
+    "definition": "Riduzione del rumore dei raggi con filtri spaziali e temporali.",
+    "example": "Il denoising in tempo reale pulisce le riflessioni con pochi raggi."
+  },
+  {
+    "term": "ReSTIR",
+    "definition": "Tecnica che riutilizza campioni di luce tra pixel e fotogrammi per illuminazione diretta e globale più pulita.",
+    "example": "ReSTIR consente migliaia di luci con ombre ray traced."
+  },
+  {
+    "term": "Path tracing in tempo reale",
+    "definition": "Rendering con percorsi di luce completi su GPU, reso possibile da hardware dedicato e denoising.",
+    "example": "Il path tracing in tempo reale produce rimbalzi realistici in una cucina."
+  },
+  {
+    "term": "Irradiance cache",
+    "definition": "Cache di valori di illuminazione indiretta riutilizzati tra punti vicini.",
+    "example": "La irradiance cache riduce i calcoli dei rimbalzi."
+  },
+  {
+    "term": "Photon mapping",
+    "definition": "Tecnica che traccia fotoni dalle luci e li memorizza per stimare l'illuminazione, utile per caustiche.",
+    "example": "Il photon mapping crea le caustiche sul fondo della piscina."
+  },
+  {
+    "term": "Radiosity",
+    "definition": "Metodo che calcola scambi di luce diffusa tra superfici suddivise in patch.",
+    "example": "La radiosity illumina l'interno di una chiesa con luce indiretta."
+  },
+  {
+    "term": "Cel shading",
+    "definition": "Tecnica di ombreggiatura che quantizza l'illuminazione in pochi toni piatti, come nei fumetti.",
+    "example": "Il cel shading divide il personaggio in luce, mezzatinta e ombra."
+  },
+  {
+    "term": "Rampa di luce",
+    "definition": "Texture o gradiente che mappa l'intensità luminosa in colori discreti o sfumati in uno shader toon.",
+    "example": "La rampa di luce a tre toni definisce il passaggio da giallo a viola."
+  },
+  {
+    "term": "Soglia d'ombra",
+    "definition": "Valore che decide dove inizia l'ombra in uno shader toon.",
+    "example": "Con soglia d'ombra 0,4 l'ombra copre la metà inferiore del volto."
+  },
+  {
+    "term": "Morbidezza del terminatore",
+    "definition": "Larghezza della transizione tra luce e ombra in uno shader non fotorealistico.",
+    "example": "La morbidezza del terminatore è bassa per un taglio netto."
+  },
+  {
+    "term": "Inverted hull",
+    "definition": "Tecnica per il contorno che duplica la mesh con facce invertite e la espande lungo le normali.",
+    "example": "L'inverted hull disegna un contorno nero spesso 2 pixel."
+  },
+  {
+    "term": "Contorno a schermo",
+    "definition": "Contorno ottenuto in post-processing rilevando differenze di profondità, normale o ID.",
+    "example": "Il contorno a schermo evidenzia le silhouette degli edifici."
+  },
+  {
+    "term": "Filtro Sobel",
+    "definition": "Filtro che rileva i bordi calcolando il gradiente dell'immagine.",
+    "example": "Il filtro Sobel sulla profondità disegna le linee di contorno."
+  },
+  {
+    "term": "Filtro di Roberts",
+    "definition": "Operatore semplice di rilevamento dei bordi con piccolo kernel.",
+    "example": "Il filtro di Roberts usa due differenze diagonali per trovare i contorni."
+  },
+  {
+    "term": "Mappa degli ID di oggetto",
+    "definition": "Immagine in cui ogni oggetto ha un colore unico, usata per linee e maschere.",
+    "example": "La mappa ID separa i capelli dal viso per un contorno diverso."
+  },
+  {
+    "term": "Spessore variabile della linea",
+    "definition": "Variazione della larghezza del contorno in base a distanza, curvatura o pressione.",
+    "example": "Il contorno è più spesso sotto il mento e sottile in cima alla testa."
+  },
+  {
+    "term": "Rim light stilizzata",
+    "definition": "Luce di bordo con soglia e colore controllati per staccare il soggetto dallo sfondo.",
+    "example": "La rim light stilizzata disegna una linea luminosa sul profilo."
+  },
+  {
+    "term": "Specular stilizzato",
+    "definition": "Riflesso a forma di macchia piatta, con soglia, e non una sfumatura fisica.",
+    "example": "Lo specular stilizzato è una macchia bianca sull'occhio."
+  },
+  {
+    "term": "Hatching",
+    "definition": "Tecnica che simula ombre con tratteggi, scelti in base all'intensità della luce.",
+    "example": "Lo shader hatching usa tre texture di tratteggio per i toni scuri."
+  },
+  {
+    "term": "Halftone",
+    "definition": "Effetto di puntini di dimensione variabile che simula mezzitoni stampati.",
+    "example": "L'halftone produce puntini più grandi nelle zone scure."
+  },
+  {
+    "term": "Tratteggio incrociato",
+    "definition": "Variante di hatching con linee che si incrociano per ombre più intense.",
+    "example": "Il tratteggio incrociato scurisce l'angolo della stanza."
+  },
+  {
+    "term": "Shader acquerello",
+    "definition": "Shader che simula colori trasparenti con bordi irregolari e texture di carta.",
+    "example": "Lo shader acquerello sfuma i bordi con rumore."
+  },
+  {
+    "term": "Shader a olio",
+    "definition": "Shader che applica pennellate visibili e fusione dei colori per un aspetto pittorico.",
+    "example": "Lo shader a olio rende la facciata come un dipinto."
+  },
+  {
+    "term": "Filtro Kuwahara",
+    "definition": "Filtro che appiattisce le regioni preservando i bordi, dando un effetto pittorico.",
+    "example": "Il filtro Kuwahara trasforma la foto in un dipinto."
+  },
+  {
+    "term": "Pennellata procedurale",
+    "definition": "Pennellate generate da texture o rumore per dare un aspetto dipinto.",
+    "example": "La pennellata procedurale segue la direzione della superficie."
+  },
+  {
+    "term": "Texture di carta",
+    "definition": "Immagine che simula grana e pieghe, applicata sopra un render stilizzato.",
+    "example": "La texture di carta aggiunge grana al disegno."
+  },
+  {
+    "term": "Posterize",
+    "definition": "Riduzione dei livelli di colore per ottenere zone piatte e un aspetto grafico.",
+    "example": "Il posterize a 4 livelli produce toni da fumetto."
+  },
+  {
+    "term": "Dithering ordinato",
+    "definition": "Tecnica che usa una matrice di soglie per simulare più toni con pochi colori.",
+    "example": "Il dithering ordinato dà un aspetto retro al gradiente."
+  },
+  {
+    "term": "Matrice di Bayer",
+    "definition": "Matrice di soglie usata per il dithering ordinato, con pattern regolare.",
+    "example": "La matrice di Bayer 4x4 crea un reticolo visibile."
+  },
+  {
+    "term": "Palette limitata",
+    "definition": "Insieme ridotto di colori utilizzato per ottenere uno stile pixelato o retrò.",
+    "example": "La palette limitata a 16 colori ricorda una console degli anni Ottanta."
+  },
+  {
+    "term": "Pixelation shader",
+    "definition": "Shader che riduce la risoluzione apparente raggruppando pixel in blocchi.",
+    "example": "Il pixelation shader porta la scena a 320x180."
+  },
+  {
+    "term": "Shader di nebbia stilizzata",
+    "definition": "Effetto di foschia con colori e gradienti non realistici, per atmosfere pittoriche.",
+    "example": "La nebbia stilizzata rosa colora le montagne lontane."
+  },
+  {
+    "term": "Ombre colorate",
+    "definition": "Ombre con tonalità diversa dal colore base, per aumentare l'espressività.",
+    "example": "Le ombre colorate in viola contrastano con il giallo del sole."
+  },
+  {
+    "term": "Sfumatura di bordo",
+    "definition": "Variazione del colore al limite tra luce e ombra, per effetto pittorico.",
+    "example": "La sfumatura di bordo arancio separa luce e ombra sul viso."
+  },
+  {
+    "term": "Normal map di controllo ombra",
+    "definition": "Normal map modificata o trasferita per decidere dove cade l'ombra su un volto stilizzato.",
+    "example": "Le normali di controllo ombra lasciano pulite le guance del personaggio."
+  },
+  {
+    "term": "Face shadow map",
+    "definition": "Texture usata per far cambiare l'ombra del viso in base all'angolo della luce, tipica del toon anime.",
+    "example": "La face shadow map mantiene l'ombra del naso a forma di L."
+  },
+  {
+    "term": "Matcap stilizzato",
+    "definition": "Matcap con pochi toni che definisce un'illuminazione costante indipendente dalla scena.",
+    "example": "Il matcap stilizzato dà un look a pennello a tutta la scena."
+  },
+  {
+    "term": "Illuminazione fissa",
+    "definition": "Luce che non dipende dalla scena ma da una direzione costante, comune negli stili grafici.",
+    "example": "L'illuminazione fissa mantiene identico l'aspetto del personaggio in ogni stanza."
+  },
+  {
+    "term": "Outline mask",
+    "definition": "Maschera che definisce dove disegnare o evitare contorni.",
+    "example": "La outline mask elimina i contorni sui capelli."
+  },
+  {
+    "term": "Linee di piega",
+    "definition": "Linee extra disegnate dove la geometria si piega, usate nei fumetti.",
+    "example": "Le linee di piega indicano le pieghe della manica."
+  },
+  {
+    "term": "Linee di profondità",
+    "definition": "Linee disegnate dove la differenza di profondità supera una soglia.",
+    "example": "Le linee di profondità separano il personaggio dalla porta alle sue spalle."
+  },
+  {
+    "term": "Linee di curvatura",
+    "definition": "Linee disegnate dove la curvatura supera una soglia, per evidenziare spigoli.",
+    "example": "Le linee di curvatura enfatizzano i bordi della scatola."
+  },
+  {
+    "term": "Ombreggiatura piatta",
+    "definition": "Colore uniforme senza gradienti di luce, per un aspetto vettoriale.",
+    "example": "L'ombreggiatura piatta rende l'edificio simile a un'illustrazione."
+  },
+  {
+    "term": "Shader per anime",
+    "definition": "Insieme di tecniche per ottenere un aspetto da animazione giapponese, con toon shading, contorni e ombre di volto controllate.",
+    "example": "Lo shader per anime combina rampa a due toni e outline sottile."
+  },
+  {
+    "term": "Highlight dei capelli",
+    "definition": "Fascia luminosa che attraversa i capelli, spesso con forma stilizzata e posizione guidata dalla vista.",
+    "example": "L'highlight dei capelli è un anello bianco sulla testa."
+  },
+  {
+    "term": "Angel ring",
+    "definition": "Riflesso a forma di anello sui capelli, tipico dell'estetica anime.",
+    "example": "L'angel ring segue la curvatura della testa."
+  },
+  {
+    "term": "Shader del tessuto stilizzato",
+    "definition": "Shader con pieghe dipinte e ombre semplificate per abiti di personaggi stilizzati.",
+    "example": "Lo shader del tessuto stilizzato disegna le pieghe con una maschera."
+  },
+  {
+    "term": "Triplanar stilizzato",
+    "definition": "Mappatura triplanare usata per applicare pennellate o grane coerenti ai volumi.",
+    "example": "Il triplanar stilizzato applica la stessa grana ai muri e ai massi."
+  },
+  {
+    "term": "Vertex color per stilizzazione",
+    "definition": "Uso del colore dei vertici per dipingere ombre, sporco o variazioni a basso costo.",
+    "example": "Il vertex color scurisce la base dell'albero."
+  },
+  {
+    "term": "Texture ramp 2D",
+    "definition": "Rampa bidimensionale che mappa luce e un secondo parametro in colori, per variazioni più ricche.",
+    "example": "La ramp 2D cambia tonalità secondo luce e distanza."
+  },
+  {
+    "term": "Crosshatch di ombre",
+    "definition": "Uso di tratteggi in direzioni diverse per rappresentare ombre progressivamente più scure.",
+    "example": "Il crosshatch di ombre aggiunge un look da incisione."
+  },
+  {
+    "term": "Grana di matita",
+    "definition": "Texture che simula la grana di una matita sul foglio, applicata al render.",
+    "example": "La grana di matita rende la scena simile a uno schizzo."
+  },
+  {
+    "term": "Effetto schizzo",
+    "definition": "Stile che rappresenta il render come disegno a mano, con linee leggere e riempimenti parziali.",
+    "example": "L'effetto schizzo è usato per l'anteprima dell'architettura."
+  },
+  {
+    "term": "Wobble delle linee",
+    "definition": "Variazione leggera delle linee per imitare un tratto a mano.",
+    "example": "Il wobble delle linee evita la rigidità del contorno."
+  },
+  {
+    "term": "Linea a pennello",
+    "definition": "Contorno con spessore e forma di una pennellata.",
+    "example": "La linea a pennello è più spessa all'inizio e sottile alla fine."
+  },
+  {
+    "term": "Shader blueprint",
+    "definition": "Stile che mostra l'oggetto con linee bianche su fondo blu come un progetto.",
+    "example": "Lo shader blueprint evidenzia i bordi degli oggetti in un tutorial."
+  },
+  {
+    "term": "Ologramma",
+    "definition": "Effetto che simula una proiezione luminosa, con trasparenza, scansioni e Fresnel.",
+    "example": "Lo shader ologramma mostra linee orizzontali scorrevoli."
+  },
+  {
+    "term": "Glitch",
+    "definition": "Effetto di disturbo digitale con spostamenti di blocchi e separazione dei colori.",
+    "example": "Il glitch fa tremare i canali RGB del robot."
+  },
+  {
+    "term": "Scanlines",
+    "definition": "Linee orizzontali che simulano un monitor a tubo catodico.",
+    "example": "Le scanlines coprono lo schermo del terminale."
+  },
+  {
+    "term": "Effetto CRT",
+    "definition": "Simulazione di schermo a tubo catodico con curvatura, scanlines e aberrazioni.",
+    "example": "L'effetto CRT dà un aspetto retrò alla UI."
+  },
+  {
+    "term": "Effetto neon",
+    "definition": "Aspetto luminoso di tubi al neon, con bordi emissivi e alone.",
+    "example": "L'effetto neon aggiunge un bagliore rosa all'insegna."
+  },
+  {
+    "term": "Effetto di energia",
+    "definition": "Shader animato con rumore, Fresnel ed emissione per scudi o magie.",
+    "example": "L'effetto di energia ondeggia attorno alla sfera protettiva."
+  },
+  {
+    "term": "Scudo energetico",
+    "definition": "Shader che mostra il punto di impatto con un'onda che si espande sulla superficie.",
+    "example": "Lo scudo energetico si illumina nel punto dove arriva il colpo."
+  },
+  {
+    "term": "Strati della pelle",
+    "definition": "Modello che suddivide la pelle in epidermide, derma e ipoderma, ciascuna con assorbimento e diffusione diversi.",
+    "example": "Lo shader a strati colora l'epidermide di giallo e il derma di rosso."
+  },
+  {
+    "term": "Melanina",
+    "definition": "Pigmento che determina il colore di pelle e capelli, con effetto sull'assorbimento della luce.",
+    "example": "Nello shader del volto la melanina scurisce l'albedo e riduce lo scattering."
+  },
+  {
+    "term": "Emoglobina",
+    "definition": "Pigmento del sangue che dà colore rosato alla pelle, rilevante nelle zone di arrossamento.",
+    "example": "La mappa di emoglobina rende rosse le guance e le orecchie."
+  },
+  {
+    "term": "Mappa del rossore",
+    "definition": "Texture che aumenta il colore rosso in zone come guance, naso e orecchie, anche in modo dinamico.",
+    "example": "La mappa del rossore si attiva quando il personaggio si imbarazza."
+  },
+  {
+    "term": "Doppio lobo speculare",
+    "definition": "Riflessione composta da due lobi con ampiezza diversa, tipica di pelle e capelli.",
+    "example": "Il doppio lobo dà alla pelle un riflesso morbido con un punto più luminoso."
+  },
+  {
+    "term": "Pori della pelle",
+    "definition": "Piccoli rilievi che danno la grana alla pelle, resi con normal map di dettaglio.",
+    "example": "La normal map dei pori aumenta nelle guance e diminuisce sulla fronte."
+  },
+  {
+    "term": "Microdettaglio della pelle",
+    "definition": "Texture ad alta frequenza che aggiunge rughe sottili e grana vista da vicino.",
+    "example": "Il microdettaglio compare solo in primo piano."
+  },
+  {
+    "term": "Mappa delle rughe animate",
+    "definition": "Mappe che si attivano quando il volto assume una espressione, aggiungendo pieghe.",
+    "example": "La mappa delle rughe appare sulla fronte quando le sopracciglia si alzano."
+  },
+  {
+    "term": "Peluria del viso",
+    "definition": "Strato di piccoli peli che cattura la luce sul bordo e ammorbidisce il profilo del volto.",
+    "example": "La peluria cattura una linea di luce sulla guancia in controluce."
+  },
+  {
+    "term": "Sebo e oleosità",
+    "definition": "Strato sottile di olio che aumenta la lucentezza in zone come fronte e naso.",
+    "example": "La mappa di oleosità rende lucido il naso sotto la luce forte."
+  },
+  {
+    "term": "Separable subsurface scattering",
+    "definition": "Tecnica che separa lo scattering in due filtri monodimensionali, efficiente per il tempo reale.",
+    "example": "Il separable SSS sfuma la luce sulle guance in modo realistico."
+  },
+  {
+    "term": "Pre-integrated skin shading",
+    "definition": "Tecnica che usa una tabella precalcolata di diffusione basata su curvatura e angolo della luce.",
+    "example": "Lo skin pre-integrato ammorbidisce il terminatore sul collo."
+  },
+  {
+    "term": "Sclera",
+    "definition": "Parte bianca dell'occhio, con venature e leggere variazioni di colore.",
+    "example": "La sclera ha una tonalità leggermente gialla e vene rosse agli angoli."
+  },
+  {
+    "term": "Iride",
+    "definition": "Parte colorata dell'occhio, con disegno radiale e profondità.",
+    "example": "L'iride presenta fibre marroni e un anello verde."
+  },
+  {
+    "term": "Limbus",
+    "definition": "Bordo scuro tra iride e sclera, che definisce il contorno dell'iride.",
+    "example": "Il limbus scuro dà profondità allo sguardo."
+  },
+  {
+    "term": "Rifrazione della cornea",
+    "definition": "Deviazione della luce che attraversa la cornea, che sposta l'aspetto dell'iride.",
+    "example": "Con la rifrazione della cornea l'iride sembra più profonda."
+  },
+  {
+    "term": "Caustica dell'occhio",
+    "definition": "Concentrazione di luce nell'iride dovuta alla forma della cornea, che crea una zona luminosa.",
+    "example": "La caustica dell'occhio illumina l'iride opposta alla luce."
+  },
+  {
+    "term": "Linea lacrimale",
+    "definition": "Strato umido lungo il bordo delle palpebre, che cattura la luce.",
+    "example": "La linea lacrimale aggiunge un riflesso sotto l'occhio."
+  },
+  {
+    "term": "Menisco lacrimale",
+    "definition": "Piccola quantità di liquido tra palpebra e occhio, che crea un riflesso e rifrazione.",
+    "example": "Il menisco lacrimale rende umido lo sguardo."
+  },
+  {
+    "term": "Modello Kajiya-Kay",
+    "definition": "Modello di riflessione per capelli basato sulla tangente della fibra, con riflessi anisotropi.",
+    "example": "Il modello Kajiya-Kay dà un riflesso allungato lungo i capelli."
+  },
+  {
+    "term": "Modello Marschner",
+    "definition": "Modello fisico di capelli con lobi di riflessione, trasmissione e doppia riflessione interna.",
+    "example": "Il modello Marschner distingue riflesso colorato e riflesso bianco."
+  },
+  {
+    "term": "Lobo R, TT e TRT",
+    "definition": "Componenti del modello dei capelli: riflessione, trasmissione e riflessione interna con trasmissione.",
+    "example": "Il lobo TRT crea il riflesso secondario colorato nei capelli castani."
+  },
+  {
+    "term": "Eumelanina e feomelanina",
+    "definition": "Pigmenti dei capelli che producono colori scuri e rossi o biondi.",
+    "example": "Con poca eumelanina e molta feomelanina si ottengono capelli rossi."
+  },
+  {
+    "term": "Mappa del flusso dei capelli",
+    "definition": "Texture che indica la direzione delle fibre in un'acconciatura, per orientare i riflessi.",
+    "example": "La flow map orienta la riflessione lungo le ciocche."
+  },
+  {
+    "term": "Gradiente radice-punta",
+    "definition": "Variazione di colore e opacità dalla radice alla punta dei capelli.",
+    "example": "Il gradiente radice-punta rende più chiare le punte."
+  },
+  {
+    "term": "Mappa ID dei capelli",
+    "definition": "Texture che assegna a ciascuna striscia un valore casuale, per variare colore e riflesso.",
+    "example": "La mappa ID varia la tonalità tra le ciocche."
+  },
+  {
+    "term": "Capelli a strand",
+    "definition": "Capelli renderizzati come fibre individuali, con simulazione e shading per ogni filo.",
+    "example": "I capelli a strand del personaggio hanno 100.000 fibre."
+  },
+  {
+    "term": "Autoombreggiatura dei capelli",
+    "definition": "Ombra proiettata dalle ciocche su altre ciocche, necessaria per volume e profondità.",
+    "example": "L'autoombreggiatura scurisce l'interno della capigliatura."
+  },
+  {
+    "term": "Shader della seta",
+    "definition": "Shader con riflesso anisotropo morbido e colore che varia con l'angolo.",
+    "example": "Lo shader della seta mostra riflessi allungati sulle pieghe."
+  },
+  {
+    "term": "Shader del velluto",
+    "definition": "Shader con bordo luminoso dovuto alle fibre, e zone centrali più scure.",
+    "example": "Il velluto ha uno sheen forte ai bordi del cuscino."
+  },
+  {
+    "term": "Struttura della trama",
+    "definition": "Disegno di fili intrecciati in un tessuto, rappresentato da normal map e maschere.",
+    "example": "La trama del denim è visibile come intreccio diagonale."
+  },
+  {
+    "term": "Fibre sporgenti",
+    "definition": "Fili che escono dalla superficie del tessuto e catturano la luce, creando un alone.",
+    "example": "Le fibre sporgenti danno un alone morbido al maglione."
+  },
+  {
+    "term": "Tessuto con ricamo",
+    "definition": "Superficie con fili in rilievo e normal map, che simula punti cuciti.",
+    "example": "Il ricamo sul bavero ha una normal map ad alta risoluzione."
+  },
+  {
+    "term": "Shader del cuoio",
+    "definition": "Shader con riflesso morbido, pori e pieghe, e rugosità variabile.",
+    "example": "Lo shader del cuoio usa una mappa di usura sui bordi."
+  },
+  {
+    "term": "Foglie translucide",
+    "definition": "Foglie che lasciano passare luce con colore più chiaro quando sono illuminate da dietro.",
+    "example": "Le foglie translucide brillano controluce."
+  },
+  {
+    "term": "Venature delle foglie",
+    "definition": "Linee in rilievo e colore diverso che attraversano la foglia.",
+    "example": "Le venature delle foglie sono dipinte nella mappa di colore."
+  },
+  {
+    "term": "Vento sul fogliame",
+    "definition": "Animazione procedurale di rami e foglie in shader, basata su maschere di vertice.",
+    "example": "Il vento sul fogliame varia l'intensità secondo il colore dei vertici."
+  },
+  {
+    "term": "Onde di Gerstner",
+    "definition": "Onde con movimento circolare dei punti, che producono creste più appuntite di una sinusoide.",
+    "example": "Le onde di Gerstner danno forma alla superficie del mare."
+  },
+  {
+    "term": "Oceano FFT",
+    "definition": "Simulazione di oceano basata su trasformata di Fourier veloce per spettri di onde realistici.",
+    "example": "L'oceano FFT genera onde da una distribuzione di Phillips."
+  },
+  {
+    "term": "Schiuma",
+    "definition": "Mappa o effetto che aggiunge bianco sulle creste e sulle zone di impatto dell'acqua.",
+    "example": "La schiuma si accumula vicino agli scogli."
+  },
+  {
+    "term": "Assorbimento dell'acqua",
+    "definition": "Perdita di luce con la profondità, che rende l'acqua più scura e verde o blu.",
+    "example": "L'assorbimento dell'acqua elimina il rosso dopo cinque metri."
+  },
+  {
+    "term": "Colore della profondità",
+    "definition": "Gradiente di colore che cambia con la profondità dell'acqua.",
+    "example": "Il colore della profondità va dal turchese al blu profondo."
+  },
+  {
+    "term": "Riflessione dell'acqua",
+    "definition": "Riflesso del cielo e degli oggetti sulla superficie, regolato dal Fresnel.",
+    "example": "La riflessione dell'acqua aumenta a incidenza radente."
+  },
+  {
+    "term": "Linea di riva",
+    "definition": "Zona in cui l'acqua incontra la terra, con schiuma, bagnato e trasparenza variabile.",
+    "example": "La linea di riva mostra un bordo di schiuma che avanza e arretra."
+  },
+  {
+    "term": "Vetro smerigliato",
+    "definition": "Vetro con superficie ruvida, che diffonde la luce e sfoca ciò che si vede dietro.",
+    "example": "Il vetro smerigliato della doccia sfoca la sagoma."
+  },
+  {
+    "term": "Vetro colorato",
+    "definition": "Vetro con assorbimento selettivo, che dà un colore alla luce trasmessa.",
+    "example": "Il vetro colorato proietta macchie rosse sul pavimento."
+  },
+  {
+    "term": "Vetro laminato",
+    "definition": "Vetro composto da più strati, con una pellicola interna e riflessioni doppie.",
+    "example": "Il vetro laminato del parabrezza ha riflessi secondari."
+  },
+  {
+    "term": "Spessore del vetro",
+    "definition": "Parametro che determina offset e assorbimento della luce attraverso il vetro.",
+    "example": "Lo spessore del vetro sposta l'immagine dietro la lastra."
+  },
+  {
+    "term": "Vernice auto",
+    "definition": "Materiale con strato di base, particelle metalliche e vernice trasparente.",
+    "example": "La vernice auto ha base blu, scaglie argento e clearcoat."
+  },
+  {
+    "term": "Scaglie metalliche",
+    "definition": "Particelle microscopiche nella vernice che riflettono la luce in direzioni diverse.",
+    "example": "Le scaglie metalliche creano un brillio con la luce diretta."
+  },
+  {
+    "term": "Buccia d'arancia",
+    "definition": "Leggera ondulazione sulla superficie della vernice che deforma i riflessi.",
+    "example": "La buccia d'arancia è visibile nei riflessi della portiera."
+  },
+  {
+    "term": "Vernice perlescente",
+    "definition": "Vernice con riflesso che cambia colore con l'angolo, grazie a pigmenti interferenziali.",
+    "example": "La vernice perlescente passa dal bianco al rosa."
+  },
+  {
+    "term": "Metallo anodizzato",
+    "definition": "Metallo con strato di ossido colorato, spesso con riflesso satinato.",
+    "example": "L'alluminio anodizzato ha un blu profondo e bordi lucidi."
+  },
+  {
+    "term": "Metallo spazzolato",
+    "definition": "Metallo con striature fini che producono riflessi anisotropi.",
+    "example": "Il metallo spazzolato ha riflessi lunghi lungo la direzione delle striature."
+  },
+  {
+    "term": "Patina",
+    "definition": "Strato di ossidazione o sporco su un metallo, che modifica colore e riflessione.",
+    "example": "La patina verde del rame copre la statua."
+  },
+  {
+    "term": "Zincatura",
+    "definition": "Rivestimento di zinco con grana e riflesso opaco, tipico di lamiere e viti.",
+    "example": "La zincatura ha una grana a cristalli sulla lamiera."
+  },
+  {
+    "term": "Titanio iridescente",
+    "definition": "Metallo trattato che mostra colori interferenziali con l'angolo di vista.",
+    "example": "Il titanio iridescente passa dal blu al viola."
+  },
+  {
+    "term": "Venatura del legno",
+    "definition": "Disegno di fibre e anelli del legno, che guida colore, rugosità e normali.",
+    "example": "La venatura del legno è più scura nei noduli."
+  },
+  {
+    "term": "Legno verniciato",
+    "definition": "Legno con strato trasparente di vernice che aggiunge riflessi e profondità.",
+    "example": "Il legno verniciato ha un clearcoat lucido sopra la fibra."
+  },
+  {
+    "term": "Legno bagnato",
+    "definition": "Legno più scuro e lucido dopo aver assorbito acqua.",
+    "example": "Il legno bagnato è più scuro e riflette il cielo."
+  },
+  {
+    "term": "Ceramica smaltata",
+    "definition": "Materiale con strato di smalto lucido sopra una base opaca.",
+    "example": "La ceramica smaltata ha un riflesso netto e un bordo leggermente crepato."
+  },
+  {
+    "term": "Fuoco volumetrico",
+    "definition": "Fiamma rappresentata come volume emissivo con temperatura e densità.",
+    "example": "Il fuoco volumetrico ha un colore che va dall'arancio al giallo."
+  },
+  {
+    "term": "Nuvole volumetriche",
+    "definition": "Nuvole rappresentate da volumi con densità, scattering e luce solare.",
+    "example": "Le nuvole volumetriche hanno bordi luminosi controluce."
+  },
+  {
+    "term": "Cielo procedurale",
+    "definition": "Cielo generato con modelli di atmosfera, sole e nuvole, senza immagini.",
+    "example": "Il cielo procedurale cambia colore dall'alba al tramonto."
+  },
+  {
+    "term": "Shader complexity",
+    "definition": "Vista di debug che colora la scena in base al costo di calcolo dello shader in ciascun pixel.",
+    "example": "Il viewmode Shader Complexity mostra in rosso il fogliame con troppe istruzioni."
+  },
+  {
+    "term": "Quad overdraw",
+    "definition": "Visualizzazione che mostra quante volte lo stesso quadrato di 2x2 pixel viene elaborato.",
+    "example": "Il quad overdraw rivela triangoli troppo piccoli e pesanti."
+  },
+  {
+    "term": "Texture-bound",
+    "definition": "Condizione in cui lo shader è limitato dal numero o dalla velocità delle letture di texture.",
+    "example": "Lo shader è texture-bound a causa di dodici campionamenti."
+  },
+  {
+    "term": "ALU-bound",
+    "definition": "Condizione in cui lo shader è limitato dalla quantità di operazioni aritmetiche.",
+    "example": "Lo shader del cielo è ALU-bound per i molti rumori."
+  },
+  {
+    "term": "Memory-bound",
+    "definition": "Condizione in cui le prestazioni sono limitate dalla banda di memoria e non dal calcolo.",
+    "example": "Il passaggio di blur è memory-bound sul display 4K."
+  },
+  {
+    "term": "Conteggio istruzioni shader",
+    "definition": "Numero di operazioni compilate per uno shader, usato come indicatore di costo.",
+    "example": "Il conteggio istruzioni scende da 380 a 190."
+  },
+  {
+    "term": "Numero di interpolatori",
+    "definition": "Quantità di dati passati dal vertex al fragment shader, limitata dall'hardware.",
+    "example": "Il materiale usa sei interpolatori e supera il limite del mobile."
+  },
+  {
+    "term": "Shader LOD",
+    "definition": "Livelli di complessità dello shader scelti in base a distanza o qualità impostata.",
+    "example": "Lo shader LOD disattiva la normal map a 50 metri."
+  },
+  {
+    "term": "Material LOD",
+    "definition": "Versioni semplificate di un materiale usate a distanza o su dispositivi meno potenti.",
+    "example": "Il materiale LOD1 elimina il clearcoat."
+  },
+  {
+    "term": "Uber shader",
+    "definition": "Shader unico con molte opzioni attivabili, che può produrre molte varianti.",
+    "example": "L'uber shader del progetto gestisce metallo, tessuto e foglie."
+  },
+  {
+    "term": "Permutazioni degli shader",
+    "definition": "Varianti compilate per combinazioni di opzioni, che aumentano tempi di build e memoria.",
+    "example": "Le permutazioni crescono con ogni keyword aggiunta."
+  },
+  {
+    "term": "Stripping delle varianti",
+    "definition": "Eliminazione delle varianti non usate durante la build, per ridurre tempi e dimensioni.",
+    "example": "Lo stripping rimuove le varianti per le luci non usate."
+  },
+  {
+    "term": "Shader warmup",
+    "definition": "Precompilazione degli shader prima del gioco per evitare stutter.",
+    "example": "Lo shader warmup compila i materiali durante il caricamento."
+  },
+  {
+    "term": "Hitch di compilazione",
+    "definition": "Scatto visibile quando uno shader viene compilato in tempo reale durante il gioco.",
+    "example": "L'hitch di compilazione si verifica all'apparizione del primo boss."
+  },
+  {
+    "term": "PSO cache",
+    "definition": "Cache degli stati della pipeline grafica già compilati, per evitare hitch.",
+    "example": "La PSO cache viene generata durante i test di gioco."
+  },
+  {
+    "term": "Pipeline state object",
+    "definition": "Oggetto che raccoglie shader e stato di rendering in API moderne come DirectX 12 e Vulkan.",
+    "example": "Il PSO include blend, depth e shader."
+  },
+  {
+    "term": "Dati per istanza",
+    "definition": "Valori diversi per ogni copia di un oggetto, come colore o indice di texture.",
+    "example": "I dati per istanza assegnano un tono diverso a ogni foglia."
+  },
+  {
+    "term": "Custom primitive data",
+    "definition": "Dati per primitiva in Unreal che permettono di variare materiale su istanze senza materiali nuovi.",
+    "example": "I custom primitive data cambiano la tinta di ogni lampione."
+  },
+  {
+    "term": "MaterialPropertyBlock",
+    "definition": "Oggetto di Unity che passa parametri per renderer senza creare nuove istanze di materiale.",
+    "example": "Il MaterialPropertyBlock cambia il colore senza rompere il batching."
+  },
+  {
+    "term": "SRP Batcher",
+    "definition": "Sistema di Unity che raggruppa i draw call con lo stesso shader riducendo il costo dei cambi materiale.",
+    "example": "L'SRP Batcher migliora il frame rate con molti materiali."
+  },
+  {
+    "term": "GPU instancing di Unity",
+    "definition": "Funzione che disegna molte copie di una mesh con un solo draw call.",
+    "example": "Il GPU instancing disegna mille alberi con lo stesso materiale."
+  },
+  {
+    "term": "Texture atlas dei materiali",
+    "definition": "Texture che raccoglie le mappe di più materiali, per ridurre i cambi di stato.",
+    "example": "L'atlas unisce i colori di dieci oggetti."
+  },
+  {
+    "term": "Virtual texturing",
+    "definition": "Sistema che carica solo le parti visibili di grandi texture, gestite in pagine.",
+    "example": "Il virtual texturing consente texture 16K su tutto il terreno."
+  },
+  {
+    "term": "Page table",
+    "definition": "Tabella che associa le coordinate virtuali alla memoria fisica nelle texture virtuali.",
+    "example": "La page table indica quali pagine sono presenti."
+  },
+  {
+    "term": "Streaming delle mip",
+    "definition": "Caricamento dei livelli di mip in base alla distanza, per ridurre l'uso di memoria.",
+    "example": "Lo streaming delle mip carica il livello più alto solo quando serve."
+  },
+  {
+    "term": "Pool di texture",
+    "definition": "Memoria riservata per lo streaming delle texture.",
+    "example": "Il pool di texture è impostato a 2 GB."
+  },
+  {
+    "term": "Budget di texture",
+    "definition": "Limite di memoria destinato alle texture di un asset o di una scena.",
+    "example": "Il budget di texture per personaggio è 40 MB."
+  },
+  {
+    "term": "Mip bias",
+    "definition": "Spostamento del livello di mip scelto, per rendere più nitida o più morbida la texture.",
+    "example": "Un mip bias di -0,5 aumenta la nitidezza."
+  },
+  {
+    "term": "Anisotropia massima",
+    "definition": "Numero massimo di campioni usati per filtrare texture viste di scorcio.",
+    "example": "Con anisotropia 16x il pavimento resta nitido in lontananza."
+  },
+  {
+    "term": "Texel density debug",
+    "definition": "Visualizzazione che mostra la densità dei texel con una scacchiera o colori.",
+    "example": "Il debug texel density segnala texture sfocate sulla porta."
+  },
+  {
+    "term": "Mip color view",
+    "definition": "Visualizzazione che colora ogni livello di mip, per capire quale viene usato.",
+    "example": "Il mip color view mostra che il muro usa il livello 4 troppo presto."
+  },
+  {
+    "term": "Shader per mobile",
+    "definition": "Shader semplificati per dispositivi mobili, con meno letture di texture e precisione ridotta.",
+    "example": "Lo shader per mobile usa half e una sola normal map."
+  },
+  {
+    "term": "Tile-based rendering",
+    "definition": "Architettura GPU che divide l'immagine in tile elaborati in memoria veloce, tipica dei dispositivi mobili.",
+    "example": "Il tile-based rendering favorisce passaggi di render brevi."
+  },
+  {
+    "term": "Alpha test e alpha blend",
+    "definition": "Due modi di gestire la trasparenza: scarto del pixel o miscela con lo sfondo.",
+    "example": "Il fogliame usa alpha test, il vetro alpha blend."
+  },
+  {
+    "term": "Z-write",
+    "definition": "Opzione che consente a un materiale di scrivere nel buffer di profondità.",
+    "example": "Il vetro non scrive Z-write per non coprire altri oggetti trasparenti."
+  },
+  {
+    "term": "Z-test",
+    "definition": "Confronto di profondità che decide se un pixel passa o viene scartato.",
+    "example": "Lo Z-test less equal disegna solo i pixel più vicini."
+  },
+  {
+    "term": "Stencil buffer",
+    "definition": "Buffer di valori interi usato per mascherare aree, creare contorni e portali.",
+    "example": "Lo stencil buffer isola l'oggetto selezionato per l'outline."
+  },
+  {
+    "term": "Blend state",
+    "definition": "Configurazione che definisce come il colore del pixel si combina con quello già presente.",
+    "example": "Il blend state additivo somma la luce delle particelle."
+  },
+  {
+    "term": "Culling mode",
+    "definition": "Impostazione che decide quali facce vengono disegnate: fronte, retro o entrambe.",
+    "example": "Il culling mode Off disegna anche il retro dei petali."
+  },
+  {
+    "term": "Depth bias",
+    "definition": "Piccolo offset di profondità per evitare z-fighting tra superfici vicine.",
+    "example": "Il depth bias fa comparire la decal sopra il muro."
+  },
+  {
+    "term": "Render queue",
+    "definition": "Ordine con cui Unity disegna gli oggetti, diviso in opaco, alpha test e trasparente.",
+    "example": "La render queue 3000 disegna gli oggetti trasparenti dopo gli opachi."
+  },
+  {
+    "term": "Render pass",
+    "definition": "Passaggio di rendering con scopo specifico, come ombre, profondità o colore.",
+    "example": "Il pass delle ombre disegna solo la profondità dalla luce."
+  },
+  {
+    "term": "LightMode tag",
+    "definition": "Etichetta di Unity che indica il tipo di pass di uno shader, per esempio ForwardBase.",
+    "example": "Il LightMode ShadowCaster identifica il pass delle ombre."
+  },
+  {
+    "term": "Fallback shader",
+    "definition": "Shader alternativo usato quando quello principale non è supportato.",
+    "example": "Il fallback Diffuse garantisce un aspetto semplice sui dispositivi vecchi."
+  },
+  {
+    "term": "Shader include",
+    "definition": "File condiviso con funzioni e definizioni riutilizzate da più shader.",
+    "example": "L'include Lighting.hlsl contiene le funzioni di illuminazione."
+  },
+  {
+    "term": "Macro di shader",
+    "definition": "Direttiva del preprocessore che definisce funzioni o varianti in modo compatto.",
+    "example": "La macro UNITY_MATRIX_MVP semplifica la trasformazione dei vertici."
+  },
+  {
+    "term": "Profilatore GPU",
+    "definition": "Strumento che misura il tempo speso dalla GPU in ogni passaggio e shader.",
+    "example": "Il profilatore GPU mostra che la nebbia costa 2 ms."
+  },
+  {
+    "term": "RenderDoc",
+    "definition": "Strumento di debug grafico che cattura un fotogramma e mostra ogni draw call e risorsa.",
+    "example": "Con RenderDoc si trova la texture sbagliata assegnata al materiale."
+  },
+  {
+    "term": "PIX",
+    "definition": "Strumento Microsoft per profilare e fare debug di applicazioni DirectX.",
+    "example": "PIX rivela uno stallo della GPU nella fase di ombre."
+  },
+  {
+    "term": "Nsight Graphics",
+    "definition": "Strumento NVIDIA per profilare e fare debug di applicazioni grafiche.",
+    "example": "Nsight mostra l'occupazione dei registri dello shader."
+  },
+  {
+    "term": "Frame debugger",
+    "definition": "Strumento che esegue un fotogramma passo per passo mostrando ogni draw call.",
+    "example": "Il frame debugger mostra l'ordine di disegno degli oggetti trasparenti."
+  },
+  {
+    "term": "Eevee",
+    "definition": "Motore di rendering in tempo reale di Blender basato su rasterizzazione, con effetti come SSR, AO e ombre.",
+    "example": "Con Eevee il materiale si valuta in pochi secondi senza aspettare il path tracing."
+  },
+  {
+    "term": "Cycles",
+    "definition": "Motore di rendering di Blender basato su path tracing, preciso e fisicamente accurato.",
+    "example": "Il render finale in Cycles usa 512 campioni."
+  },
+  {
+    "term": "Blend mode Eevee",
+    "definition": "Impostazione di Blender che determina come l'Eevee gestisce la trasparenza del materiale.",
+    "example": "Il blend mode Alpha Hashed evita problemi di ordinamento."
+  },
+  {
+    "term": "Alpha Hashed",
+    "definition": "Modalità di trasparenza stocastica che scarta pixel con rumore, mascherata dal TAA.",
+    "example": "Alpha Hashed rende le foglie senza ordinamento ma con rumore."
+  },
+  {
+    "term": "Alpha Clip",
+    "definition": "Modalità che scarta i pixel sotto una soglia di alpha, senza semitrasparenze.",
+    "example": "Alpha Clip a 0,5 ritaglia la rete metallica."
+  },
+  {
+    "term": "Ombre del materiale",
+    "definition": "Impostazione che decide come il materiale proietta ombre: opache, ritagliate o hashed.",
+    "example": "Con Alpha Clip le ombre delle foglie hanno la forma corretta."
+  },
+  {
+    "term": "Screen Space Refraction",
+    "definition": "Opzione di Eevee che usa il buffer dello schermo per la rifrazione del vetro.",
+    "example": "La Screen Space Refraction distorce lo sfondo visto nel bicchiere."
+  },
+  {
+    "term": "Subsurface Translucency",
+    "definition": "Opzione di Eevee che aggiunge luce che passa attraverso oggetti sottili con subsurface.",
+    "example": "La translucency fa risplendere le orecchie contro luce."
+  },
+  {
+    "term": "Light Probe di Blender",
+    "definition": "Oggetto che cattura illuminazione e riflessi in un volume, sfera o piano.",
+    "example": "Il Light Probe Sphere cattura i riflessi della stanza."
+  },
+  {
+    "term": "Irradiance Volume",
+    "definition": "Griglia di punti che memorizza la luce indiretta in Eevee.",
+    "example": "L'Irradiance Volume illumina il personaggio con la luce rimbalzata."
+  },
+  {
+    "term": "Reflection Cubemap",
+    "definition": "Cubemap di Eevee che cattura l'ambiente per i riflessi speculari.",
+    "example": "La Reflection Cubemap cattura il riflesso del soffitto."
+  },
+  {
+    "term": "Reflection Plane",
+    "definition": "Sonda planare di Blender che calcola riflessioni nitide su superfici piane.",
+    "example": "Il Reflection Plane fa riflettere il pavimento lucido."
+  },
+  {
+    "term": "Shader Node Editor di Blender",
+    "definition": "Editor a nodi per creare materiali, shader di mondo e luci.",
+    "example": "Nello Shader Editor si compongono gli shader della scena."
+  },
+  {
+    "term": "Material Preview",
+    "definition": "Modalità del viewport che mostra il materiale con luce HDRI veloce.",
+    "example": "Il Material Preview mostra il metallo con HDRI."
+  },
+  {
+    "term": "World Shader",
+    "definition": "Shader che definisce l'ambiente, come colore o HDRI, che illumina la scena.",
+    "example": "Il World Shader usa un cielo notturno."
+  },
+  {
+    "term": "Light Linking",
+    "definition": "Funzione di Blender che permette a una luce di illuminare solo oggetti selezionati.",
+    "example": "Con il Light Linking la luce di riempimento influenza solo il personaggio."
+  },
+  {
+    "term": "Shadow Linking",
+    "definition": "Funzione che limita quali oggetti proiettano ombra da una luce.",
+    "example": "Lo Shadow Linking toglie l'ombra del soffitto."
+  },
+  {
+    "term": "Light Group",
+    "definition": "Insieme di luci che si possono renderizzare separatamente per regolarle in composizione.",
+    "example": "Il Light Group del sole permette di cambiare l'intensità dopo il render."
+  },
+  {
+    "term": "Cryptomatte",
+    "definition": "Sistema che genera maschere automatiche di oggetti e materiali per il compositing.",
+    "example": "Cryptomatte isola il materiale della giacca per correggere il colore."
+  },
+  {
+    "term": "Shader AOV",
+    "definition": "Passaggio personalizzato che esporta valori scelti dal materiale per il compositing.",
+    "example": "Lo shader AOV esporta la maschera dell'emissione."
+  },
+  {
+    "term": "Denoise data pass",
+    "definition": "Passaggi di albedo e normali usati dal denoiser per preservare i dettagli.",
+    "example": "I Denoise Data aiutano a mantenere i bordi delle venature."
+  },
+  {
+    "term": "Adaptive sampling",
+    "definition": "Tecnica che concentra i campioni sui pixel rumorosi e li riduce dove l'immagine è già pulita.",
+    "example": "L'adaptive sampling riduce il tempo di render del 30 per cento."
+  },
+  {
+    "term": "Light tree",
+    "definition": "Struttura che permette di campionare in modo efficiente scene con molte luci.",
+    "example": "Il light tree riduce il rumore nella scena con 500 lampadine."
+  },
+  {
+    "term": "Path guiding",
+    "definition": "Tecnica che impara le direzioni di luce più utili per ridurre il rumore nelle scene complesse.",
+    "example": "Il path guiding aiuta a illuminare una stanza con una piccola finestra."
+  },
+  {
+    "term": "Limite di rimbalzi per tipo",
+    "definition": "Impostazioni che controllano il numero massimo di rimbalzi diffusi, speculari, di trasmissione e volumetrici.",
+    "example": "Il vetro richiede più rimbalzi di trasmissione."
+  },
+  {
+    "term": "Filtro del pixel",
+    "definition": "Funzione che pesa i campioni attorno al pixel; un filtro largo ammorbidisce, uno stretto è più nitido.",
+    "example": "Il filtro del pixel a 1,5 pixel riduce l'aliasing."
+  },
+  {
+    "term": "Principled BSDF v2",
+    "definition": "Versione aggiornata del Principled BSDF di Blender con nuovi lobi e gestione dell'energia migliorata.",
+    "example": "Il Principled v2 aggiunge sheen e coat con migliore conservazione dell'energia."
+  },
+  {
+    "term": "Metallo con F82 tint",
+    "definition": "Controllo del colore del riflesso a incidenza radente nei metalli, per modellare la riflettanza a 82 gradi.",
+    "example": "Con F82 tint l'oro mantiene un bordo leggermente più freddo."
+  },
+  {
+    "term": "Blender Asset Library",
+    "definition": "Archivio di materiali e modelli riutilizzabili all'interno di Blender.",
+    "example": "Il materiale legno è preso dalla Asset Library."
+  },
+  {
+    "term": "Material Slot",
+    "definition": "Posizione nell'oggetto in cui si assegna un materiale a un insieme di facce.",
+    "example": "Lo slot 2 contiene il materiale del vetro."
+  },
+  {
+    "term": "Link del materiale a oggetto o dati",
+    "definition": "Impostazione che decide se il materiale appartiene all'oggetto o alla mesh.",
+    "example": "Con link a oggetto due istanze possono avere materiali diversi."
+  },
+  {
+    "term": "HDRP Lit",
+    "definition": "Shader fisicamente basato di Unity HDRP con molte funzioni, come clearcoat e iridescenza.",
+    "example": "L'HDRP Lit gestisce subsurface, trasmissione e iridescenza."
+  },
+  {
+    "term": "URP Lit",
+    "definition": "Shader base di Unity URP, ottimizzato per vari dispositivi.",
+    "example": "L'URP Lit viene usato per giochi su mobile e console."
+  },
+  {
+    "term": "Decal Projector",
+    "definition": "Componente che proietta una decal sui materiali di superfici vicine.",
+    "example": "Il Decal Projector applica una macchia di sangue sul pavimento."
+  },
+  {
+    "term": "Volume Profile",
+    "definition": "Asset di Unity che contiene impostazioni di post-processing e illuminazione per una zona.",
+    "example": "Il Volume Profile cambia il colore e la nebbia quando si entra in grotta."
+  },
+  {
+    "term": "Lighting Settings",
+    "definition": "Asset di Unity che regola le impostazioni di illuminazione globale e baking.",
+    "example": "Le Lighting Settings usano lightmap da 2048."
+  },
+  {
+    "term": "Shading language di Godot",
+    "definition": "Linguaggio basato su GLSL con funzioni integrate per creare shader nel motore Godot.",
+    "example": "Lo shader di Godot imposta ALBEDO e ROUGHNESS nella funzione fragment."
+  },
+  {
+    "term": "Visual Shader di Godot",
+    "definition": "Editor a nodi di Godot per creare shader senza scrivere codice.",
+    "example": "Il Visual Shader crea un'onda animata con nodi."
+  },
+  {
+    "term": "ShaderMaterial",
+    "definition": "Materiale di Godot o Three.js che usa uno shader personalizzato invece dei parametri standard.",
+    "example": "Lo ShaderMaterial applica un'animazione al vertice."
+  },
+  {
+    "term": "MeshStandardMaterial",
+    "definition": "Materiale PBR di Three.js con colore, metalness e roughness.",
+    "example": "MeshStandardMaterial rende il metallo con envMap."
+  },
+  {
+    "term": "MeshPhysicalMaterial",
+    "definition": "Materiale PBR di Three.js con estensioni come clearcoat, trasmissione e iridescenza.",
+    "example": "MeshPhysicalMaterial riproduce il vetro con trasmissione e spessore."
+  },
+  {
+    "term": "Estensioni PBR di glTF",
+    "definition": "Moduli opzionali di glTF per funzioni come clearcoat, sheen, trasmissione e volume.",
+    "example": "L'estensione KHR_materials_clearcoat aggiunge la vernice trasparente."
+  },
+  {
+    "term": "KHR_materials_transmission",
+    "definition": "Estensione glTF che descrive trasmissione di luce in materiali come vetro e plastica trasparente.",
+    "example": "KHR_materials_transmission rende il flacone trasparente."
+  },
+  {
+    "term": "KHR_materials_emissive_strength",
+    "definition": "Estensione glTF che permette valori di emissione maggiori di uno.",
+    "example": "L'emissive strength 5 dà luce alla lampada."
+  },
+  {
+    "term": "KHR_texture_transform",
+    "definition": "Estensione glTF che permette traslazione, rotazione e scala delle UV per texture.",
+    "example": "KHR_texture_transform ripete la texture del pavimento."
+  },
+  {
+    "term": "Model viewer",
+    "definition": "Componente web che mostra modelli glTF con materiali, luci e interazione.",
+    "example": "Il model viewer mostra la scarpa con rotazione automatica."
+  },
+  {
+    "term": "WebGL",
+    "definition": "API grafica per il browser basata su OpenGL ES, usata per mostrare 3D nel web.",
+    "example": "La pagina mostra il materiale con WebGL."
+  },
+  {
+    "term": "WebGPU",
+    "definition": "API grafica moderna per il web, con compute shader e accesso a funzioni avanzate della GPU.",
+    "example": "WebGPU permette di usare compute shader nel browser."
+  },
+  {
+    "term": "GLSL",
+    "definition": "Linguaggio di shader di OpenGL e WebGL, con sintassi simile al C.",
+    "example": "Lo shader GLSL calcola la luce per pixel."
+  },
+  {
+    "term": "HLSL",
+    "definition": "Linguaggio di shader di DirectX, usato anche da Unity e Unreal.",
+    "example": "Lo shader HLSL implementa un blur gaussiano."
+  },
+  {
+    "term": "WGSL",
+    "definition": "Linguaggio di shader di WebGPU, con sintassi moderna e tipizzazione stretta.",
+    "example": "Lo shader WGSL trasforma i vertici."
+  },
+  {
+    "term": "SPIR-V",
+    "definition": "Formato intermedio binario per shader usato da Vulkan e altre API.",
+    "example": "Il compilatore trasforma GLSL in SPIR-V."
+  },
+  {
+    "term": "ShaderToy",
+    "definition": "Sito che permette di scrivere e condividere shader di fragment in tempo reale.",
+    "example": "Su ShaderToy si prova un tunnel con raymarching."
+  },
+  {
+    "term": "Gamut",
+    "definition": "Insieme di colori che un dispositivo o uno spazio colore può rappresentare.",
+    "example": "Il gamut di Display P3 è più ampio di quello sRGB nel verde."
+  },
+  {
+    "term": "Primari del colore",
+    "definition": "Colori di base che definiscono uno spazio colore, come rosso, verde e blu con coordinate cromatiche.",
+    "example": "I primari Rec.2020 coprono una gamma molto ampia."
+  },
+  {
+    "term": "Punto bianco",
+    "definition": "Colore che nello spazio colore rappresenta il bianco di riferimento, come D65.",
+    "example": "Il punto bianco D65 corrisponde a circa 6500 K."
+  },
+  {
+    "term": "Illuminante D65",
+    "definition": "Illuminante standard che simula la luce diurna con temperatura di circa 6500 K.",
+    "example": "Il monitor è calibrato su D65."
+  },
+  {
+    "term": "Funzione di trasferimento",
+    "definition": "Curva che collega valori numerici e luminosità, come la curva sRGB o PQ.",
+    "example": "La funzione di trasferimento PQ gestisce l'HDR."
+  },
+  {
+    "term": "EOTF",
+    "definition": "Funzione che trasforma il segnale numerico in luminosità sullo schermo.",
+    "example": "L'EOTF gamma 2,4 è usata nel video."
+  },
+  {
+    "term": "OETF",
+    "definition": "Funzione che trasforma la luminosità della scena in segnale numerico nella camera.",
+    "example": "L'OETF di una camera cinematografica comprime le luci alte."
+  },
+  {
+    "term": "Scene-referred",
+    "definition": "Rappresentazione in cui i valori seguono la luce della scena, senza compressione per lo schermo.",
+    "example": "I file EXR sono scene-referred con valori oltre 1."
+  },
+  {
+    "term": "Display-referred",
+    "definition": "Rappresentazione in cui i valori sono già adattati a un display, con gamma e limiti.",
+    "example": "Un PNG sRGB è display-referred."
+  },
+  {
+    "term": "Spazio colore di lavoro",
+    "definition": "Spazio in cui si eseguono i calcoli di compositing e rendering, spesso lineare e ampio.",
+    "example": "Il progetto usa ACEScg come spazio colore di lavoro."
+  },
+  {
+    "term": "ACEScg",
+    "definition": "Spazio colore lineare con primari ampi usato per rendering e compositing in ACES.",
+    "example": "I render sono salvati in ACEScg per ottenere miscele corrette."
+  },
+  {
+    "term": "Trasformazione di vista",
+    "definition": "Conversione dei dati dallo spazio di lavoro a un display, con tone mapping e gamut mapping.",
+    "example": "La trasformazione di vista sRGB rende visibile il render."
+  },
+  {
+    "term": "Gamut mapping",
+    "definition": "Adattamento dei colori fuori gamut a quelli riproducibili dal display.",
+    "example": "Il gamut mapping evita colori saturi tagliati."
+  },
+  {
+    "term": "Valori fuori gamut",
+    "definition": "Colori che superano la capacità di uno spazio colore, con componenti negative o oltre uno.",
+    "example": "La luce al neon produce valori fuori gamut in sRGB."
+  },
+  {
+    "term": "Gamma",
+    "definition": "Esponente applicato per codificare luminosità in modo più vicino alla percezione.",
+    "example": "La gamma 2,2 approssima la curva sRGB."
+  },
+  {
+    "term": "Linearizzazione",
+    "definition": "Conversione di valori codificati con gamma in valori lineari per i calcoli di luce.",
+    "example": "La texture colore viene linearizzata prima della miscela."
+  },
+  {
+    "term": "Texture sRGB",
+    "definition": "Texture marcata come colore sRGB, convertita in lineare dalla GPU al campionamento.",
+    "example": "La mappa di colore base è sRGB, la rugosità no."
+  },
+  {
+    "term": "Texture lineare",
+    "definition": "Texture che contiene dati numerici non colore, come normali, rugosità e altezza.",
+    "example": "La mappa metallic è lineare e non va convertita."
+  },
+  {
+    "term": "Colore percettivo",
+    "definition": "Colore descritto in uno spazio basato sulla percezione, come Lab o OKLab.",
+    "example": "OKLab dà gradienti più uniformi."
+  },
+  {
+    "term": "OKLab",
+    "definition": "Spazio colore percettivo moderno, usato per gradienti, miscele e regolazioni di tono.",
+    "example": "Il gradiente in OKLab non passa da un grigio sporco."
+  },
+  {
+    "term": "HSV",
+    "definition": "Modello che descrive il colore con tonalità, saturazione e valore.",
+    "example": "Si ruota la tonalità in HSV per cambiare il colore della giacca."
+  },
+  {
+    "term": "HSL",
+    "definition": "Modello con tonalità, saturazione e luminosità, utile per regolazioni intuitive.",
+    "example": "In HSL si aumenta la luminosità senza alterare la tonalità."
+  },
+  {
+    "term": "Lab",
+    "definition": "Spazio colore pensato per essere uniforme rispetto alla percezione, con luminosità e due assi cromatici.",
+    "example": "Il Lab permette di misurare la differenza fra due colori."
+  },
+  {
+    "term": "Delta E",
+    "definition": "Misura numerica della differenza percepita fra due colori.",
+    "example": "Un Delta E sotto 1 è quasi impercettibile."
+  },
+  {
+    "term": "Metamerismo",
+    "definition": "Fenomeno per cui due colori appaiono uguali con una luce e diversi con un'altra.",
+    "example": "Due tessuti metamerici sembrano uguali al neon ma diversi al sole."
+  },
+  {
+    "term": "CRI",
+    "definition": "Indice di resa cromatica, che misura quanto bene una luce mostra i colori rispetto a una sorgente di riferimento.",
+    "example": "Una lampada con CRI 95 rende fedeli i colori della pelle."
+  },
+  {
+    "term": "Temperatura di colore",
+    "definition": "Valore in kelvin che descrive il tono della luce, da caldo a freddo.",
+    "example": "Una luce da 3200 K appare arancione, una da 6500 K neutra."
+  },
+  {
+    "term": "Contrasto simultaneo",
+    "definition": "Fenomeno per cui un colore appare diverso secondo quelli che lo circondano.",
+    "example": "Il contrasto simultaneo fa sembrare più chiaro il grigio su fondo scuro."
+  },
+  {
+    "term": "Rec.2020",
+    "definition": "Spazio colore ampio usato per video UHD e HDR.",
+    "example": "I titoli in HDR sono mastered in Rec.2020."
+  },
+  {
+    "term": "PQ",
+    "definition": "Funzione di trasferimento per HDR che codifica fino a 10.000 nit.",
+    "example": "Il video HDR usa la curva PQ."
+  },
+  {
+    "term": "HLG",
+    "definition": "Funzione di trasferimento HDR compatibile con schermi SDR, nata per le trasmissioni.",
+    "example": "La trasmissione sportiva usa HLG."
+  },
+  {
+    "term": "Nit",
+    "definition": "Unità di luminanza, pari a candele per metro quadro, usata per descrivere la luminosità degli schermi.",
+    "example": "Lo schermo HDR raggiunge 1000 nit."
+  },
+  {
+    "term": "Esposizione in stop",
+    "definition": "Unità logaritmica per la luce, in cui ogni stop raddoppia o dimezza la quantità.",
+    "example": "Aumentare di un stop raddoppia la luminosità."
+  },
+  {
+    "term": "Gamma dinamica",
+    "definition": "Rapporto fra il valore più luminoso e il più scuro registrabili o riproducibili.",
+    "example": "L'immagine HDR ha 14 stop di gamma dinamica."
+  },
+  {
+    "term": "Valore EV",
+    "definition": "Numero che combina apertura e tempo di posa, usato per misurare l'esposizione.",
+    "example": "Una scena solare ha circa EV 15."
+  },
+  {
+    "term": "Lunghezza d'onda",
+    "definition": "Distanza tra due creste di un'onda luminosa, che determina il colore percepito.",
+    "example": "La luce a 450 nm appare blu."
+  },
+  {
+    "term": "Rendering spettrale",
+    "definition": "Rendering che simula la luce con diverse lunghezze d'onda anziché con tre canali RGB.",
+    "example": "Il rendering spettrale mostra dispersione e fluorescenza."
+  },
+  {
+    "term": "Fluorescenza",
+    "definition": "Emissione di luce a lunghezza d'onda diversa da quella assorbita, come nei pigmenti fluorescenti.",
+    "example": "La fluorescenza rende vivido l'evidenziatore."
+  },
+  {
+    "term": "Profilo ICC",
+    "definition": "File che descrive come un dispositivo riproduce il colore, usato per gestire la coerenza.",
+    "example": "Il profilo ICC dello schermo corregge i colori."
+  },
+  {
+    "term": "Soft proof",
+    "definition": "Simulazione a schermo del risultato di stampa o di un altro dispositivo.",
+    "example": "Il soft proof mostra come i colori cambieranno in stampa."
+  },
+  {
+    "term": "HDRI bracketing",
+    "definition": "Tecnica di cattura che combina più esposizioni per ottenere una mappa ad alta gamma dinamica.",
+    "example": "L'HDRI viene creata con nove esposizioni da -4 a +4 stop."
+  },
+  {
+    "term": "Sfera cromata di riferimento",
+    "definition": "Sfera riflettente fotografata sul set per catturare l'illuminazione e ricostruirla in CG.",
+    "example": "La sfera cromata mostra la posizione delle luci sul set."
+  },
+  {
+    "term": "Sfera grigia di riferimento",
+    "definition": "Sfera diffusa neutra usata per valutare luce e ombre sul set.",
+    "example": "La sfera grigia indica la luminosità e il tono dell'ombra."
+  },
+  {
+    "term": "Gonioriflettometro",
+    "definition": "Strumento che misura la riflessione di un materiale da diversi angoli.",
+    "example": "Il gonioriflettometro registra il BRDF della vernice."
+  },
+  {
+    "term": "Spettrofotometro",
+    "definition": "Strumento che misura la riflettanza di un materiale in funzione della lunghezza d'onda.",
+    "example": "Lo spettrofotometro misura l'albedo del tessuto."
+  },
+  {
+    "term": "Scanner di materiali",
+    "definition": "Dispositivo che acquisisce colore, normali e riflessi di un materiale con luci controllate.",
+    "example": "Lo scanner di materiali produce le mappe PBR del cuoio."
+  },
+  {
+    "term": "Dilatazione dei bordi UV",
+    "definition": "Estensione del colore dei pixel di bordo di un'isola UV oltre il contorno, per evitare sbavature visibili.",
+    "example": "La dilatazione di 8 pixel elimina i bordi neri nelle mip più basse."
+  },
+  {
+    "term": "Mip bleeding",
+    "definition": "Contaminazione di colore tra isole UV adiacenti nei livelli di mip più bassi.",
+    "example": "Il mip bleeding sporca di rosso il bordo delle UV vicine."
+  },
+  {
+    "term": "Margine tra isole UV",
+    "definition": "Distanza lasciata tra le isole per evitare contaminazioni e permettere la dilatazione.",
+    "example": "Il margine di 4 pixel a 2K protegge dal mip bleeding."
+  },
+  {
+    "term": "Canale UV0",
+    "definition": "Primo set di coordinate texture di una mesh, solitamente usato per i materiali.",
+    "example": "Il canale UV0 usa le texture del colore e della normale."
+  },
+  {
+    "term": "Canale UV1 per lightmap",
+    "definition": "Secondo set di coordinate usato per l'illuminazione precalcolata, senza sovrapposizioni.",
+    "example": "Il canale UV1 ha isole non sovrapposte per la lightmap."
+  },
+  {
+    "term": "Origine V delle UV",
+    "definition": "Convenzione sul verso verticale delle UV: in OpenGL parte dal basso, in DirectX dall'alto.",
+    "example": "L'origine V inversa capovolge la texture all'importazione."
+  },
+  {
+    "term": "UDIM 1001",
+    "definition": "Primo tile di una griglia UDIM, corrispondente all'intervallo UV da 0 a 1.",
+    "example": "Le texture sono nominate testa.1001.png, testa.1002.png."
+  },
+  {
+    "term": "Ptex",
+    "definition": "Sistema di texturing per faccia che non richiede UV, con una piccola texture per ogni faccia.",
+    "example": "Ptex è usato in produzioni cinematografiche per la pelle dei personaggi."
+  },
+  {
+    "term": "Layer di terreno",
+    "definition": "Materiale con texture di colore, normale e rugosità assegnato a una parte del terreno.",
+    "example": "Il layer Roccia è dipinto sulle pendici."
+  },
+  {
+    "term": "Texturing basato sulla pendenza",
+    "definition": "Regola che assegna materiali in base all'inclinazione della superficie.",
+    "example": "Il texturing per pendenza mette la roccia dove la pendenza supera 40°."
+  },
+  {
+    "term": "Texturing basato sull'altitudine",
+    "definition": "Regola che assegna materiali in base alla quota.",
+    "example": "Oltre 2000 metri la neve sostituisce l'erba."
+  },
+  {
+    "term": "Biplanar mapping",
+    "definition": "Proiezione che usa solo due dei tre piani del triplanar, con costo minore.",
+    "example": "Il biplanar riduce le letture di texture del 33 per cento."
+  },
+  {
+    "term": "Nitidezza del blend triplanare",
+    "definition": "Parametro che regola l'ampiezza della fusione fra le tre proiezioni del triplanar.",
+    "example": "Con nitidezza 4 la transizione tra i piani è più stretta."
+  },
+  {
+    "term": "Bent normal",
+    "definition": "Normale piegata verso la direzione media della luce non occlusa, usata per illuminazione e occlusione speculare.",
+    "example": "La bent normal riduce le fughe di luce negli angoli."
+  },
+  {
+    "term": "Occlusione speculare",
+    "definition": "Attenuazione del riflesso speculare nelle zone occluse, per evitare riflessi irreali.",
+    "example": "L'occlusione speculare scurisce il riflesso nelle fessure."
+  },
+  {
+    "term": "Occlusione dell'orizzonte",
+    "definition": "Riduzione del riflesso causata da una normal map che dirige la normale sotto l'orizzonte della superficie.",
+    "example": "L'occlusione dell'orizzonte evita luce speculare sulle pieghe profonde."
+  },
+  {
+    "term": "Antialiasing speculare",
+    "definition": "Tecnica che aumenta la rugosità dove le normali variano molto, per evitare sfarfallio dei riflessi.",
+    "example": "L'antialiasing speculare elimina lo scintillio sulla grana del metallo."
+  },
+  {
+    "term": "Toksvig",
+    "definition": "Tecnica che lega la lunghezza media delle normali nelle mip alla perdita di rugosità.",
+    "example": "Con Toksvig la roughness cresce nei mip bassi di una normal map ruvida."
+  },
+  {
+    "term": "LEAN mapping",
+    "definition": "Tecnica che filtra normal map e rugosità conservando la distribuzione delle normali.",
+    "example": "LEAN mapping mantiene il riflesso corretto da lontano."
+  },
+  {
+    "term": "Varianza delle normali",
+    "definition": "Misura di quanto cambiano le normali in un'area, usata per trasformare dettaglio in rugosità.",
+    "example": "La varianza delle normali aumenta la rugosità a distanza."
+  },
+  {
+    "term": "Cubo ambientale",
+    "definition": "Illuminazione ambientale approssimata con sei colori, uno per ogni direzione principale.",
+    "example": "L'ambient cube dà il colore ambientale agli oggetti dinamici."
+  },
+  {
+    "term": "Armoniche sferiche L1",
+    "definition": "Rappresentazione a quattro coefficienti dell'illuminazione, che cattura la direzione principale della luce.",
+    "example": "Le armoniche sferiche L1 forniscono una luce ambientale morbida."
+  },
+  {
+    "term": "Armoniche sferiche L2",
+    "definition": "Rappresentazione a nove coefficienti dell'illuminazione ambientale, con maggiore dettaglio.",
+    "example": "L'SH L2 distingue meglio cielo e terreno."
+  },
+  {
+    "term": "Gaussiane sferiche",
+    "definition": "Rappresentazione di illuminazione con funzioni gaussiane sulla sfera, più precisa per luci direzionali.",
+    "example": "Le gaussiane sferiche conservano la direzione del sole."
+  },
+  {
+    "term": "Contact shadows",
+    "definition": "Ombre calcolate nello spazio schermo vicino ai punti di contatto, per aggiungere dettagli.",
+    "example": "Le contact shadows evidenziano il punto in cui il piede tocca il pavimento."
+  },
+  {
+    "term": "Capsule shadows",
+    "definition": "Ombre semplici proiettate da capsule che approssimano personaggi o parti del corpo.",
+    "example": "Le capsule shadows danno ombra ai piedi senza costo di geometria."
+  },
+  {
+    "term": "Distance field shadows",
+    "definition": "Ombre ottenute da campi di distanza della scena, con penombre morbide.",
+    "example": "Le distance field shadows ammorbidiscono le ombre lunghe."
+  },
+  {
+    "term": "Shader del bagnato",
+    "definition": "Effetto che scurisce il colore, riduce la rugosità e aumenta la riflessione dove una superficie è umida.",
+    "example": "Con lo shader del bagnato l'asfalto diventa più scuro e lucido."
+  },
+  {
+    "term": "Accumulo di neve",
+    "definition": "Effetto procedurale che aggiunge neve sulle superfici rivolte verso l'alto.",
+    "example": "L'accumulo di neve copre i tetti e lascia scoperte le pareti."
+  },
+  {
+    "term": "Accumulo di polvere",
+    "definition": "Effetto che aggiunge polvere nelle zone orizzontali e nelle cavità.",
+    "example": "L'accumulo di polvere opacizza la scrivania abbandonata."
+  },
+  {
+    "term": "Gocce di pioggia",
+    "definition": "Effetto con piccole gocce che compaiono e scorrono su una superficie come vetro o carrozzeria.",
+    "example": "Le gocce di pioggia scivolano sul parabrezza."
+  },
+  {
+    "term": "Increspature d'acqua",
+    "definition": "Onde circolari prodotte da una goccia o da un passo su una superficie liquida.",
+    "example": "Le increspature d'acqua si allargano nella pozza."
+  },
+  {
+    "term": "Vertex blending",
+    "definition": "Miscela di materiali guidata dal colore dei vertici, per ottenere transizioni su mesh modulari.",
+    "example": "Il vertex blending mescola il muro pulito e quello sporco."
+  },
+  {
+    "term": "Normal map blending a strati",
+    "definition": "Combinazione di più normal map in sequenza, per base, dettaglio e usura.",
+    "example": "Il blending a strati somma pori, rughe e graffi."
+  },
+  {
+    "term": "Decal con normal map",
+    "definition": "Decal che modifica anche la normale della superficie sottostante.",
+    "example": "La decal con normal map aggiunge un'ammaccatura alla portiera."
+  },
+  {
+    "term": "DBuffer decals",
+    "definition": "Decal proiettate in un buffer prima dell'illuminazione, in modo da influenzare i materiali sottostanti.",
+    "example": "Le DBuffer decals alterano rugosità e colore del muro."
+  },
+  {
+    "term": "Proiezione di decal con angolo di fade",
+    "definition": "Parametro che fa svanire una decal sulle superfici quasi parallele alla proiezione.",
+    "example": "Con fade a 60° la decal non si stira sul bordo."
+  },
+  {
+    "term": "Mesh decal parallax",
+    "definition": "Decal con profondità simulata tramite parallax per superfici irregolari.",
+    "example": "La decal con parallax dà profondità alle crepe."
+  },
+  {
+    "term": "Maschera di sporco procedurale",
+    "definition": "Maschera generata da curvatura, occlusione e rumore per dare l'aspetto sporco ai materiali.",
+    "example": "La maschera procedurale deposita sporco nelle cavità."
+  },
+  {
+    "term": "Maschera di bordo procedurale",
+    "definition": "Maschera che isola i bordi di una mesh, usata per usura e graffi.",
+    "example": "La maschera di bordo mostra il metallo sotto la vernice."
+  },
+  {
+    "term": "Rotazione casuale di tile",
+    "definition": "Rotazione di ogni ripetizione di una texture per nascondere il pattern.",
+    "example": "La rotazione casuale di tile elimina la ripetizione evidente."
+  },
+  {
+    "term": "Distance tiling",
+    "definition": "Cambio di scala della texture con la distanza, per evitare ripetizioni visibili.",
+    "example": "Il distance tiling riduce la griglia evidente del prato."
+  },
+  {
+    "term": "Standard Surface",
+    "definition": "Shader PBR di Autodesk con lobi di base, speculare, trasmissione, subsurface, coat, sheen e emissione, usato in Arnold e altri renderer.",
+    "example": "Lo Standard Surface rende un materiale di pelle con subsurface e speculare."
+  },
+  {
+    "term": "OpenPBR",
+    "definition": "Specifica aperta di materiale fisico che unifica i parametri di vari shader, sviluppata da Autodesk e Adobe con altri.",
+    "example": "OpenPBR permette di scambiare un materiale tra due renderer."
+  },
+  {
+    "term": "MaterialX",
+    "definition": "Standard aperto per descrivere materiali e look con grafi di nodi, indipendente dal renderer.",
+    "example": "Il materiale MaterialX viene caricato in tre software diversi."
+  },
+  {
+    "term": "UsdPreviewSurface",
+    "definition": "Shader semplice di USD per anteprime coerenti tra visualizzatori e software.",
+    "example": "La scena USD mostra il metallo con UsdPreviewSurface."
+  },
+  {
+    "term": "MDL",
+    "definition": "Linguaggio di NVIDIA per descrivere materiali in modo fisicamente basato e indipendente dal renderer.",
+    "example": "Il materiale MDL è usato in Omniverse e in altri renderer."
+  },
+  {
+    "term": "OSL",
+    "definition": "Linguaggio di programmazione di shader per renderer a raggi, usato in Cycles e Arnold.",
+    "example": "Lo shader OSL crea un pattern procedurale personalizzato."
+  },
+  {
+    "term": "VRayMtl",
+    "definition": "Materiale principale di V-Ray con parametri di diffusione, riflessione, rifrazione e subsurface.",
+    "example": "Il VRayMtl con riflesso 0,9 produce un metallo lucido."
+  },
+  {
+    "term": "Arnold standard_surface",
+    "definition": "Shader di Arnold con lobi di base e coat, usato per la maggior parte dei materiali.",
+    "example": "Il standard_surface imposta il metallo con rugosità 0,3."
+  },
+  {
+    "term": "PxrSurface",
+    "definition": "Shader principale di RenderMan con più lobi speculari, diffusione e subsurface.",
+    "example": "PxrSurface permette di aggiungere un secondo lobo speculare alla pelle."
+  },
+  {
+    "term": "Redshift Material",
+    "definition": "Materiale del renderer GPU Redshift con strati di base, riflessione, rifrazione e coat.",
+    "example": "Il Redshift Material usa il modello Standard con rugosità regolabile."
+  },
+  {
+    "term": "Octane Universal Material",
+    "definition": "Materiale universale del renderer Octane con parametri per diffusione, speculare, trasmissione e medium.",
+    "example": "L'Universal Material riproduce vetro e metallo con un solo nodo."
+  },
+  {
+    "term": "Corona Physical Material",
+    "definition": "Materiale fisico del renderer Corona, con parametri per base, riflessione, rifrazione e sheen.",
+    "example": "Il Corona Physical Material simula il velluto con sheen."
+  },
+  {
+    "term": "KeyShot Material Graph",
+    "definition": "Editor a nodi di KeyShot per costruire materiali con texture e livelli.",
+    "example": "Nel Material Graph si compone vernice e texture di grana."
+  },
+  {
+    "term": "Mari",
+    "definition": "Software di texturing per modelli ad alta risoluzione, con UDIM e pittura su livelli.",
+    "example": "Il volto del personaggio è dipinto in Mari con 16 tile UDIM."
+  },
+  {
+    "term": "3D-Coat",
+    "definition": "Software di scultura, retopologia e pittura con strumenti per UV e PBR.",
+    "example": "La retopologia e la pittura vengono fatte in 3D-Coat."
+  },
+  {
+    "term": "Armor Paint",
+    "definition": "Software open source di pittura 3D con materiali PBR e baking.",
+    "example": "Armor Paint permette di dipingere un modello in tempo reale."
+  },
+  {
+    "term": "Materialize",
+    "definition": "Strumento gratuito per ricavare mappe PBR da una singola immagine.",
+    "example": "Materialize produce normali e rugosità dalla foto del muro."
+  },
+  {
+    "term": "Bump mapping",
+    "definition": "Tecnica che simula rilievi alterando le normali con una mappa di altezza, senza spostare la geometria.",
+    "example": "Il bump mapping dà grana al cuoio senza aggiungere poligoni."
+  },
+  {
+    "term": "Subdivision displacement",
+    "definition": "Spostamento reale dei vertici dopo suddivisione, con alta densità di geometria.",
+    "example": "Il subdivision displacement scolpisce la roccia in fase di render."
+  },
+  {
+    "term": "Micropolygon displacement",
+    "definition": "Displacement che suddivide la superficie in micropoligoni più piccoli di un pixel.",
+    "example": "Il displacement a micropoligoni mostra ogni rilievo dei mattoni."
+  },
+  {
+    "term": "Adaptive subdivision",
+    "definition": "Suddivisione dinamica basata sulla distanza e sulla dimensione sullo schermo.",
+    "example": "La suddivisione adattiva riduce il numero di poligoni lontano."
+  },
+  {
+    "term": "Displacement bound",
+    "definition": "Valore che stima il massimo spostamento, usato dal renderer per calcolare i limiti.",
+    "example": "Il displacement bound di 5 cm evita tagli ai bordi."
+  },
+  {
+    "term": "Punto medio del displacement",
+    "definition": "Valore della mappa che non produce alcuno spostamento, con valori sopra e sotto che alzano o abbassano.",
+    "example": "Con punto medio 0,5 il grigio medio non sposta nulla."
+  },
+  {
+    "term": "Scala del displacement",
+    "definition": "Intensità dello spostamento applicato dalla mappa.",
+    "example": "La scala del displacement è 3 cm."
+  },
+  {
+    "term": "Bump e normal combinati",
+    "definition": "Uso contemporaneo di mappa di altezza per micro-dettaglio e normal map per dettagli a bassa scala.",
+    "example": "Il bump aggiunge la grana, la normal map i rivetti."
+  },
+  {
+    "term": "Specular tint",
+    "definition": "Parametro che tinge la riflessione speculare con il colore base, usato per materiali artistici.",
+    "example": "Il specular tint dà un riflesso dorato al metallo."
+  },
+  {
+    "term": "Specular level",
+    "definition": "Controllo dell'intensità del riflesso nei dielettrici, collegato a F0.",
+    "example": "Il livello speculare 0,5 corrisponde a un F0 di 0,04."
+  },
+  {
+    "term": "Metallic workflow",
+    "definition": "Flusso di lavoro con colore base e valore metallico, in cui il riflesso dei metalli deriva dal colore.",
+    "example": "Nel metallic workflow l'oro usa un colore base giallo e metallic 1."
+  },
+  {
+    "term": "Specular workflow",
+    "definition": "Flusso con colore diffuso e colore speculare separati, che consente di specificare F0.",
+    "example": "Nello specular workflow l'argento ha il colore speculare bianco."
+  },
+  {
+    "term": "Valore metallic binario",
+    "definition": "Convenzione che usa solo 0 o 1 per il metallo, con valori intermedi per transizioni e sporco.",
+    "example": "Il metallic binario evita zone ambigue sul bordo."
+  },
+  {
+    "term": "Zone di transizione metallica",
+    "definition": "Pixel con valori metallic intermedi che rappresentano ossidazione o sporco sul metallo.",
+    "example": "La transizione metallica è usata sul bordo della vernice sbucciata."
+  },
+  {
+    "term": "Vernice che si scrosta",
+    "definition": "Effetto in cui la vernice mostra il metallo sotto, con bordi irregolari e rilievo.",
+    "example": "La vernice che si scrosta rivela il metallo nudo nei bordi."
+  },
+  {
+    "term": "Colore di coat",
+    "definition": "Tinta dello strato trasparente superiore, usata per vernici colorate o lacche.",
+    "example": "Il colore di coat rosso dà una vernice candy."
+  },
+  {
+    "term": "Candy paint",
+    "definition": "Vernice con strato trasparente colorato su una base metallica, che crea profondità di colore.",
+    "example": "La candy paint rossa sembra più scura nelle riflessioni profonde."
+  },
+  {
+    "term": "Rugosità del coat",
+    "definition": "Parametro che controlla la lucentezza dello strato trasparente superiore.",
+    "example": "La rugosità del coat 0,05 dà una finitura a specchio."
+  },
+  {
+    "term": "Normale del coat",
+    "definition": "Normale specifica dello strato trasparente, che può essere diversa da quella della base.",
+    "example": "La normale del coat resta liscia mentre la base ha buccia d'arancia."
+  },
+  {
+    "term": "Spessore del coat",
+    "definition": "Parametro che influisce sull'assorbimento di luce nello strato superiore.",
+    "example": "Il coat spesso scurisce il colore sotto."
+  },
+  {
+    "term": "Emissione con maschera",
+    "definition": "Emissione limitata a zone specifiche tramite una mappa.",
+    "example": "La maschera di emissione illumina solo le finestre del palazzo."
+  },
+  {
+    "term": "Emissive importance sampling",
+    "definition": "Tecnica che campiona le superfici emissive come luci per ridurre il rumore.",
+    "example": "L'importance sampling rende pulita la scena illuminata dallo schermo."
+  },
+  {
+    "term": "Colore del volume",
+    "definition": "Colore di assorbimento o diffusione di un mezzo all'interno di un oggetto.",
+    "example": "Il colore del volume tinge di verde il vetro spesso."
+  },
+  {
+    "term": "Densità del volume",
+    "definition": "Quantità di materia che assorbe o diffonde la luce in un volume.",
+    "example": "La densità del volume aumenta l'opacità della nebbia."
+  },
+  {
+    "term": "Anisotropia del volume",
+    "definition": "Parametro che indica se la luce diffusa preferisce la direzione in avanti o all'indietro.",
+    "example": "Con anisotropia positiva la nebbia mostra raggi di luce controluce."
+  },
+  {
+    "term": "Sub-surface radius",
+    "definition": "Distanza media a cui la luce si diffonde sotto la superficie, per canale colore.",
+    "example": "Il raggio SSS rosso della pelle è maggiore di quello blu."
+  },
+  {
+    "term": "Scala dello scattering",
+    "definition": "Moltiplicatore che aumenta o riduce il raggio di diffusione sotto la superficie.",
+    "example": "La scala dello scattering dipende dalle unità della scena."
+  },
+  {
+    "term": "Profilo di subsurface",
+    "definition": "Asset o parametro che definisce la forma della diffusione, usato per pelle e cera.",
+    "example": "Il profilo di subsurface della pelle chiara ha una coda rossa."
+  },
+  {
+    "term": "Mappa di rugosità anisotropa",
+    "definition": "Mappa che controlla l'allungamento del riflesso in due direzioni.",
+    "example": "La mappa anisotropa dà al metallo spazzolato striature lunghe."
+  },
+  {
+    "term": "Rotazione dell'anisotropia",
+    "definition": "Parametro che orienta la direzione delle striature riflesse.",
+    "example": "La rotazione dell'anisotropia a 90° orienta il riflesso in verticale."
+  },
+  {
+    "term": "Specular occlusion da AO",
+    "definition": "Uso dell'occlusione ambientale per ridurre i riflessi nelle zone scure.",
+    "example": "Lo specular occlusion elimina riflessi sotto il sedile."
+  },
+  {
+    "term": "Normal map di micro rugosità",
+    "definition": "Normal map ad alta frequenza che dà micro variazioni alle superfici lisce, senza cambiare la forma generale.",
+    "example": "La micro rugosità rende naturale la plastica opaca."
+  },
+  {
+    "term": "Maschera dei graffi",
+    "definition": "Maschera con segni sottili che cambiano rugosità e colore.",
+    "example": "La maschera dei graffi aumenta la rugosità sul cofano."
+  },
+  {
+    "term": "Maschera delle impronte",
+    "definition": "Maschera che aggiunge impronte digitali con rugosità e opacità variabili.",
+    "example": "La maschera impronte rende il vetro più vivo."
+  },
+  {
+    "term": "Condensa",
+    "definition": "Strato di piccole gocce che compare su superfici fredde, con rugosità variabile.",
+    "example": "La condensa appanna il vetro della finestra."
+  },
+  {
+    "term": "Appannamento",
+    "definition": "Effetto di vetro opaco dovuto a vapore, con trasparenza ridotta e sfocatura.",
+    "example": "L'appannamento sfuma il bagno dietro lo specchio."
+  },
+  {
+    "term": "Brina",
+    "definition": "Strato di cristalli di ghiaccio su superfici fredde, che aumenta la rugosità e la diffusione.",
+    "example": "La brina copre il parabrezza al mattino."
+  },
+  {
+    "term": "Legge di Snell",
+    "definition": "Relazione che lega gli angoli di incidenza e rifrazione di un raggio che passa tra due mezzi con indici diversi.",
+    "example": "Per la legge di Snell un raggio da aria a vetro a 45° si piega a circa 28°."
+  },
+  {
+    "term": "Riflessione totale interna",
+    "definition": "Fenomeno per cui la luce non esce da un mezzo denso oltre un certo angolo e viene riflessa all'interno.",
+    "example": "La riflessione totale interna rende brillante il diamante."
+  },
+  {
+    "term": "Angolo critico",
+    "definition": "Angolo di incidenza oltre il quale si ha riflessione totale interna.",
+    "example": "L'angolo critico del vetro è di circa 42°."
+  },
+  {
+    "term": "Angolo di Brewster",
+    "definition": "Angolo a cui la luce riflessa è completamente polarizzata, e la componente parallela non viene riflessa.",
+    "example": "Il polarizzatore attenua i riflessi sull'acqua vicino all'angolo di Brewster."
+  },
+  {
+    "term": "Polarizzazione della luce",
+    "definition": "Orientamento delle oscillazioni dell'onda luminosa, che influisce sulla riflessione di superfici dielettriche.",
+    "example": "Il filtro polarizzatore elimina il riflesso dal cofano."
+  },
+  {
+    "term": "BRDF a strati",
+    "definition": "Modello che combina più strati di materiale, come vernice sopra metallo, rispettando l'energia.",
+    "example": "Il BRDF a strati calcola base metallica e coat trasparente."
+  },
+  {
+    "term": "Layering di Weidlich-Wilkie",
+    "definition": "Metodo di composizione di strati di materiale con assorbimento e riflessione tra strati.",
+    "example": "Il layering di Weidlich-Wilkie combina vernice e fibra di carbonio."
+  },
+  {
+    "term": "Radianza",
+    "definition": "Quantità di energia luminosa per unità di area, di angolo solido e di tempo che esce da un punto verso una direzione.",
+    "example": "La radianza descrive la luce che arriva alla camera da ogni pixel."
+  },
+  {
+    "term": "Irradianza",
+    "definition": "Potenza luminosa che arriva su una superficie per unità di area.",
+    "example": "L'irradianza dalla finestra illumina il tavolo."
+  },
+  {
+    "term": "Illuminamento",
+    "definition": "Quantità di luce che arriva su una superficie, misurata in lux.",
+    "example": "Il tavolo da lavoro ha un illuminamento di 500 lux."
+  },
+  {
+    "term": "Luminanza",
+    "definition": "Intensità luminosa emessa o riflessa da una superficie per unità di area in una direzione, in candele per metro quadro.",
+    "example": "La luminanza dello schermo è 300 cd/m²."
+  },
+  {
+    "term": "Flusso luminoso",
+    "definition": "Quantità totale di luce emessa da una sorgente, misurata in lumen.",
+    "example": "La lampada emette un flusso di 800 lumen."
+  },
+  {
+    "term": "Intensità luminosa",
+    "definition": "Flusso emesso in una direzione per unità di angolo solido, misurato in candele.",
+    "example": "Il faro ha intensità luminosa di 2000 candele nel centro."
+  },
+  {
+    "term": "Angolo solido",
+    "definition": "Estensione di una porzione di spazio vista da un punto, misurata in steradianti.",
+    "example": "Una luce area ha un angolo solido di 0,05 steradianti."
+  },
+  {
+    "term": "Legge del coseno di Lambert",
+    "definition": "Principio per cui l'illuminazione di una superficie è proporzionale al coseno dell'angolo tra normale e luce.",
+    "example": "Per la legge del coseno una parete inclinata di 60° riceve metà della luce."
+  },
+  {
+    "term": "Legge dell'inverso del quadrato",
+    "definition": "Principio per cui l'intensità della luce da una sorgente puntiforme diminuisce con il quadrato della distanza.",
+    "example": "Raddoppiando la distanza la luce si riduce a un quarto."
+  },
+  {
+    "term": "Shading di Scheuermann",
+    "definition": "Tecnica per capelli che usa tangenti e rumore per variare i riflessi, descritta da Scheuermann.",
+    "example": "Lo shading di Scheuermann dà due riflessi sovrapposti alla chioma."
+  },
+  {
+    "term": "Glints",
+    "definition": "Piccoli riflessi brillanti dovuti a microfacce o particelle, visibili solo da certe direzioni.",
+    "example": "I glints brillano sulle scaglie della vernice metallizzata."
+  },
+  {
+    "term": "Spectral upsampling",
+    "definition": "Conversione di colori RGB in distribuzioni spettrali per rendering spettrale.",
+    "example": "Lo spectral upsampling permette di renderizzare un materiale RGB con un motore spettrale."
+  },
+  {
+    "term": "Opale",
+    "definition": "Materiale con colori iridescenti variabili, causati da diffrazione nelle microstrutture.",
+    "example": "L'opale mostra lampi verdi e rossi cambiando l'angolo."
+  },
+  {
+    "term": "Rifrazione con spessore",
+    "definition": "Calcolo della rifrazione che tiene conto dell'ampiezza dell'oggetto per spostare l'immagine retrostante.",
+    "example": "La rifrazione con spessore distorce il fondo della bottiglia."
+  },
+  {
+    "term": "Dispersione cromatica nel vetro",
+    "definition": "Separazione dei colori nel passaggio attraverso un mezzo trasparente, simulata con indici diversi per canale.",
+    "example": "La dispersione cromatica mostra frange blu e rosse sul cristallo."
+  },
+  {
+    "term": "Diffrazione",
+    "definition": "Fenomeno per cui la luce si piega attorno a ostacoli o strutture fini, creando colori su superfici come i CD.",
+    "example": "La diffrazione del CD crea bande arcobaleno."
+  }
+]

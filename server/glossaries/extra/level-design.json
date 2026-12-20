@@ -1,0 +1,3927 @@
+[
+ {
+  "term": "Immagine della città (Lynch)",
+  "definition": "Teoria di Kevin Lynch secondo cui le persone leggono uno spazio tramite percorsi, margini, distretti, nodi e riferimenti.",
+  "example": "Un designer classifica le strade del livello come percorsi, il fiume come margine e il mercato come nodo per rendere leggibile la mappa."
+ },
+ {
+  "term": "Margine (edge)",
+  "definition": "Elemento lineare che delimita un'area senza essere un percorso, come un fiume, un muro o una scogliera.",
+  "example": "Il canale d'acqua separa la città vecchia dal porto e impedisce di attraversare liberamente."
+ },
+ {
+  "term": "Prospetto e rifugio (prospect-refuge)",
+  "definition": "Teoria per cui le persone preferiscono luoghi da cui vedere senza essere visti, con un'ampia vista alle spalle protette.",
+  "example": "Il punto di riposo è una nicchia in roccia con vista sulla valle e le spalle coperte."
+ },
+ {
+  "term": "Space syntax",
+  "definition": "Insieme di metodi per analizzare la configurazione dello spazio costruito e prevedere i movimenti delle persone.",
+  "example": "Con la space syntax si scopre che il corridoio centrale è il più frequentato e si colloca lì il negozio."
+ },
+ {
+  "term": "Isovista",
+  "definition": "Area visibile da un punto dello spazio, calcolata sulla geometria e usata per valutare aperture e riparo.",
+  "example": "L'isovista dal balcone copre la piazza intera e quindi il cecchino domina la scena."
+ },
+ {
+  "term": "Mappa assiale",
+  "definition": "Rappresentazione di uno spazio tramite le linee più lunghe di visibilità e di movimento, usata in space syntax.",
+  "example": "La mappa assiale del dungeon mostra quali corridoi sono più connessi e dunque più affollati."
+ },
+ {
+  "term": "Grafo di connettività",
+  "definition": "Schema in cui le stanze sono nodi e i passaggi sono archi, utile per studiare la topologia del livello.",
+  "example": "Il grafo di connettività mostra che la sala del trono è raggiungibile solo da due vie."
+ },
+ {
+  "term": "Grafo di missione",
+  "definition": "Rappresentazione degli obiettivi e delle loro dipendenze, da cui si ricava il layout dello spazio.",
+  "example": "Il grafo di missione colloca la chiave rossa prima della porta rossa e la leva dopo."
+ },
+ {
+  "term": "Chiave e serratura (lock and key)",
+  "definition": "Struttura di progressione in cui un ostacolo impone di trovare un oggetto o abilità altrove nel livello.",
+  "example": "La porta d'acciaio richiede la tessera di sicurezza, nascosta nell'ala nord."
+ },
+ {
+  "term": "Ciclo di Jaquays",
+  "definition": "Principio di progettazione di dungeon con loop e percorsi alternativi invece di rami ciechi.",
+  "example": "Il livello ha tre cicli che collegano il cortile, la cripta e la torre, così non si torna sui propri passi."
+ },
+ {
+  "term": "Struttura ad albero",
+  "definition": "Layout con una radice e rami che si diramano senza ricollegarsi, tipico di dungeon lineari con vicoli ciechi.",
+  "example": "Il livello si ramifica dal corridoio principale in tre stanze, ognuna con una chiave."
+ },
+ {
+  "term": "Struttura a catena di perle",
+  "definition": "Sequenza lineare di aree aperte collegate da passaggi stretti, tipica di percorsi guidati.",
+  "example": "La campagna alterna stanze di combattimento e corridoi di calma, come perle su un filo."
+ },
+ {
+  "term": "Strada principale e strade laterali",
+  "definition": "Distinzione fra percorso necessario e deviazioni facoltative che offrono premi o storia.",
+  "example": "Il vicolo a sinistra del ponte è una strada laterale che nasconde un baule."
+ },
+ {
+  "term": "Flusso del giocatore",
+  "definition": "Direzione e ritmo di movimento previsto dello spazio, da progettare con ostacoli, aperture e punti di riferimento.",
+  "example": "Il flusso conduce dall'ingresso alla biblioteca passando per la sala delle mappe."
+ },
+ {
+  "term": "Compressione e rilascio",
+  "definition": "Tecnica che alterna spazi stretti e ampi per creare tensione e sollievo.",
+  "example": "Il giocatore striscia in un cunicolo, poi sbuca sul bordo di un abisso."
+ },
+ {
+  "term": "Rivelazione (reveal)",
+  "definition": "Momento in cui lo spazio si apre e mostra qualcosa di inatteso o di grande, spesso dopo una soglia.",
+  "example": "Sbucando dalla galleria, il giocatore vede la città sospesa nell'abisso."
+ },
+ {
+  "term": "Wienie (weenie)",
+  "definition": "Struttura alta e riconoscibile che attira il visitatore verso una destinazione, concetto nato nei parchi Disney.",
+  "example": "Un'enorme torre luminosa funge da weenie e guida il giocatore attraverso la nebbia."
+ },
+ {
+  "term": "Regola del triangolo",
+  "definition": "Disposizione di rilievi o strutture in modo che un elemento nasconda l'altro, invitando all'esplorazione.",
+  "example": "Tra due colline una piccola torre si intravede in cima e invita a salire."
+ },
+ {
+  "term": "Soglia e vestibolo",
+  "definition": "Spazio d'ingresso che prepara il giocatore al cambio di atmosfera prima di entrare nell'area principale.",
+  "example": "Un piccolo vestibolo prima della sala del trono rallenta il passo e annuncia la scena."
+ },
+ {
+  "term": "Asimmetria bilanciata",
+  "definition": "Composizione non simmetrica ma con equilibrio visivo, per dare interesse senza rigidità.",
+  "example": "La piazza ha una torre a destra e un grande albero a sinistra, in equilibrio."
+ },
+ {
+  "term": "Gerarchia degli spazi",
+  "definition": "Organizzazione delle aree per importanza, con dimensioni e decorazioni crescenti verso i luoghi principali.",
+  "example": "Le stanze minori sono basse e semplici, la sala maestra alta con una cupola."
+ },
+ {
+  "term": "Scala monumentale",
+  "definition": "Spazio di dimensioni sproporzionate rispetto al giocatore, che trasmette potenza o soggezione.",
+  "example": "Il portale alto 40 metri fa sentire minuscolo l'avatar."
+ },
+ {
+  "term": "Spazio liminale",
+  "definition": "Ambiente di passaggio o ambiguo, spesso deserto, che evoca inquietudine o sospensione.",
+  "example": "Un corridoio d'albergo senza fine, con luci fluorescenti, è uno spazio liminale."
+ },
+ {
+  "term": "Genius loci",
+  "definition": "Carattere distintivo di un luogo, la sua identità percepita, da cui nascono architettura e atmosfera del livello.",
+  "example": "Il genius loci della cava abbandonata guida la scelta dei materiali e dei suoni."
+ },
+ {
+  "term": "Simmetria rotazionale",
+  "definition": "Layout in cui la mappa si ripete ruotando di un angolo, come 180° o 120°, offrendo equità.",
+  "example": "Nella mappa a due squadre il lato blu è la rotazione di 180° del lato rosso."
+ },
+ {
+  "term": "Simmetria speculare",
+  "definition": "Layout in cui un lato è l'immagine riflessa dell'altro rispetto a un asse.",
+  "example": "Il livello è speculare rispetto al fiume centrale e garantisce parità fra le due squadre."
+ },
+ {
+  "term": "Mappa asimmetrica",
+  "definition": "Layout in cui i due lati offrono posizioni diverse con vantaggi bilanciati diversamente.",
+  "example": "Gli attaccanti partono in piano, i difensori in alto, ma i primi hanno più vie."
+ },
+ {
+  "term": "Percorso di fuga",
+  "definition": "Via alternativa per ritirarsi o evitare un conflitto, che previene la sensazione di essere intrappolati.",
+  "example": "Una finestra rotta sul retro è la via di fuga dopo lo scontro."
+ },
+ {
+  "term": "Coerenza architettonica",
+  "definition": "Rispetto di logica e funzione degli edifici e degli spazi, che aumenta la credibilità del mondo.",
+  "example": "La fortezza ha cucine vicino ai magazzini e ai pozzi, come in un vero castello."
+ },
+ {
+  "term": "Metriche del giocatore",
+  "definition": "Insieme di misure fisiche del personaggio, come altezza, velocità, salto e raggio, da cui derivano tutte le dimensioni del livello.",
+  "example": "Con un salto di 4 metri e una corsa di 7 m/s, i burroni del livello non superano i 6 metri di larghezza."
+ },
+ {
+  "term": "Larghezza minima di passaggio",
+  "definition": "Larghezza più piccola che il personaggio attraversa senza incastrarsi, tipicamente capsula più un margine.",
+  "example": "Il corridoio dei condotti è largo 1,2 metri, 40 cm più della capsula del protagonista."
+ },
+ {
+  "term": "Altezza massima di gradino (step height)",
+  "definition": "Dislivello che il personaggio supera camminando senza saltare, definito dal controller.",
+  "example": "Il controller accetta gradini fino a 30 cm, perciò i bordi dei marciapiedi non bloccano il movimento."
+ },
+ {
+  "term": "Angolo di pendenza massimo (slope limit)",
+  "definition": "Inclinazione oltre la quale il personaggio non riesce più a camminare e scivola.",
+  "example": "Il limite di 45° impedisce di scalare la scarpata, che è inclinata di 60°."
+ },
+ {
+  "term": "Altezza della testa (headroom)",
+  "definition": "Spazio libero sopra la testa del personaggio, che determina dove può stare in piedi o dover chinarsi.",
+  "example": "Un tubo alto 1,6 metri impone al protagonista di accovacciarsi."
+ },
+ {
+  "term": "Arco di salto",
+  "definition": "Traiettoria parabolica descritta dal personaggio durante un salto, definita da velocità iniziale e gravità.",
+  "example": "L'arco di salto massimo tocca 2,2 metri di altezza e 5 metri di lunghezza."
+ },
+ {
+  "term": "Salto sulla distanza",
+  "definition": "Distanza orizzontale massima raggiunta in un salto con rincorsa.",
+  "example": "La gola è larga 6 metri, ma il salto massimo con rincorsa è di 7 metri."
+ },
+ {
+  "term": "Margine di sicurezza del salto",
+  "definition": "Differenza fra la capacità massima di salto e la distanza richiesta, per tollerare imprecisioni.",
+  "example": "Il dislivello da superare è l'80 % del salto massimo per lasciare margine."
+ },
+ {
+  "term": "Coyote time",
+  "definition": "Breve finestra dopo aver lasciato una piattaforma durante la quale si può ancora saltare.",
+  "example": "Grazie a 100 ms di coyote time, un salto premuto leggermente in ritardo viene accettato."
+ },
+ {
+  "term": "Jump buffering",
+  "definition": "Memorizzazione di un input di salto premuto poco prima dell'atterraggio, eseguito appena si tocca terra.",
+  "example": "Il giocatore preme salto 80 ms prima del suolo e il personaggio salta subito all'atterraggio."
+ },
+ {
+  "term": "Salto variabile",
+  "definition": "Meccanica per cui l'altezza del salto dipende da quanto a lungo si tiene premuto il tasto.",
+  "example": "Un tocco leggero fa saltare 1 metro, una pressione lunga 3."
+ },
+ {
+  "term": "Hang time (apex modifier)",
+  "definition": "Riduzione della gravità vicino alla cima del salto per dare più controllo di precisione.",
+  "example": "Il personaggio resta sospeso un istante in più all'apice per atterrare sulla piattaforma stretta."
+ },
+ {
+  "term": "Ledge grab",
+  "definition": "Meccanica che permette di afferrare i bordi di una piattaforma e issarsi.",
+  "example": "Il bordo con ledge grab perdona un salto leggermente corto."
+ },
+ {
+  "term": "Salto a parete (wall jump)",
+  "definition": "Meccanica che permette di rimbalzare su pareti verticali per guadagnare altezza.",
+  "example": "Due pareti vicine formano un camino da risalire con salti alternati."
+ },
+ {
+  "term": "Doppio salto",
+  "definition": "Capacità di eseguire un secondo salto in aria, che estende le distanze e modifica il design delle piattaforme.",
+  "example": "Con il doppio salto, gli spazi vuoti fra le piattaforme possono essere molto più larghi."
+ },
+ {
+  "term": "Scatto in aria (air dash)",
+  "definition": "Spinta orizzontale nell'aria, che aumenta distanza e precisione ma richiede spazio di ricarica.",
+  "example": "Dopo il salto, un air dash permette di superare il gap di 8 metri."
+ },
+ {
+  "term": "Planata",
+  "definition": "Abilità che rallenta la caduta con un elemento come ali o ombrello e cambia la distanza raggiungibile.",
+  "example": "La planata consente di attraversare il canyon da una torre all'altra."
+ },
+ {
+  "term": "Velocità di corsa",
+  "definition": "Velocità massima orizzontale del personaggio che definisce ampiezza delle arene e tempi di percorrenza.",
+  "example": "A 8 m/s il giocatore attraversa un'arena di 40 metri in 5 secondi."
+ },
+ {
+  "term": "Accelerazione e frenata",
+  "definition": "Tempi con cui il personaggio raggiunge la velocità massima e si ferma, che influenzano la precisione.",
+  "example": "Una frenata lenta richiede piattaforme più larghe per evitare cadute."
+ },
+ {
+  "term": "Piattaforma a senso unico",
+  "definition": "Piattaforma che si attraversa dal basso e supporta il personaggio dall'alto.",
+  "example": "Le piattaforme di legno sono a senso unico: si salta attraverso da sotto."
+ },
+ {
+  "term": "Piattaforma mobile",
+  "definition": "Piattaforma che si sposta lungo un percorso, sincronizzando salto e timing.",
+  "example": "La piattaforma oscilla ogni 3 secondi e richiede un salto di precisione."
+ },
+ {
+  "term": "Piattaforma a caduta",
+  "definition": "Piattaforma che cede poco dopo che il giocatore vi sale.",
+  "example": "Il ponte di ghiaccio crolla dopo 1,5 secondi e obbliga a non fermarsi."
+ },
+ {
+  "term": "Pavimento che si dissolve",
+  "definition": "Superficie che scompare e riappare a intervalli, con segnali visivi sul momento di sparizione.",
+  "example": "Le lastre lampeggiano 0,5 secondi prima di svanire."
+ },
+ {
+  "term": "Trampolino",
+  "definition": "Elemento che lancia il giocatore verso l'alto, ampliando le possibilità verticali del livello.",
+  "example": "Un fungo gigante lancia a 10 metri e porta a un'area segreta."
+ },
+ {
+  "term": "Piano di morte (kill plane)",
+  "definition": "Superficie invisibile sotto il livello che uccide o riporta al checkpoint chi vi cade.",
+  "example": "Cadendo sotto il kill plane a -50 metri, il personaggio ricompare sull'ultimo punto sicuro."
+ },
+ {
+  "term": "Safe landing zone",
+  "definition": "Area di atterraggio sicura in cui il giocatore può riprendere fiato dopo un salto impegnativo.",
+  "example": "Dopo il salto lungo, un'ampia piattaforma consente di riorientarsi."
+ },
+ {
+  "term": "Salto cieco (blind jump)",
+  "definition": "Salto in cui la zona di atterraggio non è visibile, da evitare perché frustrante.",
+  "example": "La telecamera troppo bassa nasconde il bordo e il giocatore cade senza capire."
+ },
+ {
+  "term": "Telegrafo del pericolo",
+  "definition": "Segnale anticipato di un ostacolo prima che diventi letale.",
+  "example": "Un bagliore giallo avverte che la fiamma uscirà dopo un secondo."
+ },
+ {
+  "term": "Quattro passi di Nintendo (Kishōtenketsu)",
+  "definition": "Struttura di tipo introduzione, sviluppo, svolta e conclusione per presentare e variare una meccanica.",
+  "example": "Il livello introduce la piattaforma mobile, la usa tre volte, poi la combina con un nemico e infine la conclude con una sfida."
+ },
+ {
+  "term": "Introduzione sicura",
+  "definition": "Primo incontro con una meccanica in un contesto senza rischio, per imparare con libertà.",
+  "example": "Il primo salto sull'acqua è sopra una pozza bassa e non letale."
+ },
+ {
+  "term": "Mastery check (verifica di padronanza)",
+  "definition": "Sfida che richiede di applicare in modo preciso le meccaniche apprese, spesso prima di un passaggio importante.",
+  "example": "Prima della boss room una sequenza di piattaforme richiede doppio salto e scatto."
+ },
+ {
+  "term": "Gauntlet",
+  "definition": "Sequenza intensa di ostacoli e nemici da attraversare senza pausa.",
+  "example": "Il corridoio dei cannoni è un gauntlet di 20 secondi."
+ },
+ {
+  "term": "Curva di apprendimento a dente di sega",
+  "definition": "Difficoltà che sale, scende per riposare e sale di nuovo a livelli via via più alti.",
+  "example": "Dopo la sfida del ponte, una sezione calma prepara a quella ancora più difficile."
+ },
+ {
+  "term": "Stanza di prova (challenge room)",
+  "definition": "Area facoltativa con una sfida concentrata, premiata con un oggetto.",
+  "example": "La stanza segreta richiede di attraversare quattro piattaforme in 10 secondi."
+ },
+ {
+  "term": "Tempo di attraversamento",
+  "definition": "Durata prevista per passare da un'area a un'altra, base per calcolare ritmo e quantità di contenuto.",
+  "example": "Il tempo di attraversamento della piazza è di 25 secondi a velocità normale."
+ },
+ {
+  "term": "Distanza di ingaggio",
+  "definition": "Distanza a cui di solito iniziano gli scontri a fuoco in un livello.",
+  "example": "La piazza è larga 30 metri, una distanza di ingaggio media per il fucile d'assalto."
+ },
+ {
+  "term": "Fasce di distanza di combattimento",
+  "definition": "Suddivisione degli scontri in corto, medio e lungo raggio, associata alle armi più efficaci.",
+  "example": "Il quartiere ha vicoli per il corto raggio e un viale lungo per i fucili di precisione."
+ },
+ {
+  "term": "Unità di griglia (grid unit)",
+  "definition": "Unità di misura base dell'editor, scelta per allineare geometrie e pezzi modulari.",
+  "example": "Con griglia di 64 unità i muri combaciano con i pavimenti prefabbricati."
+ },
+ {
+  "term": "Unità di Hammer",
+  "definition": "Misura del motore Source, con circa 16 unità per piede, in cui è espresso il design delle mappe.",
+  "example": "Un uomo è alto 72 unità di Hammer, e la porta ne misura 112."
+ },
+ {
+  "term": "Griglia modulare",
+  "definition": "Griglia coerente che governa le dimensioni di tutti i pezzi di un kit di ambienti.",
+  "example": "Tutti i pezzi del dungeon sono multipli di 4 metri sulla griglia modulare."
+ },
+ {
+  "term": "Camera zone",
+  "definition": "Volume in cui la telecamera cambia comportamento, ad esempio inquadratura fissa o angolo diverso.",
+  "example": "Entrando nella cripta, la camera zone passa a una visuale dall'alto."
+ },
+ {
+  "term": "Blocco dello scorrimento (scroll lock)",
+  "definition": "Fissaggio temporaneo della telecamera in un'area finché non si sconfiggono i nemici.",
+  "example": "La telecamera si blocca nell'arena finché non sono eliminati tutti gli avversari."
+ },
+ {
+  "term": "Scorrimento automatico",
+  "definition": "Avanzamento forzato della telecamera che impone un ritmo al giocatore.",
+  "example": "Il livello della nave sale sempre più, e il giocatore deve restare nella schermata."
+ },
+ {
+  "term": "Sezione di inseguimento",
+  "definition": "Parte del livello in cui il giocatore fugge da una minaccia che avanza.",
+  "example": "Un macigno rotola dietro il personaggio nella sezione di inseguimento."
+ },
+ {
+  "term": "Corsa a ostacoli",
+  "definition": "Sezione di movimento continuo fra ostacoli posti a ritmo, spesso con segnali ripetuti.",
+  "example": "Il percorso della ripresa è una corsa a ostacoli con salti, scivolate e scalate."
+ },
+ {
+  "term": "Zona senza ritorno (point of no return)",
+  "definition": "Passaggio dopo il quale non si può tornare indietro, da segnalare chiaramente.",
+  "example": "Il cancello che si chiude dietro il giocatore avverte che non si torna indietro."
+ },
+ {
+  "term": "Soft lock",
+  "definition": "Situazione in cui il giocatore non può proseguire ma il gioco non lo segnala né lo ripristina.",
+  "example": "Chiudere la porta con la chiave dentro causa un soft lock se non c'è un'uscita."
+ },
+ {
+  "term": "Hard gate e soft gate",
+  "definition": "Il primo blocca fisicamente l'avanzamento, il secondo scoraggia o rende pericoloso procedere senza una abilità.",
+  "example": "Il muro di roccia è un hard gate, mentre la zona di veleno è un soft gate."
+ },
+ {
+  "term": "Corsia (lane)",
+  "definition": "Percorso principale che collega le basi nelle mappe a tre vie o a battaglia, in cui si concentra l'azione.",
+  "example": "Nella mappa MOBA, i giocatori si dividono tra corsia superiore, centrale e inferiore."
+ },
+ {
+  "term": "Controllo della mappa (map control)",
+  "definition": "Dominio delle zone chiave, di risorse e rotte, che dà vantaggio informativo e posizionale.",
+  "example": "La squadra avanza con granate fumogene per ottenere il controllo del centro."
+ },
+ {
+  "term": "Rotazione (rotate)",
+  "definition": "Spostamento di giocatori da un sito o corsia a un altro in risposta all'azione nemica.",
+  "example": "Dopo il suono dell'esplosione, i difensori ruotano dal sito A al sito B in dieci secondi."
+ },
+ {
+  "term": "Sito (bombsite)",
+  "definition": "Area che gli attaccanti devono raggiungere per piazzare un obiettivo, difesa dai difensori.",
+  "example": "La mappa ha due siti, A e B, collegati da un corridoio centrale."
+ },
+ {
+  "term": "Callout",
+  "definition": "Nome convenzionale di una zona della mappa che i giocatori usano per comunicare con la squadra.",
+  "example": "Il giocatore urla 'Due nemici in finestra!' perché la finestra del secondo piano ha un nome noto."
+ },
+ {
+  "term": "Power position",
+  "definition": "Posizione dominante che garantisce vantaggio di visuale o copertura.",
+  "example": "Il balcone sopra il corridoio è la power position della mappa."
+ },
+ {
+  "term": "Angolo di tenuta (hold angle)",
+  "definition": "Settore che un giocatore difende guardandolo costantemente, riducendo la propria esposizione.",
+  "example": "Il difensore tiene l'angolo dall'arco e lascia al compagno il lato opposto."
+ },
+ {
+  "term": "Peek",
+  "definition": "Esposizione rapida di un giocatore da un angolo per raccogliere informazioni o colpire.",
+  "example": "Un peek dal muro rivela il nemico che tiene il balcone."
+ },
+ {
+  "term": "Zona morta (dead zone)",
+  "definition": "Area della mappa raramente utile o utilizzata perché priva di funzione o di valore tattico.",
+  "example": "Il vicolo a destra è una dead zone: nessuno lo usa e si può rimuovere."
+ },
+ {
+  "term": "Rotta di fiancheggiamento",
+  "definition": "Percorso secondario che consente di aggirare le posizioni difensive.",
+  "example": "Il tunnel a sinistra permette di colpire le spalle dei difensori."
+ },
+ {
+  "term": "Spawn camping",
+  "definition": "Pratica di colpire i giocatori appena riappaiono, considerata frustrante.",
+  "example": "I difensori piazzano il cecchino davanti allo spawn e il design deve evitare questa situazione."
+ },
+ {
+  "term": "Protezione di spawn",
+  "definition": "Invulnerabilità temporanea dopo la rinascita, per ridurre lo spawn camping.",
+  "example": "Il giocatore ha due secondi di protezione di spawn o fino al primo colpo sparato."
+ },
+ {
+  "term": "Spawn dinamico",
+  "definition": "Sistema che sceglie la posizione di rinascita secondo la distanza dai nemici e gli alleati.",
+  "example": "Lo spawn dinamico evita le zone in cui sono presenti avversari entro 20 metri."
+ },
+ {
+  "term": "Punto di spawn avanzato (forward spawn)",
+  "definition": "Luogo di rinascita spostato verso il fronte dopo la conquista di un obiettivo.",
+  "example": "Presa la bandiera centrale, la squadra rinasce nell'edificio vicino."
+ },
+ {
+  "term": "Timer di rinascita",
+  "definition": "Tempo di attesa dopo la morte prima di rientrare in gioco.",
+  "example": "Il timer di 8 secondi dà respiro agli avversari per riposizionarsi."
+ },
+ {
+  "term": "Punto di controllo (control point)",
+  "definition": "Area da conquistare e mantenere restando al suo interno, tipica delle modalità di dominio.",
+  "example": "La modalità 'Dominio' ha tre punti di controllo allineati."
+ },
+ {
+  "term": "Mappa a cinque punti",
+  "definition": "Layout con cinque punti di controllo in fila, con avanzamento della linea del fronte.",
+  "example": "La mappa a cinque punti ha il punto centrale come baricentro dello scontro."
+ },
+ {
+  "term": "Carico utile (payload)",
+  "definition": "Veicolo che avanza lungo un percorso quando la squadra attaccante lo accompagna, verso un traguardo.",
+  "example": "Il payload percorre tre tappe con checkpoint e si ferma se i difensori ci stanno vicino."
+ },
+ {
+  "term": "Cattura della bandiera",
+  "definition": "Modalità in cui si cerca di rubare la bandiera avversaria e riportarla alla propria base.",
+  "example": "La mappa CTF ha due basi simmetriche collegate da tre corridoi."
+ },
+ {
+  "term": "Posizionamento dei pickup",
+  "definition": "Distribuzione sulla mappa di salute, munizioni e potenziamenti per guidare i movimenti.",
+  "example": "L'armatura è sopra la scala, quindi si lotta per salire."
+ },
+ {
+  "term": "Tempo di ricomparsa (respawn) dei pickup",
+  "definition": "Intervallo con cui un oggetto raccoglibile riappare, spesso 30 o 60 secondi.",
+  "example": "L'arma pesante riappare ogni 90 secondi e i giocatori anticipano la sua ricomparsa."
+ },
+ {
+  "term": "Arma di potenza (power weapon)",
+  "definition": "Arma rara e molto forte posta in un luogo rischioso della mappa.",
+  "example": "Il lanciarazzi è sul tetto, raggiungibile con un salto difficile."
+ },
+ {
+  "term": "Backdoor",
+  "definition": "Percorso nascosto che porta alle spalle di una posizione difesa.",
+  "example": "Un portello apre una backdoor nella base nemica."
+ },
+ {
+  "term": "Exploit di mappa",
+  "definition": "Posizione o azione che sfrutta un errore del design o della fisica per ottenere un vantaggio non previsto.",
+  "example": "Un giocatore sale su una rampa non rifinita e si posiziona dentro la roccia."
+ },
+ {
+  "term": "Boost spot",
+  "definition": "Punto in cui un giocatore può essere sollevato da un compagno per raggiungere una posizione normalmente inaccessibile.",
+  "example": "Il tetto raggiungibile con un boost spot offre vista sul sito."
+ },
+ {
+  "term": "Sistema pietra-carta-forbici",
+  "definition": "Struttura di bilanciamento in cui ogni opzione batte una e perde contro un'altra.",
+  "example": "La mappa alterna spazi aperti per cecchini, interni per mitra e corridoi per fucili a pompa."
+ },
+ {
+  "term": "Verticalità",
+  "definition": "Uso delle altezze per aggiungere livelli di combattimento e scelta di posizionamento.",
+  "example": "La mappa ha tre piani con scale, tubature e finestre che permettono di sparare verso il basso."
+ },
+ {
+  "term": "Combattimento sull'asse Z",
+  "definition": "Scontri che si sviluppano anche in altezza, con nemici sopra o sotto.",
+  "example": "Nell'atrio a doppia altezza i giocatori si sparano da piani diversi."
+ },
+ {
+  "term": "Densità di copertura",
+  "definition": "Quantità di ripari presenti in un'area rispetto alla sua superficie.",
+  "example": "L'arena ha alta densità di copertura al centro e bassa ai lati."
+ },
+ {
+  "term": "Copertura bassa e alta",
+  "definition": "La bassa protegge fino al torace e permette di sporgersi; l'alta copre tutto il corpo.",
+  "example": "Muretti alti 1 metro sono copertura bassa, le colonne sono alte."
+ },
+ {
+  "term": "Copertura morbida",
+  "definition": "Riparo che nasconde ma non ferma i proiettili, come cespugli o fumo.",
+  "example": "Il giocatore si nasconde nell'erba alta, ma viene colpito se individuato."
+ },
+ {
+  "term": "Copertura rigida",
+  "definition": "Riparo che ferma proiettili e danni, come muri o veicoli blindati.",
+  "example": "L'auto blindata funge da copertura rigida contro il fuoco automatico."
+ },
+ {
+  "term": "Copertura distruttibile",
+  "definition": "Riparo che si danneggia fino a scomparire, costringendo a cambiare posizione.",
+  "example": "Il muro di legno si sfascia dopo cinque colpi di fucile a pompa."
+ },
+ {
+  "term": "Ritmo di copertura (cover rhythm)",
+  "definition": "Distanza regolare fra ripari che permette di avanzare a scatti da uno all'altro.",
+  "example": "Le casse sono disposte ogni 4 metri per consentire una corsa da cover a cover."
+ },
+ {
+  "term": "Angolo cieco",
+  "definition": "Zona non visibile da una posizione in cui un nemico può nascondersi.",
+  "example": "Dietro il pilastro c'è un angolo cieco che permette di sorprendere chi passa."
+ },
+ {
+  "term": "Linea di tiro",
+  "definition": "Percorso che un proiettile può seguire tra tiratore e bersaglio, senza ostacoli.",
+  "example": "Il camion blocca la linea di tiro verso il tetto e protegge i fanti."
+ },
+ {
+  "term": "Zona neutra",
+  "definition": "Area non controllata da nessuna squadra all'inizio, in cui si decide l'equilibrio iniziale.",
+  "example": "La piazza centrale è neutra e viene contesa in apertura."
+ },
+ {
+  "term": "Playtest di bilanciamento",
+  "definition": "Sessione in cui si osservano dati e comportamenti per capire se un lato o una zona è favorito.",
+  "example": "Dopo dieci partite, gli attaccanti vincono il 63 %, segno di squilibrio."
+ },
+ {
+  "term": "Tasso di vittoria per lato",
+  "definition": "Percentuale di partite vinte da ciascuna fazione, indicatore dell'equilibrio della mappa.",
+  "example": "La mappa è accettabile se il tasso di vittoria per lato resta tra 48 e 52 %."
+ },
+ {
+  "term": "Mappa di morti (death map)",
+  "definition": "Rappresentazione grafica dei punti in cui avvengono le morti, per scoprire zone pericolose o troppo difficili.",
+  "example": "Sulla death map si nota un grappolo di morti presso la porta est."
+ },
+ {
+  "term": "BSP (partizionamento binario dello spazio)",
+  "definition": "Struttura che divide ricorsivamente lo spazio con piani, usata nei motori di tipo Quake per visibilità e collisione.",
+  "example": "Il compilatore costruisce l'albero BSP della mappa partendo dai pennelli solidi."
+ },
+ {
+  "term": "CSG (geometria solida costruttiva)",
+  "definition": "Metodo che combina volumi con operazioni di unione, sottrazione e intersezione per modellare gli spazi.",
+  "example": "Sottraendo un cubo da un blocco pieno si ottiene la stanza con CSG."
+ },
+ {
+  "term": "Brush solido",
+  "definition": "Volume convesso definito da piani, elemento base della geometria dei livelli in editor di tipo BSP.",
+  "example": "Quattro brush formano le pareti della sala e uno il pavimento."
+ },
+ {
+  "term": "Brush additivo e sottrattivo",
+  "definition": "Il primo aggiunge massa all'ambiente, il secondo scava vuoti nello spazio pieno.",
+  "example": "Un brush sottrattivo apre il tunnel nella collina."
+ },
+ {
+  "term": "Func_detail",
+  "definition": "Brush che non partecipa alla suddivisione di visibilità e si usa per dettagli minori in motori Quake e Source.",
+  "example": "Le decorazioni delle pareti sono func_detail e non rallentano la compilazione della visibilità."
+ },
+ {
+  "term": "Brush di suggerimento (hint brush)",
+  "definition": "Brush che guida il compilatore nella creazione dei piani di taglio per ottimizzare la visibilità.",
+  "example": "Un hint brush a metà del corridoio divide le zone visibili in modo più efficiente."
+ },
+ {
+  "term": "Pennello origine (origin brush)",
+  "definition": "Brush che definisce il punto di rotazione di un'entità mobile come una porta.",
+  "example": "L'origin brush sul bordo della porta ne determina il perno."
+ },
+ {
+  "term": "Sky brush",
+  "definition": "Brush che mostra il cielo e impedisce al motore di renderizzare ciò che è dietro.",
+  "example": "Il soffitto della mappa esterna è un sky brush che lascia vedere la skybox."
+ },
+ {
+  "term": "Skybox",
+  "definition": "Cubo di texture a distanza infinita che simula cielo e orizzonte lontano.",
+  "example": "Una skybox al tramonto dà un'atmosfera calda all'ambiente."
+ },
+ {
+  "term": "Entità di livello",
+  "definition": "Oggetto speciale della mappa, con proprietà, che rappresenta luci, trigger, spawn o logica.",
+  "example": "Un'entità 'light_spot' illumina il corridoio con cono di 45 gradi."
+ },
+ {
+  "term": "Entity I/O",
+  "definition": "Sistema di Source in cui un'entità invia eventi ad altre con ritardi e parametri, per la logica del livello.",
+  "example": "Il pulsante invia 'Open' alla porta con un ritardo di 2 secondi tramite Entity I/O."
+ },
+ {
+  "term": "Logic entity",
+  "definition": "Entità che non ha rappresentazione fisica ma esegue operazioni logiche, come timer o contatori.",
+  "example": "Un logic_timer riattiva la trappola ogni 5 secondi."
+ },
+ {
+  "term": "Trigger brush",
+  "definition": "Volume invisibile che reagisce all'ingresso di giocatori o oggetti, attivando eventi.",
+  "example": "Il trigger_once all'ingresso chiude la porta e avvia il combattimento."
+ },
+ {
+  "term": "Target e targetname",
+  "definition": "Coppia di proprietà che collegano un'entità a un'altra nel livello tramite un nome.",
+  "example": "Il pulsante ha target 'porta1' e la porta ha targetname 'porta1'."
+ },
+ {
+  "term": "Info player start",
+  "definition": "Entità che segna il punto di partenza del giocatore nel livello.",
+  "example": "L'info_player_start è nell'atrio, a un metro da terra, rivolto verso il corridoio."
+ },
+ {
+  "term": "Blueprint di livello (Level Blueprint)",
+  "definition": "Grafo di nodi di Unreal Engine specifico per un livello, che gestisce eventi e logica locali.",
+  "example": "Il Level Blueprint apre il cancello quando i tre interruttori sono attivi."
+ },
+ {
+  "term": "Sequencer",
+  "definition": "Strumento di Unreal per creare sequenze cinematiche e scene scriptate con tracce temporali.",
+  "example": "Il Sequencer anima la caduta del ponte e sincronizza musica e camera."
+ },
+ {
+  "term": "Kismet",
+  "definition": "Sistema di scripting visuale di Unreal Engine 3 che collega eventi e azioni nel livello.",
+  "example": "Un grafo Kismet attiva la sirena quando il giocatore entra nel laboratorio."
+ },
+ {
+  "term": "Level Instance",
+  "definition": "Contenitore di Unreal che inserisce un livello come istanza ripetibile in più punti.",
+  "example": "La casa tipo è un Level Instance posto venti volte con rotazioni diverse."
+ },
+ {
+  "term": "Packed Level Actor",
+  "definition": "Attore Unreal che raggruppa le mesh di un Level Instance in un solo oggetto ottimizzato.",
+  "example": "Il quartiere si compatta in Packed Level Actor per ridurre le draw call."
+ },
+ {
+  "term": "Data Layer",
+  "definition": "Sistema di Unreal per organizzare e attivare gruppi di attori nel mondo, utile per versioni o stati diversi.",
+  "example": "Il Data Layer 'Notte' contiene lampioni accesi e personaggi diversi."
+ },
+ {
+  "term": "World Partition",
+  "definition": "Sistema di Unreal Engine 5 che suddivide automaticamente il mondo in celle e le carica in base alla distanza.",
+  "example": "La mappa da 16 km² si carica a celle con World Partition."
+ },
+ {
+  "term": "Level Streaming",
+  "definition": "Caricamento e scaricamento di porzioni del livello mentre si gioca, per ridurre memoria e attese.",
+  "example": "Entrando nel castello, il motore carica il sottolivello degli interni."
+ },
+ {
+  "term": "Livello persistente",
+  "definition": "Livello principale sempre caricato, che contiene gli elementi comuni e coordina gli sub-livelli.",
+  "example": "Il persistent level ha illuminazione generale e logica del mondo."
+ },
+ {
+  "term": "Sub-livello",
+  "definition": "Livello secondario che si carica sopra il principale, usato per dividere il lavoro e gestire lo streaming.",
+  "example": "Il sub-livello 'Mercato' è affidato a un altro designer."
+ },
+ {
+  "term": "Volume di streaming",
+  "definition": "Zona che attiva il caricamento di un sub-livello quando il giocatore la attraversa.",
+  "example": "Il volume davanti al ponte avvia il caricamento della città oltre il fiume."
+ },
+ {
+  "term": "Origin rebasing",
+  "definition": "Spostamento dell'origine del mondo per evitare imprecisioni numeriche in mappe molto grandi.",
+  "example": "Dopo 20 km dall'origine, il motore effettua un rebasing per mantenere fluida la fisica."
+ },
+ {
+  "term": "Heightmap",
+  "definition": "Immagine in scala di grigi in cui ogni pixel indica l'altezza del terreno.",
+  "example": "Un heightmap di 4033 pixel descrive una vallata con rilievi."
+ },
+ {
+  "term": "Splatmap",
+  "definition": "Mappa che distribuisce le texture del terreno, con un canale per ciascun materiale.",
+  "example": "La splatmap miscela erba, roccia e sabbia lungo il sentiero."
+ },
+ {
+  "term": "Erosione procedurale",
+  "definition": "Simulazione degli effetti di acqua e vento sul terreno per ottenere forme naturali.",
+  "example": "Lo strumento di erosione scava valli e canali in un terreno creato al rumore."
+ },
+ {
+  "term": "World Machine",
+  "definition": "Software per generare terreni procedurali con erosione e nodi, esportabili verso i motori.",
+  "example": "Il paesaggio montano viene creato in World Machine e importato come heightmap."
+ },
+ {
+  "term": "Houdini (livelli procedurali)",
+  "definition": "Software a nodi usato per creare strumenti procedurali di terreno, edifici e disposizione di oggetti.",
+  "example": "Un asset Houdini genera una città a partire da una curva di strade."
+ },
+ {
+  "term": "Dispersione di vegetazione (foliage scatter)",
+  "definition": "Posizionamento automatico di alberi e piante secondo regole e maschere.",
+  "example": "Le conifere compaiono sopra i 1.200 metri, l'erba sotto di 600."
+ },
+ {
+  "term": "Painting di foliage",
+  "definition": "Pittura manuale di vegetazione sul terreno con pennelli che controllano densità e scala.",
+  "example": "Il designer pennella cespugli attorno al sentiero per nascondere il bordo."
+ },
+ {
+  "term": "PVS (insieme potenzialmente visibile)",
+  "definition": "Elenco di aree che possono essere viste da un'altra, calcolato in precompilazione per scartare il resto.",
+  "example": "Nel corridoio chiuso il PVS esclude le stanze dietro le pareti."
+ },
+ {
+  "term": "Portale di visibilità",
+  "definition": "Apertura tra due celle usata per calcolare ciò che si vede da un'area a un'altra.",
+  "example": "Il portale della porta indica che dalla sala si vede il cortile."
+ },
+ {
+  "term": "Cluster di visibilità",
+  "definition": "Gruppo di aree trattate come unità nel calcolo del PVS.",
+  "example": "Il compilatore unisce i piccoli ambienti in cluster per accelerare i calcoli."
+ },
+ {
+  "term": "Occlusion volume",
+  "definition": "Volume posizionato manualmente che nasconde ciò che sta dietro, quando la geometria non lo fa già.",
+  "example": "Un occluder invisibile dentro la montagna evita di disegnare la vallata dietro."
+ },
+ {
+  "term": "Distance culling",
+  "definition": "Eliminazione dal rendering degli oggetti oltre una certa distanza.",
+  "example": "Le casse piccole spariscono oltre i 60 metri."
+ },
+ {
+  "term": "Volume di importanza luci (Lightmass importance volume)",
+  "definition": "Volume di Unreal che concentra il calcolo dell'illuminazione baked nella zona giocabile.",
+  "example": "Il volume copre l'area di gioco e ignora le montagne lontane."
+ },
+ {
+  "term": "Lightmap UV",
+  "definition": "Seconda mappatura UV usata per memorizzare l'illuminazione precalcolata sulle superfici.",
+  "example": "Un asset senza lightmap UV mostra ombre sporche e deve essere corretto."
+ },
+ {
+  "term": "Lightmap resolution",
+  "definition": "Risoluzione della texture di illuminazione precalcolata di un oggetto, che determina la nitidezza delle ombre.",
+  "example": "Per la parete del salone si imposta una lightmap 128 per bordi più netti."
+ },
+ {
+  "term": "Light probe",
+  "definition": "Punto che memorizza l'illuminazione per applicarla a oggetti dinamici in movimento.",
+  "example": "I personaggi ricevono luce dai probe distribuiti nel corridoio."
+ },
+ {
+  "term": "Reflection probe",
+  "definition": "Sonda che cattura l'ambiente circostante per dare riflessi plausibili ai materiali lucidi.",
+  "example": "Un reflection probe nella hall dà riflessi corretti al pavimento di marmo."
+ },
+ {
+  "term": "Volume di post-processing",
+  "definition": "Zona in cui si applicano effetti come colore, bloom e vignettatura in base alla posizione.",
+  "example": "Entrando nella cripta, il volume sfuma verso toni freddi e desaturati."
+ },
+ {
+  "term": "Fog volume",
+  "definition": "Volume che aggiunge nebbia locale, usato per profondità e atmosfera.",
+  "example": "Una nebbia densa riempie il pantano e riduce la visibilità a 15 metri."
+ },
+ {
+  "term": "Decal",
+  "definition": "Texture proiettata su una superficie per aggiungere dettagli come macchie, crepe o graffiti.",
+  "example": "Una decal di sangue sul pavimento suggerisce una lotta."
+ },
+ {
+  "term": "Trim sheet",
+  "definition": "Texture condivisa con bordi, cornici e dettagli ripetibili usata per modellare molte superfici.",
+  "example": "Il trim sheet fornisce la cornice per muri, porte e finestre."
+ },
+ {
+  "term": "Blocco modulare",
+  "definition": "Elemento del kit con dimensioni su griglia che si assembla con altri senza spazi.",
+  "example": "Il blocco 'parete 4x4' si collega a quelli 'angolo' e 'porta'."
+ },
+ {
+  "term": "Giunto di kit (socket)",
+  "definition": "Punto di connessione di un pezzo modulare che indica come si attacca a un altro.",
+  "example": "Ogni stanza ha socket sulle porte per collegarsi automaticamente."
+ },
+ {
+  "term": "Collisione semplificata",
+  "definition": "Forma di collisione approssimata, come scatole o capsule, usata al posto della geometria visiva.",
+  "example": "Il lampione ha collisione cilindrica anziché la mesh completa."
+ },
+ {
+  "term": "Blocking volume",
+  "definition": "Volume invisibile che impedisce il passaggio, usato per bloccare accessi non previsti.",
+  "example": "Un blocking volume sulla scogliera impedisce di uscire dalla mappa."
+ },
+ {
+  "term": "Kill volume",
+  "definition": "Volume che uccide o danneggia chi vi entra, ad esempio acido o vuoto.",
+  "example": "Un kill volume sotto il ponte elimina chi cade."
+ },
+ {
+  "term": "Player start",
+  "definition": "Punto di partenza del giocatore in Unreal Engine, con posizione e orientamento.",
+  "example": "Il Player Start è davanti alla porta d'ingresso, orientato verso il cortile."
+ },
+ {
+  "term": "Smart link",
+  "definition": "Collegamento di navigazione che permette all'IA di attraversare dislivelli o ostacoli con animazioni speciali.",
+  "example": "Uno smart link consente al nemico di saltare giù dal muretto."
+ },
+ {
+  "term": "Navigation modifier volume",
+  "definition": "Volume che modifica il costo o la praticabilità di una zona della navmesh.",
+  "example": "Il modificatore aumenta il costo del fango, per scoraggiare il nemico dal passarci."
+ },
+ {
+  "term": "Costo di navigazione",
+  "definition": "Valore che indica quanto è sconveniente per l'IA attraversare una certa area.",
+  "example": "Il corridoio con luce forte ha costo 3, quindi i nemici stealth lo evitano."
+ },
+ {
+  "term": "Query ambientali (EQS)",
+  "definition": "Sistema di Unreal che valuta punti nello spazio secondo criteri per decisioni IA come cercare copertura.",
+  "example": "L'EQS sceglie il riparo più vicino fuori dalla linea di vista del giocatore."
+ },
+ {
+  "term": "Smart object",
+  "definition": "Oggetto del livello che definisce come un agente può interagire con esso, ad esempio sedersi o usare un banco.",
+  "example": "La panchina è uno smart object che i cittadini usano per riposare."
+ },
+ {
+  "term": "Hint point",
+  "definition": "Marcatore posto dai level designer per suggerire comportamenti o posizioni all'IA.",
+  "example": "Un hint point sul tetto invita i cecchini a salire."
+ },
+ {
+  "term": "Combat space",
+  "definition": "Area progettata per ospitare un incontro, con ripari, vie e punti d'ingresso definiti.",
+  "example": "Il piazzale è un combat space con tre ingressi, quattro ripari e un balcone."
+ },
+ {
+  "term": "Encounter bubble",
+  "definition": "Zona dentro cui un gruppo di nemici è attivo, fuori dalla quale si sospende per risparmiare risorse.",
+  "example": "I nemici si attivano quando il giocatore entra nella bolla di 40 metri."
+ },
+ {
+  "term": "Script di missione",
+  "definition": "Logica che coordina obiettivi, eventi e stati del livello nel corso della partita.",
+  "example": "Lo script di missione attiva il secondo gruppo di nemici dopo la distruzione del generatore."
+ },
+ {
+  "term": "Ottimizzazione per distanza (HLOD)",
+  "definition": "Sostituzione di gruppi di oggetti lontani con una versione semplificata unica.",
+  "example": "Il quartiere visto da lontano diventa una sola mesh con pochi triangoli."
+ },
+ {
+  "term": "Impostor",
+  "definition": "Rappresentazione bidimensionale di un oggetto 3D lontano, che cambia vista in base all'angolo.",
+  "example": "Gli alberi sullo sfondo sono impostor che ruotano verso la camera."
+ },
+ {
+  "term": "Billboard",
+  "definition": "Piano sempre rivolto verso la telecamera con una texture, usato per elementi distanti o effetti.",
+  "example": "Gli arbusti lontani sono billboard per risparmiare poligoni."
+ },
+ {
+  "term": "Texture streaming",
+  "definition": "Caricamento progressivo delle texture in base alla distanza e importanza, per contenere la memoria.",
+  "example": "I mattoni del muro lontano usano mip bassi, mentre quelli vicini le texture complete."
+ },
+ {
+  "term": "Encounter design",
+  "definition": "Disciplina che pianifica scontri: nemici, spazio, ripari, ritmo e ricompense per ottenere una sfida leggibile.",
+  "example": "Il designer prepara tre incontri con ritmo crescente: cecchini, mischia e boss."
+ },
+ {
+  "term": "Imboscata (ambush)",
+  "definition": "Incontro in cui i nemici attaccano a sorpresa da posizioni nascoste, spesso con un segnale premonitore.",
+  "example": "Dal ciglio della strada un gruppo di banditi attacca la carovana dopo un rumore di rami."
+ },
+ {
+  "term": "Assedio",
+  "definition": "Incontro in cui il giocatore difende una posizione contro ondate che avanzano da più direzioni.",
+  "example": "La difesa del cancello dura tre ondate, ognuna con macchine d'assedio diverse."
+ },
+ {
+  "term": "Missione di scorta",
+  "definition": "Obiettivo in cui il giocatore deve proteggere un personaggio mentre avanza nel livello.",
+  "example": "La scorta del mercante attraversa il bosco e il percorso è pianificato con ripari frequenti."
+ },
+ {
+  "term": "Difesa a ondate",
+  "definition": "Modalità in cui nemici arrivano a scaglioni, con intervalli di pausa per prepararsi.",
+  "example": "La difesa del faro dura dieci ondate e ogni cinque c'è un nemico speciale."
+ },
+ {
+  "term": "Orda (horde)",
+  "definition": "Moltitudine di nemici deboli che premia l'uso di aree d'effetto e posizioni difendibili.",
+  "example": "L'orda di zombie riempie la piazza e i giocatori si ritirano nel corridoio."
+ },
+ {
+  "term": "Mini-boss",
+  "definition": "Nemico più forte del normale ma meno del boss finale, posto a metà livello.",
+  "example": "Un golem di pietra custodisce il ponte e lascia una chiave."
+ },
+ {
+  "term": "Carne da cannone",
+  "definition": "Nemici deboli e numerosi che servono a riempire lo spazio e a far consumare risorse.",
+  "example": "Gli scagnozzi del boss sono carne da cannone che prepara la battaglia principale."
+ },
+ {
+  "term": "Nemico d'élite",
+  "definition": "Variante potenziata di un nemico comune, con più resistenza e abilità.",
+  "example": "L'élite con scudo blocca i colpi frontali e obbliga ad aggirarlo."
+ },
+ {
+  "term": "Kiting",
+  "definition": "Tecnica che consiste nel colpire a distanza mentre si arretra, evitando che il nemico raggiunga il giocatore.",
+  "example": "Il giocatore sposta il mostro lento intorno alle colonne e lo colpisce con l'arco."
+ },
+ {
+  "term": "Pull (tirare un gruppo)",
+  "definition": "Attirare un nemico o un gruppo alla volta verso la squadra, per non affrontare tutti insieme.",
+  "example": "Il tank tira i ragni uno a uno verso la barricata."
+ },
+ {
+  "term": "Reset dell'incontro",
+  "definition": "Ripristino dei nemici e dello stato di una zona dopo la fuga o la morte del giocatore.",
+  "example": "Quando il party muore, i nemici tornano ai posti iniziali e le porte si riaprono."
+ },
+ {
+  "term": "Densità dei nemici",
+  "definition": "Numero di avversari per unità di spazio, che regola ritmo e pressione.",
+  "example": "La cripta ha densità bassa: sei scheletri in 400 metri quadrati."
+ },
+ {
+  "term": "Tabella di spawn",
+  "definition": "Elenco di nemici e probabilità con cui possono comparire in una zona.",
+  "example": "La tabella della palude contiene rane, coccodrilli e rarissimo un drago."
+ },
+ {
+  "term": "Spawn point nemico",
+  "definition": "Posizione da cui i nemici appaiono in una zona, con regole su visibilità e tempi.",
+  "example": "Gli spawn point sono dietro i pilastri per non far apparire i nemici davanti agli occhi."
+ },
+ {
+  "term": "Aggro table",
+  "definition": "Elenco della minaccia che un nemico attribuisce ai giocatori, che stabilisce chi attacca.",
+  "example": "Il nemico attacca il tank finché la sua minaccia resta più alta degli altri."
+ },
+ {
+  "term": "Cono di rilevamento",
+  "definition": "Area di visione dei nemici in stealth, spesso visualizzata per aiutare il giocatore.",
+  "example": "Il cono della guardia si accorcia al buio e si allarga alla luce."
+ },
+ {
+  "term": "Indicatore di rilevamento",
+  "definition": "Elemento di interfaccia che mostra quanto un nemico sia vicino ad accorgersi del giocatore.",
+  "example": "L'icona sopra il nemico si riempie di giallo prima di diventare rossa."
+ },
+ {
+  "term": "Ultima posizione nota",
+  "definition": "Punto in cui l'IA ha visto per l'ultima volta il giocatore, usato per iniziare la ricerca.",
+  "example": "Il nemico va all'ultima posizione nota e poi perlustra la stanza."
+ },
+ {
+  "term": "Raggio del rumore",
+  "definition": "Distanza entro cui un suono prodotto dal giocatore può essere udito dai nemici.",
+  "example": "Correre ha raggio del rumore di 15 metri, accovacciarsi di 4."
+ },
+ {
+  "term": "Nascondiglio (hiding spot)",
+  "definition": "Luogo in cui il giocatore può sottrarsi alla vista, come armadi, cespugli o ombre.",
+  "example": "L'armadio nella camera da letto permette di scampare alla ronda."
+ },
+ {
+  "term": "Distrazione",
+  "definition": "Azione o oggetto che attira l'attenzione dei nemici lontano dal giocatore.",
+  "example": "Lanciare una bottiglia contro un muro fa spostare la guardia."
+ },
+ {
+  "term": "Eliminazione silenziosa (takedown)",
+  "definition": "Azione che neutralizza un nemico senza dare l'allarme.",
+  "example": "Un takedown da dietro il pilastro non provoca rumore."
+ },
+ {
+  "term": "Routine di guardia",
+  "definition": "Sequenza programmata di movimenti e pause di un nemico di sorveglianza.",
+  "example": "La guardia cammina 10 secondi, si ferma 4 e guarda la finestra."
+ },
+ {
+  "term": "Jump scare",
+  "definition": "Spavento improvviso provocato da un evento inatteso accompagnato da suono forte.",
+  "example": "Un ghoul compare allo specchio con un urlo improvviso."
+ },
+ {
+  "term": "Terrore dell'attesa (dread)",
+  "definition": "Paura costruita dall'incertezza e dall'attesa di un pericolo che non si manifesta subito.",
+  "example": "Il corridoio lungo con luci tremolanti genera dread senza mostrare nulla."
+ },
+ {
+  "term": "Inseguitore (stalker)",
+  "definition": "Nemico persistente che insegue il giocatore e non può essere facilmente sconfitto.",
+  "example": "Il killer pattuglia l'edificio e riappare dopo ogni nascondiglio."
+ },
+ {
+  "term": "Stanza sicura (safe room)",
+  "definition": "Luogo in cui il giocatore non può essere attaccato e dove salvare, riposare o gestire l'inventario.",
+  "example": "Nella stanza sicura la musica si fa calma e si può salvare."
+ },
+ {
+  "term": "Sequenza di fuga",
+  "definition": "Parte del livello in cui si scappa da una minaccia che avanza, con percorso chiaro e pochi bivi.",
+  "example": "Mentre l'edificio crolla, il giocatore segue frecce luminose verso l'uscita."
+ },
+ {
+  "term": "Linea ideale (racing line)",
+  "definition": "Traiettoria più veloce attraverso una curva o un tracciato in gara.",
+  "example": "L'IA segue la linea ideale e il tracciato viene progettato con curve leggibili."
+ },
+ {
+  "term": "Apice della curva",
+  "definition": "Punto più interno della traiettoria in curva, in cui si passa più vicino al bordo.",
+  "example": "La curva ha un apice marcato da un cordolo rosso e bianco."
+ },
+ {
+  "term": "Chicane",
+  "definition": "Serie di curve opposte ravvicinate che costringono i veicoli a rallentare.",
+  "example": "La chicane dopo il rettilineo obbliga a una staccata decisa."
+ },
+ {
+  "term": "Tornante",
+  "definition": "Curva molto stretta, spesso di 180 gradi, tipica delle strade di montagna.",
+  "example": "Il tornante sulla salita richiede un cambio di marcia e prudenza."
+ },
+ {
+  "term": "Sopraelevazione (banking)",
+  "definition": "Inclinazione laterale della pista in curva che aiuta a mantenere velocità e aderenza.",
+  "example": "La curva con banking di 20 gradi permette di entrare più forte."
+ },
+ {
+  "term": "Zona di frenata",
+  "definition": "Tratto prima di una curva in cui i piloti rallentano, segnalato da cartelli o segni.",
+  "example": "I cartelli a 100, 50 e 25 metri segnalano la zona di frenata."
+ },
+ {
+  "term": "Scia (slipstream)",
+  "definition": "Riduzione di resistenza dell'aria dietro un veicolo, che permette di recuperare e sorpassare.",
+  "example": "Nel rettilineo l'auto in scia recupera 5 km/h."
+ },
+ {
+  "term": "Rubber banding",
+  "definition": "Meccanismo che adegua la velocità dell'IA a quella del giocatore per mantenere la gara vicina.",
+  "example": "Se il giocatore è molto avanti, gli avversari accelerano leggermente."
+ },
+ {
+  "term": "Rilevamento della direzione sbagliata",
+  "definition": "Sistema che avverte il giocatore quando guida nel senso opposto della pista.",
+  "example": "Una freccia rossa compare a schermo se l'auto va controcorrente."
+ },
+ {
+  "term": "Cancello di checkpoint",
+  "definition": "Linea di controllo su una pista che registra il passaggio e impedisce scorciatoie.",
+  "example": "I cancelli ogni 500 metri impediscono di tagliare il tracciato."
+ },
+ {
+  "term": "Spline di percorso IA",
+  "definition": "Curva che definisce la traiettoria di riferimento per i veicoli controllati dal computer.",
+  "example": "Lo spline guida i bot lungo il centro pista con deviazioni laterali casuali."
+ },
+ {
+  "term": "Zona di fuga",
+  "definition": "Area laterale della pista che permette di rallentare in sicurezza dopo un errore.",
+  "example": "La via di fuga in ghiaia vicino alla curva evita incidenti gravi."
+ },
+ {
+  "term": "Nodo di risorsa",
+  "definition": "Punto della mappa da cui si estraggono risorse nei giochi di strategia.",
+  "example": "La miniera d'oro vicino alla base è il nodo di risorsa principale."
+ },
+ {
+  "term": "Espansione naturale",
+  "definition": "Seconda base posizionata in un'area vicina e facilmente difendibile, di solito subito dopo la prima.",
+  "example": "La natural si trova sotto la rampa principale e si difende con pochi edifici."
+ },
+ {
+  "term": "Rampa (ramp)",
+  "definition": "Salita che collega un'altura a una zona bassa e costituisce un punto di accesso alla base.",
+  "example": "Solo i giocatori sulla rampa vedono cosa succede in alto."
+ },
+ {
+  "term": "Nebbia di guerra",
+  "definition": "Meccanismo che nasconde ciò che non è osservato dalle unità del giocatore.",
+  "example": "Il giocatore invia un esploratore per vedere cosa c'è oltre la nebbia di guerra."
+ },
+ {
+  "term": "Campo neutrale",
+  "definition": "Accampamento di creature non giocanti che custodisce un obiettivo e dà ricompensa se sconfitto.",
+  "example": "Il campo di orchi custodisce un negozio e dà esperienza ai primi che lo eliminano."
+ },
+ {
+  "term": "Distanza di rush",
+  "definition": "Tempo o distanza tra le basi di due giocatori, che determina la possibilità di attacchi precoci.",
+  "example": "Con una distanza di rush di 90 secondi, l'attacco precoce è difficile."
+ },
+ {
+  "term": "Altura strategica",
+  "definition": "Zona più elevata che offre visibilità e vantaggio di tiro nelle mappe strategiche.",
+  "example": "La collina centrale dà vista sull'intera mappa ed è molto contesa."
+ },
+ {
+  "term": "Torre di avvistamento (watchtower)",
+  "definition": "Struttura che, se controllata, dà visibilità su un'area estesa.",
+  "example": "Catturare la torre svela la parte est della mappa."
+ },
+ {
+  "term": "Stanza della mappa (map room)",
+  "definition": "Luogo in cui un metroidvania rivela la mappa di un'area.",
+  "example": "La stanza della mappa dell'area di ghiaccio mostra anche i passaggi segreti."
+ },
+ {
+  "term": "Stanza di salvataggio",
+  "definition": "Luogo in cui si salva e si recupera salute, spesso collocato prima di sfide importanti.",
+  "example": "La stanza di salvataggio prima del boss ha un letto e una candela."
+ },
+ {
+  "term": "Rete di teletrasporto (warp network)",
+  "definition": "Sistema di punti di viaggio rapido che collega aree lontane e riduce il backtracking.",
+  "example": "Dopo aver attivato cinque cristalli si viaggia da un'area all'altra."
+ },
+ {
+  "term": "Parete distruttibile",
+  "definition": "Muro che si rompe con una determinata abilità o arma, rivelando percorsi nascosti.",
+  "example": "La parete con crepe si rompe con le bombe e rivela una scorciatoia."
+ },
+ {
+  "term": "Segnalino sulla mappa",
+  "definition": "Indicatore personale sulla mappa del giocatore per ricordare luoghi interessanti.",
+  "example": "Il giocatore pone un segnalino sulla porta chiusa da riaprire in seguito."
+ },
+ {
+  "term": "Salto di sequenza (sequence break)",
+  "definition": "Superamento di un ostacolo in un ordine non previsto dal designer, spesso con trucchi di movimento.",
+  "example": "Un salto esatto permette di ottenere il rampino prima del boss."
+ },
+ {
+  "term": "Zona fuori dai limiti (out of bounds)",
+  "definition": "Area esterna a quella giocabile prevista, raggiungibile talvolta con errori o trucchi.",
+  "example": "Un giocatore supera il muro invisibile e vaga fuori dai confini della mappa."
+ },
+ {
+  "term": "Scavalcamento (vault)",
+  "definition": "Movimento che permette di scavalcare ostacoli bassi, come muretti.",
+  "example": "Il personaggio scavalca il muretto con un'animazione fluida."
+ },
+ {
+  "term": "Mantle",
+  "definition": "Movimento di salita su un bordo afferrandolo e issandosi.",
+  "example": "Il giocatore salta e preme il tasto di salita per fare il mantle sul tetto."
+ },
+ {
+  "term": "Segnaletica di scalata",
+  "definition": "Colorazione o segni sulle superfici per indicare quelle che si possono scalare.",
+  "example": "I bordi gialli indicano le sporgenze a cui aggrapparsi."
+ },
+ {
+  "term": "Percorso di velocità (speedrun route)",
+  "definition": "Itinerario ottimale tra obiettivi in un livello che i giocatori scoprono per completarlo rapidamente.",
+  "example": "La route con salti in diagonale riduce il livello a 40 secondi."
+ },
+ {
+  "term": "Skip",
+  "definition": "Tecnica che consente di saltare una parte del livello con un trucco, spesso scoperta dalla community.",
+  "example": "Con uno skip si evita la zona del boss e si arriva al finale."
+ },
+ {
+  "term": "Generazione procedurale di livelli",
+  "definition": "Creazione algoritmica di mappe a partire da regole e numeri casuali, anziché disegnate a mano.",
+  "example": "Ogni partita genera un dungeon diverso di dodici stanze con chiavi e nemici."
+ },
+ {
+  "term": "Seed",
+  "definition": "Valore iniziale del generatore di numeri casuali che rende riproducibile lo stesso livello.",
+  "example": "Condividendo il seed 48213 due giocatori ottengono la stessa mappa."
+ },
+ {
+  "term": "Dungeon a stanze e corridoi",
+  "definition": "Schema classico che posiziona stanze rettangolari e le collega con corridoi.",
+  "example": "Il generatore piazza dieci stanze e le unisce con corridoi a L."
+ },
+ {
+  "term": "Partizionamento BSP (dungeon)",
+  "definition": "Metodo che divide ricorsivamente un'area in rettangoli e vi colloca una stanza per ciascuna foglia.",
+  "example": "Dividendo la mappa 64x64 in sedici zone si ottengono stanze di dimensioni varie."
+ },
+ {
+  "term": "Automi cellulari (caverne)",
+  "definition": "Algoritmo che parte da rumore casuale e applica regole di vicinato per ottenere forme organiche di caverne.",
+  "example": "Dopo cinque iterazioni di automa cellulare, la caverna ha pareti irregolari e senza buchi isolati."
+ },
+ {
+  "term": "Passeggiata dell'ubriaco (drunkard's walk)",
+  "definition": "Algoritmo in cui un agente si muove a caso scavando lo spazio, producendo cunicoli sinuosi.",
+  "example": "Un agente di 800 passi scava gallerie irregolari nella roccia."
+ },
+ {
+  "term": "Rumore di Perlin",
+  "definition": "Rumore coerente a variazione continua, usato per terreni, caverne e variazioni naturali.",
+  "example": "Il rumore di Perlin determina altezza delle colline e distribuzione dei laghi."
+ },
+ {
+  "term": "Rumore simplex",
+  "definition": "Variante più efficiente del rumore di Perlin, con meno artefatti direzionali.",
+  "example": "Il terreno 3D usa rumore simplex per creare isole sospese."
+ },
+ {
+  "term": "Rumore di Worley",
+  "definition": "Rumore basato sulla distanza dai punti più vicini, che produce celle simili a crepe o ciottoli.",
+  "example": "Il rumore di Worley genera il motivo delle cellule di terra screpolata."
+ },
+ {
+  "term": "Campionamento Poisson disc",
+  "definition": "Distribuzione di punti casuali con distanza minima garantita, per posizionare alberi o oggetti senza sovrapposizioni.",
+  "example": "Gli alberi si distribuiscono con Poisson disc, a distanza minima di 4 metri."
+ },
+ {
+  "term": "Diagramma di Voronoi",
+  "definition": "Suddivisione dello spazio in celle, ciascuna composta dai punti più vicini a un seme.",
+  "example": "Si usa un diagramma di Voronoi per definire le regioni di un'isola."
+ },
+ {
+  "term": "Triangolazione di Delaunay",
+  "definition": "Triangolazione di un insieme di punti che massimizza l'angolo minimo, usata per collegare stanze.",
+  "example": "Dopo aver posizionato le stanze, Delaunay crea possibili collegamenti tra centri."
+ },
+ {
+  "term": "Albero di copertura minimo",
+  "definition": "Insieme di collegamenti che unisce tutti i nodi con la minima lunghezza totale e senza cicli.",
+  "example": "Per connettere le stanze si calcola l'albero di copertura minimo e poi si aggiungono alcuni cicli."
+ },
+ {
+  "term": "Wave Function Collapse",
+  "definition": "Algoritmo che riempie una griglia scegliendo tessere compatibili secondo regole di adiacenza apprese da un esempio.",
+  "example": "Con Wave Function Collapse il villaggio viene composto con pezzi che combaciano."
+ },
+ {
+  "term": "Tessere di Wang",
+  "definition": "Insieme di tessere con bordi colorati che si collegano solo se i colori coincidono, usate per mosaici senza ripetizioni.",
+  "example": "Le tessere di Wang permettono di ricoprire il terreno senza motivi evidenti."
+ },
+ {
+  "term": "Grammatica di forma (shape grammar)",
+  "definition": "Insieme di regole di sostituzione che trasformano forme per generare edifici e piante.",
+  "example": "Una grammatica genera la facciata partendo da un blocco e aggiungendo piani e finestre."
+ },
+ {
+  "term": "Grammatica di missione",
+  "definition": "Insieme di regole che trasformano un'astratta sequenza di obiettivi in una struttura di missioni.",
+  "example": "La grammatica espande 'recupera chiave' in 'esplora grotta, sconfiggi guardiano, ottieni chiave'."
+ },
+ {
+  "term": "Grammatica di spazio",
+  "definition": "Insieme di regole che trasforma il grafo di missione in un layout fisico di stanze.",
+  "example": "Dormans applica la grammatica di spazio per posizionare le stanze secondo il grafo."
+ },
+ {
+  "term": "Sistema L (L-system)",
+  "definition": "Sistema di riscrittura di stringhe usato per generare piante e strutture ramificate.",
+  "example": "Un L-system genera la forma di un albero con rami che si dividono."
+ },
+ {
+  "term": "Template di stanza",
+  "definition": "Stanza progettata a mano e inserita dal generatore con eventuali variazioni.",
+  "example": "Il generatore sceglie fra venti template di stanza di dimensione simile."
+ },
+ {
+  "term": "Vincolo di generazione",
+  "definition": "Regola che il generatore deve rispettare, per esempio raggiungibilità, numero di nemici o distanza fra stanze.",
+  "example": "Il vincolo impone che la stanza del boss sia ad almeno 8 stanze dall'inizio."
+ },
+ {
+  "term": "Controllo di raggiungibilità",
+  "definition": "Verifica automatica che ogni area importante si possa raggiungere dal punto iniziale.",
+  "example": "Dopo la generazione, un flood fill controlla che l'uscita sia raggiungibile."
+ },
+ {
+  "term": "Flood fill",
+  "definition": "Algoritmo che visita tutte le celle connesse a un punto, usato per verificare connettività e riempire regioni.",
+  "example": "Il flood fill parte dall'ingresso e rileva tre caverne isolate da collegare."
+ },
+ {
+  "term": "Distanza di Manhattan",
+  "definition": "Distanza misurata sommando le differenze orizzontali e verticali su una griglia.",
+  "example": "La stanza del boss deve avere distanza di Manhattan almeno 20 dall'ingresso."
+ },
+ {
+  "term": "Dijkstra map",
+  "definition": "Mappa di distanze a partire da uno o più punti, usata per guidare movimento, collocare elementi e analizzare livelli.",
+  "example": "Con la Dijkstra map si trova la stanza più lontana dall'ingresso per mettere il boss."
+ },
+ {
+  "term": "Tabella di loot",
+  "definition": "Elenco di oggetti con probabilità di apparizione, associato a nemici, forzieri o aree.",
+  "example": "Il forziere dorato ha tabella con 70 % di monete, 25 % di pozioni e 5 % di armi."
+ },
+ {
+  "term": "Casualità ponderata",
+  "definition": "Selezione casuale in cui ogni opzione ha un peso diverso e quindi probabilità diversa.",
+  "example": "La stanza 'trappola' ha peso 1 e la stanza vuota peso 5."
+ },
+ {
+  "term": "Generazione per budget",
+  "definition": "Metodo che assegna un valore di difficoltà totale alla stanza e lo riempie con nemici e ostacoli finché non si esaurisce.",
+  "example": "La stanza ha budget 10: il generatore inserisce un nemico da 6 e due da 2."
+ },
+ {
+  "term": "Scalatura della difficoltà per profondità",
+  "definition": "Aumento progressivo di nemici e trappole man mano che il giocatore avanza nel livello.",
+  "example": "Dal terzo piano compaiono i nemici d'élite e le trappole a lame."
+ },
+ {
+  "term": "Morte permanente (permadeath)",
+  "definition": "Meccanica per cui la morte cancella i progressi, tipica dei roguelike.",
+  "example": "Dopo la morte il giocatore riparte da un nuovo dungeon con personaggio livello 1."
+ },
+ {
+  "term": "Meta-progressione",
+  "definition": "Avanzamento persistente tra una partita e l'altra, che rende ogni tentativo utile.",
+  "example": "Con le monete raccolte si acquistano potenziamenti permanenti nel villaggio."
+ },
+ {
+  "term": "Punteggio di fitness del livello",
+  "definition": "Valore numerico che misura quanto un livello generato soddisfa i criteri del designer.",
+  "example": "Gli algoritmi evolutivi selezionano le mappe con fitness più alto."
+ },
+ {
+  "term": "Algoritmo evolutivo",
+  "definition": "Metodo che migliora soluzioni attraverso selezione, mutazione e ricombinazione.",
+  "example": "Il generatore evolve i livelli finché la lunghezza del percorso è circa 120 metri."
+ },
+ {
+  "term": "Generazione a partire da esempi",
+  "definition": "Metodo che deduce regole di assemblaggio da livelli esistenti e produce varianti.",
+  "example": "Dal livello 1-1 si apprende il modello di tubi, nemici e blocchi."
+ },
+ {
+  "term": "Mondo infinito a chunk",
+  "definition": "Mondo generato a blocchi sul momento secondo posizione e seed, senza confini visibili.",
+  "example": "Muovendosi, il gioco crea blocchi da 16x16 secondo il rumore di Perlin."
+ },
+ {
+  "term": "Bioma",
+  "definition": "Regione con clima, flora e fauna caratteristici, definita da parametri come temperatura e umidità.",
+  "example": "La mappa distingue foresta, deserto e tundra in base a temperatura e precipitazioni."
+ },
+ {
+  "term": "Rilassamento di Lloyd",
+  "definition": "Procedura che sposta i punti verso il centro delle loro celle di Voronoi per ottenere una distribuzione più uniforme.",
+  "example": "Dopo tre passi di rilassamento, i villaggi sono distribuiti regolarmente."
+ },
+ {
+  "term": "Marching squares",
+  "definition": "Algoritmo che converte una griglia di valori in contorni lisci, usato per caverne e isole.",
+  "example": "Con marching squares la caverna ottenuta da automi cellulari ha bordi arrotondati."
+ },
+ {
+  "term": "Marching cubes",
+  "definition": "Algoritmo che crea superfici 3D da un campo scalare, usato per terreni a voxel con grotte.",
+  "example": "Il terreno voxel con grotte è reso con marching cubes."
+ },
+ {
+  "term": "Voxel terrain",
+  "definition": "Terreno rappresentato da cubi o campi di densità che permettono scavi e modifiche.",
+  "example": "Il giocatore scava gallerie nel terreno voxel e crea nuovi percorsi."
+ },
+ {
+  "term": "Punti di articolazione",
+  "definition": "Nodi la cui rimozione divide il grafo di un livello in parti disconnesse.",
+  "example": "La porta centrale è un punto di articolazione: se è chiusa, l'ala est è isolata."
+ },
+ {
+  "term": "Grafo planare",
+  "definition": "Grafo che si può disegnare sul piano senza archi che si incrociano, tipico di livelli a un solo piano.",
+  "example": "Il layout delle stanze è un grafo planare e non richiede ponti."
+ },
+ {
+  "term": "Ciclomatico (complessità del livello)",
+  "definition": "Numero di cicli indipendenti nel grafo di un livello, indicatore di ricchezza dei percorsi alternativi.",
+  "example": "Il livello ha complessità ciclomatica 4, quattro anelli distinti."
+ },
+ {
+  "term": "Illuminazione a tre punti",
+  "definition": "Schema con luce principale, di riempimento e controluce per modellare i volumi e separare il soggetto dallo sfondo.",
+  "example": "Il personaggio al falò ha luce calda frontale, fill azzurro dall'ombra e rim light dalla luna."
+ },
+ {
+  "term": "Luce chiave (key light)",
+  "definition": "Sorgente dominante di una scena, che determina direzione delle ombre e carattere dell'illuminazione.",
+  "example": "La finestra aperta è la key light della stanza e proietta ombre lunghe."
+ },
+ {
+  "term": "Luce di riempimento (fill light)",
+  "definition": "Luce più debole che schiarisce le ombre prodotte dalla luce principale.",
+  "example": "Il riflesso del muro bianco funge da fill light e ammorbidisce le ombre."
+ },
+ {
+  "term": "Controluce (rim light)",
+  "definition": "Luce posta dietro il soggetto che ne disegna il contorno e lo stacca dallo sfondo.",
+  "example": "Un rim light giallo disegna il bordo del cavaliere davanti alla porta."
+ },
+ {
+  "term": "Luce motivata",
+  "definition": "Illuminazione che sembra provenire da una sorgente credibile nella scena, come finestre o lampade.",
+  "example": "La luce sul pavimento arriva da una finestra visibile, quindi è motivata."
+ },
+ {
+  "term": "Luce pratica (practical light)",
+  "definition": "Sorgente visibile nella scena, come una lanterna, che contribuisce all'illuminazione.",
+  "example": "La lanterna sul tavolo è una practical light che illumina il volto dell'oste."
+ },
+ {
+  "term": "Luce d'accento",
+  "definition": "Luce focalizzata su un punto di interesse per attirare l'attenzione.",
+  "example": "Un cono luminoso sulla statua guida il giocatore al passaggio segreto."
+ },
+ {
+  "term": "Chiaroscuro",
+  "definition": "Contrasto marcato tra luce e ombra che dà drammaticità e rilievo.",
+  "example": "La cripta con una sola torcia crea un chiaroscuro teso."
+ },
+ {
+  "term": "Temperatura di colore",
+  "definition": "Tonalità della luce misurata in kelvin, da calda (2700 K) a fredda (7000 K).",
+  "example": "Le lampade della taverna sono a 2700 K, la luna a 7500 K."
+ },
+ {
+  "term": "Color script",
+  "definition": "Sequenza di immagini che pianifica l'evoluzione dei colori nel corso della storia o del livello.",
+  "example": "Il color script passa dai verdi della foresta al rosso della fortezza."
+ },
+ {
+  "term": "Struttura dei valori",
+  "definition": "Distribuzione di chiari e scuri nell'immagine, che determina la leggibilità a prescindere dai colori.",
+  "example": "Una struttura dei valori con primo piano scuro e sfondo chiaro mette in evidenza i nemici."
+ },
+ {
+  "term": "Test dello strizzare gli occhi (squint test)",
+  "definition": "Verifica della leggibilità che consiste nel guardare l'immagine sfocata per vedere se le forme principali emergono.",
+  "example": "Allo squint test il portale luminoso resta riconoscibile, mentre le rocce svaniscono."
+ },
+ {
+  "term": "Test in scala di grigi",
+  "definition": "Controllo della composizione senza colore, per verificare che i valori distinguano gli elementi.",
+  "example": "In grigio il pulsante rosso si confonde con lo sfondo e va modificato."
+ },
+ {
+  "term": "Linee guida visive (leading lines)",
+  "definition": "Linee dell'ambiente che conducono lo sguardo verso un punto di interesse.",
+  "example": "Le rotaie convergono verso la torre, guidando l'occhio."
+ },
+ {
+  "term": "Regola dei terzi",
+  "definition": "Principio compositivo che colloca gli elementi principali lungo linee che dividono l'immagine in tre.",
+  "example": "Il castello è posto sul terzo destro dell'inquadratura, con il cielo sopra."
+ },
+ {
+  "term": "Prospettiva atmosferica",
+  "definition": "Effetto per cui gli oggetti lontani appaiono più chiari, meno saturi e meno contrastati.",
+  "example": "Le montagne all'orizzonte sfumano nell'azzurro grazie alla prospettiva atmosferica."
+ },
+ {
+  "term": "Nebbia di distanza",
+  "definition": "Effetto di foschia che aumenta con la distanza e dà profondità, nascondendo il limite di visibilità.",
+  "example": "La nebbia nasconde il bordo della mappa a 300 metri."
+ },
+ {
+  "term": "Raggi di luce (god rays)",
+  "definition": "Fasci visibili di luce che attraversano polvere o nebbia, usati per atmosfera.",
+  "example": "I raggi di luce attraverso le vetrate illuminano il pulviscolo della cattedrale."
+ },
+ {
+  "term": "Volumetric lighting",
+  "definition": "Illuminazione che mostra la luce nel volume dell'aria, come fasci nel fumo.",
+  "example": "La torcia del nemico produce un cono volumetrico visibile nella nebbia."
+ },
+ {
+  "term": "Occlusione ambientale (ambient occlusion)",
+  "definition": "Oscuramento delle zone dove la luce ambientale arriva poco, come angoli e fessure.",
+  "example": "L'occlusione ambientale scurisce l'incavo tra parete e pavimento."
+ },
+ {
+  "term": "Illuminazione globale (GI)",
+  "definition": "Simulazione della luce che rimbalza tra le superfici e si colora dei materiali toccati.",
+  "example": "Il pavimento rosso tinge di rosso la parete bianca grazie alla GI."
+ },
+ {
+  "term": "Lumen",
+  "definition": "Sistema di illuminazione globale dinamica di Unreal Engine 5 che calcola rimbalzi in tempo reale.",
+  "example": "Con Lumen la stanza si illumina quando si apre una porta verso il sole."
+ },
+ {
+  "term": "Gobo (cookie di luce)",
+  "definition": "Maschera posta davanti a una luce per proiettare forme come foglie o finestre.",
+  "example": "Un gobo a rami crea ombre di foglie sul pavimento della radura."
+ },
+ {
+  "term": "Profilo IES",
+  "definition": "File che descrive la distribuzione reale dell'intensità di una lampada, usato per luci realistiche.",
+  "example": "Il profilo IES di un faretto dà un cono con bordi morbidi."
+ },
+ {
+  "term": "Ciclo giorno-notte",
+  "definition": "Variazione della luce e del cielo nel tempo, con effetti sul gioco e sulle ombre.",
+  "example": "Al calare del sole i lampioni si accendono e i nemici notturni escono."
+ },
+ {
+  "term": "Pool di luce (light pool)",
+  "definition": "Zona illuminata isolata tra aree scure, che indica un luogo di interesse o sicurezza.",
+  "example": "Sotto ogni lampione c'è un pool di luce dove i nemici non osano entrare."
+ },
+ {
+  "term": "Rumore visivo (visual noise)",
+  "definition": "Eccesso di dettagli e contrasti che rende difficile distinguere elementi importanti.",
+  "example": "Troppe cianfrusaglie sul tavolo creano rumore visivo e nascondono la chiave."
+ },
+ {
+  "term": "Linguaggio delle forme (shape language)",
+  "definition": "Uso di forme come quadrati, cerchi e triangoli per comunicare carattere e funzione.",
+  "example": "I nemici hanno spigoli aguzzi, gli alleati forme tondeggianti."
+ },
+ {
+  "term": "Codifica cromatica funzionale",
+  "definition": "Uso coerente di colori per indicare funzioni, come giallo per elementi interattivi.",
+  "example": "Tutte le maniglie scalabili sono gialle, in ogni livello."
+ },
+ {
+  "term": "Paint-over",
+  "definition": "Immagine su cui si dipinge sopra una schermata di gioco per mostrare come dovrebbe apparire.",
+  "example": "L'art director invia un paint-over che aumenta il contrasto sui sentieri."
+ },
+ {
+  "term": "Passaggio di illuminazione (lighting pass)",
+  "definition": "Fase in cui si posizionano e regolano le luci del livello.",
+  "example": "Nel lighting pass si aggiungono luci di accento e si controllano le ombre."
+ },
+ {
+  "term": "Passaggio di dressing",
+  "definition": "Fase in cui si arredano gli spazi con oggetti, dettagli e decorazioni.",
+  "example": "Dopo il blockout si fa il dressing pass con libri, cassette e tende."
+ },
+ {
+  "term": "Clutter",
+  "definition": "Piccoli oggetti sparsi che danno vita agli ambienti, ma da dosare per non confondere.",
+  "example": "Il laboratorio ha clutter di provette e carte, ma il percorso resta libero."
+ },
+ {
+  "term": "Hero prop",
+  "definition": "Oggetto speciale curato nei dettagli e collocato per attirare l'attenzione.",
+  "example": "La spada nella roccia è un hero prop al centro della radura."
+ },
+ {
+  "term": "Variazione dei materiali",
+  "definition": "Differenze di colore, usura e sporcizia per evitare l'aspetto ripetitivo.",
+  "example": "Le pareti del dungeon hanno macchie di muffa diverse per ogni sezione."
+ },
+ {
+  "term": "Usura (wear and tear)",
+  "definition": "Segni di uso e invecchiamento sulle superfici, che raccontano la storia del luogo.",
+  "example": "I gradini sono consumati al centro, dove tutti camminano."
+ },
+ {
+  "term": "Texel density",
+  "definition": "Numero di pixel di texture per unità di superficie, che deve essere coerente per evitare sfocature o disparità.",
+  "example": "Il pavimento a 512 px/m è coerente con le pareti."
+ },
+ {
+  "term": "Dettaglio macro, meso e micro",
+  "definition": "Tre scale di dettaglio: grandi forme, particolari medi e microstruttura delle superfici.",
+  "example": "Il muro ha macro (blocchi), meso (crepe) e micro (grana della pietra)."
+ },
+ {
+  "term": "Vertex painting",
+  "definition": "Pittura di colori sui vertici di una mesh per mescolare materiali e aggiungere variazione.",
+  "example": "Con il vertex paint si fa comparire muschio negli angoli del muro."
+ },
+ {
+  "term": "Rottura della ripetizione",
+  "definition": "Tecnica che nasconde la ripetizione delle texture con decal, variazioni e mesh uniche.",
+  "example": "Qualche decal di macchia spezza il pattern ripetuto del pavimento."
+ },
+ {
+  "term": "Hero shot",
+  "definition": "Inquadratura di grande effetto, preparata per mostrare una veduta spettacolare.",
+  "example": "All'uscita dal tunnel la camera si apre sul panorama come hero shot."
+ },
+ {
+  "term": "Angolo di campo (FOV)",
+  "definition": "Ampiezza dell'immagine inquadrata, che influenza prospettiva, velocità percepita e comfort.",
+  "example": "Un FOV di 100° aumenta la sensazione di velocità ma distorce i bordi."
+ },
+ {
+  "term": "Telecamera ortografica",
+  "definition": "Camera senza prospettiva, in cui gli oggetti hanno la stessa dimensione indipendentemente dalla distanza.",
+  "example": "Il gioco isometrico usa una telecamera ortografica a 45 gradi."
+ },
+ {
+  "term": "Level brief",
+  "definition": "Documento di partenza che definisce scopo, ambientazione, meccaniche e riferimenti di un livello.",
+  "example": "Il brief del livello 'Faro' richiede una sezione stealth, una scalata e un incontro di fine livello."
+ },
+ {
+  "term": "Documento di level design (LDD)",
+  "definition": "Descrizione dettagliata di un livello con mappe, obiettivi, nemici, eventi e variazioni.",
+  "example": "L'LDD include la planimetria, la lista dei trigger e le tre alternative per lo scontro."
+ },
+ {
+  "term": "Pilastro di design (design pillar)",
+  "definition": "Principio guida di alto livello a cui tutte le scelte del livello devono rispondere.",
+  "example": "Il pilastro 'esplorazione verticale' ha portato a costruire torri e crepacci."
+ },
+ {
+  "term": "Beat sheet di livello",
+  "definition": "Elenco ordinato dei momenti principali di un livello, con funzione e durata stimata.",
+  "example": "Il beat sheet elenca ingresso, combattimento, enigma, riposo e scontro con il boss."
+ },
+ {
+  "term": "Diagramma di flusso del livello",
+  "definition": "Schema che mostra le possibili sequenze di spazi, obiettivi e scelte.",
+  "example": "Il diagramma mostra tre vie che confluiscono nella stanza dei generatori."
+ },
+ {
+  "term": "Schizzo dall'alto (top-down sketch)",
+  "definition": "Disegno rapido della pianta del livello usato per verificare percorsi e proporzioni prima della modellazione.",
+  "example": "Su un foglio quadrettato si schizza la pianta con le uscite e le linee di vista."
+ },
+ {
+  "term": "Prototipo cartaceo",
+  "definition": "Versione su carta di uno spazio o di una meccanica per provarne il funzionamento senza costi tecnici.",
+  "example": "Con carta e pedine si prova l'incontro per verificare le vie di fuga."
+ },
+ {
+  "term": "Revisione del blockout",
+  "definition": "Incontro in cui il team esamina la versione grezza del livello per confermare scala, percorsi e ritmo.",
+  "example": "Nella revisione si decide di abbassare il ponte di due metri per migliorare il salto."
+ },
+ {
+  "term": "Fetta verticale (vertical slice)",
+  "definition": "Porzione di livello rifinita come il prodotto finale, per dimostrare qualità e fattibilità.",
+  "example": "La fetta verticale di dieci minuti mostra grafica, audio, combattimento ed enigma pronti."
+ },
+ {
+  "term": "Blocco del livello (level lock)",
+  "definition": "Stato in cui il livello non accetta più modifiche sostanziali, se non correzioni.",
+  "example": "Dopo il lock di venerdì, solo i bug critici possono essere sistemati."
+ },
+ {
+  "term": "Bug bash",
+  "definition": "Sessione intensiva in cui molte persone giocano e segnalano errori in poco tempo.",
+  "example": "Nel bug bash di due ore il team trova 60 problemi di collisione."
+ },
+ {
+  "term": "Playtest silenzioso",
+  "definition": "Test in cui l'osservatore non interviene e annota ciò che il giocatore fa e dove si blocca.",
+  "example": "Il tester resta in silenzio e si osserva che non nota la leva sulla parete."
+ },
+ {
+  "term": "Think-aloud",
+  "definition": "Metodo in cui il tester commenta ad alta voce ciò che pensa durante il gioco.",
+  "example": "Il giocatore dice 'Dovrei salire?' e rivela che non nota l'uscita."
+ },
+ {
+  "term": "Hallway testing",
+  "definition": "Test informale con persone casuali che non conoscono il progetto, per scoprire problemi di comprensione.",
+  "example": "Un collega passa e prova il livello: non capisce dove andare in un minuto."
+ },
+ {
+  "term": "Analisi a imbuto (funnel analysis)",
+  "definition": "Esame di quanti giocatori superano ogni tappa del livello, per individuare dove si perdono.",
+  "example": "Il funnel mostra che il 40 % abbandona alla stanza dei pendoli."
+ },
+ {
+  "term": "Punto di abbandono",
+  "definition": "Momento del livello in cui molti giocatori smettono o si bloccano.",
+  "example": "Il punto di abbandono è la sala delle leve: troppe opzioni e nessuna indicazione."
+ },
+ {
+  "term": "Mappa delle morti",
+  "definition": "Visualizzazione dei luoghi in cui i giocatori muoiono, per individuare picchi di difficoltà.",
+  "example": "La mappa delle morti mostra un grappolo accanto alla porta della torre."
+ },
+ {
+  "term": "Test A/B",
+  "definition": "Confronto tra due versioni di uno stesso elemento per vedere quale funziona meglio.",
+  "example": "Una versione con luce gialla e una senza: con la luce il 70 % trova il percorso."
+ },
+ {
+  "term": "Regolazione della difficoltà (tuning)",
+  "definition": "Aggiustamento di numeri e disposizione per ottenere il livello di sfida voluto.",
+  "example": "Il tuning riduce i nemici da 8 a 6 e aumenta le munizioni a disposizione."
+ },
+ {
+  "term": "Difficoltà dinamica (DDA)",
+  "definition": "Sistema che adatta la sfida in base alle prestazioni del giocatore.",
+  "example": "Dopo tre morti consecutive il gioco riduce la salute dei nemici del 10 %."
+ },
+ {
+  "term": "Distanza tra checkpoint",
+  "definition": "Lunghezza o durata del tratto da ripetere dopo un fallimento.",
+  "example": "Un checkpoint ogni 3 minuti evita di ripetere sezioni lunghe."
+ },
+ {
+  "term": "Collocazione dei checkpoint",
+  "definition": "Scelta dei luoghi di salvataggio, in genere prima di sfide e dopo momenti importanti.",
+  "example": "Il checkpoint è subito prima del boss e dopo la cutscene, così non si rivede."
+ },
+ {
+  "term": "Tempo di ritentativo",
+  "definition": "Durata che serve a tornare nella situazione di sfida dopo un fallimento.",
+  "example": "Per ritentare il boss servono solo 5 secondi, così il giocatore insiste."
+ },
+ {
+  "term": "Fallire in avanti (fail forward)",
+  "definition": "Principio per cui il fallimento porta a nuove situazioni anziché fermare il gioco.",
+  "example": "Se il giocatore fallisce il furto, scatta l'allarme e la fuga diventa nuova sfida."
+ },
+ {
+  "term": "Insegna-prova-ribalta",
+  "definition": "Schema didattico in cui si insegna una meccanica, la si mette alla prova e poi la si ribalta con una variante.",
+  "example": "Il livello insegna la leva, la fa usare e poi la combina con un timer."
+ },
+ {
+  "term": "Insegnamento ambientale",
+  "definition": "Introduzione di una meccanica attraverso lo spazio e gli oggetti, senza testi.",
+  "example": "Una fossa con lava e una piattaforma alta mostrano come usare il salto doppio."
+ },
+ {
+  "term": "Tutorial contestuale",
+  "definition": "Aiuto offerto nel momento in cui serve e nel luogo in cui si applica.",
+  "example": "Il suggerimento sulla scalata compare solo davanti al primo muro scalabile."
+ },
+ {
+  "term": "Complessità progressiva",
+  "definition": "Aumento graduale del numero di elementi e di regole in modo da non sopraffare il giocatore.",
+  "example": "Il primo livello usa una sola leva, il quinto tre leve con tempo limitato."
+ },
+ {
+  "term": "Remix di meccanica",
+  "definition": "Riproposizione di un elemento noto in un contesto nuovo per mantenerlo interessante.",
+  "example": "La piattaforma mobile ricompare sopra la lava con nemici volanti."
+ },
+ {
+  "term": "Beat di gameplay",
+  "definition": "Unità di ritmo di un livello, come combattimento, esplorazione o enigma.",
+  "example": "La sequenza alterna beat di combattimento e di esplorazione."
+ },
+ {
+  "term": "Grafico di intensità",
+  "definition": "Curva che rappresenta l'intensità attesa lungo il livello, per bilanciare picchi e pause.",
+  "example": "Il grafico mostra tre picchi e due pause lunghe tra l'ingresso e il finale."
+ },
+ {
+  "term": "Fase di sollievo",
+  "definition": "Momento a bassa pressione che permette di recuperare risorse e attenzione dopo una sfida.",
+  "example": "Dopo la battaglia, un cortile tranquillo con fontana offre sollievo."
+ },
+ {
+  "term": "Scarsità di risorse",
+  "definition": "Disponibilità limitata di munizioni, salute o strumenti per creare tensione.",
+  "example": "Le munizioni sono scarse e il giocatore pensa a ogni colpo."
+ },
+ {
+  "term": "Economia delle risorse",
+  "definition": "Insieme di regole che governano come si ottengono e si spendono le risorse nel livello.",
+  "example": "Il livello fornisce un kit medico ogni due scontri."
+ },
+ {
+  "term": "Scia di monete (coin trail)",
+  "definition": "Sequenza di oggetti collezionabili che suggerisce una traiettoria o un percorso.",
+  "example": "Le monete disegnano l'arco del salto corretto."
+ },
+ {
+  "term": "Catena di enigmi",
+  "definition": "Sequenza di puzzle collegati, in cui la soluzione di uno rende disponibile l'altro.",
+  "example": "Il fuoco accende la miccia, che fa saltare la roccia e apre il passaggio."
+ },
+ {
+  "term": "Falsa pista (red herring)",
+  "definition": "Elemento che conduce fuori strada, usato nei misteri e negli enigmi.",
+  "example": "Un'iscrizione enigmatica sulla porta risulta una decorazione senza significato."
+ },
+ {
+  "term": "Momento eureka",
+  "definition": "Istante di comprensione improvvisa di una soluzione, che dà soddisfazione.",
+  "example": "Il giocatore capisce che la statua indica la direzione della luce."
+ },
+ {
+  "term": "Sistema di indizi a livelli",
+  "definition": "Suggerimenti progressivi, da vaghi a espliciti, offerti a chi resta bloccato.",
+  "example": "Dopo due minuti compare una frase, dopo cinque un evidenziatore."
+ },
+ {
+  "term": "Prevenzione della forza bruta",
+  "definition": "Progettazione degli enigmi in modo che non si risolvano provando a caso tutte le combinazioni.",
+  "example": "La serratura si blocca dopo tre tentativi sbagliati."
+ },
+ {
+  "term": "Enigma autonomo",
+  "definition": "Enigma che contiene tutte le informazioni necessarie nella stessa stanza.",
+  "example": "Il puzzle del pavimento a mosaico include il codice dentro la stanza."
+ },
+ {
+  "term": "Enigma ambientale",
+  "definition": "Enigma in cui la soluzione sfrutta elementi dello spazio, come luce, acqua o gravità.",
+  "example": "Spostando lo specchio, la luce raggiunge il cristallo e sblocca la porta."
+ },
+ {
+  "term": "Enigma di prospettiva",
+  "definition": "Enigma che si risolve guardando da un punto preciso, in cui oggetti sparsi formano un'immagine.",
+  "example": "Da una finestra, le travi sparse compongono il simbolo da riprodurre."
+ },
+ {
+  "term": "Enigma a tempo",
+  "definition": "Enigma che richiede di agire entro un limite, spesso con meccanismi che si richiudono.",
+  "example": "La porta resta aperta 8 secondi dopo aver premuto il pulsante."
+ },
+ {
+  "term": "Enigma di sequenza",
+  "definition": "Enigma in cui l'ordine degli elementi è la soluzione, come note o luci.",
+  "example": "Le tre torce vanno accese nell'ordine delle costellazioni."
+ },
+ {
+  "term": "Enigma di sincronizzazione",
+  "definition": "Enigma che richiede azioni simultanee, spesso da parte di due giocatori.",
+  "example": "Due giocatori premono due leve lontane nello stesso momento."
+ },
+ {
+  "term": "Bussola",
+  "definition": "Elemento d'interfaccia che indica direzione e punti di interesse.",
+  "example": "La bussola mostra l'obiettivo a nord-est."
+ },
+ {
+  "term": "Minimappa",
+  "definition": "Piccola mappa a schermo che mostra l'area intorno al giocatore.",
+  "example": "La minimappa evidenzia nemici e uscite vicini."
+ },
+ {
+  "term": "Marcatore di obiettivo",
+  "definition": "Indicatore sullo schermo o sulla mappa che segnala dove andare.",
+  "example": "Un'icona dorata sopra la torre indica la destinazione."
+ },
+ {
+  "term": "Navigazione diegetica",
+  "definition": "Indicazioni di direzione fornite dal mondo di gioco, come cartelli o personaggi.",
+  "example": "Un cartello e un fuoco di segnalazione mostrano la via verso la locanda."
+ },
+ {
+  "term": "Disorientamento intenzionale",
+  "definition": "Progettazione di spazi che fanno perdere l'orientamento per creare tensione o gioco.",
+  "example": "Il labirinto di specchi disorienta e ritarda la fuga."
+ },
+ {
+  "term": "Torre di sincronizzazione",
+  "definition": "Struttura alta che, una volta scalata, rivela una porzione di mappa e i punti di interesse circostanti.",
+  "example": "Dalla cima della torre appaiono sulla mappa dodici icone nel raggio di un chilometro."
+ },
+ {
+  "term": "Viaggio rapido (fast travel)",
+  "definition": "Spostamento istantaneo verso luoghi già scoperti, che riduce tempo morto ma modifica il valore dello spazio.",
+  "example": "Raggiunto il santuario, il giocatore può usare il viaggio rapido verso qualsiasi altro santuario."
+ },
+ {
+  "term": "Scalatura dei livelli dei nemici",
+  "definition": "Adattamento del livello degli avversari a quello del giocatore, per mantenere la sfida in ogni zona.",
+  "example": "I lupi nella foresta hanno sempre livello pari al giocatore ±2."
+ },
+ {
+  "term": "Regione bloccata per livello",
+  "definition": "Zona accessibile solo da giocatori di livello adeguato, in genere segnalata da nemici molto più forti.",
+  "example": "La palude oltre il fiume ospita mostri di livello 40 e scoraggia chi è al 10."
+ },
+ {
+  "term": "Bordo morbido della mappa",
+  "definition": "Limite dell'area giocabile realizzato con elementi naturali o narrativi anziché muri invisibili.",
+  "example": "Un mare in tempesta e una nebbia densa impediscono di allontanarsi dall'isola."
+ },
+ {
+  "term": "Regola dei trenta secondi",
+  "definition": "Linea guida per cui nel mondo aperto qualcosa di interessante dovrebbe comparire entro mezzo minuto di viaggio.",
+  "example": "Ogni mezzo minuto di cammino mostra una rovina, un accampamento o una grotta."
+ },
+ {
+  "term": "Strumento di traversata",
+  "definition": "Mezzo o abilità che modifica il modo di muoversi nel mondo, come cavallo, deltaplano o rampino.",
+  "example": "Con il deltaplano, le montagne diventano un percorso e non un limite."
+ },
+ {
+  "term": "Rete di strade",
+  "definition": "Struttura di strade che collega i luoghi di un mondo e guida i viaggi.",
+  "example": "La strada reale unisce le cinque città e traccia il percorso principale."
+ },
+ {
+  "term": "Fiume come divisore",
+  "definition": "Uso di un corso d'acqua come confine naturale tra regioni, con passaggi controllati da ponti o guadi.",
+  "example": "Il fiume separa le terre del nord e del sud e si attraversa solo ai ponti."
+ },
+ {
+  "term": "Avamposto (outpost)",
+  "definition": "Insediamento nemico che il giocatore può conquistare e che libera una zona.",
+  "example": "Liberare l'avamposto sul colle riduce i pattugliamenti nel villaggio vicino."
+ },
+ {
+  "term": "Controllo del territorio",
+  "definition": "Meccanica in cui le fazioni si contendono aree del mondo, con effetti sul gioco.",
+  "example": "Le zone conquistate dalla resistenza offrono rifugi e mercanti."
+ },
+ {
+  "term": "Missioni radianti",
+  "definition": "Missioni generate dinamicamente da modelli, che ricombinano luoghi, bersagli e ricompense.",
+  "example": "Il capitano affida una nuova missione di caccia a un bandito con luogo diverso."
+ },
+ {
+  "term": "Incontro casuale",
+  "definition": "Evento che accade in modo non programmato mentre si viaggia, come un'imboscata o un mercante.",
+  "example": "Sulla strada un incontro casuale porta a un carro rovesciato da soccorrere."
+ },
+ {
+  "term": "Evento dinamico",
+  "definition": "Accadimento che emerge nel mondo in base a condizioni e probabilità e invita alla partecipazione.",
+  "example": "Mentre si cammina, un drago attacca un villaggio e chiama i giocatori a difenderlo."
+ },
+ {
+  "term": "Routine degli NPC",
+  "definition": "Orari e attività dei personaggi non giocanti nel corso della giornata.",
+  "example": "Il fabbro apre alle otto, pranza a mezzogiorno e torna a casa dopo il tramonto."
+ },
+ {
+  "term": "Mondo persistente",
+  "definition": "Mondo che conserva modifiche e stato anche quando il giocatore non è presente.",
+  "example": "I cadaveri e le porte aperte restano come li hai lasciati."
+ },
+ {
+  "term": "Pop-in",
+  "definition": "Comparsa improvvisa di oggetti o dettagli quando ci si avvicina, dovuta a limiti di caricamento o di distanza di rendering.",
+  "example": "Gli alberi compaiono all'improvviso a 100 metri, rovinando l'immersione."
+ },
+ {
+  "term": "Distanza di visualizzazione",
+  "definition": "Massimo raggio entro cui gli oggetti vengono mostrati, che influenza prestazioni e profondità.",
+  "example": "La distanza di visualizzazione è di 800 metri per gli edifici e di 200 per le erbe."
+ },
+ {
+  "term": "Compressione della scala del mondo",
+  "definition": "Rappresentazione di distanze reali ridotte per mantenere il gioco fruibile.",
+  "example": "La città occupa 400 metri anziché i 3 chilometri reali, ma conserva la sensazione di grandezza."
+ },
+ {
+  "term": "Transizione senza soluzione di continuità",
+  "definition": "Passaggio tra aree senza schermate di caricamento visibili, grazie allo streaming.",
+  "example": "Dal giardino alla villa si entra senza interruzioni."
+ },
+ {
+  "term": "Corridoio di caricamento",
+  "definition": "Passaggio stretto o lento usato per nascondere il caricamento della zona successiva.",
+  "example": "Il condotto di servizio, da percorrere lentamente, serve per caricare il livello."
+ },
+ {
+  "term": "Airlock di caricamento",
+  "definition": "Camera o porta con animazione che maschera il caricamento del livello successivo.",
+  "example": "La porta dell'airlock si chiude e il livello successivo si carica durante la decompressione."
+ },
+ {
+  "term": "Tilemap",
+  "definition": "Griglia di tessere che compone una mappa 2D, risparmiando memoria e semplificando la costruzione.",
+  "example": "Il livello 2D è costruito con un tilemap di 200x30 caselle."
+ },
+ {
+  "term": "Tileset",
+  "definition": "Insieme di immagini quadrate da cui si compongono i livelli 2D.",
+  "example": "Il tileset contiene erba, terra, acqua e mattoni, tutte da 16x16 pixel."
+ },
+ {
+  "term": "Autotile",
+  "definition": "Funzione che sceglie automaticamente la tessera corretta in base alle tessere adiacenti, per bordi e angoli coerenti.",
+  "example": "Disegnando il terreno, l'autotile aggiunge da solo i bordi con l'erba."
+ },
+ {
+  "term": "Rule tile",
+  "definition": "Tessera con regole che determinano l'immagine da usare in base al vicinato, simile all'autotile.",
+  "example": "Una rule tile per le pareti sceglie angoli e pareti interne in base alle celle vicine."
+ },
+ {
+  "term": "Collisione per tessera",
+  "definition": "Assegnazione di una forma di collisione a ciascuna tessera, per definire pavimenti e muri.",
+  "example": "Le tessere di roccia hanno collisione piena, quelle dei rami solo superiore."
+ },
+ {
+  "term": "Tilemap a più strati",
+  "definition": "Mappa composta da più livelli sovrapposti, come sfondo, terreno e primo piano.",
+  "example": "Il tilemap ha tre strati: cielo, terreno e decorazioni sopra il giocatore."
+ },
+ {
+  "term": "Scorrimento parallasse",
+  "definition": "Movimento degli strati di sfondo a velocità diverse per dare profondità.",
+  "example": "Le montagne lontane scorrono lentamente, le nuvole un po' più veloci."
+ },
+ {
+  "term": "Livello a schermate (screen-based)",
+  "definition": "Mappa suddivisa in stanze fisse che coprono una schermata, tipica di Zelda e dei giochi classici.",
+  "example": "Passando dal bordo destro si entra nella schermata successiva con una breve transizione."
+ },
+ {
+  "term": "Transizione di schermata",
+  "definition": "Passaggio da una stanza all'altra in un livello a schermate, con scorrimento o dissolvenza.",
+  "example": "Al bordo destro, la camera scorre fino alla stanza adiacente."
+ },
+ {
+  "term": "Tiled (editor di mappe)",
+  "definition": "Editor libero di mappe a tessere che esporta in formati come TMX e JSON.",
+  "example": "Il team disegna i livelli in Tiled e li importa nel motore."
+ },
+ {
+  "term": "LDtk",
+  "definition": "Editor di livelli 2D moderno con regole automatiche, entità e livelli collegati nel mondo.",
+  "example": "Il designer usa LDtk per creare stanze con porte collegate tra loro."
+ },
+ {
+  "term": "Formato TMX",
+  "definition": "Formato XML usato da Tiled per memorizzare mappe, strati, tessere e oggetti.",
+  "example": "Il motore carica il file 'livello1.tmx' e crea le entità a runtime."
+ },
+ {
+  "term": "Object layer",
+  "definition": "Strato di una mappa 2D che contiene entità come spawn, trigger e nemici, anziché tessere.",
+  "example": "Nell'object layer sono posti i nemici e il traguardo."
+ },
+ {
+  "term": "Tessera isometrica",
+  "definition": "Tessera disegnata in proiezione isometrica, in genere a forma di rombo, per mappe con vista a 45°.",
+  "example": "Il pavimento isometrico è formato da rombi di 64x32 pixel."
+ },
+ {
+  "term": "Ordinamento di profondità (depth sorting)",
+  "definition": "Decisione su quali sprite disegnare per primi in vista isometrica o dall'alto, in base alla posizione.",
+  "example": "Il personaggio che passa dietro l'albero viene disegnato prima del tronco."
+ },
+ {
+  "term": "Griglia esagonale",
+  "definition": "Divisione della mappa in esagoni, comune nei giochi di strategia a turni.",
+  "example": "Una mappa con griglia esagonale rende uguali le distanze verso le sei celle adiacenti."
+ },
+ {
+  "term": "Griglia di navigazione",
+  "definition": "Divisione dello spazio in celle per calcolare i percorsi, sia in 2D sia in 3D.",
+  "example": "La griglia di navigazione segna i muri come celle non percorribili."
+ },
+ {
+  "term": "Pixel perfect",
+  "definition": "Rendering che mantiene i pixel originali nitidi e proporzionati, evitando sfocature e movimenti sporchi.",
+  "example": "La camera si sposta solo di pixel interi, restando pixel perfect."
+ },
+ {
+  "term": "Dimensione della tessera",
+  "definition": "Lato in pixel delle tessere di un mondo 2D, scelto in base allo stile e alla risoluzione.",
+  "example": "Le tessere da 16x16 pixel permettono una scena di 20x15 celle a 320x240."
+ },
+ {
+  "term": "Layer di collisione",
+  "definition": "Strato dedicato che definisce cosa è solido, indipendentemente dalle immagini visibili.",
+  "example": "Il layer di collisione blocca le pareti anche se sono decorate con rampicanti."
+ },
+ {
+  "term": "Marcatore di spawn",
+  "definition": "Segnale posizionato nell'editor che indica dove far comparire giocatori, nemici o oggetti.",
+  "example": "Un marcatore blu indica lo spawn del giocatore, uno rosso quello dei nemici."
+ },
+ {
+  "term": "Sala del mondo (world map screen)",
+  "definition": "Schermata che collega livelli con una mappa generale in cui scegliere dove andare.",
+  "example": "Nella mappa del mondo, ogni nodo è un livello e le linee mostrano i percorsi sbloccati."
+ },
+ {
+  "term": "Livello a scorrimento orizzontale",
+  "definition": "Livello 2D in cui la telecamera segue il giocatore lungo l'asse orizzontale.",
+  "example": "Il livello scorre da sinistra a destra con un'area di 6 schermi."
+ },
+ {
+  "term": "Livello a scorrimento verticale",
+  "definition": "Livello in cui il movimento principale è in verticale, in salita o in discesa.",
+  "example": "La torre da scalare scorre verso l'alto e la camera segue le piattaforme."
+ },
+ {
+  "term": "Telecamera a stanza (room camera)",
+  "definition": "Camera fissa su una stanza che cambia quando si cambia ambiente.",
+  "example": "In ogni stanza la camera mostra tutta l'area senza scorrere."
+ },
+ {
+  "term": "Bordo delle tessere (tile bleeding)",
+  "definition": "Difetto visivo per cui compaiono linee fra tessere adiacenti a causa dell'interpolazione delle texture.",
+  "example": "Sul bordo della tessera appare una riga sottile che si risolve con padding nel tileset."
+ },
+ {
+  "term": "Planimetria",
+  "definition": "Rappresentazione in pianta di un edificio o livello, con muri, porte e ingombri visti dall'alto.",
+  "example": "La planimetria della villa mostra tre ingressi e due scale che si incontrano sul pianerottolo."
+ },
+ {
+  "term": "Sezione architettonica",
+  "definition": "Vista del taglio verticale di un edificio, utile per verificare altezze, solai e dislivelli.",
+  "example": "Dalla sezione si vede che il soffitto della sala è alto 8 metri e quello del corridoio 3."
+ },
+ {
+  "term": "Prospetto",
+  "definition": "Vista frontale di una facciata, usata per studiare proporzioni e ritmo delle aperture.",
+  "example": "Il prospetto della chiesa ha tre portali e un rosone centrale."
+ },
+ {
+  "term": "Massing",
+  "definition": "Studio dei volumi principali di un edificio o di una città prima dei dettagli.",
+  "example": "Nel massing si decide che la fortezza abbia una torre alta e due corpi bassi."
+ },
+ {
+  "term": "Circolazione",
+  "definition": "Insieme dei percorsi che permettono di muoversi in un edificio o in un livello.",
+  "example": "La circolazione della stazione separa i flussi in entrata da quelli in uscita."
+ },
+ {
+  "term": "Atrio",
+  "definition": "Ambiente d'ingresso, ampio, che distribuisce verso gli altri spazi.",
+  "example": "L'atrio con scalinata monumentale indica subito l'importanza del luogo."
+ },
+ {
+  "term": "Navata",
+  "definition": "Spazio longitudinale di una chiesa delimitato da colonne o pilastri.",
+  "example": "Il giocatore percorre la navata centrale illuminata dalle vetrate."
+ },
+ {
+  "term": "Cortile interno",
+  "definition": "Spazio aperto circondato da edifici, usato come luogo di incontro e come arena.",
+  "example": "Lo scontro con il capitano avviene nel cortile interno del forte."
+ },
+ {
+  "term": "Merlatura",
+  "definition": "Parte superiore di una muraglia con blocchi alternati a vuoti, usata per difendersi.",
+  "example": "Gli arcieri si riparano dietro le merlature mentre scoccano."
+ },
+ {
+  "term": "Camminamento di ronda",
+  "definition": "Passaggio sopra le mura per sorvegliare e difendere.",
+  "example": "Il camminamento permette di spostarsi tra le torri senza scendere."
+ },
+ {
+  "term": "Torre d'angolo",
+  "definition": "Torre posta all'angolo di una cinta muraria, usata per sorveglianza e tiro.",
+  "example": "Ogni torre d'angolo ha una scala a chiocciola e una bocca di fuoco."
+ },
+ {
+  "term": "Fossato",
+  "definition": "Canale scavato attorno a un castello, a volte con acqua, per ostacolare gli attaccanti.",
+  "example": "Il ponte levatoio è l'unico modo per superare il fossato."
+ },
+ {
+  "term": "Ponte levatoio",
+  "definition": "Ponte mobile che si solleva per chiudere l'accesso alla porta.",
+  "example": "Una leva abbassa il ponte levatoio, ma i nemici lo rialzano."
+ },
+ {
+  "term": "Saracinesca (portcullis)",
+  "definition": "Cancello scorrevole verticale posto nell'ingresso di una fortezza.",
+  "example": "La saracinesca si chiude dietro il giocatore dopo che ha attraversato il passaggio."
+ },
+ {
+  "term": "Feritoia",
+  "definition": "Stretta apertura in un muro attraverso cui si può osservare o colpire all'esterno.",
+  "example": "Il cecchino spara attraverso la feritoia della torre."
+ },
+ {
+  "term": "Mastio",
+  "definition": "Torre centrale e più robusta di un castello, ultimo rifugio in caso di assedio.",
+  "example": "Il boss risiede nel mastio, in cima alla scala a chiocciola."
+ },
+ {
+  "term": "Cripta",
+  "definition": "Ambiente sotterraneo, spesso sotto una chiesa, usato per sepolture.",
+  "example": "La cripta ospita sarcofagi e passaggi nascosti."
+ },
+ {
+  "term": "Catacombe",
+  "definition": "Rete di gallerie sotterranee con nicchie sepolcrali, spesso labirintiche.",
+  "example": "Nelle catacombe i corridoi sono identici e disorientano."
+ },
+ {
+  "term": "Skyline",
+  "definition": "Profilo di una città visto in lontananza, che ne comunica carattere e dimensione.",
+  "example": "Lo skyline di grattacieli con insegne luminose compare dopo la curva."
+ },
+ {
+  "term": "Edificio simbolo",
+  "definition": "Costruzione riconoscibile che identifica un luogo e serve da punto di riferimento.",
+  "example": "La torre dell'orologio è l'edificio simbolo della città."
+ },
+ {
+  "term": "Zonizzazione urbana",
+  "definition": "Divisione di una città in aree con funzioni diverse, come residenziale e industriale.",
+  "example": "Il livello ha una zona industriale a sud e una residenziale a nord."
+ },
+ {
+  "term": "Tessuto urbano",
+  "definition": "Modo in cui strade e edifici si organizzano, con densità e forme che caratterizzano un quartiere.",
+  "example": "Il tessuto stretto del centro storico contrasta con i viali ampi del nuovo quartiere."
+ },
+ {
+  "term": "Isolato",
+  "definition": "Blocco di edifici circondato da strade, unità base di molte città.",
+  "example": "Ogni isolato misura 80 metri per lato e contiene un cortile interno."
+ },
+ {
+  "term": "Cavalcavia",
+  "definition": "Struttura che permette a una strada di passare sopra un'altra.",
+  "example": "Il cavalcavia consente di sparare dall'alto sulle auto."
+ },
+ {
+  "term": "Zipline",
+  "definition": "Cavo inclinato lungo cui il personaggio scivola da un punto alto a uno più basso, usato come scorciatoia o set piece.",
+  "example": "Dalla torre una zipline attraversa il canyon e porta al campo nemico in sette secondi."
+ },
+ {
+  "term": "Punto di aggancio (grapple point)",
+  "definition": "Elemento del livello a cui si può agganciare un rampino o una corda per spostarsi.",
+  "example": "I ganci sul soffitto della miniera permettono di oscillare sopra la lava."
+ },
+ {
+  "term": "Oscillazione a pendolo",
+  "definition": "Movimento a cui il giocatore si aggrappa e che lo porta da un lato all'altro seguendo un arco.",
+  "example": "La corda del tempio oscilla come un pendolo e porta oltre il burrone."
+ },
+ {
+  "term": "Rail grinding",
+  "definition": "Meccanica per scivolare lungo guide o ringhiere mantenendo l'equilibrio e la velocità.",
+  "example": "Il percorso sul parapetto lungo il tetto è una sequenza di rail grinding."
+ },
+ {
+  "term": "Superficie percorribile in corsa sul muro",
+  "definition": "Parete sulla quale il personaggio può correre in orizzontale per un tempo limitato.",
+  "example": "Le pareti con piastrelle verdi permettono di correre fino a 3 secondi."
+ },
+ {
+  "term": "Pad di lancio (launch pad)",
+  "definition": "Superficie che spinge il personaggio in una direzione con forza fissata.",
+  "example": "Il pad lancia il giocatore a 12 metri sull'altro lato della gola."
+ },
+ {
+  "term": "Pad di velocità (boost pad)",
+  "definition": "Piastra che aumenta temporaneamente la velocità di un veicolo o personaggio.",
+  "example": "I boost pad sulla pista offrono una spinta di cinque secondi."
+ },
+ {
+  "term": "Zona di gravità alterata",
+  "definition": "Area in cui la gravità cambia direzione o intensità, modificando il movimento.",
+  "example": "Nella sala rotante la gravità si inverte e il giocatore cammina sul soffitto."
+ },
+ {
+  "term": "Corrente d'aria ascendente",
+  "definition": "Flusso che solleva il personaggio o un deltaplano, usato per salire in quota.",
+  "example": "La colonna d'aria calda sopra il geyser permette di planare sulla vetta."
+ },
+ {
+  "term": "Nastro trasportatore",
+  "definition": "Superficie mobile che trasporta il personaggio e altera i tempi di salto.",
+  "example": "Il nastro trasportatore accelera il giocatore verso il tritatutto."
+ },
+ {
+  "term": "Trappola a pressione",
+  "definition": "Meccanismo che si attiva quando si calpesta una piastra nascosta o visibile.",
+  "example": "Una piastra consumata fa partire le frecce dalle pareti."
+ },
+ {
+  "term": "Trappola a lame oscillanti",
+  "definition": "Ostacolo con lame che si muovono a ritmo, da superare con tempismo.",
+  "example": "Tre lame oscillano a intervalli di due secondi nel corridoio."
+ },
+ {
+  "term": "Pressa (crusher)",
+  "definition": "Ostacolo che si abbassa e risale in un ciclo, schiacciando chi si trova sotto.",
+  "example": "Le presse si abbassano ogni tre secondi con segnale sonoro."
+ },
+ {
+  "term": "Griglia laser",
+  "definition": "Insieme di raggi che attivano un allarme o infliggono danno se interrotti.",
+  "example": "Per passare la griglia laser il giocatore si abbassa e salta."
+ },
+ {
+  "term": "Torretta automatica",
+  "definition": "Arma fissa che spara a chi entra nel suo campo, spesso disattivabile.",
+  "example": "La torretta del corridoio si spegne se si hackera il terminale."
+ },
+ {
+  "term": "Terminale hackerabile",
+  "definition": "Interfaccia con cui il giocatore può disattivare sistemi, aprire porte o ottenere informazioni.",
+  "example": "Il terminale vicino alla porta apre il passaggio dopo un minigioco."
+ },
+ {
+  "term": "Porta con tessera magnetica",
+  "definition": "Porta che si apre solo con un oggetto specifico trovato nel livello.",
+  "example": "La porta blindata richiede la tessera blu custodita dal tecnico."
+ },
+ {
+  "term": "Condotto di ventilazione",
+  "definition": "Passaggio stretto tra le stanze che offre un percorso alternativo, spesso silenzioso.",
+  "example": "Il condotto di ventilazione permette di aggirare le guardie nel corridoio."
+ },
+ {
+  "term": "Botola",
+  "definition": "Apertura nel pavimento o nel soffitto che consente di cambiare livello.",
+  "example": "Una botola sotto il tappeto porta alla cantina segreta."
+ },
+ {
+  "term": "Trappola segnalata",
+  "definition": "Pericolo che avverte in anticipo, con segni visivi o sonori, per essere equo.",
+  "example": "Il rumore metallico precede di mezzo secondo lo scatto dei dardi."
+ },
+ {
+  "term": "Barile esplosivo",
+  "definition": "Oggetto che esplode se colpito, usato come arma ambientale o come rischio.",
+  "example": "Il giocatore spara al barile rosso per eliminare i tre nemici vicini."
+ },
+ {
+  "term": "Arena del boss",
+  "definition": "Area progettata per lo scontro con il boss, con confini chiari, ripari e meccaniche ambientali.",
+  "example": "L'arena circolare ha quattro pilastri e un anello di lava che si espande."
+ },
+ {
+  "term": "Aggiunta (add)",
+  "definition": "Nemico secondario che il boss evoca durante lo scontro, per aumentare la pressione.",
+  "example": "Il boss evoca due add che il giocatore deve eliminare per avanzare."
+ },
+ {
+  "term": "Timer di furia (enrage timer)",
+  "definition": "Limite di tempo oltre il quale il boss diventa molto più forte, per evitare scontri infiniti.",
+  "example": "Dopo otto minuti il boss entra in enrage e infligge danni doppi."
+ },
+ {
+  "term": "Fase del boss",
+  "definition": "Segmento dello scontro con attacchi e meccaniche specifiche, che cambia in base alla salute.",
+  "example": "Alla metà della salute, il boss passa alla seconda fase e vola."
+ },
+ {
+  "term": "Zona d'attacco telegrafata",
+  "definition": "Area dell'arena evidenziata prima di un attacco di area, per permettere di evitarlo.",
+  "example": "Un cerchio rosso segnala dove cadrà il colpo del boss."
+ },
+ {
+  "term": "Giro attorno al pilastro (pillar dance)",
+  "definition": "Tecnica di muoversi attorno a un ostacolo per evitare un attacco o far perdere tempo al nemico.",
+  "example": "Il giocatore corre attorno alla colonna per far fermare l'orco."
+ },
+ {
+  "term": "Evento scriptato",
+  "definition": "Sequenza programmata che si attiva a una condizione, per costruire un momento specifico.",
+  "example": "Quando si apre la porta, il soffitto crolla e il percorso cambia."
+ },
+ {
+  "term": "Camminata con dialogo (walk and talk)",
+  "definition": "Scena in cui il personaggio si muove mentre parla con un compagno.",
+  "example": "Durante il viaggio nel tunnel, il compagno racconta la sua storia."
+ },
+ {
+  "term": "Quick time event",
+  "definition": "Sequenza in cui il giocatore deve premere tasti a tempo per evitare un esito negativo.",
+  "example": "Mentre il ponte crolla compare un QTE per aggrapparsi al bordo."
+ },
+ {
+  "term": "Sezione su binari (on-rails)",
+  "definition": "Parte in cui il movimento del giocatore è guidato automaticamente, lasciando controllo limitato.",
+  "example": "Nel vagone minerario si spara agli avversari mentre il percorso procede da solo."
+ },
+ {
+  "term": "Sequenza su veicolo",
+  "definition": "Segmento del livello in cui il giocatore usa un veicolo, con regole e spazi specifici.",
+  "example": "La sequenza in moto richiede strade larghe e curve leggibili."
+ },
+ {
+  "term": "Coreografia di combattimento",
+  "definition": "Disposizione studiata di movimenti, spazio ed eventi in uno scontro per ottenere un effetto cinematografico.",
+  "example": "Lo scontro in treno è coreografato con crolli e passaggi sopra i vagoni."
+ },
+ {
+  "term": "Budget di triangoli",
+  "definition": "Numero massimo di poligoni visibili in una scena per mantenere le prestazioni.",
+  "example": "La sala non deve superare 1,5 milioni di triangoli sullo schermo."
+ },
+ {
+  "term": "Tempo di frame (frame time budget)",
+  "definition": "Tempo massimo per elaborare un fotogramma, ad esempio 16,6 ms per 60 fps.",
+  "example": "Con 16,6 ms disponibili, la scena della foresta ne impiega 12 per il rendering."
+ },
+ {
+  "term": "Hitch",
+  "definition": "Breve interruzione di fluidità dovuta a caricamenti o picchi di calcolo.",
+  "example": "Entrando nel castello compare un hitch di 200 ms per lo streaming."
+ },
+ {
+  "term": "Overdraw",
+  "definition": "Disegno ripetuto dello stesso pixel da più strati, che spreca risorse della GPU.",
+  "example": "La vegetazione fitta causa overdraw eccessivo e rallenta la scena."
+ },
+ {
+  "term": "Perdita di mappa (leak)",
+  "definition": "Errore in mappe BSP in cui lo spazio interno non è sigillato dal vuoto esterno.",
+  "example": "Il compilatore segnala un leak nell'angolo nord-est e si chiude con un brush."
+ },
+ {
+  "term": "Pointfile",
+  "definition": "File generato dal compilatore che mostra il percorso di una perdita di mappa nell'editor.",
+  "example": "Caricando il pointfile si vede una linea rossa che esce da una finestra aperta."
+ },
+ {
+  "term": "Convenzione di nomi degli asset",
+  "definition": "Regole per nominare file e oggetti in modo coerente, che facilitano ricerca e manutenzione.",
+  "example": "Le casse si chiamano 'SM_Crate_01' e i materiali 'M_Crate_Wood'."
+ },
+ {
+  "term": "Check-out esclusivo",
+  "definition": "Blocco di un file di livello nel sistema di versioni per evitare modifiche contemporanee.",
+  "example": "Il designer fa il check-out esclusivo della mappa e gli altri la vedono in sola lettura."
+ },
+ {
+  "term": "Un file per attore (OFPA)",
+  "definition": "Impostazione di Unreal che salva ogni attore del livello in un file separato per ridurre i conflitti.",
+  "example": "Con One File Per Actor, due designer modificano oggetti diversi senza conflitti."
+ },
+ {
+  "term": "Controllo mappa (map check)",
+  "definition": "Strumento che segnala errori nel livello, come riferimenti mancanti o collisioni errate.",
+  "example": "Il map check trova venti luci senza lightmap e tre oggetti fuori dalla mappa."
+ },
+ {
+  "term": "Build giornaliera",
+  "definition": "Versione del gioco compilata ogni giorno per consentire test e verifiche.",
+  "example": "La build giornaliera delle sei permette di controllare i livelli al mattino."
+ },
+ {
+  "term": "Test di fumo (smoke test)",
+  "definition": "Verifica rapida che il livello si avvii e funzioni nei punti essenziali.",
+  "example": "Il smoke test controlla che si carichi il livello e si arrivi alla prima porta."
+ },
+ {
+  "term": "TrenchBroom",
+  "definition": "Editor di livelli gratuito per motori di tipo Quake e Source, con modifica diretta di brush ed entità.",
+  "example": "Il designer sviluppa la mappa in TrenchBroom e la compila con i tool del motore."
+ },
+ {
+  "term": "Hammer Editor",
+  "definition": "Editor di mappe per il motore Source di Valve, basato su brush ed entità con sistema Entity I/O.",
+  "example": "Un livello per Source si costruisce in Hammer con brush, props e luci."
+ },
+ {
+  "term": "J.A.C.K.",
+  "definition": "Editor di mappe per motori GoldSrc e Source, alternativa a Hammer con funzioni aggiuntive.",
+  "example": "Per modificare una vecchia mappa Half-Life si usa J.A.C.K. con la sua interfaccia semplice."
+ },
+ {
+  "term": "GtkRadiant",
+  "definition": "Editor di mappe open source per motori derivati da Quake, base per molti editor successivi.",
+  "example": "Molte mappe di Quake 3 sono create con GtkRadiant."
+ },
+ {
+  "term": "ProBuilder",
+  "definition": "Strumento di Unity per modellare e modificare geometrie direttamente nell'editor, ideale per whiteboxing.",
+  "example": "Con ProBuilder si estrude una stanza in pochi secondi e si prova subito il percorso."
+ },
+ {
+  "term": "Terrain Tools (Unity)",
+  "definition": "Strumenti di Unity per scolpire terreni con pennelli, erosione e texture.",
+  "example": "Il terreno collinare è scolpito con il pennello 'Smooth Height' di Unity."
+ },
+ {
+  "term": "Landscape (Unreal)",
+  "definition": "Sistema di Unreal Engine per creare terreni di grandi dimensioni con strati, sculpt e spline.",
+  "example": "La vallata è scolpita con Landscape e strade con le spline integrate."
+ },
+ {
+  "term": "PCG Framework",
+  "definition": "Sistema procedurale di Unreal Engine che genera e dispone contenuti nel mondo con grafi di nodi.",
+  "example": "Con PCG si distribuiscono alberi e rocce secondo la pendenza del terreno."
+ },
+ {
+  "term": "Geometry Script",
+  "definition": "Interfaccia di Unreal per creare e modificare geometria con Blueprint o Python.",
+  "example": "Uno script geometrico genera una scala a chiocciola con parametri di altezza e raggio."
+ },
+ {
+  "term": "Modeling Mode (Unreal)",
+  "definition": "Strumenti di modellazione integrati nell'editor di Unreal, usati per whitebox rapidi.",
+  "example": "Nel Modeling Mode si estrudono pareti e si regolano proporzioni senza uscire dall'editor."
+ },
+ {
+  "term": "GridMap (Godot)",
+  "definition": "Nodo di Godot per costruire livelli 3D con una griglia di blocchi presi da una libreria di mesh.",
+  "example": "Il dungeon è costruito con GridMap e blocchi da 2 metri."
+ },
+ {
+  "term": "CSG (Godot)",
+  "definition": "Insieme di nodi di Godot per combinare volumi booleani, adatto a prototipi.",
+  "example": "Con CSGBox3D e sottrazione si crea una stanza in pochi passaggi."
+ },
+ {
+  "term": "Cyclops Level Builder",
+  "definition": "Strumento per Godot che permette di creare livelli 3D con pennelli e modalità di edit tipo Hammer.",
+  "example": "Un designer usa Cyclops per costruire il livello come in un editor Quake."
+ },
+ {
+  "term": "Prototyping kit",
+  "definition": "Insieme di forme di base e materiali per realizzare rapidamente livelli grezzi.",
+  "example": "Il kit offre cubi, rampe, scale e materiali a griglia per il whitebox."
+ },
+ {
+  "term": "Materiale a griglia",
+  "definition": "Texture con riquadri che aiuta a percepire dimensioni e proporzioni nel blockout.",
+  "example": "Il materiale a griglia da 1 metro mostra subito che la porta è alta due metri."
+ },
+ {
+  "term": "Spline mesh",
+  "definition": "Mesh che si deforma lungo una spline, usata per strade, mura e condutture.",
+  "example": "Le mura lungo il perimetro sono spline mesh che seguono la collina."
+ },
+ {
+  "term": "Snapshot di livello",
+  "definition": "Versione salvata dello stato di un livello in un momento, usata per confronti o ripristini.",
+  "example": "Prima del restyling si salva uno snapshot per tornare indietro se necessario."
+ },
+ {
+  "term": "Confronto tra versioni di livello",
+  "definition": "Strumento che mostra differenze tra due revisioni di una mappa.",
+  "example": "Il confronto evidenzia che la porta è stata spostata di tre metri."
+ },
+ {
+  "term": "Modalità di edit in gioco (play in editor)",
+  "definition": "Funzione che permette di provare il livello direttamente dall'editor senza compilare.",
+  "example": "Dopo ogni modifica il designer preme Play per verificare il salto."
+ },
+ {
+  "term": "Comfort nella realtà virtuale",
+  "definition": "Insieme di accorgimenti per evitare nausea e disagio nei giochi in VR.",
+  "example": "Il livello evita accelerazioni brusche e rotazioni forzate per rispettare il comfort."
+ },
+ {
+  "term": "Locomozione a teletrasporto",
+  "definition": "Metodo di movimento in VR che sposta il giocatore a un punto scelto, riducendo nausea.",
+  "example": "Il giocatore indica una piattaforma e si teletrasporta lì."
+ },
+ {
+  "term": "Rotazione a scatti (snap turn)",
+  "definition": "Rotazione del punto di vista a incrementi fissi invece che continua, per ridurre il disagio.",
+  "example": "Con snap turn di 30 gradi il giocatore si volta senza vertigini."
+ },
+ {
+  "term": "Scala 1:1 in VR",
+  "definition": "Rapporto di dimensioni reali tra il mondo virtuale e l'utente, fondamentale per la presenza.",
+  "example": "Un tavolo alto 75 cm in scala 1:1 appare naturale e permette di appoggiare oggetti."
+ },
+ {
+  "term": "Spazio di gioco (room scale)",
+  "definition": "Area fisica in cui il giocatore può muoversi liberamente mentre indossa il visore.",
+  "example": "Il livello VR è pensato per un'area di 2x2 metri."
+ },
+ {
+  "term": "Confine di sicurezza (guardian)",
+  "definition": "Perimetro virtuale che avverte quando il giocatore si avvicina al limite dello spazio fisico.",
+  "example": "Una griglia blu compare quando ci si avvicina alla parete reale."
+ },
+ {
+  "term": "Distanza di raggiungimento",
+  "definition": "Distanza entro cui il giocatore può raggiungere un oggetto con le mani in VR.",
+  "example": "I pulsanti sono entro 60 cm di distanza di raggiungimento, senza chinarsi troppo."
+ },
+ {
+  "term": "Vignettatura di comfort",
+  "definition": "Restringimento del campo visivo durante il movimento per ridurre la nausea in VR.",
+  "example": "Durante la corsa i bordi si scuriscono per ridurre il disagio."
+ },
+ {
+  "term": "Interdipendenza cooperativa",
+  "definition": "Progettazione che richiede ai giocatori di aiutarsi per superare ostacoli o sfide.",
+  "example": "Un giocatore tiene la leva mentre l'altro passa la porta."
+ },
+ {
+  "term": "Percorsi divisi (split path)",
+  "definition": "Sezione in cui i giocatori si separano su percorsi diversi che poi si ricongiungono.",
+  "example": "Un giocatore attraversa il tetto, l'altro le fogne, e si rincontrano nell'atrio."
+ },
+ {
+  "term": "Riunione dopo la divisione (reunion)",
+  "definition": "Punto in cui i giocatori si ritrovano dopo percorsi separati e condividono ciò che hanno scoperto.",
+  "example": "I due compagni si riuniscono nella sala centrale con le chiavi trovate."
+ },
+ {
+  "term": "Ruoli asimmetrici",
+  "definition": "Meccanica in cui ogni giocatore ha abilità o informazioni diverse e deve collaborare.",
+  "example": "Uno vede la mappa, l'altro controlla il rampino."
+ },
+ {
+  "term": "Punti di rianimazione",
+  "definition": "Aree o meccaniche che permettono di rianimare un compagno, con rischio e tempo.",
+  "example": "Il compagno caduto può essere rianimato dietro la colonna in cinque secondi."
+ },
+ {
+  "term": "Ostacolo condiviso",
+  "definition": "Ostacolo che richiede la partecipazione di più giocatori, come una porta pesante.",
+  "example": "Servono due giocatori per sollevare la sbarra."
+ },
+ {
+  "term": "Guinzaglio cooperativo (tethering)",
+  "definition": "Vincolo che impedisce ai giocatori di allontanarsi troppo l'uno dall'altro.",
+  "example": "La corda tra i due alpinisti limita la distanza a otto metri."
+ },
+ {
+  "term": "Schermo diviso (split screen)",
+  "definition": "Modalità che mostra la vista di ogni giocatore in una porzione dello schermo.",
+  "example": "Quattro giocatori giocano in split screen con una griglia 2x2."
+ },
+ {
+  "term": "Zona di consegna (drop zone)",
+  "definition": "Area in cui i giocatori atterrano all'inizio di una partita, nei giochi battle royale.",
+  "example": "La zona di consegna sul tetto della fabbrica è molto contesa."
+ },
+ {
+  "term": "Cerchio che si restringe",
+  "definition": "Area sicura che si riduce nel tempo, costringendo i giocatori a incontrarsi.",
+  "example": "Il cerchio finale ha raggio di 40 metri e si chiude in 90 secondi."
+ },
+ {
+  "term": "Distribuzione del bottino per zona",
+  "definition": "Assegnazione di oggetti di diversa rarità alle aree di una mappa, in base a rischio e posizione.",
+  "example": "L'ospedale al centro offre armi rare, ma è visibile da ogni lato."
+ },
+ {
+  "term": "Zona calda (hot drop)",
+  "definition": "Luogo dove atterrano molti giocatori, con scontri immediati e alto rischio.",
+  "example": "La torre dell'orologio è un hot drop: dieci squadre vi scendono insieme."
+ },
+ {
+  "term": "Giungla (MOBA)",
+  "definition": "Area tra le corsie con creature neutre, usata per risorse e imboscate.",
+  "example": "Il jungler si muove tra i campi neutrali per raggiungere le corsie."
+ },
+ {
+  "term": "Percorso nel tower defense",
+  "definition": "Tracciato che i nemici seguono verso la base, attorno al quale si dispongono le torri.",
+  "example": "Il percorso a S aumenta la lunghezza e dà più tempo alle torri."
+ },
+ {
+  "term": "Caselle edificabili",
+  "definition": "Celle in cui il giocatore può costruire strutture difensive.",
+  "example": "Solo le caselle verdi sono edificabili, perciò si decide dove piazzare le torri."
+ },
+ {
+  "term": "Mappa di estrazione",
+  "definition": "Mappa di giochi di tipo extraction in cui si raccolgono bottini e si raggiungono punti di uscita.",
+  "example": "I punti di estrazione compaiono in angoli opposti della mappa."
+ },
+ {
+  "term": "Leggi della Gestalt",
+  "definition": "Principi percettivi secondo cui il cervello organizza gli stimoli in forme coerenti: prossimità, somiglianza, chiusura, continuità.",
+  "example": "Le torce disposte in fila sono percepite come un percorso grazie al principio di continuità."
+ },
+ {
+  "term": "Rapporto figura-sfondo",
+  "definition": "Capacità di distinguere un elemento (figura) dal resto (sfondo), alla base della leggibilità.",
+  "example": "Il nemico spicca sul muro scuro perché il suo contorno chiaro stacca figura e sfondo."
+ },
+ {
+  "term": "Effetto pop-out",
+  "definition": "Rapido riconoscimento di un elemento che differisce dagli altri per colore, forma o movimento in modo evidente.",
+  "example": "Il bottone rosso tra mille grigi salta subito all'occhio grazie al pop-out."
+ },
+ {
+  "term": "Elaborazione pre-attentiva",
+  "definition": "Analisi visiva automatica e rapidissima di caratteristiche semplici come colore, orientamento e movimento.",
+  "example": "Una luce lampeggiante viene notata in elaborazione pre-attentiva prima ancora di guardarla."
+ },
+ {
+  "term": "Cecità al cambiamento",
+  "definition": "Incapacità di notare modifiche in una scena quando avvengono durante un'interruzione dello sguardo.",
+  "example": "Il giocatore non nota che una porta è stata sostituita da un muro dopo il lampo."
+ },
+ {
+  "term": "Cecità attenzionale",
+  "definition": "Mancata percezione di un oggetto evidente perché l'attenzione è altrove.",
+  "example": "Concentrato sul nemico, il giocatore non vede la leva luminosa accanto alla porta."
+ },
+ {
+  "term": "Cattura dell'attenzione",
+  "definition": "Fenomeno per cui uno stimolo improvviso o saliente sposta lo sguardo senza intenzione.",
+  "example": "Un flash rosso a sinistra cattura l'attenzione e fa girare la testa."
+ },
+ {
+  "term": "Ricerca visiva",
+  "definition": "Processo con cui si cerca un bersaglio in una scena piena di elementi simili.",
+  "example": "Trovare la porta giusta tra venti porte uguali richiede una lunga ricerca visiva."
+ },
+ {
+  "term": "Legge di Fitts",
+  "definition": "Legge secondo cui il tempo per raggiungere un bersaglio dipende dalla distanza e dalla dimensione.",
+  "example": "Un pulsante grande e vicino si preme più in fretta, come previsto dalla legge di Fitts."
+ },
+ {
+  "term": "Legge di Hick",
+  "definition": "Legge secondo cui il tempo di decisione aumenta con il numero di scelte disponibili.",
+  "example": "Con sei porte il giocatore impiega più tempo a scegliere che con due."
+ },
+ {
+  "term": "Modello mentale",
+  "definition": "Rappresentazione interna che una persona si costruisce di come funziona un sistema o uno spazio.",
+  "example": "Il giocatore si aspetta che il pulsante rosso apra la porta rossa."
+ },
+ {
+  "term": "Significante (signifier)",
+  "definition": "Indicazione percepibile che comunica come usare un oggetto, concetto di Don Norman.",
+  "example": "La striscia gialla su un bordo è un signifier che indica la possibilità di arrampicarsi."
+ },
+ {
+  "term": "Mappatura naturale",
+  "definition": "Corrispondenza intuitiva tra comandi ed effetti, basata sulla disposizione spaziale.",
+  "example": "Gli interruttori sono disposti nello stesso ordine delle luci che accendono."
+ },
+ {
+  "term": "Vincolo percettivo",
+  "definition": "Limite che guida l'uso corretto di un oggetto, ad esempio sagoma, dimensione o posizione.",
+  "example": "La fessura a forma di chiave limita gli oggetti che si possono inserire."
+ },
+ {
+  "term": "Scopribilità (discoverability)",
+  "definition": "Facilità con cui il giocatore scopre da sé una funzione o un percorso.",
+  "example": "La leva nascosta ha scarsa scopribilità e quasi nessuno la trova."
+ },
+ {
+  "term": "Stato di flow",
+  "definition": "Condizione di totale coinvolgimento in cui sfida e abilità sono bilanciate.",
+  "example": "Il livello cresce in difficoltà con l'abilità del giocatore, che resta in flow."
+ },
+ {
+  "term": "Picco di difficoltà (difficulty spike)",
+  "definition": "Improvviso aumento di sfida non preparato dal livello precedente.",
+  "example": "Dopo tre scontri facili compare un boss molto più forte: un classico difficulty spike."
+ },
+ {
+  "term": "Scalino di apprendimento (learning cliff)",
+  "definition": "Passaggio brusco da un compito semplice a uno che richiede abilità non ancora insegnate.",
+  "example": "Il salto con rincorsa insegnato nel livello 5 serve già nel 2: è un learning cliff."
+ },
+ {
+  "term": "Soglia di frustrazione",
+  "definition": "Limite oltre il quale la sfida diventa troppo irritante e il giocatore smette.",
+  "example": "Dopo otto morti nello stesso punto si supera la soglia di frustrazione."
+ },
+ {
+  "term": "Quasi-successo (near miss)",
+  "definition": "Esito di un tentativo fallito per un soffio, che stimola a riprovare.",
+  "example": "Il giocatore manca la piattaforma per un pixel e vuole subito ritentare."
+ },
+ {
+  "term": "Regola del picco-fine (peak-end rule)",
+  "definition": "Tendenza a giudicare un'esperienza in base al momento più intenso e alla conclusione.",
+  "example": "Anche se il livello è lungo, l'epilogo spettacolare ne migliora il ricordo."
+ },
+ {
+  "term": "Effetto Zeigarnik",
+  "definition": "Tendenza a ricordare meglio i compiti interrotti di quelli completati.",
+  "example": "Il cancello visto all'inizio e non aperto resta in mente fino alla chiave."
+ },
+ {
+  "term": "Gradiente dell'obiettivo",
+  "definition": "Tendenza ad aumentare l'impegno man mano che ci si avvicina a una meta.",
+  "example": "Con tre quarti di monete raccolte, il giocatore continua per completare la serie."
+ },
+ {
+  "term": "Lacuna di curiosità",
+  "definition": "Tensione generata da un'informazione parziale che spinge a cercare il resto.",
+  "example": "Una porta socchiusa con una luce dietro accende la curiosità."
+ },
+ {
+  "term": "Matrice di preferenza di Kaplan",
+  "definition": "Modello secondo cui un ambiente piace se è leggibile, coerente, complesso e misterioso.",
+  "example": "La foresta con sentieri riconoscibili e punti oltre la curva soddisfa il modello di Kaplan."
+ },
+ {
+  "term": "Mappa cognitiva",
+  "definition": "Rappresentazione mentale dello spazio costruita dall'esperienza, usata per orientarsi.",
+  "example": "Dopo tre visite il giocatore ha una mappa cognitiva della città e anticipa le svolte."
+ },
+ {
+  "term": "Quadro di riferimento egocentrico",
+  "definition": "Sistema di coordinate centrato sul soggetto, per cui le direzioni sono rispetto a ciò che si ha davanti.",
+  "example": "Il giocatore pensa 'a sinistra della porta' secondo il proprio quadro egocentrico."
+ },
+ {
+  "term": "Quadro di riferimento allocentrico",
+  "definition": "Sistema di coordinate esterno al soggetto, basato su punti fissi del mondo.",
+  "example": "Con la bussola, il giocatore dice 'a nord della torre' in quadro allocentrico."
+ },
+ {
+  "term": "Conoscenza di landmark, percorso e mappa",
+  "definition": "Tre livelli di conoscenza spaziale: riconoscere punti, seguire itinerari, comprendere la disposizione complessiva.",
+  "example": "All'inizio si ricordano i landmark, poi i percorsi e infine si capisce la mappa."
+ },
+ {
+  "term": "Integrazione del percorso (path integration)",
+  "definition": "Capacità di stimare la propria posizione aggiornando spostamenti e rotazioni.",
+  "example": "Dopo molte svolte nel buio il giocatore sa ancora dove è l'ingresso."
+ },
+ {
+  "term": "Flusso ottico",
+  "definition": "Schema di movimento apparente dell'ambiente che il soggetto percepisce mentre si muove.",
+  "example": "La velocità del flusso ottico dà l'idea di quanto si corre."
+ },
+ {
+  "term": "Parallasse di movimento",
+  "definition": "Variazione apparente di posizione degli oggetti vicini rispetto a quelli lontani quando ci si sposta.",
+  "example": "Camminando, gli alberi vicini scorrono più in fretta delle montagne."
+ },
+ {
+  "term": "Vection",
+  "definition": "Illusione di muoversi causata dal movimento visivo dell'ambiente, anche se si è fermi.",
+  "example": "Una stanza che ruota produce vection e capogiri nel giocatore."
+ },
+ {
+  "term": "Gradiente di tessitura",
+  "definition": "Cambiamento graduale di densità della texture con la distanza, che suggerisce profondità.",
+  "example": "Il pavimento a mattoni sembra allontanarsi perché le fughe si infittiscono."
+ },
+ {
+  "term": "Dimensione familiare",
+  "definition": "Uso di oggetti noti, come porte e sedie, per dedurre la scala di uno spazio.",
+  "example": "Un'enorme porta con maniglia normale fa percepire la sala come gigantesca."
+ },
+ {
+  "term": "Occlusione come indizio di profondità",
+  "definition": "Un oggetto che ne copre un altro viene percepito come più vicino.",
+  "example": "La colonna davanti alla statua la fa sembrare più lontana."
+ },
+ {
+  "term": "Carico di memoria di lavoro",
+  "definition": "Quantità di informazioni che una persona può tenere in mente contemporaneamente, limitata a pochi elementi.",
+  "example": "Un enigma con otto simboli supera la memoria di lavoro e va semplificato."
+ },
+ {
+  "term": "Chunking",
+  "definition": "Raggruppamento di informazioni in unità significative per ricordarle meglio.",
+  "example": "Il codice 4-8-1-5-1-6 si ricorda meglio come 481-516."
+ },
+ {
+  "term": "Angolo di stage (corner)",
+  "definition": "Parte del limite laterale di uno stage dei picchiaduro in cui un personaggio ha poco spazio per arretrare e subisce pressione.",
+  "example": "Il personaggio finisce all'angolo e l'avversario gli tiene addosso la sequenza di colpi."
+ },
+ {
+  "term": "Ring-out",
+  "definition": "Condizione di vittoria o danno quando un combattente viene spinto fuori dai limiti dell'arena.",
+  "example": "Spingendo l'avversario oltre il bordo del tempio si ottiene il ring-out."
+ },
+ {
+  "term": "Zona di eliminazione (blast zone)",
+  "definition": "Area oltre i bordi di uno stage dove un combattente è eliminato quando la oltrepassa.",
+  "example": "Un colpo fortissimo manda il lottatore oltre la blast zone superiore."
+ },
+ {
+  "term": "Piattaforma passante (stage platform)",
+  "definition": "Piattaforma sospesa nello stage che si attraversa dal basso e offre vantaggio verticale.",
+  "example": "Le tre piattaforme sospese permettono di inseguire l'avversario senza scendere."
+ },
+ {
+  "term": "Stage neutro",
+  "definition": "Stage senza pericoli o gimmick, scelto per tornei per dare un confronto puramente di abilità.",
+  "example": "In gara si gioca sullo stage neutro, piatto e senza ostacoli."
+ },
+ {
+  "term": "Pericolo di stage (stage hazard)",
+  "definition": "Elemento dinamico dell'arena che interferisce con il combattimento, come treni o piattaforme mobili.",
+  "example": "Il treno passa sotto lo stage e danneggia chi si trova sul binario."
+ },
+ {
+  "term": "Trasformazione di stage",
+  "definition": "Cambio dell'ambiente durante il combattimento, con nuova disposizione di piattaforme e rischi.",
+  "example": "A metà round il castello crolla e rivela un'arena sul vulcano."
+ },
+ {
+  "term": "Rimbalzo sul muro (wall bounce)",
+  "definition": "Effetto per cui un personaggio colpito rimbalza sulla parete e resta in aria, permettendo di continuare la combo.",
+  "example": "Il colpo scaglia l'avversario contro la parete e gli permette un secondo attacco."
+ },
+ {
+  "term": "Starter stage e counterpick",
+  "definition": "Gli starter sono gli stage consentiti al primo incontro, i counterpick quelli scelti dal perdente.",
+  "example": "Chi perde il primo round sceglie un counterpick favorevole al proprio personaggio."
+ },
+ {
+  "term": "Chiave grande (big key)",
+  "definition": "Oggetto che apre la porta del boss nei dungeon di tipo Zelda.",
+  "example": "La chiave grande si trova nella stanza dopo il mini-boss."
+ },
+ {
+  "term": "Chiave piccola",
+  "definition": "Chiave comune che apre una porta bloccata del dungeon, spesso disponibile in numero limitato.",
+  "example": "Il dungeon ha quattro chiavi piccole e cinque porte, quindi bisogna scegliere."
+ },
+ {
+  "term": "Bussola e mappa di dungeon",
+  "definition": "Oggetti che mostrano la disposizione delle stanze e il luogo del tesoro o del boss.",
+  "example": "La mappa del dungeon rivela le stanze e la bussola segnala la chiave grande."
+ },
+ {
+  "term": "Stanza centrale (hub room) del dungeon",
+  "definition": "Sala da cui si diramano più corridoi e che si rivede più volte.",
+  "example": "La sala centrale ha quattro uscite, ognuna blocca una zona diversa."
+ },
+ {
+  "term": "Struttura del dungeon alla Zelda",
+  "definition": "Schema ricorrente: esplorazione, oggetto, mini-boss, nuova area, chiave grande, boss.",
+  "example": "Il dungeon segue la struttura classica con mini-boss prima della chiave grande."
+ },
+ {
+  "term": "Stanza che si chiude (lock room)",
+  "definition": "Stanza in cui le uscite si bloccano finché non si completa una sfida.",
+  "example": "Le porte si chiudono e si riaprono solo quando i nemici sono sconfitti."
+ },
+ {
+  "term": "Istanza (dungeon instanziato)",
+  "definition": "Copia privata di un dungeon creata per un gruppo, senza interferenze da altri giocatori.",
+  "example": "Ogni squadra entra in un'istanza separata e non incontra altri gruppi."
+ },
+ {
+  "term": "Incursione (raid)",
+  "definition": "Contenuto per molti giocatori con più boss e meccaniche di coordinazione.",
+  "example": "La raid da venti giocatori richiede cinque ore con tre boss."
+ },
+ {
+  "term": "Branco di nemici minori (trash pack)",
+  "definition": "Gruppo di nemici comuni posti tra i boss, che consumano risorse e preparano alla sfida successiva.",
+  "example": "Tre trash pack separano l'ingresso dal primo boss."
+ },
+ {
+  "term": "Zona senza combattimento (safe zone)",
+  "definition": "Area in cui non si può essere attaccati, come città o accampamenti.",
+  "example": "Nella piazza del villaggio i giocatori commerciano e riposano senza rischi."
+ },
+ {
+  "term": "Hub delle missioni (quest hub)",
+  "definition": "Luogo con più personaggi che assegnano incarichi in zone vicine.",
+  "example": "La locanda è un quest hub con cinque incarichi nel raggio di un chilometro."
+ },
+ {
+  "term": "Intervallo di livello di zona",
+  "definition": "Livelli per cui un'area è progettata, in genere con difficoltà crescente verso l'interno.",
+  "example": "La foresta è per i livelli 10-15 e le rovine al centro per 15-20."
+ },
+ {
+  "term": "Ricomparsa dei nemici (mob respawn)",
+  "definition": "Tempo dopo cui i nemici sconfitti riappaiono nello stesso luogo.",
+  "example": "I lupi riappaiono dopo cinque minuti nello stesso punto."
+ },
+ {
+  "term": "Nemico raro (rare spawn)",
+  "definition": "Nemico unico che compare di rado in un luogo, con ricompense migliori.",
+  "example": "Il lupo albino compare una volta ogni due ore e lascia una pelle rara."
+ },
+ {
+  "term": "Volume di trigger a ingresso singolo",
+  "definition": "Zona che attiva un evento solo la prima volta che il giocatore vi entra.",
+  "example": "Il trigger nel corridoio fa partire la cutscene una volta sola."
+ },
+ {
+  "term": "Sovrapposizione di trigger",
+  "definition": "Situazione in cui più zone di attivazione si intersecano, causando eventi imprevisti o doppi.",
+  "example": "Due trigger sovrapposti avviano contemporaneamente musica e combattimento."
+ },
+ {
+  "term": "Trigger troppo anticipato",
+  "definition": "Evento che parte prima che il giocatore sia in posizione per percepirlo, perdendone l'effetto.",
+  "example": "Il crollo del ponte si attiva quando il giocatore è ancora lontano e passa inosservato."
+ },
+ {
+  "term": "Persistenza dello stato del livello",
+  "definition": "Memorizzazione di porte aperte, nemici sconfitti e oggetti presi per mantenerne la coerenza.",
+  "example": "Tornando nel castello, la porta forzata resta aperta."
+ },
+ {
+  "term": "Flag di livello",
+  "definition": "Variabile che segna il compimento di eventi per modificare il livello in seguito.",
+  "example": "Il flag 'ponte_distrutto' impedisce di tornare nella città."
+ },
+ {
+  "term": "Staging dei nemici",
+  "definition": "Posizionamento e visibilità dei nemici nel momento in cui entrano in scena, per renderli leggibili e giusti.",
+  "example": "I nemici appaiono dai lati e non alle spalle, così il giocatore li vede."
+ },
+ {
+  "term": "Regola dello spawn fuori campo",
+  "definition": "Principio per cui i nemici non devono comparire davanti agli occhi del giocatore.",
+  "example": "I rinforzi emergono da una porta lontana e non dal nulla."
+ },
+ {
+  "term": "Attivazione all'entrata (encounter trigger)",
+  "definition": "Evento che avvia lo scontro quando il giocatore entra nell'area.",
+  "example": "Attraversando l'arco, il cancello si chiude e i nemici escono."
+ },
+ {
+  "term": "Sistema di contatori di sala",
+  "definition": "Logica che tiene il numero di nemici vivi per aprire le porte quando sono eliminati.",
+  "example": "Il contatore scende da 6 a 0 e la porta si apre."
+ },
+ {
+  "term": "Stanza dei segreti (secret room)",
+  "definition": "Sala nascosta accessibile con indizi o trucchi, che offre premi o lore.",
+  "example": "Spingendo la libreria si apre una stanza segreta con una mappa."
+ },
+ {
+  "term": "Indizio ambientale di segreto",
+  "definition": "Dettaglio che suggerisce la presenza di un segreto, come una crepa o una corrente d'aria.",
+  "example": "Una torcia che oscilla vicino a una parete indica un passaggio nascosto."
+ },
+ {
+  "term": "Percorso critico",
+  "definition": "Sequenza minima di obiettivi e aree che il giocatore deve completare per finire il livello.",
+  "example": "Il percorso critico passa da ingresso, chiave rossa, ponte e torre, tralasciando le stanze facoltative."
+ },
+ {
+  "term": "Grafo di dipendenza",
+  "definition": "Schema che mostra quali elementi devono essere ottenuti prima di altri per proseguire.",
+  "example": "Nel grafo di dipendenza la porta della torre richiede la chiave e la chiave richiede la leva."
+ },
+ {
+  "term": "Gating booleano",
+  "definition": "Condizioni di accesso combinate con AND o OR, come richiedere due chiavi o una tra tre.",
+  "example": "La porta si apre se si ha la chiave blu oppure si risolve l'enigma, un gating OR."
+ },
+ {
+  "term": "Anello di chiavi (key ring)",
+  "definition": "Insieme di chiavi diverse ottenute in luoghi separati, necessarie per un obiettivo.",
+  "example": "Per aprire il portone servono tre sigilli dei tre templi."
+ },
+ {
+  "term": "Vicolo cieco con ricompensa",
+  "definition": "Ramo senza uscita che però offre premio per chi lo esplora, giustificando il ritorno.",
+  "example": "In fondo al corridoio senza sbocco c'è un baule con munizioni."
+ },
+ {
+  "term": "Nodo critico (bottleneck del grafo)",
+  "definition": "Punto del livello attraverso cui devono passare tutti i percorsi e che condiziona la progressione.",
+  "example": "La porta della torre è il nodo critico: senza di essa non si raggiunge il finale."
+ },
+ {
+  "term": "Tempo per uccidere (TTK)",
+  "definition": "Durata necessaria perché un'arma elimini un bersaglio, che determina ritmo e distanza degli scontri.",
+  "example": "Con un TTK di 0,4 secondi, gli scontri nei corridoi stretti sono rapidi e letali."
+ },
+ {
+  "term": "Raggio di efficacia dell'arma",
+  "definition": "Distanza entro cui un'arma mantiene danno e precisione, usata per dimensionare gli spazi.",
+  "example": "Il fucile a pompa è efficace entro 10 metri, quindi la stanza è larga 8."
+ },
+ {
+  "term": "Narrazione ambientale",
+  "definition": "Racconto di eventi attraverso oggetti e disposizione dello spazio, senza dialoghi o testi.",
+  "example": "Un tavolo rovesciato e vetri rotti raccontano un'irruzione recente."
+ },
+ {
+  "term": "Vignetta ambientale",
+  "definition": "Piccola scena composta da oggetti e tracce che comunica un episodio specifico.",
+  "example": "Due sedie, una coperta e una lanterna spenta indicano una coppia sorpresa nel sonno."
+ },
+ {
+  "term": "Tracce di passaggio",
+  "definition": "Segni lasciati da chi è passato, come impronte, sangue o oggetti sparsi, che guidano e raccontano.",
+  "example": "Le impronte nel fango portano alla porta del fienile."
+ },
+ {
+  "term": "Inquadratura nell'inquadratura",
+  "definition": "Uso di un elemento, come un arco, per incorniciare il soggetto principale.",
+  "example": "L'arco del cancello incornicia la torre sullo sfondo."
+ },
+ {
+  "term": "Controluce (contre-jour)",
+  "definition": "Ripresa con la fonte di luce alle spalle del soggetto, che produce silhouette.",
+  "example": "Il cavaliere in controluce sulla duna appare come un'ombra scura."
+ },
+ {
+  "term": "Spazio di anticipo (look room)",
+  "definition": "Spazio lasciato davanti al soggetto nella direzione in cui guarda o si muove.",
+  "example": "La camera lascia più spazio davanti al personaggio che corre."
+ },
+ {
+  "term": "Frustum culling",
+  "definition": "Eliminazione dal rendering di oggetti fuori dal campo visivo della camera.",
+  "example": "Gli oggetti dietro il giocatore non vengono disegnati grazie al frustum culling."
+ },
+ {
+  "term": "Batching statico",
+  "definition": "Unione di oggetti fermi in un unico gruppo di rendering per ridurre le draw call.",
+  "example": "Le casse fisse della sala sono unite con batching statico."
+ },
+ {
+  "term": "Instancing",
+  "definition": "Disegno di molte copie della stessa mesh con una sola chiamata, usato per erba e alberi.",
+  "example": "Con l'instancing si disegnano diecimila fili d'erba con una sola chiamata."
+ },
+ {
+  "term": "Distanza di LOD",
+  "definition": "Distanza oltre la quale si passa a una versione più semplice di un modello.",
+  "example": "Oltre 50 metri l'albero usa il LOD2 con 400 triangoli."
+ },
+ {
+  "term": "Canale di collisione",
+  "definition": "Categoria che stabilisce quali oggetti si urtano fra loro e quali si attraversano.",
+  "example": "I proiettili colpiscono il canale 'Pawn' ma attraversano il canale 'Foglie'."
+ },
+ {
+  "term": "Trigger e collisione",
+  "definition": "Il trigger rileva l'ingresso senza bloccare il movimento, la collisione impedisce il passaggio.",
+  "example": "La porta ha collisione solida e un trigger più grande per aprirsi all'arrivo."
+ },
+ {
+  "term": "Materiale fisico",
+  "definition": "Proprietà di attrito e rimbalzo di una superficie usate dalla fisica.",
+  "example": "Il ghiaccio ha attrito 0,05 e la gomma 0,9."
+ },
+ {
+  "term": "Test di sweep",
+  "definition": "Controllo di collisione lungo una traiettoria, usato per evitare di attraversare ostacoli veloci.",
+  "example": "Lo sweep della capsula evita di passare attraverso un muro sottile."
+ },
+ {
+  "term": "Correzione dello spigolo (corner correction)",
+  "definition": "Aiuto che sposta leggermente il personaggio per evitare che si fermi su uno spigolo mentre salta.",
+  "example": "Un salto che sfiora una sporgenza viene corretto spingendo il personaggio di un pixel."
+ },
+ {
+  "term": "Decomposizione convessa",
+  "definition": "Suddivisione di una forma concava in più forme convesse per costruire collisioni accurate.",
+  "example": "La scala a chiocciola viene decomposta in dieci volumi convessi."
+ },
+ {
+  "term": "Player clip",
+  "definition": "Volume che blocca solo il giocatore e non gli altri oggetti, usato per impedire accessi.",
+  "example": "Un player clip sul bordo impedisce al giocatore di saltare oltre il muretto."
+ },
+ {
+  "term": "Volume d'acqua",
+  "definition": "Zona che attiva nuoto, fluttuazione e suoni specifici quando il personaggio vi entra.",
+  "example": "Il volume d'acqua cambia il movimento in nuoto a 1,2 metri di profondità."
+ },
+ {
+  "term": "Ladder volume",
+  "definition": "Volume che permette di arrampicarsi su una scala quando il personaggio vi entra.",
+  "example": "Il volume lungo la scala consente di salire con i tasti di movimento."
+ },
+ {
+  "term": "Camera con braccio (camera boom)",
+  "definition": "Sistema di terza persona in cui la camera sta a distanza fissa dietro il personaggio e si accorcia se urta ostacoli.",
+  "example": "Quando il giocatore si avvicina a un muro, il braccio della camera si accorcia."
+ },
+ {
+  "term": "Look-ahead della camera",
+  "definition": "Anticipo della telecamera nella direzione del movimento per mostrare ciò che sta per arrivare.",
+  "example": "La camera si sposta in avanti quando il personaggio corre verso destra."
+ },
+ {
+  "term": "Dead zone della camera",
+  "definition": "Area centrale dello schermo entro cui il personaggio può muoversi senza spostare la camera.",
+  "example": "Nella dead zone il giocatore saltella e la camera resta ferma."
+ },
+ {
+  "term": "Camera fissa (inquadratura predefinita)",
+  "definition": "Camera con angolazioni predeterminate per ogni stanza, tipica dei survival horror classici.",
+  "example": "Entrando nel corridoio la camera passa a un'angolazione dall'alto."
+ },
+ {
+  "term": "Controllo a carro armato (tank controls)",
+  "definition": "Comandi in cui il personaggio ruota e avanza rispetto a sé stesso, tipici delle camere fisse.",
+  "example": "Con i tank controls, premere su fa avanzare il personaggio nella direzione in cui guarda."
+ },
+ {
+  "term": "Sicurezza fotosensibile",
+  "definition": "Limitazione di lampi e contrasti rapidi per evitare crisi in persone sensibili.",
+  "example": "Le luci stroboscopiche della discoteca sono limitate a tre lampi al secondo."
+ },
+ {
+  "term": "Contrasto minimo per leggibilità",
+  "definition": "Rapporto di luminanza tra elementi, come testo e sfondo, necessario per distinguerli.",
+  "example": "Le indicazioni sul muro hanno contrasto 7:1 con lo sfondo."
+ },
+ {
+  "term": "Salto di sezione (skip)",
+  "definition": "Opzione che consente di saltare una parte difficile mantenendo la progressione.",
+  "example": "Dopo molte morti il gioco propone di saltare la sequenza di fuga."
+ },
+ {
+  "term": "Metrica di morti per minuto",
+  "definition": "Indicatore che misura quanto spesso i giocatori muoiono in un intervallo, usato per tarare la sfida.",
+  "example": "Nel tratto del ponte la metrica è di 1,2 morti al minuto, il doppio della media."
+ },
+ {
+  "term": "Mondo hub (hub world)",
+  "definition": "Livello centrale esplorabile da cui si accede ai livelli tematici, tipico dei platform 3D.",
+  "example": "Dal castello di Peach si entra nei dipinti che portano ai livelli."
+ },
+ {
+  "term": "Collect-a-thon",
+  "definition": "Struttura in cui il progresso dipende dalla raccolta di molti oggetti sparsi nei livelli.",
+  "example": "Servono 70 stelle per sbloccare la porta del boss finale."
+ },
+ {
+  "term": "Uscita segreta",
+  "definition": "Via di fuga alternativa da un livello, nascosta, che porta a un percorso o a un livello diverso.",
+  "example": "Un tubo nascosto nel castello porta a un secondo finale."
+ },
+ {
+  "term": "Livello bonus",
+  "definition": "Area facoltativa e breve con sfide o premi, accessibile da un passaggio nascosto.",
+  "example": "Entrando nel tubo si accede al livello bonus con venti monete."
+ },
+ {
+  "term": "Bandiera di checkpoint",
+  "definition": "Elemento visibile che segna il punto in cui il gioco salva il progresso.",
+  "example": "Toccando la bandiera a metà livello si ritorna lì dopo la morte."
+ },
+ {
+  "term": "Mondo a tema (world theme)",
+  "definition": "Gruppo di livelli con un'ambientazione comune, come ghiaccio o lava, e meccaniche collegate.",
+  "example": "Il mondo del ghiaccio introduce il pavimento scivoloso."
+ },
+ {
+  "term": "Livello acquatico",
+  "definition": "Livello in cui il movimento principale è il nuoto, con regole di spinta e respirazione.",
+  "example": "Nel livello acquatico il personaggio deve risalire per respirare."
+ },
+ {
+  "term": "Kaizo",
+  "definition": "Stile di livelli estremamente difficili, creati da giocatori, con trappole e sequenze quasi impossibili.",
+  "example": "Il livello kaizo richiede salti al pixel e conoscenza dei trucchi."
+ },
+ {
+  "term": "Editor di livelli in gioco",
+  "definition": "Strumento incluso nel gioco che permette ai giocatori di costruire e condividere livelli.",
+  "example": "Con l'editor in gioco, il giocatore crea percorsi con blocchi e nemici."
+ },
+ {
+  "term": "Verifica obbligatoria del livello",
+  "definition": "Regola per cui il creatore deve completare il proprio livello prima di pubblicarlo, per garantire che sia superabile.",
+  "example": "Per pubblicare la pista, l'autore ne deve registrare un giro completo."
+ },
+ {
+  "term": "Codice di condivisione",
+  "definition": "Sequenza di caratteri che permette di trovare e scaricare un livello creato da un utente.",
+  "example": "Il livello viene condiviso con il codice 'A3F-9K2'."
+ },
+ {
+  "term": "Tasso di completamento della community",
+  "definition": "Percentuale di giocatori che finiscono un livello creato dagli utenti, usata come indicatore di difficoltà.",
+  "example": "Con un tasso di completamento del 2 %, il livello è considerato molto difficile."
+ },
+ {
+  "term": "Pacchetto di mappe (map pack)",
+  "definition": "Insieme di livelli creati dalla community e distribuiti insieme.",
+  "example": "Il pacchetto contiene dieci mappe a tema fantascientifico."
+ },
+ {
+  "term": "Workshop",
+  "definition": "Piattaforma per condividere e scaricare contenuti creati dagli utenti, come mappe e mod.",
+  "example": "Il giocatore scarica una mappa dal workshop con un clic."
+ },
+ {
+  "term": "Prima esperienza dell'utente (FTUE)",
+  "definition": "Insieme dei primi minuti di gioco, in cui si definisce l'impressione e si insegnano le basi.",
+  "example": "La FTUE dura dieci minuti e comprende movimento, combattimento e un obiettivo."
+ },
+ {
+  "term": "Funnel di onboarding",
+  "definition": "Sequenza di passaggi che portano un nuovo giocatore a comprendere e usare le funzioni principali.",
+  "example": "Il funnel mostra quanti completano il tutorial e arrivano al primo livello."
+ },
+ {
+  "term": "Livello di addestramento",
+  "definition": "Area di gioco dedicata a insegnare comandi e meccaniche in sicurezza.",
+  "example": "Il poligono di tiro insegna mira, ricarica e ripari."
+ },
+ {
+  "term": "Tutorial invisibile",
+  "definition": "Insegnamento delle meccaniche tramite la progettazione del livello, senza istruzioni esplicite.",
+  "example": "La prima stanza ha un buco da evitare e un salto da fare, senza testi."
+ },
+ {
+  "term": "Primo giocabile (first playable)",
+  "definition": "Prima versione in cui si può giocare un'unità completa, anche se grezza.",
+  "example": "Il first playable permette di attraversare un livello con le meccaniche base."
+ },
+ {
+  "term": "Alpha",
+  "definition": "Fase in cui tutte le funzioni principali sono presenti ma incomplete e instabili.",
+  "example": "In alpha il livello ha tutte le stanze ma poche rifiniture."
+ },
+ {
+  "term": "Beta",
+  "definition": "Fase in cui il contenuto è completo e si concentra su correzioni e ottimizzazione.",
+  "example": "In beta si eliminano i bug e si aggiusta la difficoltà."
+ },
+ {
+  "term": "Content complete",
+  "definition": "Traguardo in cui tutti i contenuti previsti sono presenti, anche se non rifiniti.",
+  "example": "A content complete mancano solo bilanciamento e polish."
+ },
+ {
+  "term": "Code freeze",
+  "definition": "Fase in cui non si aggiungono nuove funzioni ma solo correzioni, per stabilizzare il prodotto.",
+  "example": "Dopo il code freeze si correggono solo bug bloccanti."
+ },
+ {
+  "term": "Gold master",
+  "definition": "Versione finale approvata per la distribuzione.",
+  "example": "Il gold master viene inviato alla piattaforma per la certificazione."
+ },
+ {
+  "term": "Passaggio grezzo (rough pass)",
+  "definition": "Prima rifinitura artistica di un livello, dopo il blockout, con asset provvisori.",
+  "example": "Nel rough pass si sostituiscono i cubi con muri e pavimenti approssimativi."
+ },
+ {
+  "term": "Passaggio finale artistico (final art pass)",
+  "definition": "Fase in cui tutti gli asset sono sostituiti con quelli definitivi e rifiniti.",
+  "example": "Nel final art pass si aggiungono dettagli, decal e illuminazione definitiva."
+ },
+ {
+  "term": "Lista dei tagli (cut list)",
+  "definition": "Elenco di contenuti da rimuovere o ridurre per rispettare tempi o risorse.",
+  "example": "Il boss opzionale entra nella cut list perché manca tempo."
+ },
+ {
+  "term": "Scope creep",
+  "definition": "Crescita incontrollata dei requisiti di un progetto, che mette a rischio i tempi.",
+  "example": "Aggiungere un nuovo biome a metà sviluppo è scope creep."
+ },
+ {
+  "term": "Stima del tempo di livello",
+  "definition": "Previsione delle ore necessarie per completare ogni fase di un livello, usata nella pianificazione.",
+  "example": "Il livello richiede 40 ore per blockout, 80 per gameplay e 60 per rifinitura."
+ },
+ {
+  "term": "Revisione di design (design review)",
+  "definition": "Incontro in cui il team esamina un livello e propone modifiche.",
+  "example": "Nella design review si rileva che manca un punto di riposo prima del boss."
+ },
+ {
+  "term": "Moodboard",
+  "definition": "Raccolta di immagini di riferimento che definisce atmosfera, stile e palette di un livello.",
+  "example": "Il moodboard del livello include fotografie di miniere abbandonate."
+ },
+ {
+  "term": "Photobashing",
+  "definition": "Tecnica di concept art che combina fotografie per creare rapidamente un'immagine di scena.",
+  "example": "Il concept della città si realizza con photobashing di edifici e cieli."
+ },
+ {
+  "term": "Kitbashing",
+  "definition": "Costruzione di nuovi oggetti combinando parti di modelli esistenti.",
+  "example": "Il castello è creato con kitbashing di torri e mura già pronte."
+ },
+ {
+  "term": "Livello pilota (pilot level)",
+  "definition": "Livello realizzato per primo con tutti i processi, che serve da modello per gli altri.",
+  "example": "Il livello pilota stabilisce i tempi e la qualità dei successivi."
+ },
+ {
+  "term": "Livello di riferimento (gold standard)",
+  "definition": "Livello considerato il migliore e preso come esempio di qualità e stile.",
+  "example": "Per il restyling si confronta ogni livello con il gold standard."
+ },
+ {
+  "term": "Modulo di livello (level module)",
+  "definition": "Parte di livello riutilizzabile, come una stanza o un ponte, con regole e collegamenti definiti.",
+  "example": "Il modulo 'sala dei pilastri' è usato in tre dungeon con variazioni."
+ },
+ {
+  "term": "Libreria di moduli",
+  "definition": "Raccolta di moduli di livello pronti, usata per costruire rapidamente nuovi ambienti.",
+  "example": "La libreria contiene trenta stanze con punti di connessione standard."
+ },
+ {
+  "term": "Sistema di connettori (door sockets)",
+  "definition": "Sistema che stabilisce dove e come i moduli si collegano, specificando posizione e tipo di aperture.",
+  "example": "Ogni modulo ha connettori sulle porte e si unisce solo a connettori dello stesso tipo."
+ },
+ {
+  "term": "Modulo ricorrente (callback room)",
+  "definition": "Stanza ripresa in momenti diversi del gioco per mostrare cambiamenti o creare nostalgia.",
+  "example": "Si torna nella piazza iniziale ormai in rovina."
+ },
+ {
+  "term": "Livello specchio (inverted level)",
+  "definition": "Versione di un livello con mappa ribaltata o capovolta, usata per rigiocabilità o sorpresa.",
+  "example": "Nella seconda partita il castello appare specchiato con nemici più forti."
+ },
+ {
+  "term": "Contenuto riempitivo (filler)",
+  "definition": "Parti di livello con poco valore che allungano la durata senza arricchire l'esperienza.",
+  "example": "Il lungo corridoio vuoto è filler e va accorciato."
+ },
+ {
+  "term": "Paesaggio narrativo (storyscape)",
+  "definition": "Ambiente pensato per raccontare la storia attraverso la sua struttura, anche senza personaggi.",
+  "example": "Le terrazze a gradoni raccontano la civiltà che le costruì."
+ },
+ {
+  "term": "Passaggio a livelli sfalsati (split level)",
+  "definition": "Spazio con dislivelli parziali che crea interesse e varietà visiva.",
+  "example": "La sala ha un mezzanino a mezza altezza che si affaccia sul salone."
+ },
+ {
+  "term": "Ballatoio",
+  "definition": "Passerella sopraelevata che si affaccia su uno spazio centrale, usata per combattimenti e viste.",
+  "example": "Dal ballatoio si spara ai nemici nel salone sottostante."
+ },
+ {
+  "term": "Direttore dell'IA (AI Director)",
+  "definition": "Sistema che regola dinamicamente nemici, risorse ed eventi in base allo stress stimato del giocatore, reso noto da Left 4 Dead.",
+  "example": "Il Director fa sparire gli zombie speciali se il gruppo è già al limite e li riporta quando si calma."
+ },
+ {
+  "term": "Fase di accumulo (build up)",
+  "definition": "Fase del ciclo del Director in cui la tensione cresce con nuovi nemici fino al picco.",
+  "example": "Nei primi trenta secondi dopo un rifugio compaiono sempre più infetti."
+ },
+ {
+  "term": "Mantenimento del picco (sustain peak)",
+  "definition": "Fase in cui l'intensità resta alta per un tempo breve prima di calare.",
+  "example": "Il Director mantiene l'orda addosso al gruppo per venti secondi."
+ },
+ {
+  "term": "Calo del picco (peak fade)",
+  "definition": "Fase in cui il Director riduce la pressione e consente al giocatore di riprendersi.",
+  "example": "Dopo l'ondata, i nemici si diradano nel corridoio."
+ },
+ {
+  "term": "Periodo di quiete (relax)",
+  "definition": "Fase del Director in cui non compaiono nuovi nemici per un intervallo minimo.",
+  "example": "Dopo lo scontro, per quaranta secondi il Director non genera pericoli."
+ },
+ {
+  "term": "Token di attacco",
+  "definition": "Meccanismo che limita quanti nemici attaccano contemporaneamente il giocatore, passando il turno agli altri.",
+  "example": "Solo due nemici su cinque hanno il token e attaccano, gli altri girano intorno."
+ },
+ {
+  "term": "Comportamento di accerchiamento",
+  "definition": "Strategia IA in cui i nemici si dispongono attorno al giocatore per attaccare da più lati.",
+  "example": "I lupi si dispongono a cerchio e attaccano a turno."
+ },
+ {
+  "term": "Anelli di distanza",
+  "definition": "Fasce attorno al giocatore in cui i nemici si posizionano in base al ruolo, vicino per il corpo a corpo e lontano per il tiro.",
+  "example": "Gli spadaccini si dispongono nell'anello interno e gli arcieri in quello esterno."
+ },
+ {
+  "term": "Ruoli della squadra IA",
+  "definition": "Divisione dei compiti fra i nemici, come soppressore, fiancheggiatore e tiratore scelto.",
+  "example": "Un soppressore tiene bloccato il giocatore mentre il fiancheggiatore lo aggira."
+ },
+ {
+  "term": "Disposizione a otto (figure-eight)",
+  "definition": "Layout con due anelli collegati in un punto centrale, che consente di cambiare percorso a metà.",
+  "example": "La mappa ha due cerchi uniti dal ponte centrale che si può usare per scappare."
+ },
+ {
+  "term": "Layout a ciambella",
+  "definition": "Schema con un anello di percorso intorno a un'area centrale, che permette di girare intorno al nucleo.",
+  "example": "Attorno alla piazza centrale si snoda un viale che porta a tutti i quartieri."
+ },
+ {
+  "term": "Layout a girandola (pinwheel)",
+  "definition": "Disposizione in cui più percorsi ruotano attorno a un centro con collegamenti in senso orario.",
+  "example": "Le quattro sale ruotano attorno al nucleo e ogni porta apre sulla successiva."
+ },
+ {
+  "term": "Zona di attraversamento",
+  "definition": "Area di passaggio dove si sosta poco, meno rifinita rispetto alle aree di interesse.",
+  "example": "Il corridoio tra i due saloni è una zona di attraversamento con pochi dettagli."
+ },
+ {
+  "term": "Spazio interstiziale",
+  "definition": "Spazio tra due aree principali che serve a collegarle e a modulare il ritmo.",
+  "example": "Un breve ponte coperto funge da spazio interstiziale tra la torre e il palazzo."
+ },
+ {
+  "term": "Raggio di attrazione degli oggetti",
+  "definition": "Distanza entro cui un oggetto viene attirato automaticamente verso il giocatore.",
+  "example": "Le monete entro due metri volano verso il personaggio."
+ },
+ {
+  "term": "Prompt di pressione prolungata",
+  "definition": "Azione che richiede di tenere premuto un tasto per completarla, evitando attivazioni accidentali.",
+  "example": "Per aprire la cassaforte si tiene premuto E per due secondi."
+ },
+ {
+  "term": "Raggio di interazione",
+  "definition": "Distanza e angolo entro cui il giocatore può usare un oggetto.",
+  "example": "Il pulsante si può premere da meno di un metro e mezzo."
+ },
+ {
+  "term": "Altezza di caduta sicura",
+  "definition": "Massima altezza da cui si può cadere senza subire danni.",
+  "example": "Il personaggio sopporta cadute fino a quattro metri."
+ },
+ {
+  "term": "Soglia di danno da caduta",
+  "definition": "Altezza oltre la quale la caduta causa danno proporzionale.",
+  "example": "Oltre sei metri, ogni metro in più toglie il dieci per cento della salute."
+ },
+ {
+  "term": "Velocità terminale",
+  "definition": "Velocità massima raggiunta in caduta libera, oltre la quale non si accelera più.",
+  "example": "La velocità terminale di 50 m/s limita il tempo di caduta del precipizio."
+ },
+ {
+  "term": "Manichino di scala (scale mannequin)",
+  "definition": "Modello standard del personaggio usato per verificare altezze e larghezze durante il blockout.",
+  "example": "Un manichino alto 1,8 metri è posto accanto alle porte per verificare la scala."
+ },
+ {
+  "term": "Cubo di metrica",
+  "definition": "Oggetto con dimensioni note usato come riferimento nell'editor.",
+  "example": "Il cubo di un metro accanto al muro conferma le dimensioni della stanza."
+ },
+ {
+  "term": "Punto di blocco (stuck spot)",
+  "definition": "Posizione del livello in cui il giocatore può restare incastrato a causa di collisioni errate.",
+  "example": "Un angolo fra due casse crea un punto di blocco e il giocatore non riesce a uscire."
+ },
+ {
+  "term": "Buco di collisione",
+  "definition": "Mancanza di collisione che permette di attraversare una parete o cadere fuori dal mondo.",
+  "example": "Un varco tra muro e pavimento causa un buco di collisione."
+ },
+ {
+  "term": "Test di sorvolo (fly-through)",
+  "definition": "Percorso automatico di camera che attraversa il livello per verificare caricamenti e prestazioni.",
+  "example": "Il fly-through di dieci minuti rivela cali di fotogrammi nella piazza."
+ },
+ {
+  "term": "Bot di test di livello",
+  "definition": "Agenti automatici che percorrono il livello per scoprire errori di navigazione o blocchi.",
+  "example": "I bot percorrono tutto il livello e segnalano tre punti non raggiungibili."
+ },
+ {
+  "term": "Test di stress dello streaming",
+  "definition": "Prova in cui si attraversa rapidamente il mondo per verificare che i caricamenti reggano.",
+  "example": "Con il test di stress, la camera attraversa la mappa a velocità tripla e scopre pop-in."
+ },
+ {
+  "term": "Percorso di cattura delle prestazioni",
+  "definition": "Itinerario fisso lungo il quale si misurano frame rate e memoria nelle varie parti del livello.",
+  "example": "Il percorso di cattura mostra che la fonderia scende sotto 30 fps."
+ },
+ {
+  "term": "Inquadratura di apertura (establishing shot)",
+  "definition": "Visione iniziale che mostra il luogo e la sua scala prima di entrare nei dettagli.",
+  "example": "All'ingresso nella città, la camera si alza e mostra tutto il porto."
+ },
+ {
+  "term": "Sistema di codex",
+  "definition": "Raccolta di voci di lore sbloccate nel mondo, la cui posizione è parte del design dei livelli.",
+  "example": "Le tavolette scritte si trovano in luoghi nascosti e aggiornano il codex."
+ },
+ {
+  "term": "Ripetizione con variazione",
+  "definition": "Riutilizzo di un'idea di design cambiando condizioni, per consolidare l'apprendimento senza noia.",
+  "example": "Il salto sul ponte compare tre volte, con vento, nebbia e nemici."
+ },
+ {
+  "term": "Immersive sim",
+  "definition": "Genere che propone livelli sistemici con più modi di risolvere ogni obiettivo, grazie a regole coerenti e strumenti flessibili.",
+  "example": "Per entrare nell'ambasciata si può scegliere tra ventilazione, ingresso principale e tetto, ognuno con rischi diversi."
+ },
+ {
+  "term": "Soluzioni multiple",
+  "definition": "Principio di progettazione in cui ogni ostacolo ammette diversi approcci, come forza, furtività o ingegno.",
+  "example": "La porta blindata si supera hackerando il terminale, trovando la chiave o forzando il muro."
+ },
+ {
+  "term": "Livello a sandbox (Hitman)",
+  "definition": "Mappa ampia e densa di opportunità in cui il giocatore pianifica come raggiungere un bersaglio.",
+  "example": "Nel livello di Parigi ci sono dodici modi per eliminare il bersaglio, ognuno con travestimenti e rischi."
+ },
+ {
+  "term": "Stealth sociale",
+  "definition": "Meccanica per cui il giocatore passa inosservato adottando un travestimento e rispettando regole di comportamento.",
+  "example": "Con l'uniforme da cuoco si entra in cucina ma non in sala server."
+ },
+ {
+  "term": "Zone di accesso (access levels)",
+  "definition": "Aree con permessi diversi, che rendono sospetto chi vi entra senza autorizzazione.",
+  "example": "Nell'ospedale i corridoi dei pazienti sono pubblici, mentre la sala operatoria è riservata."
+ },
+ {
+  "term": "Fog gate",
+  "definition": "Barriera di nebbia che segna l'ingresso a un'area di boss nei giochi tipo Souls, attraversabile una volta sola o per tornare indietro dopo la vittoria.",
+  "example": "Il giocatore attraversa la nebbia bianca e la porta si richiude alle spalle."
+ },
+ {
+  "term": "Parete illusoria",
+  "definition": "Muro apparentemente solido che si può attraversare colpendolo, spesso nascondendo percorsi o tesori.",
+  "example": "Colpendo la parete nell'angolo cieco si scopre una stanza con un anello raro."
+ },
+ {
+  "term": "Scorciatoia sbloccabile",
+  "definition": "Passaggio che si apre solo dall'altro lato, e che collega rapidamente due zone lontane.",
+  "example": "Spingendo la scala giù dal lato opposto si ottiene la scorciatoia verso il falò."
+ },
+ {
+  "term": "Mondo interconnesso",
+  "definition": "Struttura in cui le aree si ricollegano ripetutamente tra loro tramite scorciatoie e passaggi, creando un'unica mappa coerente.",
+  "example": "Dopo aver sbloccato il cancello, si torna al villaggio iniziale con un percorso inaspettato."
+ },
+ {
+  "term": "Nemico camuffato (mimic)",
+  "definition": "Nemico che finge di essere un oggetto, come un baule, per sorprendere il giocatore.",
+  "example": "Il baule in fondo al corridoio morde non appena ci si avvicina."
+ },
+ {
+  "term": "Segno del giocatore (summon sign)",
+  "definition": "Marcatore lasciato nel mondo per chiamare aiuto da altri giocatori in modalità cooperativa asincrona.",
+  "example": "Una firma dorata sul terreno davanti al boss permette di evocare un alleato."
+ },
+ {
+  "term": "Cassa degli oggetti (item box)",
+  "definition": "Contenitore condiviso in cui si deposita l'equipaggiamento in giochi con inventario limitato.",
+  "example": "Nelle stanze sicure, il baule consente di lasciare armi e munizioni in eccesso."
+ },
+ {
+  "term": "Inventario limitato",
+  "definition": "Meccanica in cui il numero di oggetti trasportabili è ridotto, imponendo scelte strategiche.",
+  "example": "Con otto slot, il giocatore deve decidere se prendere munizioni o erbe."
+ },
+ {
+  "term": "Shooter a corridoi",
+  "definition": "Tipologia di sparatutto con livelli lineari e scontri guidati, in cui gli ambienti sono molto controllati.",
+  "example": "La campagna è un corridor shooter con scontri scriptati e punti panoramici."
+ },
+ {
+  "term": "Shooter ad arena",
+  "definition": "Sparatutto con scontri in spazi chiusi e circolari in cui la mobilità è centrale.",
+  "example": "Nell'arena shooter il giocatore salta, scatta e uccide sfruttando rampe e teletrasporti."
+ },
+ {
+  "term": "Rompicapo di combattimento (combat puzzle)",
+  "definition": "Scontro in cui il giocatore deve scegliere l'arma e la sequenza giusta per ciascun nemico.",
+  "example": "Contro il mostro corazzato bisogna spararlo allo scudo e poi usare il fucile."
+ },
+ {
+  "term": "Automap",
+  "definition": "Mappa che si compila automaticamente man mano che il giocatore esplora.",
+  "example": "L'automap del dungeon mostra le stanze visitate e le porte chiuse."
+ },
+ {
+  "term": "Bivio a Y",
+  "definition": "Biforcazione in cui un percorso si divide in due direzioni simmetriche, che richiede una scelta.",
+  "example": "Il sentiero si divide in due e un cartello indica la miniera a sinistra e il villaggio a destra."
+ },
+ {
+  "term": "Incrocio a T",
+  "definition": "Punto in cui un corridoio ne incontra un altro ad angolo retto, formando una T.",
+  "example": "Alla fine del corridoio un incrocio a T offre sinistra o destra."
+ },
+ {
+  "term": "Incrocio a quattro vie",
+  "definition": "Incrocio con quattro direzioni, usato per hub e per dare libertà di scelta.",
+  "example": "Al centro del villaggio un incrocio a quattro vie conduce ai quartieri."
+ },
+ {
+  "term": "Tornante di salita (switchback)",
+  "definition": "Percorso a zig-zag su un pendio, che consente di salire gradualmente.",
+  "example": "Il sentiero sulla montagna procede a tornanti e rivela panorami a ogni svolta."
+ },
+ {
+  "term": "Bacheca di missioni (quest board)",
+  "definition": "Struttura nel mondo che presenta incarichi, posta in luoghi di raduno.",
+  "example": "Alla bacheca nel centro del villaggio si scelgono incarichi a tempo."
+ },
+ {
+  "term": "Porta bloccata dal lato opposto",
+  "definition": "Porta apribile solo da un lato, usata per creare scorciatoie o percorsi a senso unico.",
+  "example": "La porta si apre con la leva interna ma non da fuori."
+ },
+ {
+  "term": "Passaggio a senso unico",
+  "definition": "Passaggio che si può percorrere in una sola direzione, come una caduta o una scivolata.",
+  "example": "Dopo lo scivolo non si torna indietro, perché la parete è troppo alta."
+ },
+ {
+  "term": "Ritorno in sicurezza (loop back)",
+  "definition": "Percorso che riporta il giocatore a un punto noto dopo un tratto difficile.",
+  "example": "Dopo il tunnel, una scala risale al ponte iniziale."
+ },
+ {
+  "term": "Salto di fede (leap of faith)",
+  "definition": "Salto in cui il bersaglio non è visibile ma è garantito dal design, come nel nascondiglio sotto il fieno.",
+  "example": "Il giocatore si lancia dalla torre e atterra nel carro di paglia."
+ },
+ {
+  "term": "Mappa a corridoi (corridor map)",
+  "definition": "Livello in cui gli spazi sono per lo più corridoi collegati, con pochi spazi aperti.",
+  "example": "La stazione spaziale è una mappa a corridoi con sale rare."
+ },
+ {
+  "term": "Mappa aperta (open layout)",
+  "definition": "Livello in cui gli spazi aperti prevalgono e il giocatore sceglie liberamente il percorso.",
+  "example": "Il campo di battaglia è una mappa aperta con rilievi e ripari sparsi."
+ },
+ {
+  "term": "Mappa verticale",
+  "definition": "Livello sviluppato prevalentemente in altezza, con piani sovrapposti e percorsi in salita.",
+  "example": "La torre ha quindici piani collegati da scale e ascensori."
+ },
+ {
+  "term": "Cavità verticale (shaft)",
+  "definition": "Pozzo o tromba che consente movimenti verticali e scontri su più livelli.",
+  "example": "Il pozzo dell'ascensore si può attraversare saltando da piattaforma a piattaforma."
+ },
+ {
+  "term": "Schermata di selezione livello",
+  "definition": "Interfaccia da cui si sceglie il livello da giocare, spesso rappresentata da mappa.",
+  "example": "Dalla mappa del mondo si sceglie il livello e si vedono le medaglie ottenute."
+ },
+ {
+  "term": "Medaglie e obiettivi di livello",
+  "definition": "Obiettivi secondari che incoraggiano a rigiocare un livello con nuovi approcci.",
+  "example": "La medaglia d'oro richiede di finire in meno di due minuti senza essere visti."
+ },
+ {
+  "term": "Rigiocabilità",
+  "definition": "Capacità di un livello di offrire esperienze diverse a ogni partita.",
+  "example": "La mappa ha tre percorsi e obiettivi variabili, perciò resta interessante."
+ },
+ {
+  "term": "Modalità a tempo (time attack)",
+  "definition": "Modalità in cui si completa un livello nel minor tempo possibile.",
+  "example": "Nel time attack, le scorciatoie e i salti perfetti riducono il tempo da 3 minuti a 90 secondi."
+ },
+ {
+  "term": "Fantasma (ghost) di gara",
+  "definition": "Registrazione di una corsa precedente mostrata come figura trasparente, per confronto.",
+  "example": "Il fantasma del record precedente precede il giocatore lungo la pista."
+ },
+ {
+  "term": "Classifica di livello",
+  "definition": "Tabella che confronta i risultati dei giocatori su uno stesso livello.",
+  "example": "La classifica mostra i migliori tempi dei giocatori dell'ultima settimana."
+ },
+ {
+  "term": "Livello giornaliero",
+  "definition": "Livello o sfida disponibile per un giorno, con regole fisse uguali per tutti.",
+  "example": "Il livello giornaliero ha seed fisso e classifica globale."
+ },
+ {
+  "term": "Modificatore di livello",
+  "definition": "Regola che cambia le condizioni di un livello, come nebbia o nemici più forti.",
+  "example": "Il modificatore 'buio' riduce la visibilità a cinque metri."
+ },
+ {
+  "term": "Spazio impossibile",
+  "definition": "Geometria che viola le regole dello spazio reale, come stanze più grandi all'interno, per creare stupore o disagio.",
+  "example": "Aprendo la porta dell'armadio si entra in un salone enorme."
+ },
+ {
+  "term": "Stanza più grande dentro (bigger on the inside)",
+  "definition": "Effetto di uno spazio interno molto più ampio di quanto suggerito dall'esterno, ottenuto con trucchi di livello.",
+  "example": "La piccola casetta nasconde una sala di cento metri."
+ },
+ {
+  "term": "Teletrasporto nascosto",
+  "definition": "Trucco che sposta il giocatore senza che se ne accorga, per creare spazi impossibili.",
+  "example": "Attraversando il corridoio, il giocatore viene riportato al punto di partenza senza accorgersene."
+ },
+ {
+  "term": "Portale come finestra",
+  "definition": "Uso di portali con vista in tempo reale per collegare spazi lontani o impossibili.",
+  "example": "Il portale mostra la stanza dall'altra parte e si può attraversare."
+ },
+ {
+  "term": "Gravità variabile (gravity puzzle)",
+  "definition": "Enigma che sfrutta la possibilità di cambiare direzione della gravità.",
+  "example": "Girando la sala di 90 gradi, il pavimento diventa parete e il percorso si apre."
+ },
+ {
+  "term": "Controllo in aria (air control)",
+  "definition": "Quanto il giocatore può modificare la traiettoria del personaggio durante un salto o una caduta.",
+  "example": "Con un buon air control il giocatore corregge il salto a metà volo e atterra sul bordo stretto."
+ },
+ {
+  "term": "Caduta rapida (fast fall)",
+  "definition": "Meccanica che permette di aumentare la velocità di discesa premendo un comando durante un salto.",
+  "example": "Il giocatore preme giù in aria per atterrare subito sulla pedana sotto di sé."
+ },
+ {
+  "term": "Attraversamento dal basso (drop-through)",
+  "definition": "Possibilità di scendere attraverso una piattaforma sottile premendo giù, invece di saltarne a lato.",
+  "example": "Con drop-through il personaggio scende dal ripiano senza girare intorno alla scala."
+ },
+ {
+  "term": "Altezza di mantle",
+  "definition": "Dislivello massimo che il personaggio può scalare issandosi con un'animazione di aggancio.",
+  "example": "Il muretto di 1,2 metri rientra nell'altezza di mantle e si scavalca senza saltare."
+ },
+ {
+  "term": "Altezza da accovacciato",
+  "definition": "Altezza minima che il personaggio può raggiungere abbassandosi, che definisce passaggi bassi e condotti.",
+  "example": "Il condotto alto un metro è percorribile solo accovacciati."
+ },
+ {
+  "term": "Rampa di collisione sulle scale",
+  "definition": "Superficie inclinata invisibile che sostituisce i gradini nella collisione per far scorrere il movimento.",
+  "example": "La scala visibile ha gradini, ma la collisione è una rampa liscia che non fa inciampare."
+ },
+ {
+  "term": "Il pavimento è lava",
+  "definition": "Trope di livelli in cui il suolo è letale e occorre spostarsi solo su elementi sicuri sopraelevati.",
+  "example": "La sala dei mobili sospesi impone di passare da tavolo a divano senza toccare terra."
+ },
+ {
+  "term": "Linea di scorrimento (flow line)",
+  "definition": "Percorso continuo ideale per un movimento fluido, senza interruzioni, in livelli di parkour.",
+  "example": "La linea di scorrimento sul tetto combina salto, scivolata e corsa sul muro."
+ },
+ {
+  "term": "Catena di corsa sul muro",
+  "definition": "Sequenza di pareti collegate che permette di correre da una all'altra mantenendo la velocità.",
+  "example": "Una catena di tre pareti permette di attraversare il vicolo senza toccare terra."
+ },
+ {
+  "term": "Porta di spawn a senso unico",
+  "definition": "Barriera che permette ai giocatori della propria squadra di uscire dallo spawn ma impedisce l'ingresso agli avversari.",
+  "example": "La porta verde si apre dall'interno, ma i nemici non possono attraversarla."
+ },
+ {
+  "term": "Fase di preparazione (setup time)",
+  "definition": "Tempo iniziale in cui i difensori si dispongono e gli attaccanti non possono uscire dalla zona di partenza.",
+  "example": "Durante il setup di 45 secondi i difensori costruiscono torrette."
+ },
+ {
+  "term": "Sala della bandiera",
+  "definition": "Stanza in cui si trova l'obiettivo di cattura, progettata con vie d'accesso multiple.",
+  "example": "La sala della bandiera ha tre ingressi e una finestra sul tetto."
+ },
+ {
+  "term": "Posizione per torretta",
+  "definition": "Punto in cui un giocatore può piazzare una torretta difensiva con buona visuale e protezione.",
+  "example": "Sul balcone c'è una posizione per torretta che domina il corridoio."
+ },
+ {
+  "term": "Posizionamento dei kit medici",
+  "definition": "Scelta dei luoghi in cui collocare la salute per influenzare la strategia.",
+  "example": "I kit medici sono nelle stanze interne, dove si è meno esposti."
+ },
+ {
+  "term": "Corridoio a visuale nascosta",
+  "definition": "Corridoio con curve che impedisce di vedere il fondo, riducendo i duelli a distanza.",
+  "example": "Il corridoio a S rende impossibile mirare a più di dieci metri."
+ },
+ {
+  "term": "Parete di rimbalzo (bounce wall)",
+  "definition": "Superficie che respinge un personaggio o un proiettile, usata in arene e in sezioni dinamiche.",
+  "example": "Le pareti elastiche dell'arena rimandano le sfere verso il centro."
+ },
+ {
+  "term": "Distribuzione dei nemici a strati",
+  "definition": "Disposizione dei nemici su più piani o fasce di distanza per variare la pressione.",
+  "example": "Gli arcieri sono in alto, i guerrieri a terra e i maghi sul fondo."
+ }
+]

@@ -1,0 +1,3957 @@
+[
+  {
+    "term": "Squash e stretch",
+    "definition": "Principio che schiaccia e allunga una forma durante il movimento per comunicare peso, elasticità e velocità.",
+    "example": "La palla si allunga in caduta e si schiaccia all'impatto con il suolo."
+  },
+  {
+    "term": "Posa su posa",
+    "definition": "Metodo che definisce prima le pose chiave principali e poi riempie i passaggi intermedi.",
+    "example": "Per la scena di combattimento si imposta posa su posa: attacco, impatto e recupero."
+  },
+  {
+    "term": "Straight ahead",
+    "definition": "Metodo che anima in sequenza, un fotogramma dopo l'altro, partendo dall'inizio dell'azione.",
+    "example": "Il fuoco è animato straight ahead per ottenere fluttuazioni imprevedibili."
+  },
+  {
+    "term": "Archi di movimento",
+    "definition": "Traiettorie curve che seguono gli arti e gli oggetti, rendendo naturale il movimento.",
+    "example": "La mano della ragazza segue un arco morbido quando saluta."
+  },
+  {
+    "term": "Esagerazione",
+    "definition": "Accentuazione di posa o timing per rendere più leggibile e più vivace un'azione.",
+    "example": "L'esagerazione della sorpresa porta gli occhi del personaggio fuori dalle orbite."
+  },
+  {
+    "term": "Staging",
+    "definition": "Principio che organizza posa, camera e composizione affinché l'azione sia chiara al primo sguardo.",
+    "example": "Con uno staging chiaro, la silhouette del personaggio spiega l'intenzione."
+  },
+  {
+    "term": "Appeal",
+    "definition": "Qualità che rende un personaggio o un movimento piacevole e interessante da guardare.",
+    "example": "L'appeal del protagonista deriva dalla posa asimmetrica e dall'espressione."
+  },
+  {
+    "term": "Animazione a uno",
+    "definition": "Animazione con una posa nuova a ogni fotogramma, per movimenti molto fluidi.",
+    "example": "Il fendente è animato a uno per renderlo rapido e preciso."
+  },
+  {
+    "term": "Animazione a due",
+    "definition": "Animazione che cambia posa ogni due fotogrammi, tipica del disegno animato tradizionale.",
+    "example": "La camminata è a due, con 12 pose al secondo."
+  },
+  {
+    "term": "Animazione a tre",
+    "definition": "Animazione con una posa ogni tre fotogrammi, adatta a movimenti lenti o stilizzati.",
+    "example": "Il parlato è animato a tre per dare un tono più grafico."
+  },
+  {
+    "term": "Hold",
+    "definition": "Mantenimento di una posa per un certo numero di fotogrammi, per dare enfasi o far leggere l'azione.",
+    "example": "Il personaggio rimane in hold per sei fotogrammi dopo il colpo."
+  },
+  {
+    "term": "Moving hold",
+    "definition": "Piccolo movimento durante una posa tenuta, per evitare che il personaggio sembri congelato.",
+    "example": "Nel moving hold il respiro solleva appena le spalle."
+  },
+  {
+    "term": "Breakdown",
+    "definition": "Posa intermedia che definisce la traiettoria tra due pose chiave, stabilendo arco e carattere del movimento.",
+    "example": "Il breakdown del salto stabilisce l'arco della testa a metà percorso."
+  },
+  {
+    "term": "Extreme",
+    "definition": "Posa che rappresenta il punto massimo di un'azione, come il vertice di un salto.",
+    "example": "L'extreme del lancio mostra il braccio completamente esteso."
+  },
+  {
+    "term": "Contact pose",
+    "definition": "Posa del passo in cui il piede tocca il terreno, punto di partenza del ciclo di camminata.",
+    "example": "La contact pose mostra il tallone avanti e le braccia opposte."
+  },
+  {
+    "term": "Recoil pose",
+    "definition": "Posa dopo il contatto in cui il corpo scende e assorbe il peso nel ciclo di camminata.",
+    "example": "Nella recoil pose il bacino è nel punto più basso."
+  },
+  {
+    "term": "Passing pose",
+    "definition": "Posa in cui la gamba posteriore passa accanto a quella di appoggio, a metà del passo.",
+    "example": "Nella passing pose il piede libero sfiora il ginocchio opposto."
+  },
+  {
+    "term": "High point",
+    "definition": "Posa in cui il corpo raggiunge la quota massima in un ciclo di camminata o corsa.",
+    "example": "L'high point della camminata solleva il bacino di due centimetri."
+  },
+  {
+    "term": "Ciclo di camminata",
+    "definition": "Sequenza di pose che si ripete per rappresentare un personaggio che cammina.",
+    "example": "Il ciclo di camminata dura 24 fotogrammi per due passi."
+  },
+  {
+    "term": "Ciclo di corsa",
+    "definition": "Sequenza ripetibile di pose di corsa, con fase aerea in cui nessun piede tocca il suolo.",
+    "example": "Il ciclo di corsa dura 16 fotogrammi e include una fase aerea."
+  },
+  {
+    "term": "Falcata",
+    "definition": "Distanza tra due appoggi consecutivi dello stesso piede, che incide sulla velocità del personaggio.",
+    "example": "La falcata di 1,6 metri richiede un ciclo di 20 fotogrammi."
+  },
+  {
+    "term": "Cadenza",
+    "definition": "Numero di passi in un intervallo di tempo, per esempio al secondo.",
+    "example": "Una cadenza di 2 passi al secondo dà un'andatura rilassata."
+  },
+  {
+    "term": "Peso del personaggio",
+    "definition": "Sensazione di massa e gravità trasmessa attraverso timing, spacing e posture.",
+    "example": "Il peso dell'orco si legge nei piedi che affondano a ogni passo."
+  },
+  {
+    "term": "Acting",
+    "definition": "Interpretazione del personaggio attraverso pose, tempi ed espressioni.",
+    "example": "L'acting della scena dà rilievo a uno sguardo di esitazione."
+  },
+  {
+    "term": "Linea d'azione",
+    "definition": "Curva ideale che attraversa il corpo e dà dinamismo alla posa.",
+    "example": "La linea d'azione a C accentua la spinta del pugno."
+  },
+  {
+    "term": "Silhouette di posa",
+    "definition": "Contorno complessivo della posa che deve comunicare l'azione senza dettagli interni.",
+    "example": "La silhouette di posa del saluto è chiara anche in nero pieno."
+  },
+  {
+    "term": "Thumbnail di animazione",
+    "definition": "Piccoli schizzi che pianificano pose e tempi prima di animare.",
+    "example": "I thumbnail mostrano quattro pose per il salto."
+  },
+  {
+    "term": "Reference video",
+    "definition": "Filmato di riferimento, anche girato dall'animatore, per studiare tempi e movimenti.",
+    "example": "Il video di riferimento della corsa guida i tempi del ciclo."
+  },
+  {
+    "term": "Rotoscopia",
+    "definition": "Tecnica che traccia le pose a partire da riprese reali per ottenere movimenti realistici.",
+    "example": "La rotoscopia del ballerino produce un movimento fluido ma poco esagerato."
+  },
+  {
+    "term": "Animatic",
+    "definition": "Sequenza di storyboard con tempi e suono, usata per verificare ritmo e inquadrature.",
+    "example": "L'animatic mostra che la scena dura due secondi di troppo."
+  },
+  {
+    "term": "Storyboard 3D",
+    "definition": "Previsualizzazione dell'azione con modelli semplici e camere nello spazio 3D.",
+    "example": "Lo storyboard 3D definisce le inquadrature dell'inseguimento."
+  },
+  {
+    "term": "Blocking animazione",
+    "definition": "Fase iniziale in cui si impostano le pose principali con interpolazione a gradino.",
+    "example": "Nel blocking l'azione è già leggibile con 12 pose chiave."
+  },
+  {
+    "term": "Blocking plus",
+    "definition": "Fase intermedia in cui si aggiungono breakdown e si perfeziona il timing prima della spline.",
+    "example": "Il blocking plus introduce l'anticipazione e il rimbalzo."
+  },
+  {
+    "term": "Polish",
+    "definition": "Fase finale di rifinitura in cui si perfezionano curve, spacing, overlap e dettagli.",
+    "example": "Nel polish si ritoccano le curve del tallone."
+  },
+  {
+    "term": "Spline pass",
+    "definition": "Passaggio in cui l'animazione blocking viene convertita in interpolazione curva e rifinita.",
+    "example": "Dopo lo spline pass le pose scivolano senza scatti."
+  },
+  {
+    "term": "Arc tracking",
+    "definition": "Verifica degli archi di movimento mediante tracce visuali sul percorso di una parte del corpo.",
+    "example": "L'arc tracking della mano mostra un salto nel fotogramma 32."
+  },
+  {
+    "term": "Normalizza curva",
+    "definition": "Visualizzazione del graph editor che scala le curve su un intervallo comune per confrontarle.",
+    "example": "Normalizzare la curva rende leggibile la piccola rotazione del dito."
+  },
+  {
+    "term": "Maniglia automatica",
+    "definition": "Handle con orientamento calcolato dal software per ottenere curve morbide senza intervento manuale.",
+    "example": "Con handle automatici la curva tra le pose rimane morbida."
+  },
+  {
+    "term": "Maniglia automatica con clamp",
+    "definition": "Handle automatico limitato per evitare overshoot sui picchi della curva.",
+    "example": "L'auto clamped impedisce che la mano oltrepassi la posa estrema."
+  },
+  {
+    "term": "Maniglia vettoriale",
+    "definition": "Handle che punta direttamente al keyframe adiacente, producendo transizioni lineari.",
+    "example": "L'handle vettoriale rende lineare il passaggio tra le pose."
+  },
+  {
+    "term": "Maniglia allineata",
+    "definition": "Handle con tangenti collegate, che mantiene la continuità della curva.",
+    "example": "Con handle allineati la curva non presenta angoli nel mezzo."
+  },
+  {
+    "term": "Maniglia libera",
+    "definition": "Handle con tangenti indipendenti, che permette cambi bruschi di direzione.",
+    "example": "La palla ha handle liberi per rimbalzare con angolo netto."
+  },
+  {
+    "term": "Estrapolazione costante",
+    "definition": "Comportamento di una curva che mantiene il valore dell'ultimo keyframe all'infinito.",
+    "example": "Con estrapolazione costante la porta resta aperta dopo l'ultima chiave."
+  },
+  {
+    "term": "Estrapolazione lineare",
+    "definition": "Comportamento che continua la curva lungo la pendenza dell'ultimo segmento.",
+    "example": "L'estrapolazione lineare fa proseguire la rotazione dell'elica."
+  },
+  {
+    "term": "Modificatore Cycles",
+    "definition": "Modificatore che ripete una porzione di curva in modo ciclico, anche con offset.",
+    "example": "Il modificatore Cycles ripete la camminata senza duplicare chiavi."
+  },
+  {
+    "term": "Modificatore Noise",
+    "definition": "Modificatore di curva che aggiunge variazioni casuali a un canale animato.",
+    "example": "Il Noise aggiunge un leggero tremore alle mani."
+  },
+  {
+    "term": "Modificatore Generator",
+    "definition": "Modificatore che genera una curva polinomiale o una funzione matematica sopra un canale.",
+    "example": "Il Generator crea un'oscillazione costante di 3° per la pendola."
+  },
+  {
+    "term": "Modificatore Envelope",
+    "definition": "Modificatore di curva che rimappa i valori tra due limiti definiti dall'animatore.",
+    "example": "L'Envelope riduce l'ampiezza dell'oscillazione al 60 per cento."
+  },
+  {
+    "term": "Filtro Eulero",
+    "definition": "Funzione che corregge i salti di angolo di 360° che compaiono nelle curve di rotazione.",
+    "example": "Il filtro Eulero elimina lo scatto nella rotazione del polso."
+  },
+  {
+    "term": "Semplifica curve",
+    "definition": "Funzione che riduce il numero di keyframe mantenendo la forma generale della curva.",
+    "example": "Semplifica curve riduce le chiavi della scansione da 500 a 80."
+  },
+  {
+    "term": "Pulisci canali",
+    "definition": "Funzione che elimina i canali che non cambiano e le chiavi ridondanti.",
+    "example": "Pulisci canali toglie 40 curve costanti dal rig."
+  },
+  {
+    "term": "Campiona chiavi",
+    "definition": "Conversione di una curva in chiavi a intervalli regolari.",
+    "example": "Si campiona la curva ogni due fotogrammi per l'esportazione."
+  },
+  {
+    "term": "Specchia chiavi",
+    "definition": "Operazione che riflette le chiavi rispetto a un asse, utile per animare simmetrie.",
+    "example": "Specchia chiavi inverte l'oscillazione del braccio sinistro."
+  },
+  {
+    "term": "Incolla invertito",
+    "definition": "Comando che incolla pose o chiavi scambiando destra e sinistra.",
+    "example": "Incolla invertito copia il passo del piede destro sul sinistro."
+  },
+  {
+    "term": "Scala temporale chiavi",
+    "definition": "Funzione che allunga o accorcia l'intervallo tra le chiavi selezionate.",
+    "example": "Scala temporale al 120 per cento rallenta la camminata."
+  },
+  {
+    "term": "Sposta chiavi",
+    "definition": "Trasferimento di una selezione di chiavi lungo la timeline mantenendo la forma.",
+    "example": "Sposto le chiavi del braccio di tre fotogrammi in avanti per creare il ritardo."
+  },
+  {
+    "term": "Joint",
+    "definition": "Nodo di scheletro in Maya e in altri software che rappresenta un'articolazione e porta rotazione e posizione.",
+    "example": "Il joint del gomito è figlio del joint della spalla."
+  },
+  {
+    "term": "Orientamento del joint",
+    "definition": "Assegnazione degli assi locali di un joint, per esempio con X lungo l'osso e Y verso l'alto.",
+    "example": "Dopo l'orientamento dei joint, la rotazione su X torce l'avambraccio lungo il suo asse."
+  },
+  {
+    "term": "Ordine di rotazione",
+    "definition": "Sequenza con cui vengono applicate le rotazioni sugli assi, che determina l'aspetto finale e il rischio di gimbal lock.",
+    "example": "Per la caviglia si usa l'ordine ZXY e si evita il gimbal lock sulla flessione."
+  },
+  {
+    "term": "Assi di rotazione locali",
+    "definition": "Assi propri di un osso o di un joint, che definiscono come ruota rispetto al proprio corpo.",
+    "example": "Gli assi locali del polso sono allineati con la direzione delle dita."
+  },
+  {
+    "term": "Gruppo di offset",
+    "definition": "Nodo che sta sopra un controllo e ne azzera i valori mantenendo la posizione nella scena.",
+    "example": "Il gruppo di offset permette di avere il controllo a zero nella posa di riposo."
+  },
+  {
+    "term": "Zero out",
+    "definition": "Procedura che riporta a zero traslazione e rotazione di un controllo senza spostarlo visivamente.",
+    "example": "Con lo zero out il controllo dell'anca riparte da valori nulli."
+  },
+  {
+    "term": "Curva di controllo",
+    "definition": "Forma NURBS che serve da maniglia per l'animatore e non compare nel render.",
+    "example": "La curva di controllo della mano ha forma di cerchio con frecce."
+  },
+  {
+    "term": "Locator",
+    "definition": "Oggetto vuoto senza geometria che segna una posizione nello spazio, usato per vincoli e riferimenti.",
+    "example": "Un locator indica il punto verso cui guarda il personaggio."
+  },
+  {
+    "term": "Gruppo nullo",
+    "definition": "Nodo senza forma che organizza gerarchie o serve da offset nel rig.",
+    "example": "I controlli sono sotto un gruppo nullo per ogni gamba."
+  },
+  {
+    "term": "Gerarchia del rig",
+    "definition": "Struttura che organizza ossa, controlli e gruppi con una radice e rami per ogni parte.",
+    "example": "La gerarchia del rig ha il root, il bacino, la colonna e quattro arti."
+  },
+  {
+    "term": "Convenzione di nomi del rig",
+    "definition": "Regola per nominare ossa e controlli con lato, parte e tipo, utile per automazione e retargeting.",
+    "example": "L'osso L_arm_upper_jnt segue la convenzione lato_parte_tipo."
+  },
+  {
+    "term": "Prefisso sinistro e destro",
+    "definition": "Sigla che distingue le parti simmetriche, come L_ e R_ o _l e _r.",
+    "example": "Il prefisso L_ indica tutte le ossa del lato sinistro."
+  },
+  {
+    "term": "Osso di twist",
+    "definition": "Osso aggiuntivo che distribuisce la torsione lungo un arto per evitare l'effetto caramella.",
+    "example": "L'osso di twist dell'avambraccio ruota di metà dell'angolo del polso."
+  },
+  {
+    "term": "Effetto caramella",
+    "definition": "Collasso della mesh quando un arto ruota di molti gradi, creando una strozzatura a forma di caramella.",
+    "example": "Il polso ruotato di 180° mostra un effetto caramella senza ossa di twist."
+  },
+  {
+    "term": "Osso helper",
+    "definition": "Osso ausiliario che aiuta la deformazione ma non è controllato direttamente dall'animatore.",
+    "example": "Un osso helper sul gomito mantiene il volume nella flessione."
+  },
+  {
+    "term": "Osso correttivo",
+    "definition": "Osso che entra in azione a una certa posa per correggere la deformazione.",
+    "example": "L'osso correttivo della spalla si attiva quando il braccio è alzato oltre 90°."
+  },
+  {
+    "term": "Joint di volume",
+    "definition": "Osso che si muove con l'articolazione per gonfiare o ridurre una zona e conservare il volume.",
+    "example": "Il joint di volume gonfia il bicipite quando il braccio si piega."
+  },
+  {
+    "term": "Ribbon rig",
+    "definition": "Rig basato su una superficie NURBS che guida più ossa e permette torsioni e flessioni morbide.",
+    "example": "Il ribbon rig del braccio assicura una curvatura continua."
+  },
+  {
+    "term": "Cambio di spazio",
+    "definition": "Possibilità di cambiare il sistema di riferimento di un controllo, per esempio da mondo a testa, senza spostarlo.",
+    "example": "Con il cambio di spazio la spada passa dalla mano al fodero."
+  },
+  {
+    "term": "Vincolo di orientamento",
+    "definition": "Vincolo che copia la rotazione di un oggetto su un altro, con peso e offset opzionali.",
+    "example": "Il vincolo di orientamento fa guardare la testa nella direzione del bersaglio."
+  },
+  {
+    "term": "Vincolo di posizione",
+    "definition": "Vincolo che copia la posizione di un oggetto su un altro, con peso e offset.",
+    "example": "Il vincolo di posizione fissa la spada al palmo."
+  },
+  {
+    "term": "Vincolo di genitore",
+    "definition": "Vincolo che comporta traslazione e rotazione come se l'oggetto fosse figlio di un altro, ma si può spegnere.",
+    "example": "Con il vincolo di genitore la tazza passa dal tavolo alla mano."
+  },
+  {
+    "term": "Vincolo di puntamento",
+    "definition": "Vincolo che orienta un oggetto per farlo guardare verso un bersaglio.",
+    "example": "Il vincolo di puntamento dirige lo sguardo verso il locator."
+  },
+  {
+    "term": "Vincolo di scala",
+    "definition": "Vincolo che copia la scala di un oggetto sull'altro.",
+    "example": "Il vincolo di scala sincronizza le dimensioni del cappello e del volto."
+  },
+  {
+    "term": "Vincolo a matrice",
+    "definition": "Collegamento basato su matrici, più leggero e preciso dei vincoli tradizionali.",
+    "example": "I vincoli a matrice riducono il carico del rig di cento controlli."
+  },
+  {
+    "term": "Polo vettore",
+    "definition": "Controllo che guida la direzione di piegamento di un IK, come il ginocchio o il gomito.",
+    "example": "Il pole vector davanti al ginocchio ne definisce la direzione."
+  },
+  {
+    "term": "IK elastico",
+    "definition": "Catena IK con osso che si allunga quando il bersaglio è oltre la lunghezza naturale.",
+    "example": "Con IK elastico il braccio si allunga in stile cartone animato."
+  },
+  {
+    "term": "Soft IK",
+    "definition": "Tecnica che attenua l'arrivo dell'estensione completa di una catena IK, evitando lo schiocco del ginocchio.",
+    "example": "Il soft IK impedisce il pop del ginocchio al raggiungimento della piena estensione."
+  },
+  {
+    "term": "Piede inverso",
+    "definition": "Struttura di controllo del piede che gestisce talloni, punta e avampiede con ossa invertite.",
+    "example": "Il piede inverso consente il roll del tallone alla punta."
+  },
+  {
+    "term": "Foot roll",
+    "definition": "Controllo che ruota il piede su tallone, pianta e punta in sequenza.",
+    "example": "Il foot roll sul secondo passo solleva il tallone e poi la punta."
+  },
+  {
+    "term": "Pivot del piede",
+    "definition": "Punto attorno cui ruota il piede nelle varie fasi del passo.",
+    "example": "Il pivot sulla punta fa ruotare il piede durante il distacco."
+  },
+  {
+    "term": "Auto-clavicola",
+    "definition": "Sistema che muove automaticamente la clavicola quando il braccio si alza.",
+    "example": "L'auto-clavicola solleva la spalla quando il braccio supera i 60°."
+  },
+  {
+    "term": "Spina IK",
+    "definition": "Catena IK con spline che controlla la colonna con pochi controlli.",
+    "example": "La spina IK piega il busto con tre controlli."
+  },
+  {
+    "term": "Spina FK",
+    "definition": "Controllo della colonna con rotazione di ogni vertebra, ideale per movimenti lenti e ad arco.",
+    "example": "La spina FK crea una curva elegante nel busto durante lo stiramento."
+  },
+  {
+    "term": "Controllo di sguardo",
+    "definition": "Controllo che guida entrambi gli occhi verso un punto nello spazio.",
+    "example": "Il controllo di sguardo posto davanti alla faccia orienta entrambi gli occhi."
+  },
+  {
+    "term": "Aim constraint",
+    "definition": "Vincolo che orienta un oggetto verso un altro con un asse di puntamento e uno di orientamento.",
+    "example": "L'aim constraint dirige lo sguardo e mantiene la testa dritta."
+  },
+  {
+    "term": "Controllo mandibola",
+    "definition": "Controllo che apre e muove la mandibola per il parlato e le espressioni.",
+    "example": "Il controllo mandibola ruota l'osso della bocca di 20°."
+  },
+  {
+    "term": "Rig della lingua",
+    "definition": "Catena di ossa o ribbon che controlla la forma e il movimento della lingua.",
+    "example": "Il rig della lingua serve ai visemi di L e T."
+  },
+  {
+    "term": "Controlli di sopracciglia",
+    "definition": "Controlli che sollevano e abbassano le sopracciglia per espressioni di sorpresa o rabbia.",
+    "example": "I controlli sopracciglia si attivano con shape key e ossa."
+  },
+  {
+    "term": "Facial rig",
+    "definition": "Insieme di controlli e deformatori che consente di animare le espressioni del volto.",
+    "example": "Il facial rig ha 60 controlli per occhi, bocca e guance."
+  },
+  {
+    "term": "Rig facciale a ossa",
+    "definition": "Facial rig basato su ossa che muovono la pelle, usato spesso nei giochi.",
+    "example": "Il rig facciale a ossa ha 40 joint per il personaggio principale."
+  },
+  {
+    "term": "Rig facciale a blend shape",
+    "definition": "Facial rig basato su forme chiave che si miscelano, comune in animazione cinematografica.",
+    "example": "Il rig facciale a blend shape combina 120 espressioni."
+  },
+  {
+    "term": "Rig facciale ibrido",
+    "definition": "Rig che unisce ossa e blend shape per sfruttare i vantaggi di entrambi.",
+    "example": "Il rig ibrido usa ossa per la mandibola e blend shape per i dettagli."
+  },
+  {
+    "term": "Set driven key",
+    "definition": "Meccanismo di Maya che collega il valore di un attributo a un altro tramite una curva.",
+    "example": "Con un set driven key, chiudere il pugno piega tutte le falangi."
+  },
+  {
+    "term": "Attributo personalizzato",
+    "definition": "Parametro aggiunto a un controllo per esporre funzioni come il pugno o il blend IK-FK.",
+    "example": "L'attributo personalizzato Fist chiude la mano da 0 a 10."
+  },
+  {
+    "term": "Nodo Condition",
+    "definition": "Nodo di Maya che sceglie tra due valori in base a una condizione logica.",
+    "example": "Il nodo Condition attiva la correzione solo dopo i 45°."
+  },
+  {
+    "term": "Nodo MultiplyDivide",
+    "definition": "Nodo di Maya che moltiplica, divide o eleva a potenza valori.",
+    "example": "MultiplyDivide dimezza la rotazione trasmessa all'osso di twist."
+  },
+  {
+    "term": "Nodo PlusMinusAverage",
+    "definition": "Nodo di Maya che somma, sottrae o media valori.",
+    "example": "PlusMinusAverage somma le rotazioni di due controlli."
+  },
+  {
+    "term": "Nodo Remap Value",
+    "definition": "Nodo di Maya che rimappa un intervallo di valori su un altro, con curva opzionale.",
+    "example": "Remap Value trasforma l'angolo del polso in uno spostamento da 0 a 2 cm."
+  },
+  {
+    "term": "Nodo Clamp",
+    "definition": "Nodo che limita un valore tra un minimo e un massimo.",
+    "example": "Il nodo Clamp impedisce all'attributo di scendere sotto zero."
+  },
+  {
+    "term": "Espressione",
+    "definition": "Piccolo script che calcola il valore di un attributo in funzione di altri.",
+    "example": "L'espressione fa oscillare la coda con una sinusoide."
+  },
+  {
+    "term": "Rigify",
+    "definition": "Add-on di Blender che genera un rig completo a partire da un metarig modificabile.",
+    "example": "Con Rigify un metarig umanoide produce un rig con IK, FK e controlli facciali."
+  },
+  {
+    "term": "Metarig",
+    "definition": "Armatura semplificata da cui un generatore crea il rig finale con controlli e vincoli.",
+    "example": "Il metarig viene adattato al personaggio e poi generato."
+  },
+  {
+    "term": "Auto-Rig Pro",
+    "definition": "Add-on per Blender che crea rig, skinning e retargeting con struttura standard.",
+    "example": "Auto-Rig Pro costruisce il rig di un quadrupede e lo esporta per il motore."
+  },
+  {
+    "term": "Mixamo",
+    "definition": "Servizio online che crea rig e fornisce animazioni preconfigurate per personaggi umanoidi.",
+    "example": "La mesh viene caricata in Mixamo per ottenere skinning e una camminata."
+  },
+  {
+    "term": "HumanIK",
+    "definition": "Sistema di Maya per controllare personaggi umanoidi con definizione di scheletro e retargeting.",
+    "example": "HumanIK trasferisce l'animazione da un attore a un altro."
+  },
+  {
+    "term": "Control Rig",
+    "definition": "Sistema di Unreal Engine per creare rig procedurali e controlli all'interno del motore.",
+    "example": "Con il Control Rig si anima la mano direttamente in Sequencer."
+  },
+  {
+    "term": "IK Rig",
+    "definition": "Sistema di Unreal per definire catene IK e obiettivi, usato nel retargeting e nell'animazione.",
+    "example": "L'IK Rig mantiene i piedi a terra dopo il retargeting."
+  },
+  {
+    "term": "Animation Rigging",
+    "definition": "Pacchetto di Unity che permette di aggiungere vincoli e IK a runtime sui personaggi.",
+    "example": "Con Animation Rigging la testa segue il giocatore mentre cammina."
+  },
+  {
+    "term": "Avatar umanoide",
+    "definition": "Mappatura di Unity che associa le ossa del personaggio a uno scheletro umano standard.",
+    "example": "La configurazione dell'avatar associa 55 ossa allo scheletro umanoide."
+  },
+  {
+    "term": "Scheletro standard umanoide",
+    "definition": "Schema comune di ossa, con nomi e gerarchia fissati, che permette il riuso di animazioni.",
+    "example": "Lo scheletro standard facilita il passaggio di clip da un personaggio all'altro."
+  },
+  {
+    "term": "Rig modulare",
+    "definition": "Rig composto da moduli intercambiabili, come braccio, gamba o colonna, assemblabili in modo rapido.",
+    "example": "Il rig modulare aggiunge una coda con un modulo preesistente."
+  },
+  {
+    "term": "Rig procedurale",
+    "definition": "Rig che genera ossa e controlli da uno script o un grafo, con parametri modificabili.",
+    "example": "Il rig procedurale genera una colonna con 12 vertebre."
+  },
+  {
+    "term": "Rig quadrupede",
+    "definition": "Rig progettato per animali a quattro zampe, con struttura di gambe e colonna adatte.",
+    "example": "Nel rig quadrupede, la zampa posteriore ha un garretto con IK."
+  },
+  {
+    "term": "Bind skin",
+    "definition": "Operazione che associa una mesh a uno scheletro, calcolando i pesi iniziali delle influenze.",
+    "example": "Dopo il bind skin il busto segue la colonna ma il gomito si deforma male."
+  },
+  {
+    "term": "Rigid bind",
+    "definition": "Associazione in cui ogni vertice è legato a un solo osso, producendo piegature nette.",
+    "example": "Il rigid bind è usato per l'armatura che non deve deformarsi."
+  },
+  {
+    "term": "Smooth bind",
+    "definition": "Associazione in cui ogni vertice può ricevere influenze di più ossa con pesi sfumati.",
+    "example": "Con smooth bind il gomito si piega in modo morbido."
+  },
+  {
+    "term": "Massimo numero di influenze",
+    "definition": "Limite di ossa che possono agire su un singolo vertice, imposto da hardware e motore.",
+    "example": "Il motore mobile accetta al massimo quattro influenze per vertice."
+  },
+  {
+    "term": "Prunatura dei pesi",
+    "definition": "Eliminazione delle influenze troppo piccole per ridurre il costo e rispettare i limiti.",
+    "example": "La prunatura rimuove le influenze sotto 0,01."
+  },
+  {
+    "term": "Strumento di pittura pesi",
+    "definition": "Pennello che assegna o sottrae pesi ai vertici direttamente sulla mesh.",
+    "example": "Con lo strumento di pittura pesi si ripulisce l'ascella."
+  },
+  {
+    "term": "Modalità di pennello Aggiungi",
+    "definition": "Modalità di pittura che incrementa il peso dell'osso selezionato.",
+    "example": "Aggiungi sul tricipite fa seguire l'osso al muscolo."
+  },
+  {
+    "term": "Modalità di pennello Sottrai",
+    "definition": "Modalità che riduce il peso dell'osso selezionato sui vertici dipinti.",
+    "example": "Sottrai al petto toglie l'influenza del braccio."
+  },
+  {
+    "term": "Modalità di pennello Sfuma",
+    "definition": "Modalità che media i pesi dei vertici vicini per ottenere transizioni morbide.",
+    "example": "Sfuma attenua il bordo del peso tra spalla e torace."
+  },
+  {
+    "term": "Blocco dei pesi",
+    "definition": "Funzione che impedisce a un osso di cambiare peso mentre si ritoccano le altre influenze.",
+    "example": "Con il blocco sull'osso della clavicola si ritoccano solo le costole."
+  },
+  {
+    "term": "Normalizza pesi",
+    "definition": "Funzione che riporta la somma delle influenze di ogni vertice a 1.",
+    "example": "Dopo la pittura si normalizzano i pesi per evitare deformazioni strane."
+  },
+  {
+    "term": "Trasferisci pesi",
+    "definition": "Copia dei pesi tra mesh diverse, per esempio da un corpo a un vestito.",
+    "example": "Trasferisci pesi dalla camicia alla giacca crea un punto di partenza."
+  },
+  {
+    "term": "Pesi da heat map",
+    "definition": "Metodo automatico che calcola i pesi simulando la diffusione del calore dall'osso alla mesh.",
+    "example": "I pesi da heat map producono una base valida per un umanoide."
+  },
+  {
+    "term": "Pesi da volume",
+    "definition": "Metodo che assegna i pesi in base alla vicinanza voxel delle ossa alla mesh.",
+    "example": "I pesi da volume gestiscono bene un personaggio con vestiti sovrapposti."
+  },
+  {
+    "term": "Test di deformazione",
+    "definition": "Animazione di prova con pose estreme per verificare il comportamento della mesh.",
+    "example": "Il test di deformazione include inginocchiamento e torsione del busto."
+  },
+  {
+    "term": "Corrective shape key",
+    "definition": "Forma chiave attivata da una posa per correggere artefatti di deformazione.",
+    "example": "La shape key correttiva solleva il gomito quando l'angolo supera 100°."
+  },
+  {
+    "term": "Pose space deformation",
+    "definition": "Tecnica che interpola correzioni di forma in base alla posa degli arti.",
+    "example": "La deformazione nello spazio posa gonfia il muscolo della coscia al ginocchio piegato."
+  },
+  {
+    "term": "RBF",
+    "definition": "Funzione radiale usata per interpolare correzioni di forma o ossa in base alla posa.",
+    "example": "Il solver RBF attiva correzioni su spalla e anca."
+  },
+  {
+    "term": "Driver di shape key",
+    "definition": "Collegamento che fa variare una shape key in base alla rotazione di un osso.",
+    "example": "Il driver fa salire il valore da 0 a 1 tra 0° e 90°."
+  },
+  {
+    "term": "Joint di conservazione del volume",
+    "definition": "Osso che compensa la perdita di volume in una piega, spostandosi in base all'angolo.",
+    "example": "Il joint compensa la perdita di volume del gomito."
+  },
+  {
+    "term": "Deformatore Delta Mush",
+    "definition": "Deformatore di Maya che ammorbidisce la deformazione conservando i dettagli della mesh.",
+    "example": "Delta Mush rimuove le pieghe del collo senza lisciare gli occhi."
+  },
+  {
+    "term": "Deformatore Skin Wrap",
+    "definition": "Deformatore che fa seguire una mesh a un'altra con il proprio sistema di pesi.",
+    "example": "Con Skin Wrap l'abito segue il corpo senza essere skinnato."
+  },
+  {
+    "term": "Deformatore Wrap",
+    "definition": "Deformatore che lega una mesh a una superficie guida, facendola seguire in modo fluido.",
+    "example": "Il Wrap lega la mesh ad alta risoluzione a quella di animazione."
+  },
+  {
+    "term": "Deformatore Cluster",
+    "definition": "Deformatore di Maya che sposta un gruppo di vertici con un peso per ciascun punto.",
+    "example": "Un cluster solleva l'angolo della bocca nel sorriso."
+  },
+  {
+    "term": "Deformatore Jiggle",
+    "definition": "Deformatore che simula l'oscillazione di una parte morbida con inerzia e smorzamento.",
+    "example": "Il Jiggle fa tremolare il ventre dopo il salto."
+  },
+  {
+    "term": "Deformatore Sculpt",
+    "definition": "Deformatore di Maya che spinge i vertici fuori da una sfera, per simulare un muscolo.",
+    "example": "Lo Sculpt deforma il braccio quando il pugno si gonfia."
+  },
+  {
+    "term": "Deformatore Wire",
+    "definition": "Deformatore che modifica la mesh con una curva, vicino alla quale i vertici si spostano.",
+    "example": "Il Wire deformer solleva la sopracciglia seguendo una curva."
+  },
+  {
+    "term": "Deformatore Bend",
+    "definition": "Deformatore non lineare che piega un oggetto attorno a un asse.",
+    "example": "Il Bend piega il tronco dell'albero."
+  },
+  {
+    "term": "Deformatore Squash",
+    "definition": "Deformatore non lineare che schiaccia e allunga l'oggetto con conservazione del volume.",
+    "example": "Lo Squash controlla l'impatto della palla."
+  },
+  {
+    "term": "Deformatore Twist",
+    "definition": "Deformatore non lineare che torce la mesh attorno a un asse.",
+    "example": "Il Twist fa ruotare l'avambraccio senza ossa."
+  },
+  {
+    "term": "Deformatore Flare",
+    "definition": "Deformatore che allarga o restringe la geometria lungo un asse.",
+    "example": "Il Flare gonfia la parte inferiore del vestito."
+  },
+  {
+    "term": "Deformatore Sine",
+    "definition": "Deformatore che crea un'ondulazione sinusoidale sulla mesh.",
+    "example": "Il Sine anima l'ondeggiamento della coda."
+  },
+  {
+    "term": "Deformatore Wave",
+    "definition": "Deformatore che genera onde circolari che si propagano dalla sorgente.",
+    "example": "Il Wave crea cerchi concentrici sulla superficie dell'acqua."
+  },
+  {
+    "term": "Deformatore Blend Shape",
+    "definition": "Deformatore che interpola tra forme alternative con la stessa topologia.",
+    "example": "Il Blend Shape sposta la bocca da neutro a sorriso."
+  },
+  {
+    "term": "Targets blend shape",
+    "definition": "Forme di destinazione usate da un blend shape per costruire espressioni e correzioni.",
+    "example": "I target blend shape includono sorriso, broncio e sorpresa."
+  },
+  {
+    "term": "Inbetween shape",
+    "definition": "Forma intermedia aggiunta a un blend shape per controllare la traiettoria tra due estremi.",
+    "example": "La inbetween shape al 50 per cento evita che la bocca si schiacci."
+  },
+  {
+    "term": "Combination shape",
+    "definition": "Forma attivata quando due blend shape sono accese insieme, per correggere la somma.",
+    "example": "La combination shape corregge sorriso e socchiudere gli occhi."
+  },
+  {
+    "term": "FACS",
+    "definition": "Sistema che descrive i movimenti del volto con unità d'azione correlate ai muscoli.",
+    "example": "Il rig facciale ha 52 unità d'azione basate su FACS."
+  },
+  {
+    "term": "Unità d'azione",
+    "definition": "Singolo movimento facciale del sistema FACS, come alzare le sopracciglia interne.",
+    "example": "L'unità d'azione AU12 solleva gli angoli della bocca."
+  },
+  {
+    "term": "ARKit blend shapes",
+    "definition": "Insieme di 52 forme chiave standard per il tracciamento del volto sui dispositivi Apple.",
+    "example": "Il personaggio supporta le ARKit blend shapes per usare l'iPhone come cattura facciale."
+  },
+  {
+    "term": "Visemi",
+    "definition": "Posizioni della bocca che corrispondono ai suoni del parlato, usate nel lip sync.",
+    "example": "Il personaggio ha 12 visemi per il parlato in italiano."
+  },
+  {
+    "term": "Lip sync",
+    "definition": "Sincronizzazione del movimento della bocca con la voce registrata.",
+    "example": "Il lip sync dell'annuncio parte dal fonema M."
+  },
+  {
+    "term": "Fonema",
+    "definition": "Unità sonora del linguaggio, associata a una posizione della bocca nel lip sync.",
+    "example": "Il fonema O chiude le labbra in forma rotonda."
+  },
+  {
+    "term": "Controllo delle palpebre",
+    "definition": "Rig che muove le palpebre in modo coerente con la direzione dello sguardo.",
+    "example": "Il controllo delle palpebre segue il movimento verticale dell'occhio."
+  },
+  {
+    "term": "Sguardo vergente",
+    "definition": "Movimento dei due occhi che convergono quando guardano un oggetto vicino.",
+    "example": "Lo sguardo vergente avvicina le pupille sul bicchiere."
+  },
+  {
+    "term": "Saccade",
+    "definition": "Rapido movimento degli occhi tra due punti di fissazione, replicato per un realismo maggiore.",
+    "example": "Una saccade di tre fotogrammi sposta lo sguardo verso il tavolo."
+  },
+  {
+    "term": "Microespressioni",
+    "definition": "Contrazioni brevi e sottili del volto che rivelano emozioni involontarie.",
+    "example": "Una microespressione di disgusto dura quattro fotogrammi."
+  },
+  {
+    "term": "Respirazione",
+    "definition": "Movimento ciclico di torace e spalle che dà vita a un personaggio fermo.",
+    "example": "La respirazione solleva leggermente le spalle ogni 4 secondi."
+  },
+  {
+    "term": "Centro di massa",
+    "definition": "Punto in cui si concentra la massa del corpo, usato per controllare equilibrio e azione.",
+    "example": "Il centro di massa sopra il piede mantiene l'equilibrio nella posa."
+  },
+  {
+    "term": "Contrapposto",
+    "definition": "Posizione in cui il peso è sostenuto da una gamba e le spalle si inclinano in senso opposto al bacino.",
+    "example": "Il contrapposto rende naturale la posa della statua."
+  },
+  {
+    "term": "Linea di gravità",
+    "definition": "Verticale che passa per il centro di massa, usata per controllare l'equilibrio delle pose.",
+    "example": "La linea di gravità cade fuori dal piede e il personaggio sembra cadere."
+  },
+  {
+    "term": "Quaternione di rotazione",
+    "definition": "Rappresentazione con quattro componenti di un orientamento, che evita il gimbal lock e si interpola in modo stabile.",
+    "example": "Il quaternione unisce due rotazioni senza i salti degli angoli di Eulero."
+  },
+  {
+    "term": "Slerp",
+    "definition": "Interpolazione sferica tra due quaternioni, che mantiene velocità angolare costante.",
+    "example": "Lo slerp ruota la testa da sinistra a destra con velocità uniforme."
+  },
+  {
+    "term": "Nlerp",
+    "definition": "Interpolazione lineare normalizzata tra quaternioni, più rapida dello slerp con piccole differenze di angolo.",
+    "example": "Il motore usa nlerp per mescolare rotazioni vicine."
+  },
+  {
+    "term": "Percorso più corto del quaternione",
+    "definition": "Scelta del segno del quaternione che porta a ruotare lungo l'arco minore, evitando giri di 360°.",
+    "example": "Senza il percorso più corto, il braccio compie un giro completo inutile."
+  },
+  {
+    "term": "Gimbal lock",
+    "definition": "Perdita di un grado di libertà quando due assi di rotazione si allineano negli angoli di Eulero.",
+    "example": "Con il pitch a 90° il gimbal lock fa sì che roll e yaw ruotino lo stesso asse."
+  },
+  {
+    "term": "Gimbal mode",
+    "definition": "Modalità di rotazione che mostra gli assi di Eulero annidati per modificare i canali singolarmente.",
+    "example": "Con gimbal mode si pulisce la curva della caviglia canale per canale."
+  },
+  {
+    "term": "Compatibilità degli angoli di Eulero",
+    "definition": "Funzione che modifica le curve di rotazione per evitare salti di 180° o 360°.",
+    "example": "La compatibilità Eulero risolve l'inversione improvvisa del polso."
+  },
+  {
+    "term": "Matrice di trasformazione dell'osso",
+    "definition": "Matrice che descrive posizione, rotazione e scala dell'osso rispetto al padre o al mondo.",
+    "example": "La matrice dell'osso si usa per calcolare la posizione del tallone."
+  },
+  {
+    "term": "Matrice inversa del bind",
+    "definition": "Matrice che riporta i vertici nello spazio dell'osso alla posa di bind, usata nello skinning.",
+    "example": "Il motore applica la matrice inversa del bind prima di deformare la mesh."
+  },
+  {
+    "term": "Pose di bind",
+    "definition": "Posa dello scheletro nel momento in cui la mesh è stata associata alle ossa.",
+    "example": "La posa di bind è una T-pose con le mani aperte."
+  },
+  {
+    "term": "Spazio locale dell'osso",
+    "definition": "Sistema di coordinate relativo all'osso e al suo padre.",
+    "example": "La rotazione del dito è espressa nello spazio locale della falange."
+  },
+  {
+    "term": "Spazio componente",
+    "definition": "Sistema in cui la posa di ogni osso è espressa rispetto alla radice dello scheletro.",
+    "example": "Per l'IK si lavora nello spazio componente della radice."
+  },
+  {
+    "term": "Pose additiva",
+    "definition": "Posa che si somma a un'altra invece di sostituirla, usata per correzioni e variazioni.",
+    "example": "La posa additiva inclina il busto mentre la camminata prosegue."
+  },
+  {
+    "term": "Animazione additiva a differenza",
+    "definition": "Clip calcolata come differenza rispetto a una posa di riferimento, riutilizzabile su altre azioni.",
+    "example": "L'inclinazione è un clip additivo rispetto alla posa neutra."
+  },
+  {
+    "term": "Layer di animazione",
+    "definition": "Livello che si sovrappone ad altri con un proprio peso, per animazioni secondarie o correzioni.",
+    "example": "Il layer della respirazione si somma alla camminata."
+  },
+  {
+    "term": "Peso del layer",
+    "definition": "Valore che determina quanto un layer influisce sul risultato finale.",
+    "example": "Con peso del layer 0,5 il braccio saluta a metà intensità."
+  },
+  {
+    "term": "Maschera di layer",
+    "definition": "Selezione di ossa su cui un layer ha effetto, escludendo le altre.",
+    "example": "La maschera del layer limita il saluto alla parte superiore del corpo."
+  },
+  {
+    "term": "Modalità override",
+    "definition": "Modalità in cui un layer sostituisce l'animazione sottostante invece di sommarsi.",
+    "example": "Il layer in override cambia completamente la posa della mano."
+  },
+  {
+    "term": "Pose mirror",
+    "definition": "Funzione che riflette la posa da un lato all'altro del personaggio.",
+    "example": "Pose mirror copia il passo sinistro sul destro."
+  },
+  {
+    "term": "Animation retiming",
+    "definition": "Modifica dei tempi di una clip senza riscrivere tutte le chiavi.",
+    "example": "Il retiming accorcia la corsa da 20 a 16 fotogrammi."
+  },
+  {
+    "term": "Animation compression",
+    "definition": "Riduzione dei dati di una clip attraverso curve, quantizzazione o rimozione di chiavi.",
+    "example": "La compressione dimezza il peso della clip senza visibili differenze."
+  },
+  {
+    "term": "Tangente piatta",
+    "definition": "Tangente orizzontale in un keyframe, che crea un rallentamento in entrata e uscita.",
+    "example": "La tangente piatta sui picchi rende morbida la posa estrema."
+  },
+  {
+    "term": "Overshoot",
+    "definition": "Superamento della posizione finale prima del ritorno, utile per dare elasticità.",
+    "example": "La porta mostra un overshoot di 5° prima di chiudersi."
+  },
+  {
+    "term": "Settle",
+    "definition": "Fase finale in cui il movimento si assesta dopo l'azione principale.",
+    "example": "Il settle del cappello avviene in dodici fotogrammi."
+  },
+  {
+    "term": "Rimbalzo",
+    "definition": "Movimento di ritorno dopo un impatto, con ampiezze decrescenti.",
+    "example": "Dopo il tonfo, il cappello rimbalza tre volte."
+  },
+  {
+    "term": "Wobble",
+    "definition": "Oscillazione irregolare e smorzata di una forma morbida dopo un colpo.",
+    "example": "Il wobble della gelatina dura 14 fotogrammi."
+  },
+  {
+    "term": "Smorzamento",
+    "definition": "Riduzione progressiva dell'ampiezza di un'oscillazione nel tempo.",
+    "example": "Con smorzamento 0,9 la molla si ferma in due secondi."
+  },
+  {
+    "term": "Molla",
+    "definition": "Sistema in cui una massa è richiamata verso una posizione di riposo con forza proporzionale alla distanza.",
+    "example": "La molla riporta la coda alla posizione neutra."
+  },
+  {
+    "term": "Dinamica a molla",
+    "definition": "Simulazione che usa rigidità e smorzamento per far seguire un osso in modo elastico.",
+    "example": "La dinamica a molla anima il ciondolo."
+  },
+  {
+    "term": "Spring bone",
+    "definition": "Osso con simulazione a molla, usato per capelli, code e accessori.",
+    "example": "Gli spring bone muovono la sciarpa del personaggio."
+  },
+  {
+    "term": "Jiggle bone",
+    "definition": "Osso che oscilla secondo l'inerzia, per simulare parti morbide.",
+    "example": "Il jiggle bone dà movimento alla pancia durante la corsa."
+  },
+  {
+    "term": "Catena dinamica",
+    "definition": "Sequenza di ossa che reagisce al movimento con simulazione fisica.",
+    "example": "La catena dinamica della coda segue la camminata."
+  },
+  {
+    "term": "Collisione di capelli",
+    "definition": "Gestione dello scontro dei capelli con il corpo, per evitare compenetrazioni.",
+    "example": "La collisione dei capelli sfrutta capsule su spalle e testa."
+  },
+  {
+    "term": "Vincolo di fisica",
+    "definition": "Collegamento tra oggetti con limiti, come cerniere e molle, usato in simulazioni.",
+    "example": "Il vincolo cerniera permette alla porta di ruotare solo su un asse."
+  },
+  {
+    "term": "Ragdoll",
+    "definition": "Simulazione fisica del corpo come insieme di corpi rigidi collegati da giunti, tipica di cadute e KO.",
+    "example": "Alla morte il personaggio passa a ragdoll e cade giù per le scale."
+  },
+  {
+    "term": "Ragdoll misto",
+    "definition": "Combinazione di animazione e fisica, con alcune ossa guidate dall'animazione e altre dalla simulazione.",
+    "example": "Nel ragdoll misto le gambe resistono alla caduta e il busto cede."
+  },
+  {
+    "term": "Reazione ai colpi",
+    "definition": "Animazione che mostra l'effetto di un impatto sul corpo, spesso generata in modo additivo.",
+    "example": "La reazione al colpo inclina la spalla di 15°."
+  },
+  {
+    "term": "Hit stop",
+    "definition": "Breve pausa dell'azione all'impatto per dare forza al colpo.",
+    "example": "Il hit stop di due fotogrammi accentua il pugno."
+  },
+  {
+    "term": "Smear",
+    "definition": "Deformazione che stira la forma lungo la direzione del movimento rapido, per evitare lo strobing.",
+    "example": "Lo smear allunga il pugno tra due pose lontane."
+  },
+  {
+    "term": "Multiple",
+    "definition": "Più copie di una stessa parte in un solo fotogramma, per suggerire un movimento rapidissimo.",
+    "example": "Il fendente ha tre multiple della lama."
+  },
+  {
+    "term": "Beat",
+    "definition": "Unità minima di azione o pensiero nel recitato, che segna un cambio di intenzione.",
+    "example": "Il personaggio cambia espressione al secondo beat."
+  },
+  {
+    "term": "Pensiero e azione",
+    "definition": "Principio per cui il personaggio mostra il pensiero prima dell'azione, rendendo credibile la scelta.",
+    "example": "Il personaggio guarda la porta prima di muoversi verso di essa."
+  },
+  {
+    "term": "Eye dart",
+    "definition": "Piccolo scatto degli occhi tra punti diversi, per dare vita allo sguardo.",
+    "example": "Un eye dart verso la porta tradisce l'ansia."
+  },
+  {
+    "term": "Blink",
+    "definition": "Battito di ciglia, animato in pochi fotogrammi per dare naturalezza.",
+    "example": "Il blink dura tre fotogrammi ed è sincronizzato al cambio di sguardo."
+  },
+  {
+    "term": "Cattura ottica",
+    "definition": "Sistema che registra il movimento tramite telecamere a infrarossi che seguono marcatori riflettenti.",
+    "example": "La cattura ottica con 24 telecamere registra l'attore a 120 Hz."
+  },
+  {
+    "term": "Cattura inerziale",
+    "definition": "Sistema che registra il movimento con sensori indossati, che misurano accelerazione e rotazione, senza telecamere.",
+    "example": "La cattura inerziale permette di registrare la corsa all'aperto."
+  },
+  {
+    "term": "Cattura senza marker",
+    "definition": "Sistema che ricava il movimento da video o profondità con algoritmi di visione, senza marcatori.",
+    "example": "La cattura senza marker produce una bozza da un video girato con un telefono."
+  },
+  {
+    "term": "Vicon",
+    "definition": "Marca di sistemi di cattura ottica, diffusi in cinema, giochi e ricerca.",
+    "example": "La sala Vicon ha 32 telecamere sul soffitto."
+  },
+  {
+    "term": "OptiTrack",
+    "definition": "Sistema di cattura ottica con telecamere a infrarossi e software dedicato, usato in produzioni e ricerca.",
+    "example": "OptiTrack registra l'interazione fra due attori."
+  },
+  {
+    "term": "Xsens",
+    "definition": "Sistema di cattura inerziale con tuta o fasce, noto per l'uso in produzioni e sul campo.",
+    "example": "La tuta Xsens registra il combattimento in esterni."
+  },
+  {
+    "term": "Rokoko",
+    "definition": "Azienda che produce tute e guanti per la cattura inerziale e il software associato.",
+    "example": "Il guanto Rokoko registra il movimento delle dita."
+  },
+  {
+    "term": "Set di marker",
+    "definition": "Disposizione dei marcatori sul corpo dell'attore, da cui il software ricostruisce lo scheletro.",
+    "example": "Il set di marker a 53 punti copre torace, pelvi e arti."
+  },
+  {
+    "term": "Calibrazione dell'attore",
+    "definition": "Procedura in cui l'attore assume una posa nota per adattare lo scheletro del software alle sue proporzioni.",
+    "example": "Dopo la calibrazione T-stance, il software conosce la lunghezza degli arti."
+  },
+  {
+    "term": "Range of motion",
+    "definition": "Registrazione dei movimenti estesi delle articolazioni, usata per calibrare lo scheletro e verificare la cattura.",
+    "example": "Il ROM dell'attore mostra anche il limite di rotazione del polso."
+  },
+  {
+    "term": "Volume di cattura",
+    "definition": "Spazio in cui le telecamere riescono a vedere i marker con precisione.",
+    "example": "Il volume di cattura misura 8 per 6 metri."
+  },
+  {
+    "term": "Frequenza di cattura",
+    "definition": "Numero di campioni al secondo registrati dal sistema.",
+    "example": "Con frequenza di cattura 240 Hz si registra anche un colpo di arti marziali."
+  },
+  {
+    "term": "Occlusione dei marker",
+    "definition": "Perdita del segnale quando un marker viene nascosto alla vista delle telecamere.",
+    "example": "L'occlusione dei marker sul dorso causa un buco nella cattura."
+  },
+  {
+    "term": "Riempimento dei vuoti",
+    "definition": "Procedura che ricostruisce i dati mancanti dei marker tramite interpolazione o modelli del corpo.",
+    "example": "Il riempimento dei vuoti ricostruisce il polso occluso per 12 fotogrammi."
+  },
+  {
+    "term": "Scambio di marker",
+    "definition": "Errore in cui due marker vengono scambiati dal software, creando movimenti anomali.",
+    "example": "Uno scambio di marker fa sbattere il ginocchio sinistro sul destro."
+  },
+  {
+    "term": "Etichettatura dei marker",
+    "definition": "Attribuzione di un nome a ciascun marker nella sequenza registrata, per il solving.",
+    "example": "La etichettatura è automatica, ma serve correggere tre marker."
+  },
+  {
+    "term": "Solve dello scheletro",
+    "definition": "Calcolo che trasforma i dati dei marker nelle rotazioni delle ossa di uno scheletro.",
+    "example": "Il solve dello scheletro produce un'animazione FBX a 120 fps."
+  },
+  {
+    "term": "Pulizia dei dati",
+    "definition": "Correzione di rumore, salti e buchi nella cattura per ottenere un'animazione pulita.",
+    "example": "La pulizia dei dati dura due ore per un minuto di cattura."
+  },
+  {
+    "term": "Filtro Butterworth",
+    "definition": "Filtro passa-basso che rimuove il rumore ad alta frequenza dalle curve di cattura, con una risposta piatta.",
+    "example": "Un filtro Butterworth a 6 Hz elimina il tremolio dei polsi."
+  },
+  {
+    "term": "Deriva inerziale",
+    "definition": "Errore accumulato nel tempo dai sensori inerziali, che sposta la posizione calcolata.",
+    "example": "La deriva inerziale porta il personaggio a scivolare di mezzo metro in un minuto."
+  },
+  {
+    "term": "Interferenza magnetica",
+    "definition": "Disturbo ai sensori che usano il magnetometro, dovuto a metallo o campi elettrici vicini.",
+    "example": "L'interferenza magnetica deforma la direzione del busto vicino all'impianto."
+  },
+  {
+    "term": "Cattura delle dita",
+    "definition": "Registrazione dei movimenti delle dita tramite guanti o marker sulle mani.",
+    "example": "La cattura delle dita con guanti fornisce rotazioni per ogni falange."
+  },
+  {
+    "term": "Cattura facciale",
+    "definition": "Registrazione delle espressioni del volto con telecamera frontale, marker o sensori.",
+    "example": "La cattura facciale genera i valori delle blend shape ad ogni fotogramma."
+  },
+  {
+    "term": "Camera montata sul casco",
+    "definition": "Telecamera fissata davanti al volto dell'attore, che segue i movimenti della testa nella cattura facciale.",
+    "example": "La camera montata sul casco registra l'attrice mentre si muove."
+  },
+  {
+    "term": "Performance capture",
+    "definition": "Cattura simultanea di corpo, volto e voce, per catturare l'intera interpretazione dell'attore.",
+    "example": "La performance capture registra movimento e voce in una sola sessione."
+  },
+  {
+    "term": "Produzione virtuale",
+    "definition": "Metodo di ripresa che combina elementi reali e virtuali sul set in tempo reale, spesso con cattura.",
+    "example": "La produzione virtuale mostra il mostro in tempo reale sul monitor del regista."
+  },
+  {
+    "term": "Scheletro sorgente",
+    "definition": "Scheletro da cui si prende l'animazione nel retargeting.",
+    "example": "Lo scheletro sorgente dell'attore ha 24 ossa."
+  },
+  {
+    "term": "Scheletro di destinazione",
+    "definition": "Scheletro a cui si applica l'animazione nel retargeting.",
+    "example": "Lo scheletro di destinazione appartiene al personaggio dei cartoni."
+  },
+  {
+    "term": "Mappa delle ossa",
+    "definition": "Corrispondenza tra le ossa dello scheletro sorgente e quelle della destinazione.",
+    "example": "La mappa delle ossa collega il pelvis dell'attore all'anca del personaggio."
+  },
+  {
+    "term": "Retargeting con IK",
+    "definition": "Tecnica che adatta l'animazione usando IK per mantenere appoggi e punti di contatto.",
+    "example": "Con il retargeting IK i piedi rimangono sul pavimento."
+  },
+  {
+    "term": "Retargeting di proporzioni",
+    "definition": "Adattamento dell'animazione quando le proporzioni dei corpi sono diverse, per esempio gambe più corte.",
+    "example": "Il retargeting di proporzioni accorcia il passo del personaggio nano."
+  },
+  {
+    "term": "Blocco dei piedi",
+    "definition": "Tecnica che impedisce al piede di scivolare quando dovrebbe essere fermo a terra.",
+    "example": "Il blocco dei piedi elimina lo scivolamento durante la fermata."
+  },
+  {
+    "term": "Rilevamento dei contatti",
+    "definition": "Individuazione automatica dei fotogrammi in cui il piede tocca il suolo.",
+    "example": "Il rilevamento dei contatti usa velocità e altezza del tallone."
+  },
+  {
+    "term": "Estrazione del movimento della radice",
+    "definition": "Procedura che ricava dal movimento del bacino il percorso del personaggio, separandolo dalle pose.",
+    "example": "L'estrazione del movimento della radice genera la traiettoria per il motore."
+  },
+  {
+    "term": "MotionBuilder",
+    "definition": "Software di Autodesk per la cattura, la pulizia e il retargeting di animazioni in tempo reale.",
+    "example": "In MotionBuilder si caratterizza lo scheletro e si trasferisce la cattura."
+  },
+  {
+    "term": "Caratterizzazione",
+    "definition": "Definizione in MotionBuilder delle corrispondenze tra le ossa del rig e uno scheletro standard.",
+    "example": "Dopo la caratterizzazione si può usare il retargeting automatico."
+  },
+  {
+    "term": "Story in MotionBuilder",
+    "definition": "Strumento di MotionBuilder per montare, mescolare e organizzare clip in una sequenza.",
+    "example": "Nello Story si collegano la camminata e la corsa con transizione di 10 fotogrammi."
+  },
+  {
+    "term": "Formato BVH",
+    "definition": "Formato testuale che memorizza gerarchia e rotazioni dello scheletro, usato nella cattura.",
+    "example": "Il file BVH contiene 90 canali per fotogramma."
+  },
+  {
+    "term": "Formato C3D",
+    "definition": "Formato binario per dati di cattura, con posizioni dei marker e informazioni di calibrazione.",
+    "example": "Il C3D della camminata contiene 40 marker a 100 Hz."
+  },
+  {
+    "term": "Formato TRC",
+    "definition": "Formato testuale che memorizza le posizioni dei marker nel tempo, usato in biomeccanica.",
+    "example": "Il file TRC alimenta lo strumento di biomeccanica."
+  },
+  {
+    "term": "Cattura da video",
+    "definition": "Stima della posa del corpo a partire da immagini, tramite modelli di apprendimento automatico.",
+    "example": "La cattura da video riconosce il movimento da una sola camera."
+  },
+  {
+    "term": "Stima della posa",
+    "definition": "Algoritmo che individua le articolazioni di una persona in un'immagine o in un video.",
+    "example": "La stima della posa individua 17 punti chiave sulla persona."
+  },
+  {
+    "term": "Punti chiave",
+    "definition": "Punti che rappresentano le articolazioni principali del corpo nelle reti di stima della posa.",
+    "example": "I punti chiave mostrano la posizione di polsi, gomiti e spalle."
+  },
+  {
+    "term": "Live Link",
+    "definition": "Sistema che trasmette dati di animazione in tempo reale tra software e motore.",
+    "example": "Con Live Link i dati della tuta controllano il personaggio in Unreal."
+  },
+  {
+    "term": "Retargeting in tempo reale",
+    "definition": "Applicazione di dati di cattura a un personaggio di destinazione mentre l'attore si muove.",
+    "example": "Il retargeting in tempo reale fa muovere il robot come l'attore."
+  },
+  {
+    "term": "Latenza di cattura",
+    "definition": "Ritardo tra il movimento reale e la sua rappresentazione sullo schermo.",
+    "example": "Una latenza di 50 ms rende percepibile il ritardo."
+  },
+  {
+    "term": "Cattura con prop",
+    "definition": "Cattura di un attore che usa oggetti di scena, anch'essi dotati di marker.",
+    "example": "La cattura con prop registra la spada con marker sulla lama."
+  },
+  {
+    "term": "Pose di calibrazione",
+    "definition": "Posa standard, come T o A, che l'attore assume per sincronizzare cattura e scheletro.",
+    "example": "La posa di calibrazione dura tre secondi."
+  },
+  {
+    "term": "Slate di cattura",
+    "definition": "Annotazione che identifica ogni ripresa con nome, numero e sincronizzazione.",
+    "example": "Lo slate indica scena 12, ripresa 4."
+  },
+  {
+    "term": "Sincronizzazione con timecode",
+    "definition": "Allineamento di cattura, audio e video mediante un riferimento temporale comune.",
+    "example": "Il timecode sincronizza la cattura con la registrazione audio."
+  },
+  {
+    "term": "Cattura del movimento di animali",
+    "definition": "Registrazione del movimento di animali tramite marker o altri sistemi, complessa per l'imprevedibilità.",
+    "example": "La cattura di animali richiede marker leggeri e un ambiente tranquillo."
+  },
+  {
+    "term": "Cattura di folla",
+    "definition": "Registrazione di movimenti di gruppo per creare animazioni di folle.",
+    "example": "La cattura di folla produce cicli per cento comparse."
+  },
+  {
+    "term": "Animator Controller",
+    "definition": "Asset di Unity che contiene stati, transizioni e parametri per controllare le animazioni di un personaggio.",
+    "example": "L'Animator Controller del giocatore ha stati di riposo, camminata e salto."
+  },
+  {
+    "term": "Animator Override Controller",
+    "definition": "Asset di Unity che sostituisce le clip di un controller esistente mantenendone la struttura.",
+    "example": "L'Override Controller cambia le animazioni del nemico senza duplicare la macchina a stati."
+  },
+  {
+    "term": "Any State",
+    "definition": "Stato speciale di Unity da cui si possono attivare transizioni verso altri stati in qualsiasi momento.",
+    "example": "La transizione da Any State a Colpito interrompe qualunque azione."
+  },
+  {
+    "term": "Has Exit Time",
+    "definition": "Opzione di transizione che attende una percentuale della clip prima di passare allo stato successivo.",
+    "example": "Con Has Exit Time attivo, l'attacco finisce prima di tornare in idle."
+  },
+  {
+    "term": "Durata di transizione",
+    "definition": "Tempo impiegato per mescolare due stati durante un passaggio.",
+    "example": "La transizione da camminata a corsa dura 0,2 secondi."
+  },
+  {
+    "term": "Offset di transizione",
+    "definition": "Punto della clip di destinazione da cui parte lo stato dopo la transizione.",
+    "example": "Con offset 0,3 la corsa inizia già dal secondo passo."
+  },
+  {
+    "term": "Interruption source",
+    "definition": "Impostazione che indica se una transizione può essere interrotta da altre transizioni.",
+    "example": "La transizione verso l'attacco può essere interrotta dal salto grazie alla Interruption Source."
+  },
+  {
+    "term": "Trigger",
+    "definition": "Parametro booleano che si attiva una volta e si azzera automaticamente dopo aver causato una transizione.",
+    "example": "Il trigger Attacco fa partire l'animazione dell'attacco."
+  },
+  {
+    "term": "Blend tree 1D",
+    "definition": "Albero di mescolamento controllato da un solo parametro, per esempio la velocità.",
+    "example": "Il blend tree 1D passa da idle a camminata a corsa secondo la velocità."
+  },
+  {
+    "term": "Blend tree 2D",
+    "definition": "Albero di mescolamento controllato da due parametri, come direzione e velocità.",
+    "example": "Il blend tree 2D combina avanti, indietro e lateralmente."
+  },
+  {
+    "term": "Blend tree diretto",
+    "definition": "Albero in cui ogni clip ha un parametro di peso indipendente.",
+    "example": "Il blend tree diretto controlla le espressioni facciali una per una."
+  },
+  {
+    "term": "Sub-state machine",
+    "definition": "Macchina a stati annidata dentro un'altra, per organizzare gruppi di stati.",
+    "example": "La sub-state machine Combattimento contiene attacco leggero e pesante."
+  },
+  {
+    "term": "Layer dell'Animator",
+    "definition": "Livello che esegue un controller parallelo, con peso e maschera, per animare parti diverse.",
+    "example": "Il layer Braccia sovrappone il saluto alla camminata."
+  },
+  {
+    "term": "Avatar mask",
+    "definition": "Maschera di Unity che seleziona le ossa su cui agisce un layer o una clip.",
+    "example": "L'avatar mask limita il lancio alla parte superiore del corpo."
+  },
+  {
+    "term": "Animation event",
+    "definition": "Evento inserito a un fotogramma della clip che richiama una funzione nel codice.",
+    "example": "L'animation event al fotogramma 12 emette il suono del passo."
+  },
+  {
+    "term": "Curva di animazione personalizzata",
+    "definition": "Curva associata a una clip, usata da script o shader per controllare altri parametri.",
+    "example": "La curva Intensità fa lampeggiare la luce dell'arma."
+  },
+  {
+    "term": "Root motion in Unity",
+    "definition": "Funzione che applica al personaggio il movimento contenuto nella clip invece di calcolarlo via codice.",
+    "example": "Con il root motion il personaggio avanza esattamente quanto la clip prevede."
+  },
+  {
+    "term": "Apply Root Motion",
+    "definition": "Opzione di Unity che trasferisce alla trasformazione dell'oggetto il movimento registrato nell'animazione.",
+    "example": "Con Apply Root Motion la porta scorre lungo il binario."
+  },
+  {
+    "term": "Animator Update Mode",
+    "definition": "Impostazione che decide quando l'animatore si aggiorna, per esempio con il tempo normale o fisso.",
+    "example": "Con modalità fisica la animazione si allinea ai calcoli di fisica."
+  },
+  {
+    "term": "Culling mode dell'animatore",
+    "definition": "Opzione che sospende l'animazione quando il personaggio non è visibile.",
+    "example": "Con culling attivo gli NPC fuori campo non spendono tempo CPU."
+  },
+  {
+    "term": "Timeline di Unity",
+    "definition": "Strumento per sequenziare animazioni, tracce audio ed eventi in sequenze cinematografiche.",
+    "example": "Il cutscene è montato con la Timeline."
+  },
+  {
+    "term": "Playable Graph",
+    "definition": "Sistema di Unity che permette di costruire grafi di animazione in modo programmato.",
+    "example": "Il Playable Graph mescola clip senza usare l'Animator Controller."
+  },
+  {
+    "term": "Animation Blueprint",
+    "definition": "Asset di Unreal che definisce la logica di animazione di un personaggio con grafo e macchine a stati.",
+    "example": "L'Animation Blueprint decide quale posa mostrare in base alla velocità."
+  },
+  {
+    "term": "Event Graph di animazione",
+    "definition": "Grafo dell'Animation Blueprint che raccoglie i dati dal gioco e aggiorna le variabili.",
+    "example": "L'Event Graph legge la velocità del personaggio ad ogni frame."
+  },
+  {
+    "term": "Anim Graph",
+    "definition": "Grafo dell'Animation Blueprint che compone la posa finale con nodi di blend, stati e IK.",
+    "example": "L'Anim Graph mescola camminata, mira e inclinazione."
+  },
+  {
+    "term": "Blend Space",
+    "definition": "Asset di Unreal che mescola più animazioni secondo uno o due parametri, simile a un blend tree.",
+    "example": "Il Blend Space combina idle, camminata e corsa in base alla velocità."
+  },
+  {
+    "term": "Aim Offset",
+    "definition": "Asset di Unreal che adatta la posa del busto e della testa alla direzione della mira.",
+    "example": "L'Aim Offset inclina il busto verso il bersaglio."
+  },
+  {
+    "term": "Anim Montage",
+    "definition": "Asset di Unreal che combina clip in sezioni, con eventi, per azioni come attacchi e interazioni.",
+    "example": "Il Montage dell'attacco ha sezioni di partenza, colpo e recupero."
+  },
+  {
+    "term": "Anim Notify",
+    "definition": "Evento di Unreal inserito in un'animazione per attivare suoni, effetti o logica.",
+    "example": "Un Anim Notify genera la polvere nel momento in cui il piede tocca terra."
+  },
+  {
+    "term": "Anim Notify State",
+    "definition": "Notify con durata che permette di attivare qualcosa per un intervallo di tempo.",
+    "example": "Il Notify State attiva la scia della spada per tutta la fendente."
+  },
+  {
+    "term": "Slot di animazione",
+    "definition": "Punto del grafo in cui un montage inserisce una clip sopra l'animazione di base.",
+    "example": "Lo slot UpperBody riproduce il lancio sopra la corsa."
+  },
+  {
+    "term": "Layered Blend per Bone",
+    "definition": "Nodo di Unreal che sovrappone una posa a partire da un osso scelto, con peso e profondità.",
+    "example": "Il Layered Blend per Bone applica il recupero di colpo dalla spina in su."
+  },
+  {
+    "term": "Sync Group",
+    "definition": "Gruppo di animazioni sincronizzate sulla fase del ciclo, per evitare scivolamenti nelle transizioni.",
+    "example": "Il Sync Group allinea i passi nella transizione da camminata a corsa."
+  },
+  {
+    "term": "Sync Marker",
+    "definition": "Marcatore in un'animazione che indica un evento ritmico, come l'appoggio del piede.",
+    "example": "Il Sync Marker segna l'appoggio sinistro e destro."
+  },
+  {
+    "term": "Linked Anim Graph",
+    "definition": "Sottografo di Unreal collegato dinamicamente, per modularizzare la logica di animazione.",
+    "example": "Il Linked Anim Graph cambia con l'arma impugnata."
+  },
+  {
+    "term": "Anim Layer Interface",
+    "definition": "Interfaccia di Unreal che definisce layer sostituibili da diversi personaggi o stati.",
+    "example": "L'interfaccia permette di cambiare la logica di mira tra armi diverse."
+  },
+  {
+    "term": "Pose Cache",
+    "definition": "Nodo che salva una posa per riutilizzarla più volte nel grafo senza ricalcolo.",
+    "example": "La Pose Cache della locomozione alimenta due rami diversi."
+  },
+  {
+    "term": "Control Rig nel grafo",
+    "definition": "Integrazione di rig procedurali dentro l'Animation Blueprint per modificare la posa in runtime.",
+    "example": "Il Control Rig regola la posizione del bacino secondo il terreno."
+  },
+  {
+    "term": "Foot placement IK",
+    "definition": "Tecnica che sposta i piedi con IK per adattarli a terreni irregolari.",
+    "example": "Il foot placement IK posa i piedi su ogni gradino."
+  },
+  {
+    "term": "Motion matching",
+    "definition": "Tecnica che sceglie in tempo reale la clip che meglio corrisponde alla situazione, anziché usare una macchina a stati.",
+    "example": "Il motion matching cerca la posa più vicina a velocità e traiettoria richieste."
+  },
+  {
+    "term": "Database di pose",
+    "definition": "Insieme di pose e traiettorie estratte da clip, usato dal motion matching per cercare corrispondenze.",
+    "example": "Il database di pose contiene 40 minuti di movimento."
+  },
+  {
+    "term": "Costo di ricerca",
+    "definition": "Misura della differenza tra la situazione attuale e le pose candidate nel motion matching.",
+    "example": "Il costo di ricerca favorisce la posa con velocità simile a quella attuale."
+  },
+  {
+    "term": "Traiettoria predetta",
+    "definition": "Percorso futuro stimato del personaggio, usato per scegliere animazioni coerenti.",
+    "example": "La traiettoria predetta mostra una svolta a destra tra 0,5 secondi."
+  },
+  {
+    "term": "Learned Motion Matching",
+    "definition": "Variante che usa reti neurali per comprimere e generare pose, riducendo la memoria.",
+    "example": "Con Learned Motion Matching il database passa da 500 a 20 megabyte."
+  },
+  {
+    "term": "Inertialization",
+    "definition": "Tecnica di blend che trasferisce l'errore di posa su una curva smorzata, senza mescolare due clip.",
+    "example": "L'inertialization evita il doppio calcolo delle clip durante la transizione."
+  },
+  {
+    "term": "Warping di animazione",
+    "definition": "Modifica della velocità o della posizione di clip per adattarle a distanze e direzioni richieste.",
+    "example": "Il warping allunga il passo per rispettare la velocità di movimento."
+  },
+  {
+    "term": "Stride warping",
+    "definition": "Adattamento della lunghezza del passo in modo che i piedi non scivolino con velocità diverse.",
+    "example": "Lo stride warping evita pattinamenti in corsa lenta."
+  },
+  {
+    "term": "Orientation warping",
+    "definition": "Rotazione del bacino e dei piedi per adattare l'animazione alla direzione del movimento.",
+    "example": "L'orientation warping fa girare le gambe verso la direzione di spostamento."
+  },
+  {
+    "term": "Slope warping",
+    "definition": "Adattamento della posa su pendii, regolando altezza e inclinazione dei piedi.",
+    "example": "Lo slope warping inclina i piedi su una salita di 15°."
+  },
+  {
+    "term": "Turn in place",
+    "definition": "Animazione che ruota il personaggio da fermo senza spostamento, usata in locomozione.",
+    "example": "Il turn in place di 90° dura 18 fotogrammi."
+  },
+  {
+    "term": "Start e stop locomotion",
+    "definition": "Clip dedicate all'avvio e alla fermata di una camminata o corsa, per dare naturalezza.",
+    "example": "La fermata mostra il peso che si sposta sul piede anteriore."
+  },
+  {
+    "term": "Strafe",
+    "definition": "Movimento laterale del personaggio mentre il busto resta rivolto in avanti.",
+    "example": "Le animazioni di strafe sono quattro: sinistra, destra, avanti e indietro."
+  },
+  {
+    "term": "Hit reaction direzionale",
+    "definition": "Animazione di reazione che dipende dalla direzione del colpo ricevuto.",
+    "example": "La hit reaction direzionale piega il personaggio verso sinistra se colpito da destra."
+  },
+  {
+    "term": "Look at",
+    "definition": "Funzione che orienta la testa e gli occhi verso un punto di interesse.",
+    "example": "Il look at fa seguire il giocatore alla guardia."
+  },
+  {
+    "term": "Emote",
+    "definition": "Animazione di espressione o gesto che comunica un'emozione, spesso scelta dal giocatore.",
+    "example": "L'emote di saluto compare nel menu radiale."
+  },
+  {
+    "term": "Interaction point",
+    "definition": "Punto nel mondo a cui il personaggio si allinea per un'azione, come sedersi o aprire.",
+    "example": "L'interaction point della sedia definisce posizione e rotazione del bacino."
+  },
+  {
+    "term": "Motion warping per interazioni",
+    "definition": "Tecnica che sposta il personaggio durante una clip per allinearlo esattamente a un punto di interazione.",
+    "example": "Il motion warping sposta il personaggio di 10 cm verso la maniglia."
+  },
+  {
+    "term": "Pose mode",
+    "definition": "Modalità di Blender in cui si muovono e ruotano le ossa di un'armatura per creare pose e animazioni.",
+    "example": "In Pose mode si ruota l'osso della spalla senza alterarne la struttura."
+  },
+  {
+    "term": "Modalità modifica dell'armatura",
+    "definition": "Modalità di Blender in cui si creano, spostano e orientano le ossa della struttura dello scheletro.",
+    "example": "In modalità modifica si estrudono le ossa lungo il braccio."
+  },
+  {
+    "term": "Auto keying",
+    "definition": "Opzione che inserisce automaticamente un keyframe quando si modifica un valore animabile.",
+    "example": "Con auto keying attivo, ruotare il polso registra la chiave."
+  },
+  {
+    "term": "Solo chiavi necessarie",
+    "definition": "Opzione di Blender che inserisce una chiave solo quando il valore è cambiato rispetto alla curva.",
+    "example": "Con questa opzione non si creano chiavi superflue su canali immobili."
+  },
+  {
+    "term": "Keying visuale",
+    "definition": "Opzione che registra il risultato visivo dei vincoli, non il valore dei singoli canali.",
+    "example": "Il keying visuale cattura la posizione della mano controllata da un vincolo."
+  },
+  {
+    "term": "Keying set",
+    "definition": "Insieme di canali che si possono inserire insieme con un solo comando.",
+    "example": "Il keying set Rotazione registra solo le rotazioni di tutti i controlli selezionati."
+  },
+  {
+    "term": "Inserisci keyframe",
+    "definition": "Comando che crea una chiave sul fotogramma corrente per le proprietà selezionate.",
+    "example": "Premendo I sul controllo si inserisce una chiave di posizione."
+  },
+  {
+    "term": "Azione Blender",
+    "definition": "Contenitore di curve di animazione che può essere assegnato a un oggetto, a un'armatura o riutilizzato.",
+    "example": "L'azione Walk contiene le curve di 60 ossa."
+  },
+  {
+    "term": "Action editor",
+    "definition": "Editor di Blender che consente di creare, selezionare e gestire azioni per un oggetto.",
+    "example": "Nell'Action editor si passa dall'azione Idle a Walk."
+  },
+  {
+    "term": "Fake user",
+    "definition": "Protezione che evita che un'azione senza utenti venga eliminata al salvataggio.",
+    "example": "Si attiva il fake user sull'azione Run per non perderla."
+  },
+  {
+    "term": "Push down",
+    "definition": "Comando che trasforma un'azione in una striscia NLA e libera l'oggetto per una nuova azione.",
+    "example": "Con Push Down la camminata viene salvata nel NLA."
+  },
+  {
+    "term": "Stash",
+    "definition": "Comando che mette da parte un'azione nell'NLA senza attivarla.",
+    "example": "L'azione di prova viene messa in stash per riutilizzarla."
+  },
+  {
+    "term": "Bone collection",
+    "definition": "Gruppo di ossa che si può mostrare, nascondere o bloccare insieme.",
+    "example": "La collezione FK contiene i controlli della colonna."
+  },
+  {
+    "term": "Rest position",
+    "definition": "Opzione di Blender che mostra l'armatura nella posa di riposo ignorando la posa corrente.",
+    "example": "Con Rest position si controlla se la mesh è in T-pose."
+  },
+  {
+    "term": "Applica posa come riposo",
+    "definition": "Comando che trasforma la posa corrente in nuova posa di riposo dell'armatura.",
+    "example": "Si applica la posa come riposo dopo aver sistemato la A-pose."
+  },
+  {
+    "term": "Visualizzazione ottaedrica",
+    "definition": "Modo di visualizzare le ossa come ottaedri allungati che mostrano direzione e lunghezza.",
+    "example": "La visualizzazione ottaedrica è la più comune per scheletri di deformazione."
+  },
+  {
+    "term": "Visualizzazione a bastoncino",
+    "definition": "Modo di visualizzare le ossa come linee sottili, utile per controlli molto numerosi.",
+    "example": "Il rig viene mostrato a bastoncino per vedere la mesh."
+  },
+  {
+    "term": "Visualizzazione B-Bone",
+    "definition": "Modo che mostra la forma delle ossa con segmenti curvi, per rig con curvatura.",
+    "example": "La visualizzazione B-Bone mostra la curva dell'avambraccio."
+  },
+  {
+    "term": "Visualizzazione a inviluppo",
+    "definition": "Modo che mostra le ossa come capsule con raggio, usate per skinning rapido.",
+    "example": "Nella visualizzazione a inviluppo si regola il raggio di influenza del femore."
+  },
+  {
+    "term": "In primo piano",
+    "definition": "Opzione che mostra le ossa davanti alla mesh anche se nascoste dietro di essa.",
+    "example": "Con In Front attivo si selezionano le ossa all'interno del corpo."
+  },
+  {
+    "term": "Forma osso personalizzata",
+    "definition": "Oggetto assegnato a un osso per cambiarne l'aspetto nel viewport, usato per creare controlli.",
+    "example": "La forma personalizzata del polso è un cerchio con frecce."
+  },
+  {
+    "term": "Ricalcola roll",
+    "definition": "Comando che ricalcola l'orientamento di rotazione delle ossa secondo un asse di riferimento.",
+    "example": "Ricalcola roll sull'asse Z allinea le ossa delle gambe."
+  },
+  {
+    "term": "Simmetrizza armatura",
+    "definition": "Comando che crea il lato opposto dell'armatura con nomi coerenti .L e .R.",
+    "example": "Si costruisce il braccio sinistro e poi Simmetrizza crea il destro."
+  },
+  {
+    "term": "Estrudi osso",
+    "definition": "Comando che crea un nuovo osso figlio a partire dall'estremità di un osso esistente.",
+    "example": "Estrudi osso aggiunge la falange partendo dal dito."
+  },
+  {
+    "term": "Riempi tra giunti",
+    "definition": "Comando che crea un osso tra due giunti selezionati.",
+    "example": "Riempi tra giunti collega ginocchio e caviglia con un osso."
+  },
+  {
+    "term": "Allinea ossa",
+    "definition": "Comando che allinea la posizione e il roll di ossa selezionate a quelle attive.",
+    "example": "Allinea ossa uniforma il roll di tutte le dita."
+  },
+  {
+    "term": "Parent con pesi automatici",
+    "definition": "Comando che associa la mesh all'armatura calcolando i pesi in base alla distanza.",
+    "example": "Con pesi automatici la mesh segue lo scheletro in un solo passaggio."
+  },
+  {
+    "term": "Parent con gruppi vuoti",
+    "definition": "Comando che crea i gruppi di vertici per ogni osso ma lascia i pesi da dipingere.",
+    "example": "Parent con gruppi vuoti prepara il weight painting manuale."
+  },
+  {
+    "term": "Parent con inviluppi",
+    "definition": "Comando che assegna i pesi in base al volume di inviluppo delle ossa.",
+    "example": "Parent con inviluppi gestisce un robot a pezzi rigidi."
+  },
+  {
+    "term": "Modalità Weight Paint",
+    "definition": "Modalità di Blender per dipingere i pesi dei vertici con un pennello e una scala colori.",
+    "example": "In Weight Paint il rosso mostra peso 1 e il blu peso 0."
+  },
+  {
+    "term": "Variabili del driver",
+    "definition": "Dati che un driver legge, come la rotazione di un osso o il valore di una proprietà.",
+    "example": "La variabile rot_y legge la rotazione del gomito."
+  },
+  {
+    "term": "Espressione del driver",
+    "definition": "Formula scritta in Python che calcola il valore pilotato a partire dalle variabili.",
+    "example": "L'espressione max(0, rot_y/90) attiva la shape key dopo i 0 gradi."
+  },
+  {
+    "term": "Driver di tipo scripted",
+    "definition": "Driver che usa un'espressione per calcolare il valore.",
+    "example": "Il driver scripted limita il valore tra 0 e 1."
+  },
+  {
+    "term": "Driver di tipo somma",
+    "definition": "Driver che somma le variabili e le riporta come valore.",
+    "example": "Il driver somma unisce due rotazioni per l'osso di twist."
+  },
+  {
+    "term": "Editor dei driver",
+    "definition": "Pannello che permette di creare e modificare driver con variabili ed espressioni.",
+    "example": "Nell'editor dei driver si controlla la curva di mappatura."
+  },
+  {
+    "term": "Libreria pose di Blender",
+    "definition": "Strumento che salva pose in un catalogo, richiamabili con un clic.",
+    "example": "La libreria contiene le pose di saluto e di corsa."
+  },
+  {
+    "term": "Copia pose",
+    "definition": "Comando che copia la posa corrente in un buffer, per incollarla su altri fotogrammi.",
+    "example": "Copia pose dal fotogramma 1 al 24 chiude il ciclo."
+  },
+  {
+    "term": "Incolla posa riflessa",
+    "definition": "Comando che incolla la posa scambiando lato sinistro e destro.",
+    "example": "Incolla posa riflessa porta il passo del piede destro sul sinistro."
+  },
+  {
+    "term": "Propaga pose",
+    "definition": "Comando che copia la posa su più fotogrammi, mantenendola nel tempo.",
+    "example": "Propaga pose mantiene la mano ferma per 12 fotogrammi."
+  },
+  {
+    "term": "Push pose",
+    "definition": "Strumento che accentua una posa rispetto alle vicine, rendendola più estrema.",
+    "example": "Push pose al 20 per cento rende più incisivo il gesto."
+  },
+  {
+    "term": "Relax pose",
+    "definition": "Strumento che porta una posa più vicina a quelle adiacenti, ammorbidendola.",
+    "example": "Relax pose attenua l'eccesso del gesto."
+  },
+  {
+    "term": "Breakdowner",
+    "definition": "Strumento che regola l'interpolazione tra due pose per ottenere un breakdown.",
+    "example": "Il Breakdowner al 60 per cento sposta la posa verso la chiave successiva."
+  },
+  {
+    "term": "Blend to neighbor",
+    "definition": "Strumento che mescola la posa corrente con quella del fotogramma vicino.",
+    "example": "Blend to neighbor porta la mano verso la posa successiva."
+  },
+  {
+    "term": "Percorsi di movimento",
+    "definition": "Visualizzazione delle traiettorie di ossa e oggetti sul viewport in un intervallo di tempo.",
+    "example": "Il percorso di movimento mostra l'arco della mano nel lancio."
+  },
+  {
+    "term": "Calcola percorso",
+    "definition": "Comando che genera o aggiorna il percorso di movimento in base alla animazione corrente.",
+    "example": "Calcola percorso per i fotogrammi 1-48 mostra l'arco del pugno."
+  },
+  {
+    "term": "Cache di simulazione",
+    "definition": "Memoria temporanea dei risultati di una simulazione, per riproduzione e rendering.",
+    "example": "La cache dei capelli viene salvata su disco."
+  },
+  {
+    "term": "Bake della simulazione",
+    "definition": "Conversione di una simulazione in chiavi di animazione o file, per renderla stabile.",
+    "example": "Il bake del tessuto produce una cache Alembic."
+  },
+  {
+    "term": "Grease Pencil animation",
+    "definition": "Animazione 2D disegnata nel viewport 3D di Blender con livelli e fotogrammi.",
+    "example": "Il personaggio disegnato con Grease Pencil si muove sopra il set 3D."
+  },
+  {
+    "term": "Modificatore Armature",
+    "definition": "Modificatore che deforma la mesh con l'armatura collegata.",
+    "example": "Il modificatore Armature segue l'oggetto armatura del personaggio."
+  },
+  {
+    "term": "Modificatore Surface Deform",
+    "definition": "Modificatore che fa seguire la mesh alla deformazione di un'altra superficie.",
+    "example": "Il Surface Deform fa seguire all'abito la mesh del corpo."
+  },
+  {
+    "term": "Modificatore Corrective Smooth",
+    "definition": "Modificatore che ammorbidisce la deformazione conservando i dettagli originali.",
+    "example": "Corrective Smooth ripulisce le pieghe sul gomito."
+  },
+  {
+    "term": "Modificatore Lattice",
+    "definition": "Modificatore che usa una griglia di controllo per deformare la mesh.",
+    "example": "Il Lattice allunga la testa del personaggio per un'espressione comica."
+  },
+  {
+    "term": "Modificatore Hook",
+    "definition": "Modificatore che lega alcuni vertici a un oggetto, per muoverli insieme.",
+    "example": "Un hook sposta il vertice della punta del naso."
+  },
+  {
+    "term": "Vincolo Child Of",
+    "definition": "Vincolo di Blender che rende un oggetto figlio di un altro con possibilità di attivarlo e disattivarlo.",
+    "example": "Con Child Of la tazza passa dal tavolo alla mano."
+  },
+  {
+    "term": "Vincolo Armature",
+    "definition": "Vincolo che deforma un oggetto o un osso come se fosse skinnato su più ossa.",
+    "example": "Il vincolo Armature fa seguire il bottone a due ossa."
+  },
+  {
+    "term": "Vincolo Spline IK",
+    "definition": "Vincolo di Blender che fa seguire a una catena di ossa una curva.",
+    "example": "Spline IK piega la coda secondo la curva."
+  },
+  {
+    "term": "Vincolo Action",
+    "definition": "Vincolo di Blender che attiva un'azione in base al valore di un canale.",
+    "example": "Il vincolo Action fa piegare le dita quando il controllo del pugno aumenta."
+  },
+  {
+    "term": "Time Slider",
+    "definition": "Barra di Maya che mostra i fotogrammi e i keyframe dell'oggetto selezionato, usata per scorrere l'animazione.",
+    "example": "Dal Time Slider si trascinano le chiavi rosse per spostarle."
+  },
+  {
+    "term": "Range Slider",
+    "definition": "Barra di Maya sotto il Time Slider che definisce l'intervallo visibile e quello di riproduzione.",
+    "example": "Il Range Slider è impostato da 1 a 120."
+  },
+  {
+    "term": "Trax Editor",
+    "definition": "Editor di Maya che organizza clip di animazione in tracce non lineari.",
+    "example": "Nel Trax Editor si montano camminata e corsa su due tracce."
+  },
+  {
+    "term": "Animation layer Maya",
+    "definition": "Livello di Maya che permette di aggiungere animazione sopra quella esistente, in modalità additiva o sostitutiva.",
+    "example": "Il layer additivo corregge la posa del braccio senza toccare la base."
+  },
+  {
+    "term": "Time Editor",
+    "definition": "Editor di Maya per organizzare, mescolare e montare clip di animazione e audio.",
+    "example": "Con il Time Editor si sovrappongono due clip con dissolvenza."
+  },
+  {
+    "term": "Camera Sequencer",
+    "definition": "Strumento di Maya per montare più inquadrature e organizzare la sequenza di una scena.",
+    "example": "Il Camera Sequencer contiene dodici shot di un trailer."
+  },
+  {
+    "term": "Editable Motion Trail",
+    "definition": "Traccia di Maya che mostra il percorso di un oggetto e permette di modificarlo direttamente.",
+    "example": "Con l'Editable Motion Trail si corregge l'arco della palla."
+  },
+  {
+    "term": "Tangente spline",
+    "definition": "Tipo di tangente di Maya che crea curve morbide tra chiavi, con maniglie auto.",
+    "example": "Con tangenti spline la camera si muove con fluidità."
+  },
+  {
+    "term": "Tangente clamped",
+    "definition": "Tipo di tangente di Maya che crea curve morbide ma evita overshoot tra valori simili.",
+    "example": "Le tangenti clamped evitano rimbalzi indesiderati sulle posizioni statiche."
+  },
+  {
+    "term": "Tangente plateau",
+    "definition": "Tipo di tangente di Maya che evita overshoot e mantiene i picchi piatti.",
+    "example": "Le tangenti plateau mantengono le posizioni estreme senza oscillazioni."
+  },
+  {
+    "term": "Tangenti pesate",
+    "definition": "Tangenti che hanno anche una lunghezza regolabile, oltre alla direzione, per un controllo maggiore.",
+    "example": "Le tangenti pesate permettono un ease-out più lungo."
+  },
+  {
+    "term": "Rompi tangenti",
+    "definition": "Comando che separa le tangenti di entrata e uscita di una chiave, per cambi bruschi di direzione.",
+    "example": "Si rompono le tangenti dell'impatto per ottenere il rimbalzo secco."
+  },
+  {
+    "term": "Unifica tangenti",
+    "definition": "Comando che ricollega le tangenti di entrata e uscita, mantenendo la continuità.",
+    "example": "Unifica tangenti ripristina la curva morbida."
+  },
+  {
+    "term": "Infinito pre e post",
+    "definition": "Impostazione di Maya che definisce come si comporta la curva prima e dopo l'ultima chiave.",
+    "example": "Con post infinity su ciclo la rotazione si ripete."
+  },
+  {
+    "term": "Bake simulazione Maya",
+    "definition": "Conversione di simulazione, vincoli o dinamiche in keyframe.",
+    "example": "Il bake della simulazione trasforma la caduta in chiavi modificabili."
+  },
+  {
+    "term": "Channel Box",
+    "definition": "Pannello di Maya che mostra gli attributi animabili dell'oggetto selezionato.",
+    "example": "Dal Channel Box si tengono chiavi su rotazione X e Y."
+  },
+  {
+    "term": "Attribute Editor",
+    "definition": "Pannello di Maya che mostra tutte le proprietà di un nodo, comprese quelle non esposte nel Channel Box.",
+    "example": "Nell'Attribute Editor si modifica l'angolo del cono luce."
+  },
+  {
+    "term": "Node Editor",
+    "definition": "Editor grafico di Maya che mostra i nodi e le connessioni di una scena.",
+    "example": "Nel Node Editor si segue il collegamento fra il controllo e l'osso."
+  },
+  {
+    "term": "Script Editor",
+    "definition": "Pannello di Maya per scrivere ed eseguire comandi MEL e Python.",
+    "example": "Nell'Script Editor si lancia un comando che rinomina tutte le ossa."
+  },
+  {
+    "term": "Shape Editor",
+    "definition": "Pannello di Maya per creare e gestire blend shape.",
+    "example": "Lo Shape Editor elenca 50 forme del volto."
+  },
+  {
+    "term": "Skin Cluster",
+    "definition": "Nodo di Maya che memorizza le influenze di ossa e pesi su una mesh.",
+    "example": "Lo Skin Cluster del corpo contiene 60 influenze."
+  },
+  {
+    "term": "Mirror Skin Weights",
+    "definition": "Comando di Maya che copia i pesi da un lato della mesh all'altro, in modo simmetrico.",
+    "example": "Mirror Skin Weights copia il braccio sinistro sul destro."
+  },
+  {
+    "term": "Copy Skin Weights",
+    "definition": "Comando di Maya che copia i pesi da una mesh a un'altra.",
+    "example": "Copy Skin Weights trasferisce i pesi sul vestito."
+  },
+  {
+    "term": "Prune Small Weights",
+    "definition": "Comando di Maya che elimina le influenze minori di una soglia.",
+    "example": "Prune Small Weights con 0,01 elimina le influenze trascurabili."
+  },
+  {
+    "term": "Move Skinned Joints",
+    "definition": "Comando di Maya che permette di spostare i joint senza deformare la mesh associata.",
+    "example": "Con Move Skinned Joints si corregge la posizione del ginocchio."
+  },
+  {
+    "term": "Geodesic Voxel Bind",
+    "definition": "Metodo di Maya che calcola i pesi in base a distanze geodetiche su voxel della mesh.",
+    "example": "Il Geodesic Voxel Bind gestisce bene personaggi con parti vicine, come le dita."
+  },
+  {
+    "term": "Interactive Skin Bind",
+    "definition": "Metodo di Maya che permette di regolare l'associazione con anteprima in tempo reale.",
+    "example": "Con Interactive Skin Bind si controlla il volume di influenza del bacino."
+  },
+  {
+    "term": "ngSkinTools",
+    "definition": "Plugin per Maya che gestisce i pesi a livelli, con maschere e strumenti avanzati.",
+    "example": "Con ngSkinTools si ritoccano i pesi a livelli senza perdere il lavoro precedente."
+  },
+  {
+    "term": "Advanced Skeleton",
+    "definition": "Sistema di autorigging per Maya che genera rig completi con scheletro, controlli e funzioni per l'animatore.",
+    "example": "Advanced Skeleton produce un rig bipede con piede rigido e controlli facciali."
+  },
+  {
+    "term": "Quick Rig",
+    "definition": "Strumento di Maya che crea rapidamente un rig umanoide con scheletro e controlli base.",
+    "example": "Quick Rig prepara il personaggio per prove di animazione."
+  },
+  {
+    "term": "Biped di 3ds Max",
+    "definition": "Sistema di Character Studio che fornisce uno scheletro bipede con funzioni per camminate e passi.",
+    "example": "Il Biped viene adattato alla mesh e animato con impronte."
+  },
+  {
+    "term": "CAT",
+    "definition": "Sistema di 3ds Max per rig e animazione di personaggi con numerose parti configurabili.",
+    "example": "Con CAT si crea un rig di animale a quattro zampe."
+  },
+  {
+    "term": "Modificatore Skin di 3ds Max",
+    "definition": "Modificatore che associa la mesh alle ossa con pesi modificabili.",
+    "example": "Il modificatore Skin usa inviluppi per influenze iniziali."
+  },
+  {
+    "term": "Modificatore Physique",
+    "definition": "Modificatore storico di 3ds Max per lo skinning dei personaggi Biped.",
+    "example": "Il personaggio Biped è associato con Physique."
+  },
+  {
+    "term": "Morpher",
+    "definition": "Modificatore di 3ds Max che mescola forme diverse della stessa mesh.",
+    "example": "Il Morpher contiene i target dei visemi."
+  },
+  {
+    "term": "Track View",
+    "definition": "Pannello di 3ds Max che mostra curve e chiavi di animazione degli oggetti.",
+    "example": "Nella Track View si cambia il tempo di una caduta."
+  },
+  {
+    "term": "Curve Editor di 3ds Max",
+    "definition": "Modalità di Track View per modificare le curve di animazione.",
+    "example": "Il Curve Editor mostra la curva del bacino durante la camminata."
+  },
+  {
+    "term": "Motion Mixer",
+    "definition": "Strumento di 3ds Max per miscelare e montare clip di animazione Biped.",
+    "example": "Il Motion Mixer combina camminata e salto."
+  },
+  {
+    "term": "HI Solver",
+    "definition": "Solver IK di 3ds Max per catene lunghe come braccia e gambe, adatto a molti usi.",
+    "example": "L'HI Solver controlla la catena del braccio con un goal."
+  },
+  {
+    "term": "Spline IK Solver",
+    "definition": "Solver IK di 3ds Max che fa seguire alle ossa una spline.",
+    "example": "Lo Spline IK Solver anima il serpente lungo la curva."
+  },
+  {
+    "term": "Vincolo Path",
+    "definition": "Vincolo di 3ds Max che fa muovere un oggetto lungo una spline.",
+    "example": "Il vincolo Path guida il treno sul binario."
+  },
+  {
+    "term": "Vincolo Attachment",
+    "definition": "Vincolo di 3ds Max che attacca un oggetto a una superficie e lo segue.",
+    "example": "Con Attachment l'insetto cammina sul vaso."
+  },
+  {
+    "term": "Vincolo Link",
+    "definition": "Vincolo di 3ds Max che cambia il genitore di un oggetto nel tempo.",
+    "example": "Il vincolo Link sposta la spada dal fodero alla mano."
+  },
+  {
+    "term": "Wire Parameters",
+    "definition": "Funzione di 3ds Max che collega due parametri con un'espressione.",
+    "example": "Con Wire Parameters il pugno chiuso controlla le dita."
+  },
+  {
+    "term": "Reaction Manager",
+    "definition": "Strumento di 3ds Max che mette in relazione valori e parametri, anche con curve.",
+    "example": "Il Reaction Manager aziona la deformazione quando il braccio si piega."
+  },
+  {
+    "term": "KineFX",
+    "definition": "Sistema di Houdini che tratta gli scheletri come geometria, con nodi per rig, cattura e deformazione.",
+    "example": "Con KineFX si ricostruisce uno scheletro direttamente da punti."
+  },
+  {
+    "term": "Rig Pose",
+    "definition": "Nodo di Houdini che permette di posare uno scheletro con controlli interattivi.",
+    "example": "Il Rig Pose ruota la colonna nel viewport."
+  },
+  {
+    "term": "Skeleton Blend",
+    "definition": "Nodo di Houdini che mescola due pose di uno scheletro.",
+    "example": "Skeleton Blend unisce camminata e corsa al 50 per cento."
+  },
+  {
+    "term": "Full Body IK",
+    "definition": "Solver di Houdini che calcola la posa di tutto il corpo a partire da obiettivi come mani e piedi.",
+    "example": "Il Full Body IK mantiene i piedi a terra mentre il bacino si sposta."
+  },
+  {
+    "term": "Motion Clip",
+    "definition": "Nodo di Houdini che gestisce clip di movimento con tempo, root e velocità.",
+    "example": "Il Motion Clip estrae il ciclo di camminata dalla cattura."
+  },
+  {
+    "term": "Character Object di Cinema 4D",
+    "definition": "Oggetto di Cinema 4D che crea e gestisce un rig di personaggio con componenti modulari.",
+    "example": "Il Character Object genera un rig umanoide con IK e FK."
+  },
+  {
+    "term": "Pose Morph",
+    "definition": "Tag di Cinema 4D che gestisce pose e target di morph in un unico insieme.",
+    "example": "Il Pose Morph aggiunge sorrisi e rughe ai volti."
+  },
+  {
+    "term": "Xpresso",
+    "definition": "Sistema di Cinema 4D che collega parametri con nodi per creare logiche e rig personalizzati.",
+    "example": "Un Xpresso collega il valore del controllo alla rotazione di sei ossa."
+  },
+  {
+    "term": "Animazione scheletrica 2D",
+    "definition": "Tecnica che anima immagini 2D collegate a ossa, invece di ridisegnare ogni fotogramma.",
+    "example": "L'animazione scheletrica 2D dell'eroe usa 20 ossa e un atlante unico."
+  },
+  {
+    "term": "Spine",
+    "definition": "Software per l'animazione scheletrica 2D, con ossa, mesh deformabili e runtime per i motori di gioco.",
+    "example": "Il personaggio è animato in Spine ed esportato per Unity."
+  },
+  {
+    "term": "DragonBones",
+    "definition": "Strumento gratuito per l'animazione scheletrica 2D con editor e runtime per giochi.",
+    "example": "L'animazione del drago è creata in DragonBones."
+  },
+  {
+    "term": "Live2D",
+    "definition": "Tecnica e software che anima illustrazioni 2D deformandole per simulare rotazioni in 3D.",
+    "example": "Il personaggio Live2D muove la testa e i capelli seguendo il volto."
+  },
+  {
+    "term": "Mesh deformabile 2D",
+    "definition": "Maglia di triangoli applicata a un'immagine per deformarla con ossa o vertici.",
+    "example": "La mesh deformabile piega il braccio senza spezzare il disegno."
+  },
+  {
+    "term": "Sprite swap",
+    "definition": "Sostituzione di uno sprite con un altro per cambiare espressione o posa.",
+    "example": "Lo sprite swap cambia la bocca da chiusa ad aperta."
+  },
+  {
+    "term": "Slot di Spine",
+    "definition": "Elemento di Spine che collega immagini a un osso e ne controlla ordine e colore.",
+    "example": "Lo slot della mano contiene l'arma o il guanto."
+  },
+  {
+    "term": "Attachment",
+    "definition": "Immagine, mesh o altro elemento collegato a uno slot di uno scheletro 2D.",
+    "example": "L'attachment cambia dalla spada alla pistola."
+  },
+  {
+    "term": "Ordine di disegno",
+    "definition": "Sequenza con cui gli elementi sono disegnati, per decidere cosa sta davanti.",
+    "example": "L'ordine di disegno passa il braccio dietro al corpo nella rotazione."
+  },
+  {
+    "term": "Skin di Spine",
+    "definition": "Insieme di attachment che permette di cambiare l'aspetto del personaggio con lo stesso scheletro.",
+    "example": "La skin Rossa cambia l'armatura mantenendo le stesse animazioni."
+  },
+  {
+    "term": "Vincolo IK 2D",
+    "definition": "Vincolo di Spine che fa seguire a una catena di ossa un bersaglio.",
+    "example": "Il vincolo IK 2D tiene la mano sull'oggetto."
+  },
+  {
+    "term": "Vincolo di trasformazione 2D",
+    "definition": "Vincolo di Spine che copia traslazione, rotazione o scala da un osso a un altro.",
+    "example": "Il vincolo di trasformazione fa ruotare la ruota con la bicicletta."
+  },
+  {
+    "term": "Vincolo di percorso 2D",
+    "definition": "Vincolo di Spine che fa seguire a una catena di ossa un percorso curvo.",
+    "example": "Il vincolo di percorso piega la coda del serpente."
+  },
+  {
+    "term": "Evento di animazione 2D",
+    "definition": "Segnale inserito in un'animazione per attivare suoni o azioni nel gioco.",
+    "example": "L'evento Passo emette il suono dei passi."
+  },
+  {
+    "term": "Mixaggio di animazioni 2D",
+    "definition": "Combinazione di due animazioni con transizione dolce, come camminata e corsa.",
+    "example": "Il mix da camminata a corsa dura 0,2 secondi."
+  },
+  {
+    "term": "Atlante di sprite",
+    "definition": "Immagine che raccoglie più sprite per ridurre le chiamate di disegno.",
+    "example": "L'atlante di 2048 pixel contiene tutte le parti del personaggio."
+  },
+  {
+    "term": "Sprite sheet",
+    "definition": "Immagine con una sequenza di fotogrammi disposti in griglia, per animazione frame by frame.",
+    "example": "Lo sprite sheet della corsa contiene otto fotogrammi."
+  },
+  {
+    "term": "Animazione fotogramma per fotogramma",
+    "definition": "Tecnica che disegna ogni fotogramma separatamente, tipica dell'animazione tradizionale.",
+    "example": "Il fuoco è realizzato fotogramma per fotogramma."
+  },
+  {
+    "term": "Cel animation",
+    "definition": "Tecnica tradizionale con disegni su fogli trasparenti, sovrapposti a uno sfondo.",
+    "example": "La cel animation usa colori piatti e linee nette."
+  },
+  {
+    "term": "TVPaint",
+    "definition": "Software di animazione 2D tradizionale con strumenti di disegno, colore e montaggio.",
+    "example": "La scena viene disegnata in TVPaint con livelli di linea e colore."
+  },
+  {
+    "term": "Toon Boom Harmony",
+    "definition": "Software professionale per l'animazione 2D con rig, disegno e compositing.",
+    "example": "Il cartone in Harmony combina disegni e rig a ossa."
+  },
+  {
+    "term": "Peg",
+    "definition": "Elemento di Harmony che controlla la trasformazione di uno o più disegni, come un pivot.",
+    "example": "Il peg del braccio ruota insieme alla spalla."
+  },
+  {
+    "term": "Deformatore Harmony",
+    "definition": "Strumento di Harmony che deforma disegni con ossa, curve e altri meccanismi.",
+    "example": "Il deformatore curva la coda con tre punti."
+  },
+  {
+    "term": "Sostituzione disegni",
+    "definition": "Tecnica che cambia i disegni usati da una parte durante l'animazione, per esempio mani o bocche.",
+    "example": "La sostituzione dei disegni cambia la bocca per ogni fonema."
+  },
+  {
+    "term": "Moho",
+    "definition": "Software di animazione 2D con ossa, vettori e smart bones per cambiare la forma in base all'azione.",
+    "example": "In Moho si animano testa e corpo con ossa e smart bones."
+  },
+  {
+    "term": "Smart bone",
+    "definition": "Osso di Moho che attiva azioni di deformazione in base alla propria rotazione.",
+    "example": "La smart bone del braccio mostra il bicipite quando il gomito si piega."
+  },
+  {
+    "term": "Rive",
+    "definition": "Strumento di animazione e interazione per web e app con macchina a stati per animazioni interattive.",
+    "example": "L'icona animata in Rive reagisce al passaggio del mouse."
+  },
+  {
+    "term": "Lottie",
+    "definition": "Formato che esporta animazioni vettoriali da After Effects per web e app mobile.",
+    "example": "Il logo animato è un file Lottie leggero."
+  },
+  {
+    "term": "After Effects",
+    "definition": "Software di compositing e motion graphics, usato anche per animare livelli e testo.",
+    "example": "In After Effects si anima il titolo e si aggiunge motion blur."
+  },
+  {
+    "term": "Puppet Pin Tool",
+    "definition": "Strumento di After Effects che deforma un livello con perni, per animare illustrazioni.",
+    "example": "Il Puppet Pin Tool piega il braccio dell'illustrazione."
+  },
+  {
+    "term": "Oggetto nullo",
+    "definition": "Livello invisibile di After Effects usato per controllare altri livelli con parentela.",
+    "example": "L'oggetto nullo muove tutti i livelli del titolo."
+  },
+  {
+    "term": "Parentela dei livelli",
+    "definition": "Collegamento gerarchico tra livelli, in cui il figlio segue le trasformazioni del padre.",
+    "example": "La mano è figlia dell'avambraccio."
+  },
+  {
+    "term": "Precomposizione",
+    "definition": "Composizione annidata in After Effects, che raggruppa livelli in un solo elemento.",
+    "example": "La precomposizione dell'omino viene animata come un unico livello."
+  },
+  {
+    "term": "Espressione di After Effects",
+    "definition": "Codice JavaScript che calcola il valore di una proprietà in base ad altri.",
+    "example": "Con l'espressione wiggle il testo vibra di due pixel."
+  },
+  {
+    "term": "Wiggle",
+    "definition": "Espressione di After Effects che aggiunge variazioni casuali a una proprietà.",
+    "example": "Wiggle(3,20) fa tremare l'oggetto tre volte al secondo con ampiezza 20."
+  },
+  {
+    "term": "LoopOut",
+    "definition": "Espressione di After Effects che ripete l'animazione dopo l'ultima chiave.",
+    "example": "LoopOut(\"cycle\") ripete la rotazione dell'elica."
+  },
+  {
+    "term": "Time remapping",
+    "definition": "Funzione che ridefinisce la velocità di una clip con chiavi di tempo.",
+    "example": "Il time remapping rallenta il colpo al fotogramma 36."
+  },
+  {
+    "term": "Angolo dell'otturatore",
+    "definition": "Parametro che definisce la quantità di motion blur, espressa in gradi.",
+    "example": "Con otturatore a 180° il blur imita una ripresa cinematografica."
+  },
+  {
+    "term": "Camera tracker",
+    "definition": "Strumento che ricostruisce il movimento della camera da un video, per inserire elementi 3D.",
+    "example": "Il camera tracker aggancia il titolo alla parete."
+  },
+  {
+    "term": "Rotoscopia manuale",
+    "definition": "Tracciamento a mano di forme su ogni fotogramma per isolare un elemento.",
+    "example": "La rotoscopia manuale separa il personaggio dallo sfondo."
+  },
+  {
+    "term": "Motion graphics",
+    "definition": "Disciplina che anima forme, testo e grafica per comunicare informazioni o stile.",
+    "example": "Il video introduttivo usa motion graphics con icone e numeri animati."
+  },
+  {
+    "term": "Animazione tipografica",
+    "definition": "Animazione di lettere e parole per dare ritmo e significato al testo.",
+    "example": "L'animazione tipografica fa comparire le parole a tempo di musica."
+  },
+  {
+    "term": "Kinetic typography",
+    "definition": "Animazione di testo che usa movimento, scala e ritmo per trasmettere il messaggio.",
+    "example": "La kinetic typography sincronizza ogni parola con la voce."
+  },
+  {
+    "term": "Animatore di forme",
+    "definition": "Funzione che anima forme vettoriali con trasformazioni, ripetitori e percorsi.",
+    "example": "L'animatore di forme fa scorrere i bordi di una linea."
+  },
+  {
+    "term": "Trim paths",
+    "definition": "Funzione che anima il disegno o la cancellazione di un tracciato dall'inizio alla fine.",
+    "example": "Con Trim Paths la linea del grafico si disegna da sinistra."
+  },
+  {
+    "term": "Ripetitore",
+    "definition": "Funzione che duplica una forma con trasformazioni progressive.",
+    "example": "Il ripetitore crea dieci cerchi con rotazione crescente."
+  },
+  {
+    "term": "Livello di regolazione",
+    "definition": "Livello che applica effetti a tutti quelli sottostanti.",
+    "example": "Il livello di regolazione applica la correzione colore a tutta la scena."
+  },
+  {
+    "term": "Cavalry",
+    "definition": "Software per la grafica animata procedurale, con strumenti per forme, generatori e simulazioni.",
+    "example": "In Cavalry si anima una griglia di cerchi con un solo comportamento."
+  },
+  {
+    "term": "Procreate Dreams",
+    "definition": "App di animazione 2D per tablet, con timeline, disegno e effetti.",
+    "example": "L'abbozzo dell'animazione si realizza con Procreate Dreams su iPad."
+  },
+  {
+    "term": "Pencil2D",
+    "definition": "Programma open source per animazione 2D con livelli raster e vettoriali.",
+    "example": "Pencil2D permette di abbozzare una camminata in poche ore."
+  },
+  {
+    "term": "Onion skin colorata",
+    "definition": "Visualizzazione dei fotogrammi precedenti e successivi con colori diversi, per aiutare il disegno.",
+    "example": "L'onion skin rossa e verde mostra il movimento della mano."
+  },
+  {
+    "term": "Animazione a ritaglio",
+    "definition": "Tecnica che anima pezzi di carta o immagini ritagliate e articolate.",
+    "example": "L'animazione a ritaglio muove braccia e gambe come marionette."
+  },
+  {
+    "term": "Stop motion",
+    "definition": "Tecnica che fotografa oggetti reali spostandoli leggermente tra uno scatto e l'altro.",
+    "example": "Il pupazzo in stop motion si muove con 12 scatti al secondo."
+  },
+  {
+    "term": "Dragonframe",
+    "definition": "Software per la gestione di sessioni di stop motion con camera, luci e fotogrammi.",
+    "example": "Dragonframe controlla la camera e la luce durante la ripresa."
+  },
+  {
+    "term": "Pixilation",
+    "definition": "Tecnica di stop motion che anima persone reali, scattando una foto per ogni posa.",
+    "example": "Nella pixilation l'attore si sposta di pochi centimetri per scatto."
+  },
+  {
+    "term": "Armatura per pupazzi",
+    "definition": "Scheletro metallico interno ai pupazzi di stop motion che permette di mantenere le pose.",
+    "example": "L'armatura permette al pupazzo di reggere una posa su un piede."
+  },
+  {
+    "term": "Sostituzione di facce",
+    "definition": "Tecnica di stop motion che sostituisce le facce del pupazzo per cambiare espressione.",
+    "example": "Le facce stampate in 3D sono sostituite a ogni fonema."
+  },
+  {
+    "term": "Linea di tempo X-sheet",
+    "definition": "Foglio di esposizione che indica quali disegni compaiono in ogni fotogramma.",
+    "example": "Nell'X-sheet i disegni del fonema A sono assegnati ai fotogrammi 5-7."
+  },
+  {
+    "term": "Cleanup di linee",
+    "definition": "Fase che ridisegna e rifinisce le linee di un'animazione, mantenendo coerenza fra i fotogrammi.",
+    "example": "Il cleanup di linee sostituisce lo schizzo con tratti puliti."
+  },
+  {
+    "term": "Ink e paint",
+    "definition": "Fase che definisce i contorni e colora le animazioni disegnate.",
+    "example": "Nel ink e paint si colora la tuta con campiture piatte."
+  },
+  {
+    "term": "Massa",
+    "definition": "Quantità di materia di un corpo che determina l'inerzia nella simulazione fisica.",
+    "example": "Una massa di 50 kg rende la cassa difficile da spingere."
+  },
+  {
+    "term": "Attrito",
+    "definition": "Resistenza allo scorrimento tra due superfici a contatto in una simulazione.",
+    "example": "Con attrito 0,8 la cassa non scivola sul pavimento inclinato."
+  },
+  {
+    "term": "Restituzione",
+    "definition": "Parametro che determina quanta energia viene mantenuta nell'impatto, quindi l'altezza del rimbalzo.",
+    "example": "La palla da basket ha restituzione 0,8 e rimbalza molto in alto."
+  },
+  {
+    "term": "Smorzamento lineare",
+    "definition": "Perdita graduale di velocità di un corpo, che simula la resistenza dell'aria.",
+    "example": "Lo smorzamento lineare 0,1 rallenta il foglio mentre cade."
+  },
+  {
+    "term": "Smorzamento angolare",
+    "definition": "Perdita graduale della velocità di rotazione di un corpo.",
+    "example": "Lo smorzamento angolare impedisce alla ruota di girare all'infinito."
+  },
+  {
+    "term": "Margine di collisione",
+    "definition": "Distanza di tolleranza usata dal solver per rilevare i contatti, che influenza stabilità e precisione.",
+    "example": "Il margine di collisione di 0,04 evita tremolii della pila di scatole."
+  },
+  {
+    "term": "Forma di collisione",
+    "definition": "Geometria semplificata usata dal solver per rilevare i contatti, come sfera, capsula o scatola.",
+    "example": "La capsula è la forma di collisione del personaggio."
+  },
+  {
+    "term": "Rigid body",
+    "definition": "Corpo rigido simulato dalla fisica, che non si deforma ma reagisce a forze e collisioni.",
+    "example": "Le casse sono rigid body e cadono sul pavimento."
+  },
+  {
+    "term": "Corpo cinematico",
+    "definition": "Oggetto che si muove per animazione ma influenza i corpi dinamici senza essere influenzato.",
+    "example": "Il pendolo cinematico spinge i birilli ma non rimbalza."
+  },
+  {
+    "term": "Corpo passivo",
+    "definition": "Oggetto fermo nella simulazione che funge da ostacolo per quelli attivi.",
+    "example": "Il pavimento è un corpo passivo con attrito alto."
+  },
+  {
+    "term": "Bullet",
+    "definition": "Libreria open source di simulazione fisica usata in giochi, film e robotica.",
+    "example": "Bullet gestisce le collisioni del livello e gli oggetti rotolanti."
+  },
+  {
+    "term": "PhysX",
+    "definition": "Motore fisico di NVIDIA per giochi, con rigid body, ragdoll e simulazione di tessuti.",
+    "example": "PhysX calcola i detriti di un'esplosione."
+  },
+  {
+    "term": "Havok",
+    "definition": "Motore fisico usato in molti giochi, con rigid body, veicoli e destruction.",
+    "example": "Havok gestisce la caduta delle colonne."
+  },
+  {
+    "term": "CCD",
+    "definition": "Rilevamento continuo delle collisioni, che evita che oggetti veloci attraversino gli ostacoli tra un frame e l'altro.",
+    "example": "Con CCD il proiettile non attraversa il muro sottile."
+  },
+  {
+    "term": "Sottopassi di simulazione",
+    "definition": "Divisione di ogni fotogramma in più passi di calcolo, per ottenere simulazioni più stabili.",
+    "example": "Con 8 substep la catena di anelli smette di vibrare."
+  },
+  {
+    "term": "Iterazioni del solver",
+    "definition": "Numero di cicli con cui il motore fisico risolve vincoli e contatti in ogni passo.",
+    "example": "Con 20 iterazioni la pila di casse resta stabile."
+  },
+  {
+    "term": "Vincolo cerniera",
+    "definition": "Vincolo fisico che permette la rotazione attorno a un solo asse, come una porta.",
+    "example": "Il vincolo cerniera limita la porta a 90 gradi."
+  },
+  {
+    "term": "Vincolo sferico",
+    "definition": "Vincolo fisico che permette la rotazione libera attorno a un punto, come una spalla.",
+    "example": "Il vincolo sferico collega il braccio al busto del ragdoll."
+  },
+  {
+    "term": "Vincolo a scorrimento",
+    "definition": "Vincolo che consente il movimento lungo un solo asse, come un cassetto.",
+    "example": "Il vincolo a scorrimento permette al cassetto di uscire di 30 cm."
+  },
+  {
+    "term": "Vincolo di molla",
+    "definition": "Vincolo che collega due corpi con una forza elastica regolabile.",
+    "example": "Il vincolo di molla sostiene il pannello con rigidità 500."
+  },
+  {
+    "term": "Limiti angolari",
+    "definition": "Valori massimi e minimi di rotazione di un vincolo, per evitare movimenti innaturali.",
+    "example": "I limiti angolari del ginocchio vanno da 0 a 140°."
+  },
+  {
+    "term": "Ragdoll con giunti",
+    "definition": "Ragdoll in cui ossa sono collegate da vincoli con limiti di rotazione realistici.",
+    "example": "Il ragdoll con giunti cade e il gomito non si piega all'indietro."
+  },
+  {
+    "term": "Fratturazione Voronoi",
+    "definition": "Metodo che frantuma un oggetto in pezzi usando celle di un diagramma di Voronoi.",
+    "example": "La fratturazione Voronoi spezza il vaso in 40 frammenti."
+  },
+  {
+    "term": "Distruzione procedurale",
+    "definition": "Tecnica che frantuma e simula oggetti con regole, anziché animarli a mano.",
+    "example": "La distruzione procedurale demolisce la parete in modo diverso a ogni prova."
+  },
+  {
+    "term": "Vincoli di incollaggio",
+    "definition": "Collegamenti che tengono insieme i frammenti finché non supera una forza limite.",
+    "example": "I vincoli di incollaggio fanno cedere il muro solo dopo l'impatto."
+  },
+  {
+    "term": "Simulazione di tessuto",
+    "definition": "Simulazione fisica di vestiti e stoffe con massa, rigidità e collisioni.",
+    "example": "La simulazione di tessuto drappeggia il mantello sul trono."
+  },
+  {
+    "term": "Rigidità del tessuto",
+    "definition": "Parametro che controlla quanto un tessuto resiste a trazione e piegamento.",
+    "example": "Una rigidità bassa fa cadere il tessuto come seta."
+  },
+  {
+    "term": "Pressione del tessuto",
+    "definition": "Parametro che gonfia un tessuto, usato per palloni e vele.",
+    "example": "La pressione gonfia il pallone fino a una forma sferica."
+  },
+  {
+    "term": "Autocollisione",
+    "definition": "Rilevamento delle collisioni tra parti dello stesso tessuto, per evitare compenetrazioni.",
+    "example": "L'autocollisione impedisce alle pieghe di attraversarsi."
+  },
+  {
+    "term": "Pin del tessuto",
+    "definition": "Gruppo di vertici bloccati o guidati da un oggetto, usati per fissare il tessuto.",
+    "example": "I pin sulla barra sostengono la tenda."
+  },
+  {
+    "term": "Cucitura simulata",
+    "definition": "Collegamento tra bordi di tessuto che si uniscono durante la simulazione, da cartamodelli.",
+    "example": "Le cuciture simulate uniscono le maniche al corpo della giacca."
+  },
+  {
+    "term": "nCloth",
+    "definition": "Sistema di simulazione di tessuto e corpi deformabili di Maya, basato su un solver nucleo.",
+    "example": "Il nCloth simula la bandiera mossa dal vento."
+  },
+  {
+    "term": "Tetraedralizzazione",
+    "definition": "Conversione di una mesh in tetraedri, usata per simulare corpi elastici.",
+    "example": "La tetraedralizzazione del cuore permette di simularne la contrazione."
+  },
+  {
+    "term": "Simulazione muscolare",
+    "definition": "Simulazione di muscoli con contrazione e volume, che spinge la pelle e crea effetti anatomici.",
+    "example": "La simulazione muscolare gonfia il bicipite quando il braccio si piega."
+  },
+  {
+    "term": "Ziva",
+    "definition": "Tecnologia di simulazione di tessuti biologici, con muscoli, grasso e pelle, usata nel cinema.",
+    "example": "Con Ziva il corpo della creatura mostra scorrimenti di muscoli sotto la pelle."
+  },
+  {
+    "term": "Scorrimento della pelle",
+    "definition": "Movimento della pelle su muscoli e ossa, che evita l'effetto di guscio rigido.",
+    "example": "Lo scorrimento della pelle sul costato rende credibile il respiro."
+  },
+  {
+    "term": "Simulazione dei capelli",
+    "definition": "Calcolo del movimento di fibre con rigidità, massa e collisioni.",
+    "example": "La simulazione dei capelli reagisce al vento e alla testa che gira."
+  },
+  {
+    "term": "Guide dei capelli",
+    "definition": "Curve principali che definiscono la forma e che si interpolano per creare molte fibre.",
+    "example": "Le 500 guide generano 50.000 fibre."
+  },
+  {
+    "term": "Sistema particellare emittente",
+    "definition": "Sistema che genera particelle con velocità, durata e forma controllate.",
+    "example": "L'emittente crea scintille per 20 fotogrammi."
+  },
+  {
+    "term": "Campo di forza",
+    "definition": "Elemento che applica forze, come vento o turbolenza, a particelle e oggetti.",
+    "example": "Il campo di forza turbolento disperde le foglie."
+  },
+  {
+    "term": "Collisione delle particelle",
+    "definition": "Interazione di particelle con superfici, con rimbalzo o assorbimento.",
+    "example": "Le gocce rimbalzano sulla pietra e scorrono sul pavimento."
+  },
+  {
+    "term": "Particelle istanziate",
+    "definition": "Sistema che rappresenta ogni particella con un oggetto, per esempio foglie o sassi.",
+    "example": "Le particelle istanziate spargono 500 petali."
+  },
+  {
+    "term": "Simulazione di fluidi FLIP",
+    "definition": "Metodo ibrido di particelle e griglia, adatto a liquidi con spruzzi e schiuma.",
+    "example": "La simulazione FLIP crea onde e schizzi per il mare in tempesta."
+  },
+  {
+    "term": "SPH",
+    "definition": "Metodo basato su particelle che interagiscono tra loro, usato per liquidi in tempo reale.",
+    "example": "Il solver SPH simula una pozza che si espande sul pavimento."
+  },
+  {
+    "term": "Simulazione MPM",
+    "definition": "Metodo che usa particelle e griglia per materiali come sabbia, neve e fango.",
+    "example": "Il solver MPM fa franare la sabbia come in una duna."
+  },
+  {
+    "term": "Simulazione di fumo e fuoco",
+    "definition": "Simulazione volumetrica con temperatura, densità e combustibile.",
+    "example": "La simulazione di fuoco usa un volume con voxel da 5 cm."
+  },
+  {
+    "term": "Vorticità",
+    "definition": "Misura della rotazione locale di un fluido, usata per aumentare i dettagli dei vortici.",
+    "example": "La vorticità aggiunge turbolenze al fumo."
+  },
+  {
+    "term": "Voxel di simulazione",
+    "definition": "Cella tridimensionale di una griglia in cui si calcolano densità e velocità dei fluidi.",
+    "example": "Con voxel da 2 cm il fumo mostra dettagli più sottili."
+  },
+  {
+    "term": "Cache VDB",
+    "definition": "Formato per la memorizzazione di volumi a griglia sparsa, usato per fumo e nuvole.",
+    "example": "Il fuoco viene salvato come cache VDB e renderizzato in volume."
+  },
+  {
+    "term": "Cache Alembic di simulazione",
+    "definition": "File che memorizza l'animazione di vertici o punti, usato per trasferire simulazioni tra software.",
+    "example": "La simulazione dei vestiti è esportata in Alembic per il rendering."
+  },
+  {
+    "term": "Simulazione di folla",
+    "definition": "Simulazione di molti agenti con comportamenti individuali e collettivi.",
+    "example": "La simulazione di folla muove 5.000 soldati verso il castello."
+  },
+  {
+    "term": "Boids",
+    "definition": "Modello di comportamento collettivo basato su separazione, allineamento e coesione, usato per stormi e banchi.",
+    "example": "I boids guidano lo stormo di uccelli."
+  },
+  {
+    "term": "Agente di folla",
+    "definition": "Singolo personaggio in una simulazione di folla, con animazioni e comportamenti propri.",
+    "example": "Ogni agente di folla sceglie una clip in base alla velocità."
+  },
+  {
+    "term": "Massive",
+    "definition": "Software per simulare folle di agenti autonomi, usato nel cinema.",
+    "example": "Con Massive si anima l'esercito nella battaglia."
+  },
+  {
+    "term": "Golaem",
+    "definition": "Strumento per la creazione di folle in Maya, con controllo di comportamenti e variazioni.",
+    "example": "Golaem popola la piazza con cittadini diversi."
+  },
+  {
+    "term": "Navigazione delle folle",
+    "definition": "Calcolo dei percorsi evitando ostacoli e altri agenti.",
+    "example": "La navigazione delle folle evita i pilastri e rispetta i corridoi."
+  },
+  {
+    "term": "Campionatore glTF",
+    "definition": "Elemento del formato glTF che collega tempi, valori e tipo di interpolazione di un canale di animazione.",
+    "example": "Il sampler della rotazione del ginocchio ha 48 tempi e 48 quaternioni."
+  },
+  {
+    "term": "Canale di animazione glTF",
+    "definition": "Collegamento in glTF tra un sampler e la proprietà di un nodo, come traslazione, rotazione o scala.",
+    "example": "Il canale di rotazione agisce sul nodo dell'avambraccio."
+  },
+  {
+    "term": "Interpolazione CUBICSPLINE",
+    "definition": "Modalità di interpolazione di glTF che usa tangenti di entrata e uscita per curve morbide.",
+    "example": "Con CUBICSPLINE la curva del braccio mantiene la fluidità con poche chiavi."
+  },
+  {
+    "term": "Interpolazione STEP",
+    "definition": "Modalità di interpolazione che mantiene il valore fino alla chiave successiva, senza transizione.",
+    "example": "Il canale di visibilità usa STEP per accendersi di colpo."
+  },
+  {
+    "term": "Pesi dei morph target",
+    "definition": "Valori animati in glTF che controllano l'intensità delle forme chiave nel tempo.",
+    "example": "L'animazione del sorriso varia il peso del morph target da 0 a 1."
+  },
+  {
+    "term": "Take FBX",
+    "definition": "Segmento di animazione contenuto in un file FBX, con inizio e fine definiti.",
+    "example": "Il file FBX contiene tre take: idle, walk e run."
+  },
+  {
+    "term": "Bake animazione per esportazione",
+    "definition": "Conversione di vincoli e controlli del rig in chiavi sulle ossa deformanti, prima di esportare.",
+    "example": "Prima di esportare si fa il bake dell'animazione sulle sole ossa di deformazione."
+  },
+  {
+    "term": "Ossa foglia",
+    "definition": "Ossa terminali aggiunte da alcuni esportatori per indicare la direzione dell'ultimo osso.",
+    "example": "Si disattivano le ossa foglia per ottenere uno scheletro pulito."
+  },
+  {
+    "term": "Gerarchia a radice unica",
+    "definition": "Struttura dello scheletro con un solo osso principale da cui discendono tutti gli altri.",
+    "example": "Il motore richiede una gerarchia a radice unica per l'avatar."
+  },
+  {
+    "term": "Posa di riferimento per export",
+    "definition": "Posa in cui lo scheletro deve trovarsi quando viene esportato, solitamente T-pose o A-pose.",
+    "example": "La posa di riferimento coincide con quella dell'associazione della mesh."
+  },
+  {
+    "term": "Unità di scala di esportazione",
+    "definition": "Impostazione che converte le unità del software in quelle del motore.",
+    "example": "L'unità di scala 0,01 converte i centimetri in metri."
+  },
+  {
+    "term": "Conversione degli assi",
+    "definition": "Impostazione che cambia gli assi in/out per adattare la direzione frontale e quella verticale ai due programmi.",
+    "example": "La conversione degli assi imposta -Z avanti e Y su."
+  },
+  {
+    "term": "Loop Time di Unity",
+    "definition": "Opzione di importazione di Unity che indica che la clip si ripete in modo continuo.",
+    "example": "Con Loop Time attivo la camminata si ripete senza stop."
+  },
+  {
+    "term": "Loop Pose",
+    "definition": "Opzione di Unity che fa combaciare la posa iniziale e finale per ottenere un ciclo senza scatti.",
+    "example": "Loop Pose pareggia l'ultimo fotogramma con il primo."
+  },
+  {
+    "term": "Bake into Pose",
+    "definition": "Opzione di Unity che trasferisce parti del movimento della radice alle pose, evitando che muovano l'oggetto.",
+    "example": "Con Bake into Pose su Y il rimbalzo del bacino non solleva l'oggetto."
+  },
+  {
+    "term": "Root Transform Offset",
+    "definition": "Valore di Unity che regola l'orientamento o la posizione della radice per correggere derive della clip.",
+    "example": "Un offset di 2° corregge la lieve deriva a destra."
+  },
+  {
+    "term": "Tipo di animazione Humanoid",
+    "definition": "Impostazione di Unity che associa le ossa a un modello umano standard per usare il retargeting.",
+    "example": "Con tipo Humanoid le clip si riutilizzano tra personaggi diversi."
+  },
+  {
+    "term": "Tipo di animazione Generic",
+    "definition": "Impostazione di Unity per scheletri non umanoidi, come animali e creature.",
+    "example": "La creatura usa Generic perché ha otto zampe."
+  },
+  {
+    "term": "Muscle space",
+    "definition": "Rappresentazione di Unity delle pose umanoidi, con valori normalizzati per ciascun grado di libertà.",
+    "example": "Nel muscle space la flessione del gomito va da -1 a 1."
+  },
+  {
+    "term": "Riduzione chiavi",
+    "definition": "Compressione che elimina le chiavi non necessarie entro una tolleranza di errore.",
+    "example": "La riduzione chiavi con errore 0,5 diminuisce il peso del 60 per cento."
+  },
+  {
+    "term": "Errore di rotazione ammesso",
+    "definition": "Soglia, in gradi, usata dalla compressione per decidere quali chiavi di rotazione eliminare.",
+    "example": "Con errore di rotazione 0,5 le chiavi che cambiano meno vengono eliminate."
+  },
+  {
+    "term": "ACL",
+    "definition": "Libreria di compressione di animazioni, con ottima qualità e rapidità, integrata in vari motori.",
+    "example": "Con ACL la memoria delle animazioni si dimezza."
+  },
+  {
+    "term": "Curve compression",
+    "definition": "Compressione dei canali non legati alle ossa, come parametri e morph target.",
+    "example": "La curve compression riduce le curve dei morph target."
+  },
+  {
+    "term": "Budget di animazione",
+    "definition": "Limite di tempo di CPU assegnato alla valutazione delle animazioni per tutti i personaggi.",
+    "example": "Il budget di animazione limita il costo a 2 ms."
+  },
+  {
+    "term": "Frequenza di aggiornamento ridotta",
+    "definition": "Tecnica che valuta l'animazione ogni due o più fotogrammi per i personaggi lontani.",
+    "example": "I personaggi oltre 30 metri si aggiornano ogni tre fotogrammi."
+  },
+  {
+    "term": "Significance manager",
+    "definition": "Sistema che assegna importanza agli oggetti in base a distanza e visibilità, per ridurre calcoli inutili.",
+    "example": "Il significance manager disattiva l'IK sui personaggi lontani."
+  },
+  {
+    "term": "LOD dello scheletro",
+    "definition": "Versioni semplificate dello scheletro con meno ossa a distanza.",
+    "example": "Il LOD2 rimuove le ossa delle dita e dei capelli."
+  },
+  {
+    "term": "Riduzione delle ossa",
+    "definition": "Eliminazione di ossa non indispensabili, con i pesi riassegnati alle vicine.",
+    "example": "La riduzione delle ossa porta il personaggio da 120 a 50 ossa."
+  },
+  {
+    "term": "Animation instancing",
+    "definition": "Tecnica che anima molte copie di un personaggio con dati precalcolati in GPU.",
+    "example": "L'animation instancing gestisce 3.000 comparse nello stadio."
+  },
+  {
+    "term": "Animazione condivisa",
+    "definition": "Sistema che calcola l'animazione per pochi personaggi e la riutilizza su molti altri.",
+    "example": "L'animazione condivisa si applica alla folla di fondo."
+  },
+  {
+    "term": "Vertex animation texture per folla",
+    "definition": "Texture che memorizza la posizione dei vertici nel tempo, applicata a mesh istanziate per le folle.",
+    "example": "La folla di zombie usa texture di animazione dei vertici."
+  },
+  {
+    "term": "Formato VRM",
+    "definition": "Formato basato su glTF per avatar umanoidi, con espressioni, sguardo e spring bone.",
+    "example": "L'avatar VRM include espressioni e fisica dei capelli."
+  },
+  {
+    "term": "Espressioni VRM",
+    "definition": "Insieme di forme predefinite in VRM per emozioni e visemi, collegate a blend shape.",
+    "example": "L'espressione Joy aziona tre blend shape del volto."
+  },
+  {
+    "term": "Formato USDZ",
+    "definition": "Variante di USD compressa e pacchettizzata per realtà aumentata sui dispositivi Apple.",
+    "example": "Il modello animato è visibile in realtà aumentata come USDZ."
+  },
+  {
+    "term": "USD SkelAnimation",
+    "definition": "Schema di USD che memorizza l'animazione di uno scheletro con rotazioni, traslazioni e scale.",
+    "example": "Lo SkelAnimation contiene la camminata del personaggio."
+  },
+  {
+    "term": "Alembic come cache di punti",
+    "definition": "Uso del formato Alembic per memorizzare le posizioni dei vertici in ogni fotogramma.",
+    "example": "La cache di punti trasferisce l'animazione della stoffa al renderer."
+  },
+  {
+    "term": "Controllo foot sliding",
+    "definition": "Verifica che i piedi non scivolino sul terreno quando dovrebbero essere fermi.",
+    "example": "Il controllo foot sliding rivela uno scivolamento di 3 centimetri nella fermata."
+  },
+  {
+    "term": "Controllo del pop",
+    "definition": "Verifica che non ci siano scatti improvvisi di posa tra due fotogrammi consecutivi.",
+    "example": "Il controllo del pop individua uno scatto del ginocchio al fotogramma 18."
+  },
+  {
+    "term": "Iperestensione",
+    "definition": "Piegamento di un'articolazione oltre il limite anatomico, come il ginocchio all'indietro.",
+    "example": "L'iperestensione del gomito viene corretta dal limite di rotazione."
+  },
+  {
+    "term": "Deriva della radice",
+    "definition": "Spostamento indesiderato della radice rispetto alla posizione attesa nei cicli.",
+    "example": "La deriva della radice sposta il personaggio di 5 cm a ogni giro del ciclo."
+  },
+  {
+    "term": "Continuità del ciclo",
+    "definition": "Corrispondenza tra primo e ultimo fotogramma di una clip ciclica per evitare scatti.",
+    "example": "La continuità del ciclo è verificata sovrapponendo i fotogrammi 1 e 25."
+  },
+  {
+    "term": "Flip del quaternione",
+    "definition": "Inversione improvvisa del segno di un quaternione che provoca una rotazione inaspettata.",
+    "example": "Un flip del quaternione fa ruotare il polso di 360° tra due chiavi."
+  },
+  {
+    "term": "Frame rate di progetto",
+    "definition": "Frequenza di fotogrammi stabilita per un progetto, a cui si adattano tutte le animazioni.",
+    "example": "Il frame rate di progetto è 30, quindi le clip a 24 vengono ricampionate."
+  },
+  {
+    "term": "Resample curve",
+    "definition": "Ricampionamento delle curve di un'animazione a una nuova frequenza.",
+    "example": "Il resample porta le chiavi da 60 a 30 fps."
+  },
+  {
+    "term": "Tempo di blend",
+    "definition": "Durata della transizione tra due animazioni in un sistema di mescolamento.",
+    "example": "Il tempo di blend di 0,15 secondi evita lo scatto da idle a corsa."
+  },
+  {
+    "term": "Pose di riferimento per additive",
+    "definition": "Posa di partenza usata per calcolare l'animazione additiva come differenza.",
+    "example": "La pose di riferimento è il primo fotogramma della clip."
+  },
+  {
+    "term": "Mesh space additive",
+    "definition": "Tipo di animazione additiva calcolata nello spazio della mesh, adatta a pose dipendenti dall'orientamento.",
+    "example": "La mesh space additive inclina il busto a sinistra indipendentemente dalla direzione."
+  },
+  {
+    "term": "Local space additive",
+    "definition": "Tipo di animazione additiva calcolata in spazio locale di ogni osso.",
+    "example": "La local space additive aggiunge un tremore alle mani."
+  },
+  {
+    "term": "Finestra di danno",
+    "definition": "Intervallo dell'animazione in cui un attacco può colpire, definito con eventi.",
+    "example": "La finestra di danno dura sei fotogrammi nel fendente."
+  },
+  {
+    "term": "Frame data",
+    "definition": "Elenco di durate di startup, attivo e recupero di un'azione, tipico dei giochi di combattimento.",
+    "example": "Il frame data del pugno indica 5 fotogrammi di startup e 9 di recupero."
+  },
+  {
+    "term": "Startup",
+    "definition": "Fase iniziale di un'azione prima che sia efficace, come preparazione di un colpo.",
+    "example": "Lo startup di quattro fotogrammi rende l'attacco rapido."
+  },
+  {
+    "term": "Recovery",
+    "definition": "Fase finale di un'azione in cui il personaggio ritorna in posizione neutra.",
+    "example": "Il recovery di dodici fotogrammi lascia il personaggio vulnerabile."
+  },
+  {
+    "term": "Cancel window",
+    "definition": "Intervallo in cui un'azione può essere interrotta da un'altra, tipica dei giochi di combattimento.",
+    "example": "La cancel window permette di concatenare due attacchi."
+  },
+  {
+    "term": "Arto elastico",
+    "definition": "Arto con segmenti che si allungano oltre la lunghezza naturale, usato nell'animazione stilizzata.",
+    "example": "L'arto elastico del personaggio da cartone si estende per afferrare l'oggetto lontano."
+  },
+  {
+    "term": "Arto con curvatura morbida",
+    "definition": "Arto che si piega in modo continuo anziché ad angolo, tipico di creature gommose.",
+    "example": "Le braccia del polipo hanno una curvatura morbida lungo cinque segmenti."
+  },
+  {
+    "term": "Corrispondenza IK-FK",
+    "definition": "Funzione che allinea la posa FK a quella IK per passare da un sistema all'altro senza salti.",
+    "example": "Premendo il pulsante di corrispondenza, il braccio FK adotta la posa del braccio IK."
+  },
+  {
+    "term": "Space switching",
+    "definition": "Cambio del sistema di riferimento di un controllo, per esempio fra mondo, corpo e testa.",
+    "example": "Con lo space switching la mano può seguire il corpo o restare fissa sulla scrivania."
+  },
+  {
+    "term": "Pickwalking",
+    "definition": "Navigazione tra i controlli del rig con scorciatoie da tastiera, seguendo la gerarchia.",
+    "example": "Con il pickwalking si passa dalla spalla al gomito senza usare il mouse."
+  },
+  {
+    "term": "Insieme di selezione",
+    "definition": "Gruppo di controlli salvati insieme, per selezionarli rapidamente.",
+    "example": "L'insieme Braccio sinistro raccoglie tutti i controlli dell'arto."
+  },
+  {
+    "term": "Picker del rig",
+    "definition": "Interfaccia grafica con pulsanti sulla silhouette del personaggio per selezionare i controlli.",
+    "example": "Cliccando sulla mano nel picker si seleziona il controllo del polso."
+  },
+  {
+    "term": "Blocco degli attributi",
+    "definition": "Impostazione che impedisce di modificare o animare certi canali di un controllo.",
+    "example": "Gli attributi di scala sono bloccati sul controllo del ginocchio."
+  },
+  {
+    "term": "Nascondi dal Channel Box",
+    "definition": "Opzione che rimuove i canali non animabili dalla vista dell'animatore.",
+    "example": "I canali di visibilità sono nascosti nel Channel Box."
+  },
+  {
+    "term": "Scala globale del rig",
+    "definition": "Controllo che scala tutto il rig mantenendo le proporzioni e il corretto funzionamento dei vincoli.",
+    "example": "La scala globale riduce il personaggio all'80 per cento per la scena."
+  },
+  {
+    "term": "Controllo mondo",
+    "definition": "Controllo principale che sposta l'intero rig nella scena.",
+    "example": "Il controllo mondo posiziona il personaggio sul set."
+  },
+  {
+    "term": "Centro di gravità",
+    "definition": "Controllo che muove il bacino e il corpo come riferimento per la posa generale.",
+    "example": "Il controllo COG sposta il busto mentre i piedi restano fermi."
+  },
+  {
+    "term": "Dondolio dell'anca",
+    "definition": "Movimento laterale del bacino che accompagna il passo.",
+    "example": "Il dondolio dell'anca è di tre gradi nel ciclo di camminata."
+  },
+  {
+    "term": "Osso della radice",
+    "definition": "Osso alla base della gerarchia, che sposta il personaggio e fornisce il root motion.",
+    "example": "L'osso radice si muove lungo il pavimento a velocità costante."
+  },
+  {
+    "term": "Layer di visualizzazione",
+    "definition": "Raggruppamento di oggetti che si possono mostrare, nascondere o bloccare in blocco.",
+    "example": "Il layer Proxy mostra la mesh semplificata per animare."
+  },
+  {
+    "term": "Geometria proxy",
+    "definition": "Mesh semplificata che sostituisce quella finale per aumentare la velocità del viewport.",
+    "example": "La geometria proxy ha 3.000 poligoni invece di 80.000."
+  },
+  {
+    "term": "Pubblicazione del rig",
+    "definition": "Rilascio ufficiale di una versione del rig, con controlli di qualità e registro delle modifiche.",
+    "example": "La versione 2.1 del rig viene pubblicata dopo la verifica dei controlli."
+  },
+  {
+    "term": "Validazione del rig",
+    "definition": "Controllo che verifica nomi, gerarchie, valori di default e prestazioni del rig.",
+    "example": "La validazione del rig segnala un controllo con valori non azzerati."
+  },
+  {
+    "term": "Studio Library",
+    "definition": "Strumento gratuito per Maya che salva e applica pose e animazioni da una libreria.",
+    "example": "Con Studio Library si applica la posa di saluto con un clic."
+  },
+  {
+    "term": "Asse-angolo",
+    "definition": "Rappresentazione di una rotazione con un asse e un angolo attorno a esso.",
+    "example": "La rotazione di 90° attorno a Y si esprime come asse-angolo."
+  },
+  {
+    "term": "Scomposizione swing e twist",
+    "definition": "Separazione di una rotazione in parte che muove l'asse e parte che ruota attorno a esso.",
+    "example": "La scomposizione swing e twist assegna metà della torsione all'avambraccio."
+  },
+  {
+    "term": "IK analitica a due ossa",
+    "definition": "Soluzione matematica diretta per catene di due segmenti, come braccio o gamba.",
+    "example": "L'IK analitica a due ossa calcola l'angolo del ginocchio con la legge dei coseni."
+  },
+  {
+    "term": "Legge dei coseni",
+    "definition": "Formula che lega lati e angoli di un triangolo, usata per calcolare la piegatura nella IK a due ossa.",
+    "example": "La legge dei coseni dà l'angolo del gomito noti i tre lati."
+  },
+  {
+    "term": "FABRIK",
+    "definition": "Algoritmo IK iterativo che sposta i punti avanti e indietro lungo la catena, semplice e veloce.",
+    "example": "FABRIK risolve la coda con dodici segmenti in poche iterazioni."
+  },
+  {
+    "term": "CCD IK",
+    "definition": "Algoritmo IK iterativo che ruota un'articolazione alla volta, dall'ultima alla prima, per avvicinarsi al bersaglio.",
+    "example": "Il CCD IK allunga il tentacolo verso il bersaglio."
+  },
+  {
+    "term": "IK jacobiano",
+    "definition": "Metodo IK basato sulla matrice jacobiana, che lega le velocità delle articolazioni a quella dell'effettore.",
+    "example": "L'IK jacobiano gestisce catene con molti gradi di libertà."
+  },
+  {
+    "term": "IK a piano di rotazione",
+    "definition": "Solver IK di Maya che usa un polo vettore per controllare la direzione di piegamento.",
+    "example": "Il rotate plane IK guida il gomito con il pole vector."
+  },
+  {
+    "term": "IK a catena singola",
+    "definition": "Solver IK di Maya che ruota la catena senza polo vettore, più semplice.",
+    "example": "Lo single chain IK è usato per un piede che si piega alla punta."
+  },
+  {
+    "term": "Pesatura IK-FK",
+    "definition": "Blend continuo tra posa IK e FK su ciascuna articolazione.",
+    "example": "La pesatura IK-FK al 50 per cento unisce le due pose."
+  },
+  {
+    "term": "Limiti IK",
+    "definition": "Valori di rotazione minimi e massimi applicati a un'articolazione nel solver IK.",
+    "example": "I limiti IK impediscono al ginocchio di piegarsi all'indietro."
+  },
+  {
+    "term": "Stiffness IK",
+    "definition": "Parametro che rende un'articolazione meno incline a ruotare nel solver IK.",
+    "example": "La stiffness sulla colonna mantiene il busto rigido."
+  },
+  {
+    "term": "Autostretching IK",
+    "definition": "Funzione che allunga le ossa quando il bersaglio è oltre la lunghezza massima.",
+    "example": "Con l'autostretching la gamba si allunga durante un salto."
+  },
+  {
+    "term": "Matrice di rotazione",
+    "definition": "Matrice 3x3 che descrive un orientamento nello spazio.",
+    "example": "La matrice di rotazione porta l'asse Z sull'asse X."
+  },
+  {
+    "term": "Decomposizione della matrice",
+    "definition": "Estrazione di traslazione, rotazione e scala da una matrice di trasformazione.",
+    "example": "La decomposizione della matrice ricava la scala dell'osso."
+  },
+  {
+    "term": "Interpolazione di matrici",
+    "definition": "Calcolo di una trasformazione intermedia tra due matrici, spesso con scomposizione.",
+    "example": "L'interpolazione di matrici separa rotazione e traslazione per evitare distorsioni."
+  },
+  {
+    "term": "Skinning lineare",
+    "definition": "Deformazione in cui ogni vertice è una media pesata delle trasformazioni delle ossa.",
+    "example": "Lo skinning lineare provoca l'effetto caramella in torsioni elevate."
+  },
+  {
+    "term": "Skinning a quaternioni duali",
+    "definition": "Metodo che interpola le trasformazioni con quaternioni duali, conservando meglio il volume.",
+    "example": "Con lo skinning a quaternioni duali il gomito si piega senza perdere volume."
+  },
+  {
+    "term": "Candy wrapper",
+    "definition": "Nome inglese dell'effetto in cui una mesh si strozza con una torsione elevata nello skinning lineare.",
+    "example": "Il candy wrapper compare nel polso quando ruota di 180°."
+  },
+  {
+    "term": "Collasso di volume",
+    "definition": "Perdita di volume della mesh in un'articolazione piegata, tipico dello skinning lineare.",
+    "example": "Il collasso di volume sul gomito si risolve con un osso di supporto."
+  },
+  {
+    "term": "Peso di vertice di bordo",
+    "definition": "Peso assegnato ai vertici che si trovano tra due zone di influenza per ottenere una transizione corretta.",
+    "example": "I pesi sui bordi della spalla sono divisi tra clavicola e braccio."
+  },
+  {
+    "term": "Mesh di deformazione",
+    "definition": "Mesh a bassa risoluzione che guida la deformazione di quella visibile.",
+    "example": "La mesh di deformazione muove la pelle sopra i muscoli."
+  },
+  {
+    "term": "Rig di animazione e rig di deformazione",
+    "definition": "Distinzione tra rig che l'animatore manipola e rig che deforma la mesh.",
+    "example": "Il rig di deformazione segue il rig di animazione tramite vincoli."
+  },
+  {
+    "term": "Skinning su GPU",
+    "definition": "Calcolo della deformazione dei vertici eseguito sulla scheda grafica.",
+    "example": "Lo skinning su GPU gestisce centinaia di personaggi."
+  },
+  {
+    "term": "Skinning su CPU",
+    "definition": "Calcolo della deformazione eseguito dal processore, più flessibile ma più lento.",
+    "example": "Lo skinning su CPU permette di leggere la mesh deformata."
+  },
+  {
+    "term": "Compute skinning",
+    "definition": "Skinning eseguito con compute shader, che salva i vertici deformati per più usi.",
+    "example": "Il compute skinning alimenta ombre e rendering ray tracing."
+  },
+  {
+    "term": "Bone count",
+    "definition": "Numero di ossa di uno scheletro, che influisce su memoria e velocità di valutazione.",
+    "example": "Il bone count del personaggio è 72 per l'eroe e 30 per le comparse."
+  },
+  {
+    "term": "Palette di matrici",
+    "definition": "Insieme di matrici delle ossa inviato alla GPU per deformare la mesh.",
+    "example": "La palette di matrici contiene 64 matrici 4x3."
+  },
+  {
+    "term": "Corrective bone",
+    "definition": "Osso aggiuntivo posizionato per compensare errori di deformazione in pose estreme.",
+    "example": "Il corrective bone gonfia la zona sopra il ginocchio quando si piega."
+  },
+  {
+    "term": "Joint driver",
+    "definition": "Osso o nodo che calcola la propria rotazione da quella di altre ossa tramite regole.",
+    "example": "Il joint driver dell'avambraccio assume metà della rotazione del polso."
+  },
+  {
+    "term": "Pose reader",
+    "definition": "Nodo o sistema che misura la posa di un osso e restituisce un valore da usare per correttivi.",
+    "example": "Il pose reader attiva la correzione quando il braccio è alzato."
+  },
+  {
+    "term": "Animazione di camera",
+    "definition": "Movimento della camera nel tempo, con posizione, rotazione e focale animati.",
+    "example": "L'animazione di camera segue il personaggio lungo il corridoio."
+  },
+  {
+    "term": "Camera shake",
+    "definition": "Vibrazione della camera che simula impatti, esplosioni o riprese a mano.",
+    "example": "Il camera shake di sei fotogrammi accompagna l'esplosione."
+  },
+  {
+    "term": "Rack focus",
+    "definition": "Spostamento della messa a fuoco da un soggetto a un altro all'interno della stessa inquadratura.",
+    "example": "Il rack focus passa dal volto in primo piano alla porta sullo sfondo."
+  },
+  {
+    "term": "Dolly zoom",
+    "definition": "Effetto in cui la camera si sposta mentre la focale varia in senso opposto, deformando la prospettiva.",
+    "example": "Il dolly zoom accentua l'ansia del personaggio."
+  },
+  {
+    "term": "Carrellata",
+    "definition": "Movimento della camera su un carrello, avanti, indietro o lateralmente.",
+    "example": "La carrellata laterale accompagna i due personaggi che camminano."
+  },
+  {
+    "term": "Carrellata circolare",
+    "definition": "Movimento della camera che gira attorno al soggetto.",
+    "example": "La carrellata circolare svela l'ambiente intorno all'eroe."
+  },
+  {
+    "term": "Panoramica",
+    "definition": "Rotazione orizzontale della camera attorno al proprio asse.",
+    "example": "La panoramica da sinistra a destra segue l'auto in corsa."
+  },
+  {
+    "term": "Inclinazione verticale",
+    "definition": "Rotazione verticale della camera attorno al proprio asse, verso l'alto o il basso.",
+    "example": "L'inclinazione verso l'alto mostra la torre."
+  },
+  {
+    "term": "Gru",
+    "definition": "Movimento verticale e ampio della camera, simile a quello di una gru cinematografica.",
+    "example": "La gru sale dal volto fino a mostrare l'intera piazza."
+  },
+  {
+    "term": "Steadicam",
+    "definition": "Sistema di stabilizzazione che permette movimenti fluidi della camera a mano.",
+    "example": "La scena in steadicam segue il personaggio nel corridoio."
+  },
+  {
+    "term": "Camera a mano",
+    "definition": "Ripresa con leggeri movimenti irregolari, per dare realismo o tensione.",
+    "example": "La camera a mano rende più viva la scena d'inseguimento."
+  },
+  {
+    "term": "Camera su percorso",
+    "definition": "Camera vincolata a una curva, che si sposta lungo di essa con velocità regolabile.",
+    "example": "La camera su percorso attraversa la città lungo un binario curvo."
+  },
+  {
+    "term": "Camera con bersaglio",
+    "definition": "Camera orientata automaticamente verso un oggetto di riferimento.",
+    "example": "Il bersaglio sulla testa dell'eroe mantiene sempre l'inquadratura."
+  },
+  {
+    "term": "Rig di camera",
+    "definition": "Insieme di controlli per muovere la camera, con assi di panoramica, inclinazione, rollio e dolly.",
+    "example": "Il rig di camera ha controlli separati per posizione e rotazione."
+  },
+  {
+    "term": "Matchmove",
+    "definition": "Ricostruzione del movimento reale della camera da una ripresa, per inserire elementi 3D coerenti.",
+    "example": "Il matchmove allinea il mostro al pavimento nella ripresa."
+  },
+  {
+    "term": "Tracciamento della camera",
+    "definition": "Analisi di punti nel video per calcolare la posizione e il movimento della camera.",
+    "example": "Il tracciamento della camera usa 40 punti fissi sulla parete."
+  },
+  {
+    "term": "Distorsione dell'obiettivo",
+    "definition": "Deformazione dell'immagine dovuta alle lenti, che va corretta prima di inserire elementi 3D.",
+    "example": "La distorsione a barilotto viene rimossa prima del tracking."
+  },
+  {
+    "term": "Griglia di calibrazione",
+    "definition": "Tabella di riferimento usata per misurare la distorsione di una lente.",
+    "example": "La griglia di calibrazione consente di ricavare i parametri dell'obiettivo."
+  },
+  {
+    "term": "Ampiezza dell'otturatore",
+    "definition": "Tempo di esposizione espresso come angolo, che determina il blur del movimento.",
+    "example": "Un otturatore di 180° dà un blur naturale a 24 fotogrammi."
+  },
+  {
+    "term": "Profondità di campo",
+    "definition": "Distanza entro cui gli oggetti appaiono nitidi, regolata da apertura, focale e distanza.",
+    "example": "La profondità di campo ridotta isola il volto dallo sfondo."
+  },
+  {
+    "term": "Apertura del diaframma",
+    "definition": "Valore f che regola la quantità di luce e l'ampiezza della sfocatura.",
+    "example": "Con f/1.8 lo sfondo è molto sfocato."
+  },
+  {
+    "term": "Bokeh",
+    "definition": "Aspetto delle zone fuori fuoco, determinato dalla forma del diaframma.",
+    "example": "Il bokeh esagonale appare nelle luci sullo sfondo."
+  },
+  {
+    "term": "Lunghezza focale",
+    "definition": "Distanza che determina l'angolo di campo di un obiettivo.",
+    "example": "La lunghezza focale di 35 mm dà un'inquadratura naturale."
+  },
+  {
+    "term": "Angolo di campo",
+    "definition": "Ampiezza della scena visibile dall'obiettivo.",
+    "example": "Con angolo di campo di 90° si vede l'intera stanza."
+  },
+  {
+    "term": "Formato del sensore",
+    "definition": "Dimensione del sensore virtuale o reale che incide sull'angolo di campo.",
+    "example": "Il formato del sensore Super 35 ha larghezza 24,9 mm."
+  },
+  {
+    "term": "Piano americano",
+    "definition": "Inquadratura che mostra il personaggio dalle ginocchia in su.",
+    "example": "Il piano americano mostra il cowboy che estrae l'arma."
+  },
+  {
+    "term": "Primo piano",
+    "definition": "Inquadratura che mostra il volto o un dettaglio in modo ravvicinato.",
+    "example": "Il primo piano rivela l'emozione negli occhi."
+  },
+  {
+    "term": "Campo lungo",
+    "definition": "Inquadratura che mostra l'ambiente con il personaggio piccolo nel quadro.",
+    "example": "Il campo lungo mostra il villaggio nella valle."
+  },
+  {
+    "term": "Controcampo",
+    "definition": "Inquadratura che mostra l'interlocutore in una conversazione, alternata al campo.",
+    "example": "Il controcampo mostra la reazione della ragazza."
+  },
+  {
+    "term": "Inquadratura dall'alto",
+    "definition": "Camera posta sopra il soggetto, che lo fa apparire piccolo o vulnerabile.",
+    "example": "L'inquadratura dall'alto accentua la solitudine del personaggio."
+  },
+  {
+    "term": "Inquadratura dal basso",
+    "definition": "Camera posta sotto il soggetto, che lo fa apparire grande o minaccioso.",
+    "example": "L'inquadratura dal basso rende imponente il guerriero."
+  },
+  {
+    "term": "Regola dei 180 gradi",
+    "definition": "Principio che mantiene la camera su un lato dell'asse tra due personaggi per non disorientare lo spettatore.",
+    "example": "La camera rispetta la regola dei 180 gradi e non attraversa l'asse."
+  },
+  {
+    "term": "Raccordo sul movimento",
+    "definition": "Taglio tra due inquadrature in cui il movimento prosegue in modo continuo.",
+    "example": "Il raccordo sul movimento unisce il pugno visto da due angolazioni."
+  },
+  {
+    "term": "Piano sequenza",
+    "definition": "Inquadratura lunga senza stacchi, in cui la camera segue l'azione.",
+    "example": "Il piano sequenza segue il personaggio dalla cucina al giardino."
+  },
+  {
+    "term": "Previsualizzazione",
+    "definition": "Versione preliminare di una scena con modelli semplici, per definire inquadrature e tempi.",
+    "example": "La previs mostra l'inseguimento con modelli grigi."
+  },
+  {
+    "term": "Layout",
+    "definition": "Fase della produzione in cui si definiscono camera, posizioni e scene prima dell'animazione.",
+    "example": "Nel layout si stabilisce che la scena dura 96 fotogrammi."
+  },
+  {
+    "term": "Lunghezza dello shot",
+    "definition": "Durata di un'inquadratura, espressa in fotogrammi o secondi.",
+    "example": "La lunghezza dello shot è 72 fotogrammi."
+  },
+  {
+    "term": "Maniglie dello shot",
+    "definition": "Fotogrammi aggiuntivi all'inizio e alla fine di un'inquadratura per consentire modifiche al montaggio.",
+    "example": "Lo shot ha otto fotogrammi di maniglia all'inizio e alla fine."
+  },
+  {
+    "term": "Numerazione degli shot",
+    "definition": "Sistema di nomi e numeri che identifica ogni inquadratura e la sua posizione nella sequenza.",
+    "example": "Lo shot SQ010_SH020 è il secondo della sequenza 10."
+  },
+  {
+    "term": "Regola dei terzi",
+    "definition": "Linea guida che dispone i soggetti sui punti di intersezione di una griglia 3x3.",
+    "example": "Con la regola dei terzi lo sguardo cade nella zona sinistra dell'inquadratura."
+  },
+  {
+    "term": "Headroom",
+    "definition": "Spazio tra la testa del soggetto e il bordo superiore dell'inquadratura.",
+    "example": "L'headroom ridotto aumenta il senso di claustrofobia."
+  },
+  {
+    "term": "Lead room",
+    "definition": "Spazio lasciato davanti allo sguardo o alla direzione del movimento del soggetto.",
+    "example": "La lead room dà respiro al personaggio che guarda a destra."
+  },
+  {
+    "term": "Safe area",
+    "definition": "Zona dello schermo in cui i contenuti importanti restano visibili anche con ritagli.",
+    "example": "I sottotitoli stanno nella safe area del 90 per cento."
+  },
+  {
+    "term": "Rapporto d'aspetto",
+    "definition": "Proporzione tra larghezza e altezza dell'immagine, per esempio 16:9 o 2,39:1.",
+    "example": "Il rapporto d'aspetto 2,39:1 dà un taglio cinematografico."
+  },
+  {
+    "term": "Letterbox",
+    "definition": "Bande nere sopra e sotto l'immagine per adattare un formato largo a uno schermo diverso.",
+    "example": "Il letterbox mantiene intatto il formato anamorfico."
+  },
+  {
+    "term": "Pillarbox",
+    "definition": "Bande nere ai lati dell'immagine per adattare un formato stretto a uno schermo largo.",
+    "example": "Il pillarbox appare quando si mostra un video verticale."
+  },
+  {
+    "term": "Vignettatura",
+    "definition": "Attenuazione della luminosità ai bordi dell'immagine, simulando le lenti reali.",
+    "example": "La vignettatura attenua gli angoli del fotogramma."
+  },
+  {
+    "term": "Aberrazione cromatica",
+    "definition": "Difetto che separa i colori ai bordi, imitato nei post-processing.",
+    "example": "L'aberrazione cromatica crea frange rosse e blu nell'impatto."
+  },
+  {
+    "term": "Motion blur della camera",
+    "definition": "Sfocatura dovuta al movimento della camera durante l'esposizione.",
+    "example": "Il motion blur della camera rende più naturale la carrellata veloce."
+  },
+  {
+    "term": "Animazione UV",
+    "definition": "Scorrimento o trasformazione delle coordinate UV nel tempo, per fiumi, nastri o schermi.",
+    "example": "L'animazione UV fa scorrere l'acqua sul fiume."
+  },
+  {
+    "term": "Animazione di morph target",
+    "definition": "Variazione dei pesi di forme chiave nel tempo, per espressioni e deformazioni.",
+    "example": "L'animazione dei morph target dà vita alla smorfia."
+  },
+  {
+    "term": "Andatura al passo dei quadrupedi",
+    "definition": "Andatura lenta in cui le quattro zampe si appoggiano in sequenza, con sempre almeno due o tre piedi a terra.",
+    "example": "Nel passo del cavallo l'ordine degli appoggi è posteriore sinistra, anteriore sinistra, posteriore destra, anteriore destra."
+  },
+  {
+    "term": "Trotto",
+    "definition": "Andatura a due tempi in cui le zampe opposte in diagonale si muovono insieme.",
+    "example": "Il trotto del cane alterna anteriore destra con posteriore sinistra."
+  },
+  {
+    "term": "Piega del galoppo",
+    "definition": "Andatura a tre o quattro tempi con una fase di sospensione in cui nessuna zampa tocca terra.",
+    "example": "Nel galoppo il cavallo ha una fase di sospensione dopo la spinta delle zampe anteriori."
+  },
+  {
+    "term": "Ambio",
+    "definition": "Andatura in cui le zampe dello stesso lato si muovono insieme, tipica di cammelli e giraffe.",
+    "example": "L'ambio del cammello fa oscillare il corpo da un lato all'altro."
+  },
+  {
+    "term": "Cadenza della zampata",
+    "definition": "Durata di un ciclo completo di movimento di una zampa, dall'appoggio al successivo.",
+    "example": "La cadenza della zampata del gatto è di 0,6 secondi."
+  },
+  {
+    "term": "Fase di appoggio",
+    "definition": "Parte del passo in cui il piede o la zampa è a contatto con il terreno.",
+    "example": "La fase di appoggio dura il 60 per cento del ciclo."
+  },
+  {
+    "term": "Fase di oscillazione",
+    "definition": "Parte del passo in cui il piede o la zampa è sollevato e si muove in avanti.",
+    "example": "Nella fase di oscillazione la zampa si piega e si porta avanti."
+  },
+  {
+    "term": "Duty factor",
+    "definition": "Percentuale del ciclo in cui un piede resta a contatto con il terreno, che distingue camminata e corsa.",
+    "example": "Un duty factor sotto 50 per cento indica una corsa con fase aerea."
+  },
+  {
+    "term": "Quadrupede con zampe digitigrade",
+    "definition": "Animale che cammina sulle dita, con il tallone sollevato, come cani e gatti.",
+    "example": "La zampa digitigrada ha il garretto alto e un lungo metatarso."
+  },
+  {
+    "term": "Garretto",
+    "definition": "Articolazione posteriore delle zampe di molti quadrupedi, corrispondente alla caviglia umana.",
+    "example": "Il garretto si piega in direzione opposta al ginocchio."
+  },
+  {
+    "term": "Camminata a zig-zag",
+    "definition": "Movimento in cui il corpo ondeggia da un lato all'altro, tipico di rettili e anfibi.",
+    "example": "La lucertola cammina con un movimento a zig-zag della colonna."
+  },
+  {
+    "term": "Ondulazione serpentina",
+    "definition": "Movimento di un animale privo di zampe che avanza con onde laterali del corpo.",
+    "example": "L'ondulazione serpentina spinge il serpente sul terreno."
+  },
+  {
+    "term": "Locomozione a fisarmonica",
+    "definition": "Movimento dei serpenti in spazi stretti, con avanzamento a tratti alterni di estensione e contrazione.",
+    "example": "Nel tubo il serpente usa la locomozione a fisarmonica."
+  },
+  {
+    "term": "Sidewinding",
+    "definition": "Movimento laterale di alcuni serpenti nel deserto, con spostamenti diagonali del corpo.",
+    "example": "Il sidewinding lascia tracce oblique sulla sabbia."
+  },
+  {
+    "term": "Volo battuto",
+    "definition": "Volo con battiti d'ala ritmici che generano portanza e spinta.",
+    "example": "Il volo battuto del colibrì dura 50 battiti al secondo."
+  },
+  {
+    "term": "Volo planato",
+    "definition": "Volo in cui le ali restano distese, sfruttando le correnti d'aria senza battere.",
+    "example": "Il volo planato dell'aquila segue la corrente ascensionale."
+  },
+  {
+    "term": "Ciclo di battito d'ala",
+    "definition": "Sequenza di movimento dell'ala con fase discendente e ascendente, con piegamento e rotazione.",
+    "example": "Il ciclo del battito d'ala si ripete ogni 12 fotogrammi."
+  },
+  {
+    "term": "Nuoto ondulatorio",
+    "definition": "Movimento dei pesci che avanzano con onde che attraversano il corpo dalla testa alla coda.",
+    "example": "Il nuoto ondulatorio parte dalla testa e termina nella pinna caudale."
+  },
+  {
+    "term": "Pinna caudale",
+    "definition": "Pinna terminale dei pesci, che fornisce la spinta principale al nuoto.",
+    "example": "La pinna caudale oscilla con ampiezza maggiore alla sua estremità."
+  },
+  {
+    "term": "Locomozione esapode",
+    "definition": "Camminata a sei zampe degli insetti, con tre zampe appoggiate e tre in oscillazione.",
+    "example": "Nella locomozione esapode l'andatura a tripode stabilizza il corpo."
+  },
+  {
+    "term": "Andatura a tripode",
+    "definition": "Schema in cui tre zampe si muovono insieme mentre le altre tre sostengono il corpo.",
+    "example": "L'andatura a tripode della formica è rapida e stabile."
+  },
+  {
+    "term": "Locomozione ottopode",
+    "definition": "Camminata a otto zampe dei ragni, con onde di movimento che si propagano lungo il corpo.",
+    "example": "Nella locomozione ottopode il ragno muove le zampe in coppie alternate."
+  },
+  {
+    "term": "Movimento dei tentacoli",
+    "definition": "Animazione di appendici flessibili con onde e curve, spesso con spline IK.",
+    "example": "Il movimento dei tentacoli segue un'onda che parte dalla base."
+  },
+  {
+    "term": "Salto del felino",
+    "definition": "Movimento con preparazione accucciata, spinta delle zampe posteriori e atterraggio ammortizzato.",
+    "example": "Il salto del felino prevede una compressione di 6 fotogrammi."
+  },
+  {
+    "term": "Dinosauro bipede",
+    "definition": "Creatura che cammina su due zampe con busto e coda in equilibrio, come il T-Rex.",
+    "example": "Il dinosauro bipede mantiene il baricentro sopra le zampe grazie alla coda."
+  },
+  {
+    "term": "Cinematica degli ingranaggi",
+    "definition": "Movimento di ruote dentate collegate, con rapporti di velocità legati al numero dei denti.",
+    "example": "L'ingranaggio da 10 denti ruota il doppio più veloce di quello da 20."
+  },
+  {
+    "term": "Rapporto di trasmissione",
+    "definition": "Rapporto tra le velocità di rotazione di due ruote collegate.",
+    "example": "Con rapporto 3:1 la ruota piccola compie tre giri per ogni giro della grande."
+  },
+  {
+    "term": "Biella e manovella",
+    "definition": "Meccanismo che trasforma il moto rotatorio in lineare, tipico di pistoni e motori.",
+    "example": "La biella e manovella muovono il pistone nel motore a vapore."
+  },
+  {
+    "term": "Camma",
+    "definition": "Elemento che trasforma rotazione in movimento alternato guidando un cursore o una valvola.",
+    "example": "La camma solleva la valvola ogni 360°."
+  },
+  {
+    "term": "Leveraggio",
+    "definition": "Insieme di aste collegate che trasmettono movimento, come in braccia articolate.",
+    "example": "Il leveraggio apre le ali della navicella."
+  },
+  {
+    "term": "Quadrilatero articolato",
+    "definition": "Meccanismo di quattro aste con giunti, che trasforma i movimenti secondo la lunghezza dei membri.",
+    "example": "Il quadrilatero articolato regola l'apertura del cofano."
+  },
+  {
+    "term": "Pantografo",
+    "definition": "Meccanismo a losanghe che si estende e si ritrae mantenendo parallele le sue parti.",
+    "example": "Il pantografo allunga il braccio della gru."
+  },
+  {
+    "term": "Pistone idraulico",
+    "definition": "Cilindro con stelo che si estende e si ritrae, collegando due parti di una macchina.",
+    "example": "Il pistone idraulico solleva il braccio dell'escavatore."
+  },
+  {
+    "term": "Rig di un pistone",
+    "definition": "Sistema di controllo che fa estendere e ritrarre lo stelo secondo la distanza tra due punti.",
+    "example": "Il rig del pistone usa un aim constraint su cilindro e stelo."
+  },
+  {
+    "term": "Rig di un cingolo",
+    "definition": "Sistema che anima la trazione di un cingolo con ruote e maglie lungo un percorso.",
+    "example": "Il rig del cingolo fa scorrere le maglie lungo una curva."
+  },
+  {
+    "term": "Sospensione animata",
+    "definition": "Movimento di molle e ammortizzatori di un veicolo in risposta al terreno.",
+    "example": "La sospensione animata assorbe i dossi sotto le ruote."
+  },
+  {
+    "term": "Sterzo del veicolo",
+    "definition": "Rotazione delle ruote anteriori in risposta al controllo di guida, con geometria corretta.",
+    "example": "Lo sterzo del veicolo ruota le ruote di 30° al massimo."
+  },
+  {
+    "term": "Meccanismo a scatto",
+    "definition": "Meccanismo che mantiene una posizione finché non viene superata una soglia di forza.",
+    "example": "Il meccanismo a scatto del coperchio chiude con un clic."
+  },
+  {
+    "term": "Animazione di robot industriale",
+    "definition": "Movimento di un braccio robotico con giunti, limiti e traiettorie precise.",
+    "example": "L'animazione del robot industriale ripete il ciclo di saldatura in 4 secondi."
+  },
+  {
+    "term": "Cinematica diretta e inversa dei robot",
+    "definition": "Calcolo della posizione dell'utensile in base agli angoli dei giunti, e viceversa.",
+    "example": "La cinematica inversa calcola gli angoli per raggiungere il punto di saldatura."
+  },
+  {
+    "term": "Singolarità di un robot",
+    "definition": "Posizione in cui il robot perde un grado di libertà e il solver IK diventa instabile.",
+    "example": "La singolarità del polso causa un'inversione improvvisa del braccio."
+  },
+  {
+    "term": "Spazio di lavoro",
+    "definition": "Insieme dei punti raggiungibili dall'estremità di un robot o di un rig.",
+    "example": "Lo spazio di lavoro del braccio è una sfera di 1,2 metri di raggio."
+  },
+  {
+    "term": "Animazione di un drone",
+    "definition": "Movimento di un drone con rotazione dei rotori e inclinazione del corpo in base alla traiettoria.",
+    "example": "L'animazione di un drone inclina il corpo di 15° in avanti mentre accelera."
+  },
+  {
+    "term": "Elica animata",
+    "definition": "Rotazione ad alta velocità di pale, con blur o sostituzione con disco trasparente.",
+    "example": "L'elica animata viene sostituita da un disco sfumato oltre i 1.500 giri."
+  },
+  {
+    "term": "Effetto ruota di carro",
+    "definition": "Illusione in cui una ruota sembra ruotare al contrario o lentamente a causa del campionamento temporale.",
+    "example": "L'effetto ruota di carro appare quando la ruota gira quasi al ritmo dei 24 fps."
+  },
+  {
+    "term": "Aliasing temporale",
+    "definition": "Artefatto che si verifica quando il movimento è troppo veloce rispetto al frame rate, creando false impressioni.",
+    "example": "L'aliasing temporale fa sembrare fermo il rotore."
+  },
+  {
+    "term": "Strobing",
+    "definition": "Effetto di movimento a scatti dovuto a campionamento temporale insufficiente senza blur.",
+    "example": "Lo strobing rende a scatti la panoramica veloce."
+  },
+  {
+    "term": "Blur direzionale",
+    "definition": "Sfocatura lungo la direzione del movimento, usata nei fotogrammi di azione rapida.",
+    "example": "Il blur direzionale accompagna il fendente."
+  },
+  {
+    "term": "Arco e traiettoria balistica",
+    "definition": "Percorso curvo di un oggetto lanciato, soggetto a gravità e velocità iniziale.",
+    "example": "La traiettoria balistica della palla è una parabola."
+  },
+  {
+    "term": "Moto uniformemente accelerato",
+    "definition": "Movimento in cui la velocità cambia in modo costante nel tempo, tipico della caduta libera.",
+    "example": "Nel moto uniformemente accelerato lo spazio cresce con il quadrato del tempo."
+  },
+  {
+    "term": "Pendolo",
+    "definition": "Sistema oscillante con massa appesa, il cui periodo dipende dalla lunghezza.",
+    "example": "Il pendolo lungo 1 metro oscilla con periodo di circa 2 secondi."
+  },
+  {
+    "term": "Oscillazione armonica",
+    "definition": "Movimento periodico descritto da una sinusoide, tipico di molle e pendoli.",
+    "example": "L'oscillazione armonica sposta la molla di 5 cm in entrambe le direzioni."
+  },
+  {
+    "term": "Slow in e slow out",
+    "definition": "Principio che concentra più fotogrammi vicino alle pose estreme, rendendo graduali partenza e arresto del movimento.",
+    "example": "Con slow in e slow out la porta accelera dolcemente e si ferma senza scatto."
+  },
+  {
+    "term": "Trascinamento e sovrapposizione",
+    "definition": "Gruppo di principi in cui le parti flessibili continuano a muoversi dopo il corpo e si fermano con ritardo.",
+    "example": "Il mantello si ferma tre fotogrammi dopo l'eroe grazie al trascinamento."
+  },
+  {
+    "term": "Tempistica comica",
+    "definition": "Uso preciso di pause, ritardi e accelerazioni per rendere efficace una battuta visiva.",
+    "example": "La tempistica comica prevede una pausa di dodici fotogrammi prima della caduta."
+  },
+  {
+    "term": "Ritardo di reazione",
+    "definition": "Intervallo breve tra uno stimolo e la risposta del personaggio, che rende credibile la percezione.",
+    "example": "Il ritardo di reazione di quattro fotogrammi precede il sobbalzo."
+  },
+  {
+    "term": "Offset di animazione",
+    "definition": "Spostamento temporale applicato a elementi simili per evitare un movimento troppo sincronizzato.",
+    "example": "L'offset sfasa di due fotogrammi le onde dei capelli."
+  },
+  {
+    "term": "Esitazione",
+    "definition": "Breve interruzione di un'azione che mostra incertezza del personaggio.",
+    "example": "Un'esitazione di sei fotogrammi precede l'apertura della porta."
+  },
+  {
+    "term": "Appoggio sulla punta",
+    "definition": "Posizione in cui il piede si appoggia sulla parte anteriore, che dà leggerezza o tensione.",
+    "example": "L'appoggio sulla punta sottolinea il passo furtivo."
+  },
+  {
+    "term": "Camminata furtiva",
+    "definition": "Camminata con passi lenti e baricentro abbassato, per suggerire cautela.",
+    "example": "La camminata furtiva della spia prevede ginocchia piegate e peso sul piede anteriore."
+  },
+  {
+    "term": "Camminata pesante",
+    "definition": "Camminata con forte compressione a ogni appoggio e rimbalzo contenuto, per suggerire massa.",
+    "example": "La camminata pesante del gigante fa tremare il suolo."
+  },
+  {
+    "term": "Camminata stanca",
+    "definition": "Camminata con spalle basse, passi corti e testa pendente.",
+    "example": "La camminata stanca del soldato mostra le braccia che dondolano."
+  },
+  {
+    "term": "Corsa pesante e corsa leggera",
+    "definition": "Due varianti di corsa che si distinguono per durata del volo, ampiezza del passo e rimbalzo.",
+    "example": "La corsa pesante ha pochi fotogrammi di volo e appoggi marcati."
+  },
+  {
+    "term": "Ciclo di respirazione affannata",
+    "definition": "Ciclo di respiro più rapido e ampio, usato dopo una corsa o in situazioni di tensione.",
+    "example": "Il ciclo affannato solleva le spalle ogni 12 fotogrammi."
+  },
+  {
+    "term": "Inciampo",
+    "definition": "Perdita di equilibrio dovuta a un ostacolo, con correzione di posa e recupero.",
+    "example": "L'inciampo si risolve con un passo rapido in avanti."
+  },
+  {
+    "term": "Caduta controllata",
+    "definition": "Caduta in cui il personaggio ammortizza con braccia e ginocchia.",
+    "example": "La caduta controllata termina con una rotazione sul fianco."
+  },
+  {
+    "term": "Presa di un oggetto",
+    "definition": "Sequenza in cui la mano si avvicina, si apre, si chiude e solleva un oggetto.",
+    "example": "La presa della tazza richiede l'apertura della mano prima del contatto."
+  },
+  {
+    "term": "Posa della mano",
+    "definition": "Configurazione delle dita nel gesto, che comunica intenzione ed emozione.",
+    "example": "La posa della mano a pugno mostra rabbia."
+  },
+  {
+    "term": "Contatto mano-oggetto",
+    "definition": "Relazione di posizione e forza tra la mano e un oggetto, controllata con IK o vincoli.",
+    "example": "Il contatto mano-oggetto è mantenuto con un vincolo di genitore."
+  },
+  {
+    "term": "Passaggio di oggetto",
+    "definition": "Trasferimento di un oggetto da una mano all'altra, o tra personaggi, con vincoli temporanei.",
+    "example": "Il passaggio dell'oggetto è animato cambiando il vincolo al fotogramma 36."
+  },
+  {
+    "term": "Interazione con lo spettatore",
+    "definition": "Gesti o sguardi verso la camera che coinvolgono il pubblico.",
+    "example": "L'interazione con lo spettatore avviene con un occhiolino al fotogramma 80."
+  },
+  {
+    "term": "Rompere la quarta parete",
+    "definition": "Situazione in cui il personaggio si rivolge direttamente al pubblico.",
+    "example": "Rompere la quarta parete permette al protagonista di commentare la scena."
+  },
+  {
+    "term": "Test di animazione",
+    "definition": "Breve prova che verifica il carattere o la meccanica di un rig prima di animare la scena.",
+    "example": "Il test di animazione mostra un passo con la nuova ginocchiera."
+  },
+  {
+    "term": "Pass di revisione",
+    "definition": "Fase in cui il supervisore e l'animatore verificano le modifiche richieste.",
+    "example": "Dopo il pass di revisione si corregge il timing delle mani."
+  },
+  {
+    "term": "Note di animazione",
+    "definition": "Indicazioni scritte o disegnate dal regista su cosa modificare in una scena.",
+    "example": "Le note di animazione chiedono più anticipo sull'attacco."
+  },
+  {
+    "term": "Draw over",
+    "definition": "Disegno sopra un fotogramma dell'animazione per mostrare correzioni di posa o silhouette.",
+    "example": "Il draw over mostra come allungare il braccio nella posa estrema."
+  },
+  {
+    "term": "Dailies",
+    "definition": "Sessione quotidiana in cui si rivedono i lavori del giorno per dare feedback.",
+    "example": "Nelle dailies il regista approva il blocking del salto."
+  },
+  {
+    "term": "Approvazione per fasi",
+    "definition": "Processo con approvazioni successive di blocking, spline e polish.",
+    "example": "L'approvazione per fasi evita di rifare l'animazione quando il timing è sbagliato."
+  },
+  {
+    "term": "Libreria di animazioni",
+    "definition": "Archivio di clip organizzate per azione, personaggio e stile, pronte da riutilizzare.",
+    "example": "La libreria di animazioni contiene 300 clip di locomozione."
+  },
+  {
+    "term": "Soft Modification",
+    "definition": "Deformatore di Maya che sposta una porzione della mesh con falloff morbido, controllata da un manipolatore.",
+    "example": "La Soft Modification solleva l'angolo della bocca con un controllo dedicato."
+  },
+  {
+    "term": "Pair Blend",
+    "definition": "Nodo di Maya che mescola due trasformazioni, usato per combinare animazione e vincoli.",
+    "example": "Il Pair Blend sceglie tra l'animazione della mano e il vincolo alla spada."
+  },
+  {
+    "term": "Blend Parent",
+    "definition": "Attributo di Maya che permette di mescolare il vincolo con la animazione esistente di un oggetto.",
+    "example": "Blend Parent consente di passare dal vincolo alla keyframe senza scatti."
+  },
+  {
+    "term": "Sequencer di Unreal",
+    "definition": "Editor di Unreal Engine per montare sequenze cinematografiche con camere, personaggi e tracce.",
+    "example": "Nel Sequencer si monta la scena d'apertura con tre camere."
+  },
+  {
+    "term": "Level Sequence",
+    "definition": "Asset di Unreal che contiene la sequenza animata creata nel Sequencer.",
+    "example": "Il Level Sequence viene richiamato dal gioco all'ingresso del boss."
+  },
+  {
+    "term": "Take Recorder",
+    "definition": "Strumento di Unreal che registra le animazioni in tempo reale, per esempio dal motion capture.",
+    "example": "Il Take Recorder salva la performance dell'attore in un asset di animazione."
+  },
+  {
+    "term": "Pose Asset",
+    "definition": "Asset di Unreal che raccoglie pose salvabili, usate per correggere o per animare il volto.",
+    "example": "Il Pose Asset include le espressioni di sorriso, sorpresa e rabbia."
+  },
+  {
+    "term": "Cinemachine",
+    "definition": "Sistema di Unity per controllare camere virtuali con inquadratura, inseguimento e transizioni automatiche.",
+    "example": "Cinemachine segue il giocatore con smorzamento e look ahead."
+  }
+]
