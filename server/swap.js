@@ -96,12 +96,20 @@ function createSwap(overrides = {}) {
   const externalError = () => new SwapError(409, 'external_engine', 'Plancia: an engine started outside Plancia is running and will not be stopped. Close it where it was started or use the model that is already active.');
 
   // Tutto ciò che vieta il cambio. Si ripete subito prima di fermare e di avviare.
-  function check(modelId) {
+  function check(modelId, allowWait = false) {
     if (!deps.enabled()) throw new SwapError(503, 'swap_disabled', 'Plancia: automatic model switching has been disabled.');
     const preset = presetFor(modelId);
     if (deps.runner.state.status === 'external') throw externalError();
-    if (guard()) throw new SwapError(503, 'busy', 'Plancia is busy (benchmark, conversion or manual start): the model cannot be switched now. Try again later.', 30);
-    if (deps.gpuLocked(['starting', 'ready', 'stopping'].includes(deps.runner.state.status) ? deps.runner.state.presetId : null)) throw new SwapError(503, 'gpu_locked', 'Plancia: the GPU is reserved for another job. Try again when it finishes.', 60);
+    // Keep Qwengine clients connected while another job owns the GPU.
+    // The existing per-request timer bounds the wait. Never take over a lock.
+    const queued = allowWait && preset.engine === 'qwengine';
+    const busy = guard();
+    if (queued && busy) return null;
+    if (busy) throw new SwapError(503, 'busy', 'Plancia is busy (benchmark, conversion or manual start): the model cannot be switched now. Try again later.', 30);
+    if (deps.gpuLocked(['starting', 'ready', 'stopping'].includes(deps.runner.state.status) ? deps.runner.state.presetId : null)) {
+      if (queued) return null;
+      throw new SwapError(503, 'gpu_locked', 'Plancia: the GPU is reserved for another job. Try again when it finishes.', 60);
+    }
     const f = failures.get(modelId);
     if (f && Date.now() < f.until) throw f.error;
     return preset;
@@ -118,7 +126,7 @@ function createSwap(overrides = {}) {
       if (a && a.modelId === modelId && (!queue.size || guard())) { onGrant(a); return () => {}; }
       if (!allowSwap) throw new SwapError(403, 'forbidden_origin', 'Plancia: an external web page cannot switch the running model.');
       if (waiting() >= L.waiting) throw new SwapError(429, 'queue_full', 'Plancia: too many requests are waiting for a model. Try again later.', 30);
-      if (!group) check(modelId);
+      if (!group) check(modelId, true);
     } catch (e) { onError(e); return () => {}; }
 
     if (!group) { group = { modelId, client, waiters: new Set(), loading: false }; queue.set(modelId, group); }
@@ -127,7 +135,7 @@ function createSwap(overrides = {}) {
     if (!group.loading) {
       w.timer = setTimeout(() => {
         drop();
-        onError(new SwapError(504, 'queue_timeout', `Plancia: timed out waiting for “${modelId}”; the previous model is still working.`, 60));
+        onError(new SwapError(504, 'queue_timeout', `Plancia: timed out waiting for “${modelId}”; the GPU or model is still busy.`, 60));
       }, T.wait);
     }
     group.waiters.add(w);
@@ -177,7 +185,15 @@ function createSwap(overrides = {}) {
     for (let portsFree = false; ;) {
       if (!group.waiters.size) { queue.delete(group.modelId); return; }
       if (grantIfActive()) return;
-      check(group.modelId);
+      if (!check(group.modelId, true)) {
+        if (!group.reportedWait) {
+          note('info', 'Waiting for GPU availability before starting ' + group.modelId + '.');
+          group.reportedWait = true;
+        }
+        portsFree = false;
+        await sleep(T.poll);
+        continue;
+      }
       if (['starting', 'stopping'].includes(state.status) || inflight() > 0) { portsFree = false; await sleep(T.poll); continue; }
       if (portsFree) break;
       await checkPorts(state.status === 'ready' ? state.port : null);

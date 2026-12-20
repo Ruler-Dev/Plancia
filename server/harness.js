@@ -55,10 +55,10 @@ function modelList(active) {
   for (const p of cfg.loadPresets()) {
     if (!p.modelId || p.disabled) continue;
     const cur = byId.get(p.modelId);
-    if (!cur || (p.ctx || 0) > cur.ctx) byId.set(p.modelId, { id: p.modelId, name: p.modelLabel || p.name, ctx: p.ctx || 131072, maxTokens: p.maxTokens || 32768, vision: !!(p.caps && p.caps.vision), efforts: p.efforts || null });
+    if (!cur || (p.ctx || 0) > cur.ctx) byId.set(p.modelId, { id: p.modelId, name: p.modelLabel || p.name, ctx: p.ctx || 131072, maxTokens: p.maxTokens || 262144, vision: !!(p.caps && p.caps.vision), efforts: p.efforts || null });
   }
   if (active && active.modelId) {
-    byId.set(active.modelId, { id: active.modelId, name: active.modelLabel || active.name, ctx: active.ctx || 131072, maxTokens: active.maxTokens || 32768, vision: !!(active.caps && active.caps.vision), efforts: active.efforts || null });
+    byId.set(active.modelId, { id: active.modelId, name: active.modelLabel || active.name, ctx: active.ctx || 131072, maxTokens: active.maxTokens || 262144, vision: !!(active.caps && active.caps.vision), efforts: active.efforts || null });
   }
   return [...byId.values()];
 }
@@ -86,7 +86,7 @@ function wireOpencode(models, selected, replace) {
   const d = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { $schema: 'https://opencode.ai/config.json' };
   if(replace){d.provider={};d.enabled_providers=[PROVIDER];}
   d.provider = d.provider || {};
-  const entry = { npm: '@ai-sdk/openai-compatible', name: 'Plancia (local)', options: { baseURL: baseUrl(), apiKey: 'local' }, models: {} };
+  const entry = { npm: '@ai-sdk/openai-compatible', name: 'Plancia (local)', options: { baseURL: baseUrl(), apiKey: 'local', timeout: d.provider[PROVIDER]?.options?.timeout ?? 7200000 }, models: {} };
   for (const m of models) {
     // Senza queste capacità dichiarate opencode assume il minimo: niente allegati né reasoning.
     entry.models[m.id] = {

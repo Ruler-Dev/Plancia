@@ -8,7 +8,7 @@
   const MAX_STORE = 2500000;       // caratteri totali in archivio (il browser ne regge circa 5 milioni)
   const MAX_CHAT = 600000;         // caratteri per conversazione: oltre, se ne apre una nuova
   const MAX_REASONING = 40000;     // caratteri di ragionamento conservati per risposta
-  const MAX_TOKENS = 131072;
+  const MAX_TOKENS = 262144;
   // Comandi: /nome all'inizio del messaggio attiva la skill con lo stesso identificativo.
   const COMMANDS = {
     'grill-with-docs': 'Project interview with a glossary and decisions',
@@ -34,7 +34,7 @@
   let slash = [], slashAt = 0;     // comandi proposti mentre si scrive «/…» e quello evidenziato
   const pendingPrompt = [];
   const views = new Map();         // messaggio -> nodi disegnati
-  const opts = { maxTokens: 4096, temperature: 0.7 };
+  const opts = { maxTokens: MAX_TOKENS, temperature: 0.7 };
   let flashMtp = false;
   const temperatures = { temperature: 0.7, flashTemperature: 0 };
 

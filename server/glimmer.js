@@ -32,7 +32,7 @@ function preset(env = process.env) {
     modelId: 'muse-glimmer-1.5',
     modelLabel: 'Muse Glimmer 1.5 (local)',
     ctx: CTX,
-    maxTokens: 65536,
+    maxTokens: 262144,
     efforts: ['low', 'medium', 'high', 'xhigh'],
     caps: { vision: true, responses: true, anthropic: true },
     port: 8891,

@@ -203,6 +203,25 @@ async function main() {
   assert.deepStrictEqual(log, ['start b']);
   ok('richieste concorrenti, anche arrivate durante il caricamento: un solo avvio; busy() corretto');
 
+  reset(); use();
+  presets.find(p => p.id === 'b').engine = 'qwengine';
+  locked = true;
+  const queued = Array.from({length: 10}, () => call('B'));
+  await until(() => current.status().waiting === 10, 'Qwengine clients queued');
+  assert.deepStrictEqual(log, []);
+  locked = false;
+  const served = await Promise.all(queued);
+  assert.ok(served.every(r => r.body.da === 'B'));
+  assert.deepStrictEqual(log, ['start b']);
+  reset(); use({times: {wait: 80}});
+  presets.find(p => p.id === 'b').engine = 'qwengine';
+  locked = true;
+  assert.deepStrictEqual(type(await call('B')), [504, 'queue_timeout']);
+  locked = false;
+  await sleep(20);
+  assert.deepStrictEqual(log, []);
+  ok('Qwengine waits for the GPU, starts once and expires abandoned requests');
+
   // --- interni di Plancia
   reset(); use();
   for (const ua of ['Plancia Chat', 'Plancia Benchmark', 'Plancia Wiki']) assert.deepStrictEqual(type(await call('B', { ua })), [503, 'no_model']);

@@ -8,7 +8,7 @@ const library = require('./library');
 const { expand } = require('./skill-pack');
 const { createMeter, summarize } = require('./metrics');
 
-function prepare({ messages, skillIds = [], maxTokens = 4096, temperature = 0.7 }) {
+function prepare({ messages, skillIds = [], maxTokens = 262144, temperature = 0.7 }) {
   if (!Array.isArray(messages) || !messages.length || messages.length > 4096 ||
       messages.at(-1)?.role !== 'user') throw Error('Enter a message for the model.');
   if (!Number.isInteger(maxTokens) || maxTokens < 1 || maxTokens > 1048576 ||
