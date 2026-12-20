@@ -243,6 +243,14 @@ async function startServer() {
   history.start();
   await proxy.listen(cfg.settings.proxyPort);
   proxy.setTailscale(cfg.settings.tailscale);
+  if (cfg.settings.tailDashboard === true) {
+    const node = path.join(process.env.ProgramFiles || 'C:/Program Files', 'nodejs', 'node.exe');
+    const bridge = require('node:child_process').spawn(fs.existsSync(node) ? node : process.execPath,
+      [require.resolve('./tail-dashboard'), cfg.files.settings, String(process.pid)],
+      {windowsHide:true, stdio:'ignore', env:{...process.env,ELECTRON_RUN_AS_NODE:'1'}});
+    bridge.on('error', e => activity.add('dashboard','bad',e.message));
+    bridge.unref();
+  }
   const server = http.createServer(handle);
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(cfg.settings.uiPort, '127.0.0.1', resolve); });
   const url = `http://127.0.0.1:${cfg.settings.uiPort}/`;

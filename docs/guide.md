@@ -77,7 +77,7 @@ Clients without a replayable history can share a private random `X-Plancia-Sessi
 
 ### Remote access
 
-Tailscale is optional. The control UI stays local. The proxy can listen on your Tailscale IP. Set `PLANCIA_SWAP_KEY` in the server environment and send its value as a Bearer token to switch engines from another computer. This key protects remote switching. Access to the currently running model depends on your tailnet access rules. Keep the proxy off the public Internet.
+Tailscale is optional. The control UI stays local by default. On Windows with Node.js installed, set `"tailDashboard": true` in the local settings file, enable Tailscale in Plancia and restart. This grants full dashboard control to untagged devices owned by the same Tailscale user, subject to tailnet permissions. Use `http://<Tailscale IPv4>:8894/` or port 80. For `http://plancia.local/`, map that name to the private IPv4 address in the client hosts file. Turn off Tailscale in Plancia to stop both remote listeners. The proxy can listen on your Tailscale IP. Set `PLANCIA_SWAP_KEY` in the server environment and send its value as a Bearer token to switch engines from another computer. This key protects remote switching. Access to the currently running model depends on your tailnet access rules. Keep the proxy off the public Internet.
 
 ## Benchmarking
 
