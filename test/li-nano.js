@@ -26,7 +26,9 @@ const at = (flag) => {
   assert.equal(nano.args.filter((a) => a === flag).length, 1, `${flag} must appear once`);
   return nano.args.indexOf(flag);
 };
-assert.equal(nano.args[at('--nano-fp4') + 1], '2');
+assert(!nano.args.includes('--fixed-placement'));
+assert(!nano.args.includes('--nano-fp4'));
+assert.equal(nano.env.INFERNIX_M5_BATCH_WARM, '1');
 // MTP is on by default. The server takes --mtp as a switch, without a value.
 const next = nano.args[at('--mtp') + 1];
 assert(next === undefined || next.startsWith('--'), '--mtp takes no value');
@@ -44,7 +46,7 @@ const path = require('node:path');
 const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'plancia-nano-'));
 try {
   process.env.PLANCIA_DATA = dir;
-  const local = {...nano, args: [...nano.args, '--draft-vocab', 'test.txt']};
+  const local = {...nano, args: [...nano.args, '--nano-fp4', '2', '--draft-vocab', 'test.txt']};
   fs.writeFileSync(path.join(dir, 'presets.json'), JSON.stringify({presets:[only('li-flash'),local]}));
   const editor = require('../server/presets');
   assert(!editor.get('li-flash').flags.some(f => f.flag === '--nano-fp4'));

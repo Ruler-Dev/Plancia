@@ -58,8 +58,8 @@ The [user guide](docs/guide.md) covers automatic switching, queue limits, connec
 ### LI-Nano on two Blackwell GPUs
 
 Basalt remains the standard Nano preset. Select **LI-Nano** manually for
-the experimental Lightning Infer NVFP4 target. Its two-term expert math
-can change generated text. The initial benchmark was slower than Basalt.
+the experimental Lightning Infer NVFP4 target. Frequent experts move into VRAM every 128 tokens and at turn boundaries.
+The initial benchmark was slower than Basalt.
 Selecting this preset leaves client defaults unchanged.
 
 Build the `infernix_mistral5_run` target from the
@@ -72,9 +72,18 @@ not included. Existing installations retain their own preset file.
 The server accepts text and tools on loopback. It defaults to greedy
 decoding, using four-row MTP windows for up to 8,192 generated tokens.
 Sampling, penalties or `plancia_mtp: false` use serial decoding. The
-262,144-token context is shared by the input and response. Remove
-`--nano-fp4 2` for the SIMT expert path. Use `node test/li-nano.js` offline
+262,144-token context is shared by the input and response. The default uses SIMT for the NVFP4 experts. Adding
+`--nano-fp4 2` enables approximate Blackwell MMA. It changed outputs
+without improving throughput on the original test system. Use `node test/li-nano.js` offline
 or `node test/flash-live.js li-nano` with the fixed-placement server running.
+
+For a multi-turn test use `node test/nano-conversation.js requests.jsonl 8891 2048 warm`.
+The last user message of each JSONL request is the next question. The
+test sends the actual generated replies back to the server and prints
+only timing and cache statistics. Restart the server with the same
+placement and replace `warm` with `fixed` to suppress promotions. The
+comparison includes the cost of swaps. CPU and GPU reductions can differ,
+so changing placement may affect subsequent text and MTP acceptance.
 
 ## Build from source
 

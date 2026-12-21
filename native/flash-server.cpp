@@ -229,6 +229,10 @@ struct Outcome {
     std::size_t prompt_tokens = 0, cached_tokens = 0, completion_tokens = 0, reasoning_tokens = 0;
     std::size_t prefill_tokens = 0;
     unsigned mtp_verified = 0, mtp_accepted = 0;
+#ifdef PLANCIA_NANO
+    std::uint64_t resident = 0, host = 0, promotions = 0;
+    double warm_seconds = 0;
+#endif
     double prefill_seconds = 0, decode_seconds = 0;
 };
 
@@ -244,6 +248,9 @@ struct Job {
     bool starts_in_reasoning = false;
     bool parallel_tool_calls = true;
     bool allow_mtp = true;
+#ifdef PLANCIA_NANO
+    bool allow_warm = true;
+#endif
     std::size_t max_tokens   = 0;
     std::vector<std::string> stops;
     Sampling sampling;
@@ -532,10 +539,35 @@ public:
             else if (generated.size() >= job.max_tokens) { out.finish_reason = "length"; }
         };
         start = Clock::now();
+#ifdef PLANCIA_NANO
+        const auto initial = program_.counters();
+        auto last = start;
+        std::size_t previous = 0;
+        const auto warm = [&](bool more) {
+            if (!head_ || fixed_ || !job.allow_warm) { return; }
+            const auto before = Clock::now();
+            const auto moved = program_.warm_turn(48);
+            const auto now = Clock::now();
+            const double cost = std::chrono::duration<double>(now - before).count();
+            out.promotions += moved;
+            out.warm_seconds += cost;
+            if (more && generated.size() % 512 == 0) {
+                std::cerr << "request " << job.number << " through token " << generated.size()
+                          << " interval tok/s " << (generated.size() - previous) / std::chrono::duration<double>(now - last).count()
+                          << " promoted " << out.promotions << " cumulative swap ms " << out.warm_seconds * 1000 << '\n';
+                previous = generated.size();
+                last = now;
+            }
+        };
+#endif
         while (out.finish_reason.empty()) {
             if (job.cancelled) { return log_cancelled(job, "decode"); }
             const auto n = generated.size();
+#ifdef PLANCIA_NANO
+            if (n && n % 128 == 0) { warm(true); }
+#else
             if (head_ && !fixed_ && n && n % 128 == 0) { program_.warm_turn(48); }
+#endif
             const bool use_head = greedy && n < 8192;
 #ifdef PLANCIA_NANO
             // End each window at or before the next warm-up boundary.
@@ -596,9 +628,17 @@ public:
             emit(token);
         }
         if (head_) {
+#ifdef PLANCIA_NANO
+            warm(false);
+#else
             if (!fixed_) { program_.warm_turn(48); }
+#endif
             std::cerr << "request " << job.number << ": MTP " << accepted << '/' << verified << " accepted\n";
         }
+#ifdef PLANCIA_NANO
+        out.resident = program_.counters().expert_hits - initial.expert_hits;
+        out.host = program_.counters().cpu_experts - initial.cpu_experts;
+#endif
         out.mtp_verified = verified;
         out.mtp_accepted = accepted;
         out.decode_seconds = seconds_since(start);
@@ -831,6 +871,9 @@ std::shared_ptr<Job> make_job(const Json& body, const Frontend& frontend) {
     job->max_tokens   = static_cast<std::size_t>(std::min<std::int64_t>(
         integer_field(body, limit, kDefaultMaxTokens, 1), static_cast<std::int64_t>(frontend.context - job->prompt.size())));
 
+#ifdef PLANCIA_NANO
+    job->allow_warm = bool_field(body, "plancia_warm", true);
+#endif
     job->allow_mtp                  = bool_field(body, "plancia_mtp", true);
     job->parallel_tool_calls        = bool_field(body, "parallel_tool_calls", true);
 #ifdef PLANCIA_NANO
@@ -871,6 +914,10 @@ Json usage_json(const Outcome& out) {
 // Tempi del motore con i nomi di llama.cpp, letti da Plancia.
 Json timings_json(const Outcome& out) {
     return Json{{"mtp_verified", out.mtp_verified}, {"mtp_accepted", out.mtp_accepted},
+#ifdef PLANCIA_NANO
+                {"expert_gpu", out.resident}, {"expert_cpu", out.host}, {"expert_promotions", out.promotions},
+                {"expert_warm_ms", 1000 * out.warm_seconds},
+#endif
                 {"cache_n", out.cached_tokens},
                 {"prompt_n", out.prefill_tokens},
                 {"prompt_ms", out.prefill_seconds * 1e3},

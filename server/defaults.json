@@ -78,7 +78,7 @@
       "name": "LI-Nano ? NVFP4 (experimental)",
       "group": "Mistral 5",
       "engine": "lightning-infer",
-      "summary": "Lightning Infer ? 95B ? text and tools ? two GPUs. Approximate FP4 expert math. Greedy MTP up to 8192 tokens. Basalt remains the default.",
+      "summary": "Lightning Infer ? 95B ? NVFP4 experts ? two GPUs. Promotes frequently used experts to VRAM. Greedy MTP up to 8192 tokens. Basalt remains the default.",
       "modelId": "li-nano",
       "modelLabel": "LI-Nano (experimental)",
       "ctx": 262144,
@@ -102,14 +102,12 @@
         "--port",
         "{port}",
         "--mtp",
-        "--nano-fp4",
-        "2",
         "--reserve-gib",
-        "2,3",
-        "--fixed-placement"
+        "2,3"
       ],
       "env": {
-        "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+        "INFERNIX_M5_BATCH_WARM": "1"
       },
       "requires": [
         "C:\\AI\\models\\mistral-5-nano-nvfp4\\nano-compact.infernix",
