@@ -96,7 +96,7 @@ async function startModel(id) {
   starting = true;
   try {
     await runner.start(id);
-    if(cfg.settings.followClients?.length) {
+    if(cfg.settings.followClients?.length && cfg.loadPresets().find(p=>p.id===id)?.followClients !== false) {
       const follow=()=>{
         if(runner.state.status==='starting'&&runner.state.presetId===id)return;
         runner.events.off('state',follow);

@@ -2,10 +2,9 @@
 // Opt-in checks against an already running local Plancia Flash server with --mtp.
 // No launch, stop, client configuration or network access beyond loopback.
 const assert=require('node:assert/strict');
-async function check(url='http://127.0.0.1:8891/v1'){
-  const model='mistral-5-flash';
+async function check(url='http://127.0.0.1:8891/v1',model='mistral-5-flash'){
   const list=await (await fetch(url+'/models')).json();
-  assert(list.data.some(m=>m.id===model),'Start the Flash server with --mtp and --fixed-placement first.');
+  assert(list.data.some(m=>m.id===model),'Start the selected server with --mtp and --fixed-placement first.');
   const ask=async (prompt,max_tokens,plancia_mtp,extra={})=>{
     const response=await fetch(url+'/chat/completions',{
       method:'POST',headers:{'content-type':'application/json','user-agent':'Plancia QA'},
@@ -44,4 +43,4 @@ async function check(url='http://127.0.0.1:8891/v1'){
   await ask('Count from one to five.',7,true,{presence_penalty:0.2});
 }
 module.exports=check;
-if(require.main===module)check().catch(e=>{console.error(e);process.exitCode=1;});
+if(require.main===module)check(undefined,process.argv[2]).catch(e=>{console.error(e);process.exitCode=1;});

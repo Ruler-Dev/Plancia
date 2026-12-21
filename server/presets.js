@@ -44,10 +44,11 @@ function flagValue(args, flags) {
 }
 
 // I flag che un motore conosce sono quelli già usati da almeno un suo preset (attuale o originale): niente di inventato.
-function engineFlags(engine) {
+function engineFlags(engine, exe) {
   const seen = new Map();
   for (const p of [...cfg.loadPresets(), ...loadDefaults()]) {
     if (p.engine !== engine) continue;
+    if (engine === 'lightning-infer' && exe && p.exe !== exe) continue;
     for (const f of parseArgs(p.args || [])) {
       let e = seen.get(f.flag);
       if (!e) {
@@ -149,6 +150,13 @@ function validate(patch) {
 // cambiato detta il valore; se sono cambiati entrambi e non coincidono è un errore.
 function merge(cur, patch) {
   const next = Object.assign({}, cur, patch);
+  if (cur.engine === 'lightning-infer' && cur.modelId === 'li-nano' && patch.args && !patch.args.includes('--mtp')) {
+    // The draft vocabulary has no meaning in serial mode and the server rejects it.
+    next.args = patch.args.slice();
+    for (const f of parseArgs(next.args).reverse()) {
+      if (f.flag === '--draft-vocab') next.args.splice(f.at, f.value == null ? 1 : 2);
+    }
+  }
   if (patch.efforts && !patch.efforts.length) delete next.efforts;
   for (const [field, flags] of Object.entries(LINKS)) {
     const after = flagValue(next.args || [], flags);
@@ -207,7 +215,7 @@ function get(id) {
   const original = loadDefaults().find((d) => d.id === id) || null;
   return {
     preset, original, user: !original, modified: !!original && !same(preset, original), running: running(id),
-    flags: engineFlags(preset.engine), links: LINKS, editable: EDITABLE, reservedPorts: reservedPorts(),
+    flags: engineFlags(preset.engine, preset.exe), links: LINKS, editable: EDITABLE, reservedPorts: reservedPorts(),
   };
 }
 

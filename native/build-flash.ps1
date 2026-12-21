@@ -1,15 +1,32 @@
 # Compila flash-server.cpp e lo collega agli oggetti del frontend e alle librerie gia' compilate del
 # target infernix_mistral5_run. Non lancia ninja e non scrive nella build ne' nel repo di infernix.
 # uso: powershell -NoProfile -ExecutionPolicy Bypass -File build-flash.ps1 [-AllowStale]
+# Nano: aggiungere -Nano -Out C:\AI\infernix\bin-m5\flash-server-nano.exe
 param(
   [string]$BuildDir = 'F:\infernix-build\mistral5',
   [string]$Source   = 'C:\AI\infernix\mistral5',
   [string]$Out      = 'C:\AI\infernix\bin-m5\flash-server.exe',
   [string]$Work     = 'F:\infernix-tmp\flash-server',
-  [switch]$AllowStale   # collega anche se gli header sono piu' recenti delle librerie
+  [switch]$AllowStale,  # collega anche se gli header sono piu' recenti delle librerie
+  [switch]$Nano         # definisce PLANCIA_NANO; BuildDir, Source e Work passano ai valori Nano
 )
 $ErrorActionPreference = 'Stop'
 (Get-Process -Id $PID).PriorityClass = 'BelowNormal'
+
+if ($Nano) {
+  if (-not $PSBoundParameters.ContainsKey('BuildDir')) { $BuildDir = 'F:\infernix-build\mistral5-nano' }
+  if (-not $PSBoundParameters.ContainsKey('Source')) { $Source = 'C:\AI\infernix\src' }
+  if (-not $PSBoundParameters.ContainsKey('Work')) { $Work = 'F:\infernix-tmp\flash-server-nano' }
+  # Percorsi assoluti, per non farsi ingannare da "..", barre "/" o percorsi relativi.
+  $Out, $Work = $Out, $Work | ForEach-Object {
+    [IO.Path]::GetFullPath($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($_))
+  }
+  # Il prefisso "flash-server-" tiene il server Nano visibile ai controlli GPU di Plancia.
+  if ((Split-Path $Out) -ne 'C:\AI\infernix\bin-m5' -or (Split-Path $Out -Leaf) -notmatch '^flash-server-[\w.-]+\.exe$') {
+    throw "-Nano requires -Out C:\AI\infernix\bin-m5\flash-server-<name>.exe (got $Out)"
+  }
+  if ($Work.TrimEnd('\') -eq 'F:\infernix-tmp\flash-server') { throw '-Nano requires a -Work folder other than the Flash one' }
+}
 
 # Variabili di un blocco "build <uscita>: ..." di build.ninja, piu' gli ingressi espliciti ("in").
 function Get-NinjaBlock([string[]]$Lines, [string]$Output) {
@@ -46,6 +63,9 @@ if ($libs.Count -eq 0) { throw 'build.ninja: infernix libraries missing' }
 $missing = @($objects + $libs | Where-Object { -not (Test-Path -LiteralPath (Join-Path $BuildDir $_)) })
 if ($missing.Count) { throw "Missing files (build infernix_mistral5_run first): $($missing -join ', ')" }
 
+# Alcuni target collegano gia' mtp.cpp (Nano): in quel caso non va ricompilato ne' collegato due volte.
+$builtMtp = $objects | Where-Object { $_ -like '*\models\mistral5\mtp.cpp.obj' }
+
 # Un header cambiato dopo la libreria puo' spostare i campi di ProgramOptions: il collegamento
 # riuscirebbe comunque, e il server leggerebbe opzioni sbagliate.
 $pairs = @(
@@ -54,6 +74,7 @@ $pairs = @(
   @{ Headers = 'src\models\mistral5\frontend\tekken.h'; Built = ($objects | Where-Object { $_ -like '*tekken.cpp.obj' }) }
   @{ Headers = 'src\core\device*.h'; Built = 'src\core\infernix_core.lib' }
 )
+if ($builtMtp) { $pairs += @{ Headers = 'src\models\mistral5\mtp.*'; Built = $builtMtp } }
 $stale = @(foreach ($pair in $pairs) {
   $built = (Get-Item -LiteralPath (Join-Path $BuildDir $pair.Built)).LastWriteTimeUtc
   Get-ChildItem -Path (Join-Path $Source $pair.Headers) | Where-Object { $_.LastWriteTimeUtc -gt $built } |
@@ -79,17 +100,21 @@ $obj = Join-Path $Work 'flash-server.obj'
 $exe = Join-Path $Work 'flash-server.exe'
 $ansi = [Text.Encoding]::Default
 
+$defines = $compile['DEFINES']
+if ($Nano) { $defines += ' /DPLANCIA_NANO' }
 $clRsp = Join-Path $Work 'compile.rsp'
 [IO.File]::WriteAllLines($clRsp, [string[]]@(
-  '/nologo /TP /c /bigobj', $compile['DEFINES'], $compile['INCLUDES'], $compile['FLAGS'],
+  '/nologo /TP /c /bigobj', $defines, $compile['INCLUDES'], $compile['FLAGS'],
   "/Fo`"$obj`"", "`"$cpp`""), $ansi)
-$mtpCpp = Join-Path $Source 'src\models\mistral5\mtp.cpp'
-$mtpObj = Join-Path $Work 'flash-mtp.obj'
-$mtpRsp = Join-Path $Work 'mtp.rsp'
-[IO.File]::WriteAllLines($mtpRsp, [string[]]@(
-  '/nologo /TP /c /bigobj', $compile['DEFINES'], $compile['INCLUDES'], $compile['FLAGS'],
-  "/Fo`"$mtpObj`"", "`"$mtpCpp`""), $ansi)
-$objects += $mtpObj
+if (-not $builtMtp) {
+  $mtpCpp = Join-Path $Source 'src\models\mistral5\mtp.cpp'
+  $mtpObj = Join-Path $Work 'flash-mtp.obj'
+  $mtpRsp = Join-Path $Work 'mtp.rsp'
+  [IO.File]::WriteAllLines($mtpRsp, [string[]]@(
+    '/nologo /TP /c /bigobj', $defines, $compile['INCLUDES'], $compile['FLAGS'],
+    "/Fo`"$mtpObj`"", "`"$mtpCpp`""), $ansi)
+  $objects += $mtpObj
+}
 $linkRsp = Join-Path $Work 'link.rsp'
 [IO.File]::WriteAllLines($linkRsp, [string[]](@(
   '/nologo', "`"$obj`"") + @($objects | ForEach-Object { "`"$_`"" }) + @(
@@ -99,8 +124,10 @@ $linkRsp = Join-Path $Work 'link.rsp'
 # I percorsi delle librerie sono relativi alla cartella di build, usata in sola lettura.
 Push-Location $BuildDir
 try {
-  & $cl "@$mtpRsp"
-  if ($LASTEXITCODE -ne 0) { throw "MTP compilation failed ($LASTEXITCODE)" }
+  if (-not $builtMtp) {
+    & $cl "@$mtpRsp"
+    if ($LASTEXITCODE -ne 0) { throw "MTP compilation failed ($LASTEXITCODE)" }
+  }
   & $cl "@$clRsp"
   if ($LASTEXITCODE -ne 0) { throw "Compilation failed ($LASTEXITCODE)" }
   & $linker "@$linkRsp"

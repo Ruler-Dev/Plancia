@@ -74,6 +74,53 @@
       "console": "http://127.0.0.1:8891/"
     },
     {
+      "id": "li-nano",
+      "name": "LI-Nano ? NVFP4 (experimental)",
+      "group": "Mistral 5",
+      "engine": "lightning-infer",
+      "summary": "Lightning Infer ? 95B ? text and tools ? two GPUs. Approximate FP4 expert math. Greedy MTP up to 8192 tokens. Basalt remains the default.",
+      "modelId": "li-nano",
+      "modelLabel": "LI-Nano (experimental)",
+      "ctx": 262144,
+      "maxTokens": 262144,
+      "caps": {
+        "vision": false,
+        "responses": false,
+        "anthropic": false
+      },
+      "port": 8891,
+      "healthPath": "/health",
+      "loadTimeoutSec": 3600,
+      "exe": "C:\\AI\\infernix\\bin-m5\\flash-server-nano.exe",
+      "cwd": "C:\\AI\\infernix\\bin-m5",
+      "args": [
+        "C:\\AI\\models\\mistral-5-nano-nvfp4\\nano-compact.infernix",
+        "--max-context",
+        "262144",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "{port}",
+        "--mtp",
+        "--nano-fp4",
+        "2",
+        "--reserve-gib",
+        "2,3",
+        "--fixed-placement"
+      ],
+      "env": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+      },
+      "requires": [
+        "C:\\AI\\models\\mistral-5-nano-nvfp4\\nano-compact.infernix",
+        "C:\\AI\\models\\mistral-5-nano-nvfp4\\consolidated-00001-of-00004.safetensors",
+        "C:\\AI\\models\\mistral-5-nano-nvfp4\\consolidated-00002-of-00004.safetensors",
+        "C:\\AI\\models\\mistral-5-nano-nvfp4\\consolidated-00003-of-00004.safetensors",
+        "C:\\AI\\models\\mistral-5-nano-nvfp4\\consolidated-00004-of-00004.safetensors"
+      ],
+      "followClients": false
+    },
+    {
       "id": "li-flash",
       "name": "Mistral 5 Flash · IQ2_XXS+Q2_K",
       "group": "Mistral 5",

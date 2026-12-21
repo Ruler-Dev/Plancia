@@ -25,7 +25,7 @@ for(const [rel,content] of Object.entries(profiles)){
 }
 const MOCK = 18891;
 fs.writeFileSync(path.join(data, 'presets.json'), JSON.stringify({ presets: [
-  { id: 'mock', name: 'Finto', engine: 'mock', modelId: 'mock-model', ctx: 200000, maxTokens: 4096, efforts: ['low', 'high'],
+  { id: 'mock', followClients: false, name: 'Finto', engine: 'mock', modelId: 'mock-model', ctx: 200000, maxTokens: 4096, efforts: ['low', 'high'],
     caps: { vision: true, responses: true, anthropic: true }, port: MOCK, exe: process.execPath,
     args: [path.join(__dirname, 'mock-server.js'), '{port}', 'mock-model'], requires: [] },
   // Mai avviato (il programma non esiste): serve alle prove dell'editor dei preset, con flag di contesto e piano.
@@ -182,10 +182,16 @@ async function presetEditing(H) {
   ok('stato iniziale; proxy risponde 503 senza modello');
 
   assert.strictEqual((await req(18894, 'POST', '/api/start', { headers: H, body: '{"id":"assente"}' })).status, 400);
+  const savedFollow = cfg.settings.followClients;
+  cfg.settings.followClients = ['pi'];
+  const piFile = path.join(home, '.pi/agent/settings.json');
+  const beforeStart = fs.readFileSync(piFile, 'utf8');
   assert.strictEqual((await req(18894, 'POST', '/api/start', { headers: H, body: '{"id":"mock"}' })).status, 200);
   assert.strictEqual(runner.state.status, 'starting');
   for (let i = 0; i < 40 && runner.state.status !== 'ready'; i++) await sleep(250);
   assert.strictEqual(runner.state.status, 'ready');
+  assert.strictEqual(fs.readFileSync(piFile, 'utf8'), beforeStart, 'Manual preset changed Pi default');
+  cfg.settings.followClients = savedFollow;
   assert.strictEqual((await req(18894, 'POST', '/api/start', { headers: H, body: '{"id":"mock"}' })).status, 400);
   ok(`avvio del server finto: pronto in ${runner.state.loadSecs}s; secondo avvio rifiutato`);
 

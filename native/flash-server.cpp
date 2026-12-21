@@ -20,6 +20,9 @@
 #include "core/device_guard.h"
 #include "models/mistral5/frontend/chat.h"
 #include "models/mistral5/program.h"
+#ifdef PLANCIA_NANO
+#include "models/mistral5/draft_window.h"
+#endif
 #include "models/mistral5/mtp.h"
 #include "models/mistral5/prompt_lookup.h"
 
@@ -59,13 +62,22 @@ namespace {
 using Json  = nlohmann::ordered_json;
 using Clock = std::chrono::steady_clock;
 
+#ifdef PLANCIA_NANO
+constexpr const char* kModelId = "li-nano";
+constexpr std::uint32_t kSplit = 26;
+#else
 constexpr const char* kModelId            = "mistral-5-flash";
 constexpr std::uint32_t kSplit            = 36;
+#endif
 constexpr std::uint32_t kPrefillTokens    = 1024;
 constexpr std::uint32_t kSpanTokens       = 8192;
 constexpr std::uint32_t kWarmSwaps        = 2;
 constexpr std::uint32_t kMaxContext       = 262144;
+#ifdef PLANCIA_NANO
+constexpr std::int64_t kDefaultMaxTokens = kMaxContext;
+#else
 constexpr std::int64_t kDefaultMaxTokens  = 65536;
+#endif
 constexpr std::size_t kMaxQueued          = 16;
 constexpr std::size_t kMaxBodyBytes       = std::size_t{64} << 20;
 // Un prefill non si interrompe a meta': lo si divide in fette di piu' span, cosi' i due segmenti
@@ -102,6 +114,10 @@ struct Cli {
     // Memoria lasciata libera dopo cache e scratch: la seconda scheda pilota anche il desktop.
     double reserve_gib[2] = {1.0, 2.0};
     double pin_gib        = 0;
+#ifdef PLANCIA_NANO
+    int nano_terms = 0;
+    std::string draft_vocab;
+#endif
     bool mtp              = false;
     bool fixed_placement  = false;
     infernix::ReasoningEffort effort = infernix::ReasoningEffort::High;
@@ -142,6 +158,13 @@ Cli parse_cli(int argc, char** argv) {
         else if (flag == "--port") { cli.port = number<int>(value(), flag, 1, 65535); }
         else if (flag == "--placement") { cli.placement = value(); }
         else if (flag == "--fixed-placement") { cli.fixed_placement = true; }
+#ifdef PLANCIA_NANO
+        else if (flag == "--nano-fp4") {
+            cli.nano_terms = number<int>(value(), flag, 2, 8);
+            if (cli.nano_terms != 2 && cli.nano_terms != 8) { throw std::invalid_argument("expected 2 or 8 terms"); }
+        }
+        else if (flag == "--draft-vocab") { cli.draft_vocab = value(); }
+#endif
         else if (flag == "--mtp") { cli.mtp = true; }
         else if (flag == "--pin-gib") { cli.pin_gib = number<double>(value(), flag, 0.0, 96.0); }
         else if (flag == "--reserve-gib") {
@@ -514,6 +537,30 @@ public:
             const auto n = generated.size();
             if (head_ && !fixed_ && n && n % 128 == 0) { program_.warm_turn(48); }
             const bool use_head = greedy && n < 8192;
+#ifdef PLANCIA_NANO
+            // End each window at or before the next warm-up boundary.
+            if (use_head && n && n + 1 < job.max_tokens && n % 128 != 127) {
+                struct Window {
+                    std::vector<int> ids;
+                    int offered = 0, accepted = 0, pairs = 0;
+                    double predict_ms = 0, verify_ms = 0, advance_ms = 0;
+                } window{{token}};
+                const auto before = program_.position();
+                const auto limit = 1 + std::min(job.max_tokens - n, 128 - n % 128);
+                token = m5::verify_drafts(program_, *head_, window, limit, eos_, hidden, first, logits_, decode);
+                if (program_.position() != before + window.ids.size()) {
+                    throw std::runtime_error("MTP: inconsistent position after window");
+                }
+                verified += window.offered;
+                accepted += window.accepted;
+                committed_.insert(committed_.end(), window.ids.begin(), window.ids.end());
+                for (std::size_t i = 1; i < window.ids.size() && out.finish_reason.empty(); ++i) {
+                    emit(window.ids[i]);
+                }
+                if (out.finish_reason.empty()) { emit(token); }
+                continue;
+            }
+#endif
             int draft = -1;
             if (use_head && n && n + 1 < job.max_tokens) {
                 const auto match = history.lookup();
@@ -786,7 +833,11 @@ std::shared_ptr<Job> make_job(const Json& body, const Frontend& frontend) {
 
     job->allow_mtp                  = bool_field(body, "plancia_mtp", true);
     job->parallel_tool_calls        = bool_field(body, "parallel_tool_calls", true);
+#ifdef PLANCIA_NANO
+    job->sampling.temperature       = real_field(body, "temperature", 0.0, 0.0, 2.0);
+#else
     job->sampling.temperature       = real_field(body, "temperature", 1.0, 0.0, 2.0);
+#endif
     if (job->sampling.temperature < 1e-3) { job->sampling.temperature = 0; }
     job->sampling.top_p             = real_field(body, "top_p", 1.0, 0.0, 1.0);
     job->sampling.top_k             = static_cast<std::size_t>(std::max<std::int64_t>(0, integer_field(body, "top_k", 0, -1)));
@@ -1100,10 +1151,14 @@ void serve(const Cli& cli, Service& service) {
         const infernix::artifact::Reader reader(cli.model);
         blocks = static_cast<std::uint32_t>(m5::parse_text_config(reader.directory().component("text").config).blocks.size());
     }
-    if (blocks <= kSplit) { throw std::runtime_error("too few blocks for a split at 36"); }
+    if (blocks <= kSplit) { throw std::runtime_error("too few blocks for selected split"); }
     const std::vector<std::uint32_t> ends{kSplit, blocks};
     const m5::Model model(cli.model, devices, ends, cli.mtp);
 
+#ifdef PLANCIA_NANO
+    if (!model.nano()) { throw std::invalid_argument("expected Nano weights"); }
+    if (!cli.mtp && !cli.draft_vocab.empty()) { throw std::invalid_argument("--draft-vocab requires --mtp"); }
+#endif
     m5::ProgramOptions options;
     options.max_context = cli.context;
     for (std::size_t index = 0; index < devices.size(); ++index) {
@@ -1118,6 +1173,11 @@ void serve(const Cli& cli, Service& service) {
     }
     options.half_caches            = true;
     options.host_experts           = true;
+#ifdef PLANCIA_NANO
+    options.four_row_verification = cli.mtp;
+    options.overlap_nano_experts = true;
+    options.nano_fp4_terms = cli.nano_terms;
+#endif
     options.paired_verification    = cli.mtp;
     options.expert_swaps_per_token = (cli.mtp || cli.fixed_placement) ? 0 : kWarmSwaps;
     options.prefill_tokens         = kPrefillTokens;
@@ -1128,11 +1188,17 @@ void serve(const Cli& cli, Service& service) {
     options.pinned_expert_bytes    = static_cast<std::uint64_t>(cli.pin_gib * (1ULL << 30));
     if (!cli.placement.empty()) { options.expert_priority = read_placement(cli.placement, blocks, model.config().moe.experts); }
 
-    service.loading("Loading experts into VRAM and RAM (about 96 GiB)");
+    service.loading("Loading experts into VRAM and RAM");
     // Reserve the predictor first so the expert cache respects the desktop VRAM margin.
     std::unique_ptr<m5::MtpHead> predictor;
     if (cli.mtp) {
+#ifdef PLANCIA_NANO
+        predictor = std::make_unique<m5::MtpHead>(model, *devices.back(), 8192);
+        if (cli.nano_terms) { predictor->set_nano_fp4(cli.nano_terms); }
+        if (!cli.draft_vocab.empty()) { predictor->set_draft_vocab(m5::read_draft_ids(cli.draft_vocab)); }
+#else
         predictor = std::make_unique<m5::MtpHead>(model, *devices.back(), 8192, 32);
+#endif
         std::cerr << "MTP hybridgate, pinned bytes " << predictor->pinned_bytes() << " byte\n";
     }
     m5::Program program(model, devices, options);

@@ -48,12 +48,33 @@ Screenshots and the [video tour](https://github.com/Ruler-Dev/Plancia/releases/d
 
 | Engine | Example preset | Execution |
 | --- | --- | --- |
-| [Lightning Infer](https://github.com/Ruler-Dev/Lightning-Infer) | Qwen3.8 Flash Next, Mistral 5 Flash | Dedicated native servers |
+| [Lightning Infer](https://github.com/Ruler-Dev/Lightning-Infer) | Qwen3.8 Flash Next, Mistral 5 Flash, experimental LI-Nano | Dedicated native servers |
 | [Qwengine](https://github.com/Ruler-Dev/Lightning-Infer/tree/master/engines/qwengine) | Qwen4 35B-A3B | Windows fork with optional second GPU for DFlash2 and vision |
 | [Basalt](https://github.com/jesdga95/basalt) | Mistral 5 Nano, [Muse Glimmer 1.5](GLIMMER.md) | Model-specific slots and KV pool |
 | Strata | DeepSeek V4.1 Flash | Local Strata setup and model pack |
 
 The [user guide](docs/guide.md) covers automatic switching, queue limits, connecting T3 Code through Pi or OpenCode, installing skills, and keeping private documents out of a checkout.
+
+### LI-Nano on two Blackwell GPUs
+
+Basalt remains the standard Nano preset. Select **LI-Nano** manually for
+the experimental Lightning Infer NVFP4 target. Its two-term expert math
+can change generated text. The initial benchmark was slower than Basalt.
+Selecting this preset leaves client defaults unchanged.
+
+Build the `infernix_mistral5_run` target from the
+[Nano branch](https://github.com/Ruler-Dev/Lightning-Infer/tree/mistral5-nano)
+first. Use `native/build-flash.ps1 -Nano -Out C:\AI\infernix\bin-m5\flash-server-nano.exe`
+with the corresponding source and build directories. The preset needs the
+compact artifact and its four original shards. Weights and binaries are
+not included. Existing installations retain their own preset file.
+
+The server accepts text and tools on loopback. It defaults to greedy
+decoding, using four-row MTP windows for up to 8,192 generated tokens.
+Sampling, penalties or `plancia_mtp: false` use serial decoding. The
+262,144-token context is shared by the input and response. Remove
+`--nano-fp4 2` for the SIMT expert path. Use `node test/li-nano.js` offline
+or `node test/flash-live.js li-nano` with the fixed-placement server running.
 
 ## Build from source
 
