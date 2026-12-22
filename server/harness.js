@@ -101,7 +101,7 @@ function wireOpencode(models, selected, replace) {
 }
 
 // ------------------------------------------------------------------------ pi
-function wirePi(models, selected, replace) {
+function wirePi(models, selected, replace, curated) {
   const file = DEFS.pi.config();
   const d = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
   d.providers = replace?{}:d.providers || {};
@@ -118,6 +118,7 @@ function wirePi(models, selected, replace) {
     if (selected) {s.defaultProvider = PROVIDER; s.defaultModel = selected;}
     if(replace)s.enabledModels=[];
     if (Array.isArray(s.enabledModels)) {
+      if (curated) s.enabledModels = s.enabledModels.filter(key => typeof key !== 'string' || !key.startsWith(PROVIDER + '/'));
       for (const m of models) if (!s.enabledModels.includes(`${PROVIDER}/${m.id}`)) s.enabledModels.push(`${PROVIDER}/${m.id}`);
     }
     if (selected || Array.isArray(s.enabledModels)) changed = writeIfChanged(settings, JSON.stringify(s, null, 2) + '\n') || changed;
@@ -227,11 +228,23 @@ function wireDeepseek(models, active, setDefault) {
 }
 
 function wire(id, active, opts = {}) {
-  const models = modelList(active);
+  const catalog = (id === 'pi' || id === 'opencode') && cfg.settings.localClientModels;
+  let models = modelList(active);
+  if (catalog) {
+    // Use the named preset's limits even when a shorter variant is running.
+    const presets = cfg.loadPresets();
+    models = Object.entries(catalog).map(([key, name]) => {
+      const p = presets.find(x => x.id === key && !x.disabled && x.modelId && cfg.autoEligible(x));
+      if (!p) throw new Error('Unavailable client preset: ' + key);
+      return {id:p.modelId, name, ctx:p.ctx || 131072, maxTokens:p.maxTokens || 262144, vision:!!p.caps?.vision};
+    });
+    if (new Set(models.map(m => m.id)).size !== models.length) throw new Error('Duplicate client model ID.');
+    if (!models.some(m => m.id === active?.modelId)) active = null;
+  }
   if (!models.length) throw new Error('No preset has a model ID.');
   switch (id) {
     case 'opencode': return wireOpencode(models, opts.persist && active?.modelId,opts.replace);
-    case 'pi': return wirePi(models, opts.persist && active?.modelId,opts.replace);
+    case 'pi': return wirePi(models, opts.persist && active?.modelId,opts.replace,!!catalog);
     case 'codex': return wireCodex(models, active);
     case 'deepseek': return wireDeepseek(models, active, !!opts.setDefault);
     case 'claude': return false;
